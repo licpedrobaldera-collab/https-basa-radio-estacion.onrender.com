@@ -27,6 +27,8 @@ interface TopBarProps {
   isPlayingRadio: boolean;
   stationName: string;
   projectsCount?: number;
+  factoryActive?: boolean;
+  factoryProduced?: number;
 }
 
 export const TopBar: React.FC<TopBarProps> = ({
@@ -38,6 +40,8 @@ export const TopBar: React.FC<TopBarProps> = ({
   onManualRefresh,
   currentTime,
   projectsCount = 0,
+  factoryActive = true,
+  factoryProduced = 0,
 }) => {
   const primaryNav = [
     { id: 'canal', label: 'Canal TV', icon: Tv },
@@ -59,7 +63,11 @@ export const TopBar: React.FC<TopBarProps> = ({
     { id: 'ritmo', label: 'Ritmo RD', icon: Sliders },
     { id: 'monitor', label: 'Monitor 5 Min', icon: Activity },
     { id: 'youtube', label: 'YouTube & DSPs', icon: Video },
-    { id: 'factory', label: 'Modo Fábrica', icon: Cog },
+    {
+      id: 'factory',
+      label: factoryActive ? `Fábrica 24/7 ON (${factoryProduced})` : 'Modo Fábrica',
+      icon: Cog,
+    },
   ];
 
   return (

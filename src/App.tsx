@@ -16,9 +16,33 @@ import { CatalogModule } from './components/modules/CatalogModule';
 import { MonitorModule } from './components/modules/MonitorModule';
 import { DistributionModule } from './components/modules/DistributionModule';
 import { FactoryModule } from './components/modules/FactoryModule';
-import { Track, MonitorStats, ChannelProduction, SavedMediaProject } from './types';
+import {
+  Track,
+  MonitorStats,
+  ChannelProduction,
+  SavedMediaProject,
+  FactoryState,
+  FactoryProductionItem,
+} from './types';
 import { STATIONS } from './data/genres';
-import { listProjects } from './utils/projectDb';
+import { listProjects, saveProject } from './utils/projectDb';
+import { getOptionalGeminiKey } from './utils/freeAi';
+
+const INITIAL_FACTORY_STATE: FactoryState = {
+  active: true,
+  autoRotateTopic: true,
+  autoPublishToChannel: true,
+  intervalSec: 45,
+  multiplier: 10,
+  generoFocus: 'AUTOMATICO (23 Géneros RD)',
+  currentTrend: 'Historias Reales de Superación & Ritmos Dominicanos Virales 2026',
+  currentTemaBase: 'Del barrio al éxito mundial: ritmo, lápiz, calle y visión sin parar',
+  totalProduced: 0,
+  cycleCount: 0,
+  lastCycleAt: new Date().toISOString(),
+  trends: [],
+  queue: [],
+};
 
 export default function App() {
   // Default to Netflix-style Public Streaming Channel ('canal') for listeners & viewers
@@ -42,6 +66,12 @@ export default function App() {
   const [editingProject, setEditingProject] = useState<SavedMediaProject | null>(null);
   const [selectedCastProdId, setSelectedCastProdId] = useState<string | undefined>(undefined);
   const [incomingVideoMedia, setIncomingVideoMedia] = useState<{ url: string; title?: string } | null>(null);
+
+  // Permanent 24/7 10x Creative Factory State
+  const [factoryState, setFactoryState] = useState<FactoryState>(INITIAL_FACTORY_STATE);
+  const [isProducing10x, setIsProducing10x] = useState(false);
+  const [isSearchingTrends, setIsSearchingTrends] = useState(false);
+  const [factoryCountdown, setFactoryCountdown] = useState(45);
 
   const [stats, setStats] = useState<MonitorStats>({
     timestamp: new Date().toISOString(),
@@ -148,10 +178,14 @@ export default function App() {
     return () => clearInterval(timer);
   }, [autoRefresh, refreshTelemetry]);
 
-  // Load persisted channel & catalog from server
+  // Load persisted channel, catalog & 24/7 Factory state from server
   const loadServerData = useCallback(async () => {
     try {
-      const [chanRes, catRes] = await Promise.all([fetch('/api/channel'), fetch('/api/catalog')]);
+      const [chanRes, catRes, facRes] = await Promise.all([
+        fetch('/api/channel'),
+        fetch('/api/catalog'),
+        fetch('/api/factory/status'),
+      ]);
       if (chanRes.ok) {
         const cData = await chanRes.json();
         if (cData.success && Array.isArray(cData.productions)) {
@@ -167,6 +201,13 @@ export default function App() {
           setCatalog(catData.catalog);
         }
       }
+      if (facRes.ok) {
+        const fData = await facRes.json();
+        if (fData.success && fData.factoryState) {
+          setFactoryState(fData.factoryState);
+          setFactoryCountdown(fData.factoryState.intervalSec || 45);
+        }
+      }
     } catch (err) {
       console.warn('Error loading initial channel/catalog data:', err);
     }
@@ -175,6 +216,147 @@ export default function App() {
   useEffect(() => {
     loadServerData();
   }, [loadServerData]);
+
+  const handleProduce10xNow = useCallback(
+    async (opts?: { forceTrendSearch?: boolean }) => {
+      if (isProducing10x) return;
+      setIsProducing10x(true);
+      try {
+        const res = await fetch('/api/factory/produce-10x', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            forceTrendSearch: opts?.forceTrendSearch ?? true,
+            multiplier: factoryState.multiplier || 10,
+            customGeminiKey: getOptionalGeminiKey(),
+          }),
+        });
+        const data = await res.json();
+        if (data.success && data.factoryState) {
+          setFactoryState(data.factoryState);
+          setFactoryCountdown(data.factoryState.intervalSec || 45);
+          // Sync updated Canal TV & Catálogo immediately
+          const [chanRes, catRes] = await Promise.all([fetch('/api/channel'), fetch('/api/catalog')]);
+          if (chanRes.ok) {
+            const cData = await chanRes.json();
+            if (cData.success && Array.isArray(cData.productions)) setChannelProductions(cData.productions);
+            if (Array.isArray(cData.autonomousLog)) setAutonomousLog(cData.autonomousLog);
+          }
+          if (catRes.ok) {
+            const catData = await catRes.json();
+            if (catData.success && Array.isArray(catData.catalog)) setCatalog(catData.catalog);
+          }
+          showToast(`🔥 Lote ${data.batchCount}x generado · Tendencia: ${data.factoryState.currentTrend.slice(0, 38)}`);
+        }
+      } catch {
+        // ignore transient network errors
+      } finally {
+        setIsProducing10x(false);
+      }
+    },
+    [isProducing10x, factoryState.multiplier]
+  );
+
+  // Permanent 24/7 Global Background Loop across ALL tabs
+  useEffect(() => {
+    if (!factoryState.active) return;
+    const timer = window.setInterval(() => {
+      setFactoryCountdown((prev) => {
+        if (prev <= 1) {
+          handleProduce10xNow({ forceTrendSearch: factoryState.autoRotateTopic });
+          return factoryState.intervalSec || 45;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [factoryState.active, factoryState.intervalSec, factoryState.autoRotateTopic, handleProduce10xNow]);
+
+  const handleToggleFactoryActive = async () => {
+    const nextActive = !factoryState.active;
+    const res = await fetch('/api/factory/config', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ active: nextActive }),
+    });
+    const data = await res.json();
+    if (data.success && data.factoryState) {
+      setFactoryState(data.factoryState);
+      showToast(nextActive ? '🔥 Producción Permanente 24/7 ACTIVADA' : 'Producción 24/7 pausada temporalmente');
+    }
+  };
+
+  const handleUpdateFactoryConfig = async (patch: Partial<FactoryState> & { clearQueue?: boolean }) => {
+    const res = await fetch('/api/factory/config', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(patch),
+    });
+    const data = await res.json();
+    if (data.success && data.factoryState) {
+      setFactoryState(data.factoryState);
+      if (typeof patch.intervalSec === 'number') {
+        setFactoryCountdown(patch.intervalSec);
+      }
+      showToast('✓ Configuración de Fábrica 24/7 actualizada');
+    }
+  };
+
+  const handleSearchAndApplyTrend = async () => {
+    setIsSearchingTrends(true);
+    try {
+      const res = await fetch('/api/factory/trends', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ applyFreshTopic: true }),
+      });
+      const data = await res.json();
+      if (data.success && data.factoryState) {
+        setFactoryState(data.factoryState);
+        showToast(`📈 Nuevo tema aplicado: ${data.factoryState.currentTrend.slice(0, 42)}`);
+      }
+    } finally {
+      setIsSearchingTrends(false);
+    }
+  };
+
+  const handlePublishFactoryItemToChannel = async (item: FactoryProductionItem) => {
+    await handlePublishToChannel({
+      type: item.format === 'series' ? 'series' : item.format === 'movie' ? 'movie' : 'music_video',
+      title: item.title,
+      subtitle: `${item.genero} · Tendencia 24/7`,
+      synopsis: `${item.temaBase}. ${item.visualConcept}`,
+      genre: item.genero,
+      duration: item.format === 'series' ? '2 Episodios' : item.format === 'movie' ? '1h 18m' : '3:12',
+      rating: '10x Creativo · 24/7',
+      posterUrl:
+        item.format === 'series'
+          ? '/src/assets/images/poster_el_doble_series_1796523354120.jpg'
+          : item.format === 'movie'
+          ? '/src/assets/images/poster_el_forense_film_1796523355870.jpg'
+          : '/src/assets/images/cover_dembow_navidad_album_1796523356111.jpg',
+      backdropUrl: '/src/assets/images/basa_studio_console_1794460217001.jpg',
+      bpm: String(item.bpm).split('-')[0],
+      tonalidad: item.tonalidad,
+      protagonista: 'Lic. Pedro Baldera x El Forense',
+      lugar: 'Los Frailes, RD',
+      lyrics: item.lyrics,
+      sunoPrompt: item.promptSuno,
+    });
+  };
+
+  const handleSaveFactoryItemToProjects = async (item: FactoryProductionItem) => {
+    const saved = await saveProject({
+      id: `proj-fac-${item.id}`,
+      type: 'script',
+      title: item.title,
+      subtitle: `${item.genero} · ${item.trendTopic}`,
+      previewUrl: '/src/assets/images/cover_dembow_navidad_album_1796523356111.jpg',
+      textContent: `TÍTULO: ${item.title}\nGÉNERO: ${item.genero} (${item.bpm} BPM)\nTENDENCIA: ${item.trendTopic}\nTEMA BASE: ${item.temaBase}\nHOOK: ${item.hook}\nCONCEPTO VISUAL: ${item.visualConcept}\n\nLETRA:\n${item.lyrics}\n\nPROMPT SUNO:\n${item.promptSuno}`,
+      payload: item,
+    });
+    handleProjectSaved(saved);
+  };
 
   const handleManualRefresh = () => {
     refreshTelemetry();
@@ -362,6 +544,8 @@ export default function App() {
         isPlayingRadio={isPlayingRadio}
         stationName={activeStation.name}
         projectsCount={savedProjects.length}
+        factoryActive={factoryState.active}
+        factoryProduced={factoryState.totalProduced}
       />
 
       <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-6">
@@ -474,7 +658,20 @@ export default function App() {
 
         {activeTab === 'youtube' && <DistributionModule />}
 
-        {activeTab === 'factory' && <FactoryModule />}
+        {activeTab === 'factory' && (
+          <FactoryModule
+            factoryState={factoryState}
+            isProducing10x={isProducing10x}
+            isSearchingTrends={isSearchingTrends}
+            nextCycleCountdown={factoryCountdown}
+            onToggleActive={handleToggleFactoryActive}
+            onUpdateConfig={handleUpdateFactoryConfig}
+            onSearchAndApplyTrend={handleSearchAndApplyTrend}
+            onProduce10xNow={handleProduce10xNow}
+            onPublishItemToChannel={handlePublishFactoryItemToChannel}
+            onSaveItemToProjects={handleSaveFactoryItemToProjects}
+          />
+        )}
       </main>
 
       {/* Persistent Global Audio Player */}

@@ -252,10 +252,10 @@ export const CinemaAutonomousModule: React.FC<CinemaAutonomousModuleProps> = ({
   const [renderPct, setRenderPct] = useState(0);
   const [voicePreviewUrl, setVoicePreviewUrl] = useState<string | null>(null);
 
-  // === Autonomous Pilot State ===
-  const [autoActive, setAutoActive] = useState(false);
-  const [autoIntervalSec, setAutoIntervalSec] = useState(30);
-  const [autoCountdown, setAutoCountdown] = useState(30);
+  // === Autonomous Pilot State (Active Permanently 24/7) ===
+  const [autoActive, setAutoActive] = useState(true);
+  const [autoIntervalSec, setAutoIntervalSec] = useState(45);
+  const [autoCountdown, setAutoCountdown] = useState(45);
   const [autoType, setAutoType] = useState<'music_video' | 'movie' | 'series' | 'mix'>('mix');
   const [autoGenre, setAutoGenre] = useState('Dembow Navidad + Perico Ripiao');
   const [isRunningCycle, setIsRunningCycle] = useState(false);
@@ -652,18 +652,28 @@ export const CinemaAutonomousModule: React.FC<CinemaAutonomousModuleProps> = ({
       const chosenType =
         autoType === 'mix' ? types[Math.floor(Math.random() * types.length)] : autoType;
 
-      const temas = [
-        'El Doble Sueldo en Los Frailes',
-        'La Vecina Rulay y el Colmado',
-        'Frecuencia Dorada 24/7',
-        'Amanecer en Santo Domingo Este',
-        'Código Forense en Cabina',
-      ];
-      const chosenTema = temas[Math.floor(Math.random() * temas.length)];
+      let chosenTema = 'Tendencia Creativa 24/7 en Santo Domingo';
+      let chosenGenero = autoGenre;
+      try {
+        const tRes = await fetch('/api/factory/trends', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ applyFreshTopic: true }),
+        });
+        const tData = await tRes.json();
+        if (tData.success && Array.isArray(tData.trends) && tData.trends.length > 0) {
+          const picked = tData.trends[Math.floor(Math.random() * Math.min(8, tData.trends.length))];
+          if (picked?.title) chosenTema = picked.title;
+          if (picked?.suggestedGenre) chosenGenero = picked.suggestedGenre;
+        }
+      } catch {
+        // fallback below
+      }
+
       await onAutonomousCycle({
         contentType: chosenType,
         tema: chosenTema,
-        genero: autoGenre,
+        genero: chosenGenero,
       });
     } finally {
       setIsRunningCycle(false);

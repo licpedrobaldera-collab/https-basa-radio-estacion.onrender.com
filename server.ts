@@ -215,6 +215,21 @@ interface DbSchema {
   catalog: any[];
   channel: any[];
   autonomousLog: any[];
+  factoryState: {
+    active: boolean;
+    autoRotateTopic: boolean;
+    autoPublishToChannel: boolean;
+    intervalSec: number;
+    multiplier: number;
+    generoFocus: string;
+    currentTrend: string;
+    currentTemaBase: string;
+    totalProduced: number;
+    cycleCount: number;
+    lastCycleAt: string;
+    trends: any[];
+    queue: any[];
+  };
 }
 
 const DEFAULT_CATALOG = [
@@ -653,6 +668,22 @@ Desde la cabina central de BASA V11 ULTRA...
   }
 ];
 
+const DEFAULT_FACTORY_STATE = {
+  active: true,
+  autoRotateTopic: true,
+  autoPublishToChannel: true,
+  intervalSec: 45,
+  multiplier: 10,
+  generoFocus: 'AUTOMATICO (23 Géneros RD)',
+  currentTrend: 'Historias Reales de Superación & Ritmos Dominicanos Virales 2026',
+  currentTemaBase: 'Del barrio al éxito mundial: ritmo, lápiz, calle y visión sin parar',
+  totalProduced: 0,
+  cycleCount: 0,
+  lastCycleAt: new Date().toISOString(),
+  trends: [],
+  queue: [],
+};
+
 function loadDb(): DbSchema {
   try {
     if (!fs.existsSync(DATA_DIR)) {
@@ -689,10 +720,25 @@ function loadDb(): DbSchema {
         }
       }
 
+      const savedFactory = parsed.factoryState || {};
+      const factoryState = {
+        ...DEFAULT_FACTORY_STATE,
+        ...savedFactory,
+        // Ensure permanent 24/7 mode remains enabled unless explicitly paused
+        active: typeof savedFactory.active === 'boolean' ? savedFactory.active : true,
+        autoRotateTopic: typeof savedFactory.autoRotateTopic === 'boolean' ? savedFactory.autoRotateTopic : true,
+        autoPublishToChannel:
+          typeof savedFactory.autoPublishToChannel === 'boolean' ? savedFactory.autoPublishToChannel : true,
+        multiplier: Number(savedFactory.multiplier) >= 10 ? Number(savedFactory.multiplier) : 10,
+        trends: Array.isArray(savedFactory.trends) ? savedFactory.trends : [],
+        queue: Array.isArray(savedFactory.queue) ? savedFactory.queue : [],
+      };
+
       return {
         catalog,
         channel,
         autonomousLog: Array.isArray(parsed.autonomousLog) ? parsed.autonomousLog : [],
+        factoryState,
       };
     }
   } catch (err) {
@@ -702,6 +748,7 @@ function loadDb(): DbSchema {
     catalog: [...DEFAULT_CATALOG],
     channel: [...DEFAULT_CHANNEL],
     autonomousLog: [],
+    factoryState: { ...DEFAULT_FACTORY_STATE },
   };
 }
 
@@ -718,15 +765,27 @@ function saveDb(db: DbSchema) {
 
 let db = loadDb();
 
-// Helper for safe Gemini text call with optional user key
+// Quota cooldown circuit breaker so exhausted Free Tier keys never spam 429 errors
+let serverGeminiCooldownUntilMs = 0;
+
+function isQuotaError(err: unknown): boolean {
+  const msg = err instanceof Error ? err.message : String(err || '');
+  return msg.includes('429') || msg.includes('RESOURCE_EXHAUSTED') || msg.includes('Quota exceeded');
+}
+
+// Helper for safe Gemini text call with optional user key + 429 circuit breaker
 async function generateJsonWithGemini(prompt: string, timeoutMs = 8000, customKey?: string): Promise<any | null> {
-  const client =
-    customKey && customKey.trim().length > 10
-      ? new GoogleGenAI({
-          apiKey: customKey.trim(),
-          httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
-        })
-      : ai;
+  const hasCustomKey = Boolean(customKey && customKey.trim().length > 10);
+  if (!hasCustomKey && Date.now() < serverGeminiCooldownUntilMs) {
+    return null;
+  }
+
+  const client = hasCustomKey
+    ? new GoogleGenAI({
+        apiKey: customKey!.trim(),
+        httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
+      })
+    : ai;
   if (!client) return null;
   try {
     const timeoutPromise = new Promise<never>((_, reject) =>
@@ -743,7 +802,14 @@ async function generateJsonWithGemini(prompt: string, timeoutMs = 8000, customKe
     const text = (res.text || '{}').trim();
     return JSON.parse(text);
   } catch (err) {
-    console.warn('Gemini JSON fallback triggered:', err instanceof Error ? err.message : err);
+    if (!hasCustomKey && isQuotaError(err)) {
+      if (Date.now() >= serverGeminiCooldownUntilMs) {
+        console.info('Gemini quota exhausted; engaging 2h Modo Libre cooldown cleanly.');
+      }
+      serverGeminiCooldownUntilMs = Date.now() + 2 * 60 * 60 * 1000;
+      return null;
+    }
+    console.info('Gemini JSON fallback to Modo Libre:', err instanceof Error ? err.message.slice(0, 120) : 'timeout');
     return null;
   }
 }
@@ -760,8 +826,7 @@ async function generateTextWithPollinations(prompt: string, timeoutMs = 11000): 
     if (!resp.ok) return null;
     const text = (await resp.text()).trim();
     return text.length > 0 ? text : null;
-  } catch (err) {
-    console.warn('Pollinations text fallback:', err instanceof Error ? err.message : err);
+  } catch {
     return null;
   }
 }
@@ -848,8 +913,8 @@ app.post('/api/ai/free-text', async (req: Request, res: Response) => {
       return res.json({ success: true, engine: 'pollinations-free', text: freeText });
     }
 
-    // 3. Server Gemini fallback if configured
-    if (ai) {
+    // 3. Server Gemini fallback only if configured and not in quota cooldown
+    if (ai && Date.now() >= serverGeminiCooldownUntilMs) {
       try {
         const sRes = await ai.models.generateContent({
           model: 'gemini-4-hydrogen',
@@ -858,8 +923,10 @@ app.post('/api/ai/free-text', async (req: Request, res: Response) => {
         if (sRes.text) {
           return res.json({ success: true, engine: 'studio-fallback', text: sRes.text.trim() });
         }
-      } catch {
-        // continue to deterministic fallback
+      } catch (err) {
+        if (isQuotaError(err)) {
+          serverGeminiCooldownUntilMs = Date.now() + 2 * 60 * 60 * 1000;
+        }
       }
     }
 
@@ -1686,6 +1753,631 @@ BASA AUDIO VISUAL V11 ULTRA · Los Frailes, RD 🇩🇴`;
   }
 });
 
+// ==========================================
+// 7. PERMANENT 24/7 TREND DISCOVERY & 10x CREATIVE FACTORY ENGINE
+// ==========================================
+const CURATED_TREND_BANK = [
+  {
+    title: 'Juventud que Elige el Lápiz Sobre la Calle',
+    temaBase: 'Cambiando los callos por libros, esfuerzo nocturno y visión de futuro en RD',
+    category: 'Motivación & Cultura',
+    source: 'Radar Tendencias RD',
+    suggestedGenre: 'Bachata Moderna / Urbana',
+  },
+  {
+    title: 'Doble Sueldo y Fiesta de Barrio en Los Frailes',
+    temaBase: 'Diciembre encendido, colmado a millón, lechón en la acera y alegría dominicana',
+    category: 'Música & Viral',
+    source: 'Tendencias Santo Domingo',
+    suggestedGenre: 'Dembow Navidad + Perico Ripiao',
+  },
+  {
+    title: 'Revolución IA en Estudios Musicales Caribeños',
+    temaBase: 'Productores independientes dominicanos creando música y cine 24/7 con inteligencia artificial',
+    category: 'Tecnología & Música',
+    source: 'Radar Innovación',
+    suggestedGenre: 'Pop Urbano RD',
+  },
+  {
+    title: 'Pelota Invernal LIDOM y Coro de Grada',
+    temaBase: 'Estadio lleno, cuadrangular en la novena entrada y celebración hasta el amanecer',
+    category: 'Deportes & Calle',
+    source: 'Tendencias Deportivas RD',
+    suggestedGenre: 'Merengue de Calle / Mambo',
+  },
+  {
+    title: 'El Cibao Baja a la Capital con Acordeón',
+    temaBase: 'Tambora, güira y fusión típica cibaeña conquistando tarimas internacionales',
+    category: 'Folclor & Fusión',
+    source: 'Pulso Cibao',
+    suggestedGenre: 'Perico Ripiao / Merengue Típico',
+  },
+  {
+    title: 'Cine Barrial: Historias Reales que Inspiran',
+    temaBase: 'De un callejón humilde a la pantalla grande sin rendirse ante ningún obstáculo',
+    category: 'Cine & Documental',
+    source: 'Streaming Tendencias',
+    suggestedGenre: 'Son / Bolero RD',
+  },
+  {
+    title: 'Noche de Lluvia, Café y Desamor en Santo Domingo',
+    temaBase: 'Guitarra de requinto, recuerdos en el Malecón y cartas que nunca se enviaron',
+    category: 'Romántico / Amargue',
+    source: 'Top Emocional RD',
+    suggestedGenre: 'Bachata Tradicional',
+  },
+  {
+    title: 'Afro-Dembow Caribeno Rompiendo Tarimas Globales',
+    temaBase: 'Percusión ancestral de atabales mezclada con bajos 808 de exportación mundial',
+    category: 'Fusión Global',
+    source: 'Charts Caribeños',
+    suggestedGenre: 'Afrobeat RD / Afro-Dembow',
+  },
+  {
+    title: 'Emprendedores Sin Dormir: Turno de Madrugada',
+    temaBase: 'Motor encendido, entregas nocturnas, disciplina y fe para sacar la familia adelante',
+    category: 'Superación Urbana',
+    source: 'Pulso Emprendedor',
+    suggestedGenre: 'Trap Dominicano',
+  },
+  {
+    title: 'Salsa Brava del Callejón y Timbal en Vivo',
+    temaBase: 'Trompetas doradas, piano montuno y parejas tirando pasos en la pista del barrio',
+    category: 'Clásico Tropical',
+    source: 'Top Tropical',
+    suggestedGenre: 'Salsa Dominicana',
+  },
+  {
+    title: 'La Vecina Rulay y el Apagón con Planta Full',
+    temaBase: 'Se fue la luz en el bloque pero prendimos la bocina con alegría y humor de esquina',
+    category: 'Comedia & Calle RD',
+    source: 'Viral TikTok RD',
+    suggestedGenre: 'Dembow Rulay / Bellaco',
+  },
+  {
+    title: 'Raíces Ancestrales: Tambores de Quisqueya',
+    temaBase: 'Palos, atabales y cantos de identidad cultural resonando con fuerza moderna',
+    category: 'Patrimonio & Ritmo',
+    source: 'Cultura Viva RD',
+    suggestedGenre: 'Gaga / Palo / Atabales',
+  },
+];
+
+async function fetchLiveTrendingTopics(): Promise<any[]> {
+  const discovered: any[] = [];
+  const feeds = [
+    {
+      url: 'https://news.google.com/rss?hl=es-419&gl=DO&ceid=DO:es-419',
+      category: 'Actualidad RD',
+      source: 'Google News RD (En Vivo)',
+    },
+    {
+      url: 'https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=es-419&gl=DO&ceid=DO:es-419',
+      category: 'Entretenimiento & Música',
+      source: 'Tendencias Entretenimiento (En Vivo)',
+    },
+  ];
+
+  const genreNames = Object.keys(GENEROS_RD);
+
+  await Promise.all(
+    feeds.map(async (feed) => {
+      try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 3200);
+        const resp = await fetch(feed.url, {
+          signal: controller.signal,
+          headers: { 'User-Agent': 'BASA-V11-TrendBot/1.0' },
+        });
+        clearTimeout(timer);
+        if (!resp.ok) return;
+        const xml = await resp.text();
+        const itemMatches = [...xml.matchAll(/<item>[\s\S]*?<title>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/title>/gi)];
+        for (let i = 0; i < Math.min(itemMatches.length, 6); i++) {
+          const rawTitle = (itemMatches[i][1] || '')
+            .replace(/&amp;/g, '&')
+            .replace(/&quot;/g, '"')
+            .replace(/&#39;/g, "'")
+            .replace(/\s+-\s+[^-]+$/, '')
+            .trim();
+          const isHeavyCrimeOrTragedy = /\b(tiroteo|muerto|muere|muerte|asesin|homicid|secuestr|tragedi|masacre|balacera|cadáver|suicid)\b/i.test(
+            rawTitle
+          );
+          if (rawTitle && !isHeavyCrimeOrTragedy && rawTitle.length > 10 && rawTitle.length < 130) {
+            const suggestedGenre = genreNames[(discovered.length + i * 3) % genreNames.length];
+            discovered.push({
+              id: `trend-live-${Date.now()}-${discovered.length}`,
+              title: rawTitle,
+              temaBase: `Crónica creativa inspirada en: ${rawTitle} — ritmo, cultura viva y visión de estudio`,
+              category: feed.category,
+              source: feed.source,
+              suggestedGenre,
+            });
+          }
+        }
+      } catch {
+        // Silent graceful fallback to curated trend bank
+      }
+    })
+  );
+
+  // Shuffle curated bank to guarantee endless freshness alongside live headlines
+  const shuffledCurated = [...CURATED_TREND_BANK]
+    .sort(() => Math.random() - 0.5)
+    .map((item, idx) => ({
+      id: `trend-rd-${Date.now()}-${idx}`,
+      ...item,
+    }));
+
+  const combined = [...discovered, ...shuffledCurated];
+  // Deduplicate by lowercase title
+  const seen = new Set<string>();
+  const unique: any[] = [];
+  for (const t of combined) {
+    const key = String(t.title).toLowerCase();
+    if (!seen.has(key)) {
+      seen.add(key);
+      unique.push(t);
+    }
+  }
+  return unique.slice(0, 16);
+}
+
+const CREATIVE_ANGLE_BLUEPRINTS = [
+  { tag: 'Himno Principal', format: 'music_video' as const, verb: 'Retumba en la Ciudad', vibe: 'energía callejera imparable y coro masivo' },
+  { tag: 'Crónica Real / Cine', format: 'movie' as const, verb: 'La Historia Detrás', vibe: 'narrativa cinematográfica emotiva y profunda' },
+  { tag: 'Episodio de Serie', format: 'series' as const, verb: 'Temporada Nocturna', vibe: 'suspenso dramático y diálogos urbanos' },
+  { tag: 'Versión Viral TikTok', format: 'music' as const, verb: 'Challenge 24/7', vibe: 'hook ultra corto y explosivo de 15 segundos' },
+  { tag: 'Acústico de Madrugada', format: 'music' as const, verb: 'Confesión Bajo Lluvia', vibe: 'melodía íntima con guitarra y sentimiento real' },
+  { tag: 'Fusión Folclórica', format: 'music_video' as const, verb: 'Tierra & Asfalto', vibe: 'acordeón y güira mezclados con 808 moderno' },
+  { tag: 'Edición Colmadón', format: 'music' as const, verb: 'A Millón en la Esquina', vibe: 'ambiente festivo de barrio dominicano' },
+  { tag: 'Freestyle de Cabina', format: 'music' as const, verb: 'Sin Guion en Vivo', vibe: 'rima rápida, punchlines afilados y actitud' },
+  { tag: 'Sinfonía Nocturna', format: 'music_video' as const, verb: 'Luces Doradas', vibe: 'producción elegante estilo estreno VIP' },
+  { tag: 'Legado & Victoria', format: 'movie' as const, verb: 'El Lápiz Triunfa', vibe: 'superación personal, disciplina y triunfo final' },
+  { tag: 'Mambo Eléctrico', format: 'music' as const, verb: 'Pista Encendía', vibe: 'metales explosivos, tambora viva y baile continuo' },
+  { tag: 'Edición Especial VIP', format: 'series' as const, verb: 'Detrás del Micrófono', vibe: 'documental musical estilo backstage Netflix' },
+];
+
+let factoryCycleQueue: Promise<any> = Promise.resolve();
+
+async function runCreative10xFactoryCycle(options?: {
+  forceTrendSearch?: boolean;
+  customTemaBase?: string;
+  customGenero?: string;
+  multiplier?: number;
+  autoPublish?: boolean;
+  customGeminiKey?: string;
+}): Promise<{
+  batch: any[];
+  publishedCount: number;
+  factoryState: DbSchema['factoryState'];
+}> {
+  const executeCycle = async () => {
+    const fsState = db.factoryState;
+    const multiplier = Math.min(Math.max(Number(options?.multiplier || fsState.multiplier || 10), 10), 15);
+    const shouldRotate = options?.forceTrendSearch || (fsState.autoRotateTopic && !options?.customTemaBase);
+
+    // 1. Fetch/refresh trends if empty or rotating
+    if (fsState.trends.length === 0 || options?.forceTrendSearch || fsState.cycleCount % 3 === 0) {
+      const liveTrends = await fetchLiveTrendingTopics();
+      if (liveTrends.length > 0) {
+        fsState.trends = liveTrends;
+      }
+    }
+
+    // 2. Pick a fresh trend & dynamically update TEMA / FRASE BASE DE PRODUCCIÓN
+    let activeTrendTitle = fsState.currentTrend;
+    let activeTemaBase = options?.customTemaBase?.trim() || fsState.currentTemaBase;
+
+    if (shouldRotate && fsState.trends.length > 0) {
+      const recentTrends = new Set(fsState.queue.slice(0, 15).map((q: any) => q.trendTopic));
+      const candidate =
+        fsState.trends.find((t: any) => !recentTrends.has(t.title)) ||
+        fsState.trends[Math.floor(Math.random() * fsState.trends.length)];
+      if (candidate) {
+        activeTrendTitle = candidate.title;
+        activeTemaBase = candidate.temaBase;
+        fsState.currentTrend = activeTrendTitle;
+        fsState.currentTemaBase = activeTemaBase;
+      }
+    } else if (options?.customTemaBase?.trim()) {
+      fsState.currentTemaBase = options.customTemaBase.trim();
+    }
+
+    const allGenres = Object.keys(GENEROS_RD);
+    const preferredGenre = options?.customGenero || fsState.generoFocus;
+    const lockSingleGenre = preferredGenre && !preferredGenre.startsWith('AUTOMATICO') && GENEROS_RD[preferredGenre];
+
+    // 3. Ask AI (Gemini or Pollinations free text) to craft 10 diverse, superior concepts in JSON
+    let aiConcepts: any[] = [];
+    const aiPrompt = `Eres el Director Creativo Autónomo de BASA AUDIO VISUAL V11 ULTRA (Lic. Pedro Baldera x El Forense, RD).
+Tendencia actual: "${activeTrendTitle}"
+Tema / Frase base: "${activeTemaBase}"
+Género preferido: "${lockSingleGenre ? preferredGenre : 'Variado entre los 23 géneros dominicanos (Dembow, Perico Ripiao, Bachata, Salsa, Mambo, Trap, Afro-Dembow, Bolero)'}"
+
+Crea EXACTAMENTE ${multiplier} producciones TOTALMENTE DISTINTAS, creativas y superiores (NO repitas el mismo título ni la misma frase; cada una con enfoque único: música, videoclip, historia cinematográfica o serie).
+Responde SOLO en JSON con un array llamado "items":
+{
+  "items": [
+    {
+      "title": "TÍTULO CREATIVO ÚNICO EN MAYÚSCULAS",
+      "temaBase": "Frase o ángulo creativo único derivado de la tendencia",
+      "genero": "Uno de los géneros dominicanos",
+      "format": "music" | "music_video" | "movie" | "series",
+      "hook": "Coro o frase gancho muy pegajosa en español dominicano",
+      "verse": "Estrofa de 4 líneas con rima e historia real",
+      "visualConcept": "Idea de videoclip o escena audiovisual cinematográfica",
+      "promptSuno": "Detailed English music prompt for Suno/Udio with BPM, instruments, mood"
+    }
+  ]
+}`;
+
+    // Use Gemini only when user supplies personal key; 24/7 loop uses Modo Libre (Pollinations + BASA engine) so it never burns Free Tier quota
+    const aiResult =
+      options?.customGeminiKey && options.customGeminiKey.trim().length > 10
+        ? await generateJsonWithGemini(aiPrompt, 6500, options.customGeminiKey)
+        : null;
+    if (Array.isArray(aiResult?.items) && aiResult.items.length >= 3) {
+      aiConcepts = aiResult.items;
+    } else {
+      // Try Free Pollinations Text Endpoint without blocking long
+      try {
+        const controller = new AbortController();
+        const t = setTimeout(() => controller.abort(), 4500);
+        const enc = encodeURIComponent(
+          `Crea 10 títulos creativos únicos en español separados por | sobre "${activeTrendTitle}" (${activeTemaBase}) para música y cine dominicano. Solo los 10 títulos separados por |.`
+        );
+        const pResp = await fetch(`https://text.pollinations.ai/${enc}`, { signal: controller.signal });
+        clearTimeout(t);
+        if (pResp.ok) {
+          const rawTxt = await pResp.text();
+          const splitTitles = rawTxt
+            .split(/[|\n]+/)
+            .map((s) => s.replace(/^\d+[\).\-\s]+/, '').trim())
+            .filter((s) => s.length >= 6 && s.length <= 75);
+          if (splitTitles.length >= 4) {
+            aiConcepts = splitTitles.slice(0, multiplier).map((tTitle) => ({ title: tTitle.toUpperCase() }));
+          }
+        }
+      } catch {
+        // Fast algorithmic creative multiplier below guarantees 10 unique rich items
+      }
+    }
+
+    // 4. Build 10 superior, unique, non-repeating items
+    const existingTitleSet = new Set(fsState.queue.slice(0, 80).map((q: any) => String(q.title).toUpperCase()));
+    const shuffledBlueprints = [...CREATIVE_ANGLE_BLUEPRINTS].sort(() => Math.random() - 0.5);
+    const stopWords = new Set([
+      'sobre', 'como', 'para', 'entre', 'hacia', 'desde', 'sabemos', 'llego', 'llegó',
+      'participar', 'tiene', 'tienen', 'esta', 'este', 'estos', 'estas', 'pero',
+      'porque', 'donde', 'cuando', 'quien', 'cual', 'tras', 'ante', 'bajo', 'contra',
+      'primer', 'primera', 'nuevo', 'nueva', 'todos', 'todas', 'hace', 'sera', 'será',
+    ]);
+    const keywords = activeTrendTitle
+      .replace(/[^\p{L}\p{N}\s]/gu, ' ')
+      .split(/\s+/)
+      .filter((w) => w.length > 3 && !stopWords.has(w.toLowerCase()))
+      .slice(0, 4);
+    const coreAnchor = keywords.slice(0, 2).join(' ') || 'Quisqueya Dorada';
+
+    const batch: any[] = [];
+    const nowTime = new Date().toLocaleTimeString('es-DO', { hour12: false });
+
+    for (let i = 0; i < multiplier; i++) {
+      const bp = shuffledBlueprints[i % shuffledBlueprints.length];
+      const aiItem = aiConcepts[i] || {};
+      const chosenGenero =
+        (aiItem.genero && GENEROS_RD[aiItem.genero] ? aiItem.genero : null) ||
+        (lockSingleGenre
+          ? preferredGenre
+          : allGenres[(fsState.cycleCount * 7 + i * 3 + Math.floor(Math.random() * 5)) % allGenres.length]);
+      const genreInfo = GENEROS_RD[chosenGenero] || GENEROS_RD['Dembow Dominicano'];
+      const batchNum = fsState.totalProduced + i + 1;
+
+      const creativeTitlesPool = [
+        `${coreAnchor.toUpperCase()}: ${bp.verb.toUpperCase()}`,
+        `CRÓNICA DE ${coreAnchor.toUpperCase()} (${bp.tag.toUpperCase()})`,
+        `${bp.tag.toUpperCase()} EN ${chosenGenero.split('/')[0].trim().toUpperCase()}`,
+        `FUEGO Y VISIÓN: ${coreAnchor.toUpperCase()} #${batchNum}`,
+        `NOCHE DORADA DE ${coreAnchor.toUpperCase()}`,
+        `EL CÓDIGO DE ${coreAnchor.toUpperCase()} (${bp.verb.toUpperCase()})`,
+      ];
+
+      let rawTitle = (aiItem.title ? String(aiItem.title).toUpperCase() : creativeTitlesPool[i % creativeTitlesPool.length]).trim();
+      if (existingTitleSet.has(rawTitle)) {
+        rawTitle = `${rawTitle} · EDICIÓN ${batchNum}`;
+      }
+      existingTitleSet.add(rawTitle);
+
+      const itemTemaBase =
+        aiItem.temaBase ||
+        `${bp.tag}: ${activeTemaBase} — enfoque de ${bp.vibe} en ritmo ${chosenGenero}`;
+
+      const itemHook =
+        aiItem.hook ||
+        [
+          `¡Sube el volumen que ${coreAnchor} ya prendió, BASA V11 ULTRA lo escribió y lo coronó!`,
+          `De la calle pa la historia con el lápiz en la mano, ${activeTrendTitle.slice(0, 40)} suena soberano.`,
+          `No hay freno ni pausa, producción 24/7, este ritmo de ${chosenGenero.split('/')[0].trim()} te eleva al nivel siete.`,
+          `Entre ${genreInfo.base.split(',')[0]} y corazón dominicano, cada verso nuevo se vuelve legendario.`,
+        ][i % 4];
+
+      const itemLyrics =
+        aiItem.verse ||
+        `[Intro - ${bp.tag} · ${chosenGenero}]
+(BASA V11 ULTRA · Tendencia en vivo: ${activeTrendTitle})
+[${bp.verb}] — Lic. Pedro Baldera x El Forense en la cabina.
+
+[Verso]
+${itemTemaBase}.
+Con ${genreInfo.base} retumbando sin bajar la guardia,
+De Los Frailes y Pimentel hasta cruzar cada frontera.
+
+[Coro]
+${itemHook}`;
+
+      const itemVisual =
+        aiItem.visualConcept ||
+        `Escena ${bp.tag} en 4K (${bp.vibe}): planos anamórficos dorados inspirados en "${activeTrendTitle}", consola de estudio iluminada y narrativa en tiempo real.`;
+
+      const itemPromptSuno =
+        aiItem.promptSuno ||
+        `${genreInfo.prompt}, Creative Angle: ${bp.tag} (${bp.vibe}), Trend Theme: ${activeTrendTitle}, Concept: ${itemTemaBase}, Title: ${rawTitle}, ${genreInfo.bpm} BPM, ${genreInfo.key}, radio hit master`;
+
+      const itemFormat: 'music' | 'music_video' | 'movie' | 'series' =
+        aiItem.format === 'movie' || aiItem.format === 'series' || aiItem.format === 'music_video' || aiItem.format === 'music'
+          ? aiItem.format
+          : bp.format;
+
+      batch.push({
+        id: `fac-${Date.now()}-${i}-${Math.random().toString(36).slice(2, 6)}`,
+        batchNum,
+        title: rawTitle,
+        format: itemFormat,
+        genero: chosenGenero,
+        bpm: genreInfo.bpm,
+        tonalidad: genreInfo.key,
+        trendTopic: activeTrendTitle,
+        temaBase: itemTemaBase,
+        hook: itemHook,
+        lyrics: itemLyrics,
+        visualConcept: itemVisual,
+        promptSuno: itemPromptSuno,
+        publishedToChannel: false,
+        timestamp: nowTime,
+      });
+    }
+
+    // 5. Auto-publish top 2 diverse creations (e.g., #1 Videoclip/Música + #2 Serie/Cine) to Canal TV + Catálogo
+    let publishedCount = 0;
+    const shouldAutoPublish = options?.autoPublish ?? fsState.autoPublishToChannel;
+    if (shouldAutoPublish && batch.length > 0) {
+      const picks = [batch[0], batch.find((b, idx) => idx > 0 && (b.format === 'movie' || b.format === 'series')) || batch[1]].filter(Boolean);
+      for (const pick of picks) {
+        pick.publishedToChannel = true;
+        const prodType = pick.format === 'series' ? 'series' : pick.format === 'movie' ? 'movie' : 'music_video';
+        const genreInfo = GENEROS_RD[pick.genero] || GENEROS_RD['Dembow Dominicano'];
+        const posterPool =
+          prodType === 'series'
+            ? '/src/assets/images/poster_el_doble_series_1796523354120.jpg'
+            : prodType === 'movie'
+            ? '/src/assets/images/poster_el_forense_film_1796523355870.jpg'
+            : '/src/assets/images/cover_dembow_navidad_album_1796523356111.jpg';
+
+        const newProd = {
+          id: `auto-10x-${Date.now()}-${publishedCount}`,
+          type: prodType,
+          title: pick.title,
+          subtitle: `Tendencia 24/7 · ${pick.genero}`,
+          synopsis: `${pick.temaBase}. ${pick.visualConcept}`,
+          genre: pick.genero,
+          year: 2026,
+          duration: prodType === 'series' ? '2 Episodios' : prodType === 'movie' ? '1h 18m' : '3:12',
+          rating: '10x Autónomo · 24/7',
+          posterUrl: posterPool,
+          backdropUrl: '/src/assets/images/basa_studio_console_1794460217001.jpg',
+          bpm: String(pick.bpm).split('-')[0],
+          tonalidad: pick.tonalidad,
+          synthPreset: genreInfo.preset,
+          protagonista: 'Lic. Pedro Baldera x El Forense (Fábrica 24/7)',
+          lugar: 'Los Frailes · República Dominicana',
+          lyrics: pick.lyrics,
+          sunoPrompt: pick.promptSuno,
+          views: Math.floor(Math.random() * 900) + 120,
+          likes: Math.floor(Math.random() * 180) + 25,
+          featured: false,
+          publishedAt: new Date().toISOString().split('T')[0],
+          autonomous: true,
+          scenes: [
+            {
+              sceneNumber: 1,
+              title: pick.title,
+              location: 'BASA Studio 24/7',
+              visualPrompt: pick.visualConcept,
+              cameraAngle: 'Cinemascope Dorado',
+              moodColor: '#FFD700',
+              narration: pick.hook,
+              dialogue: [{ speaker: 'Cabina BASA', line: pick.temaBase }],
+              durationSec: 8,
+            },
+          ],
+          episodes:
+            prodType === 'series'
+              ? [
+                  {
+                    episodeNumber: 1,
+                    title: `Episodio 1: ${pick.title}`,
+                    duration: '22 min',
+                    synopsis: pick.temaBase,
+                    scenes: [
+                      {
+                        sceneNumber: 1,
+                        title: 'Apertura de Tendencia',
+                        location: 'Santo Domingo Este',
+                        visualPrompt: pick.visualConcept,
+                        cameraAngle: 'Travelling HD',
+                        moodColor: '#FFD700',
+                        narration: pick.hook,
+                        dialogue: [{ speaker: 'El Forense', line: pick.temaBase }],
+                        durationSec: 8,
+                      },
+                    ],
+                  },
+                ]
+              : [],
+        };
+
+        // Insert right after featured item so featured stays hero while new productions populate rows cleanly
+        const featIdx = db.channel.findIndex((c: any) => c.featured);
+        if (featIdx >= 0) {
+          db.channel.splice(featIdx + 1, 0, newProd);
+        } else {
+          db.channel.unshift(newProd);
+        }
+        db.channel = db.channel.slice(0, 60);
+
+        db.catalog.unshift({
+          id: `track-10x-${Date.now()}-${publishedCount}`,
+          ranking: 1,
+          titulo: pick.title,
+          genero: pick.genero,
+          protagonista: 'Fábrica 10x · BASA V11',
+          lugar: 'Los Frailes, RD',
+          bpm: `${pick.bpm} BPM`,
+          reproducciones: Math.floor(Math.random() * 2500) + 600,
+          likes: Math.floor(Math.random() * 400) + 90,
+          estado: 'Tendencia 10x 🔥',
+          distribuido: true,
+          fecha: newProd.publishedAt,
+          letra: pick.lyrics,
+          promptSuno: pick.promptSuno,
+        });
+        db.catalog = db.catalog.slice(0, 80);
+
+        db.autonomousLog.unshift({
+          id: newProd.id,
+          time: nowTime,
+          title: pick.title,
+          type: prodType,
+          genre: pick.genero,
+          status: 'Fábrica 10x → Canal TV + Catálogo',
+        });
+        db.autonomousLog = db.autonomousLog.slice(0, 40);
+        publishedCount++;
+      }
+    }
+
+    fsState.queue = [...batch, ...fsState.queue].slice(0, 100);
+    fsState.totalProduced += batch.length;
+    fsState.cycleCount += 1;
+    fsState.lastCycleAt = new Date().toISOString();
+
+    saveDb(db);
+    return { batch, publishedCount, factoryState: fsState };
+  };
+
+  const resultPromise = factoryCycleQueue.then(() => executeCycle(), () => executeCycle());
+  factoryCycleQueue = resultPromise.catch(() => {});
+  return resultPromise;
+}
+
+app.get('/api/factory/status', async (_req: Request, res: Response) => {
+  if (db.factoryState.trends.length === 0) {
+    db.factoryState.trends = await fetchLiveTrendingTopics();
+    saveDb(db);
+  }
+  res.json({ success: true, factoryState: db.factoryState });
+});
+
+app.post('/api/factory/trends', async (req: Request, res: Response) => {
+  try {
+    const trends = await fetchLiveTrendingTopics();
+    db.factoryState.trends = trends;
+    if (req.body?.applyFreshTopic !== false && trends.length > 0) {
+      const recentTrends = new Set(db.factoryState.queue.slice(0, 12).map((q: any) => q.trendTopic));
+      const picked =
+        trends.find((t: any) => !recentTrends.has(t.title)) ||
+        trends[Math.floor(Math.random() * trends.length)];
+      if (picked) {
+        db.factoryState.currentTrend = picked.title;
+        db.factoryState.currentTemaBase = picked.temaBase;
+      }
+    }
+    saveDb(db);
+    res.json({ success: true, trends, factoryState: db.factoryState });
+  } catch (err) {
+    res.status(500).json({ success: false, error: 'Error buscando tendencias' });
+  }
+});
+
+app.post('/api/factory/produce-10x', async (req: Request, res: Response) => {
+  try {
+    const {
+      forceTrendSearch = true,
+      customTemaBase,
+      customGenero,
+      multiplier = 10,
+      autoPublish,
+      customGeminiKey,
+    } = req.body || {};
+
+    const result = await runCreative10xFactoryCycle({
+      forceTrendSearch: Boolean(forceTrendSearch),
+      customTemaBase,
+      customGenero,
+      multiplier: Number(multiplier) || 10,
+      autoPublish,
+      customGeminiKey,
+    });
+
+    res.json({
+      success: true,
+      batchCount: result.batch.length,
+      publishedCount: result.publishedCount,
+      batch: result.batch,
+      factoryState: result.factoryState,
+      channelCount: db.channel.length,
+      catalogCount: db.catalog.length,
+    });
+  } catch (err) {
+    console.error('Factory 10x error:', err);
+    res.status(500).json({ success: false, error: 'Error produciendo lote 10x' });
+  }
+});
+
+app.patch('/api/factory/config', (req: Request, res: Response) => {
+  const {
+    active,
+    autoRotateTopic,
+    autoPublishToChannel,
+    intervalSec,
+    multiplier,
+    generoFocus,
+    currentTemaBase,
+    currentTrend,
+    clearQueue,
+  } = req.body || {};
+
+  if (typeof active === 'boolean') db.factoryState.active = active;
+  if (typeof autoRotateTopic === 'boolean') db.factoryState.autoRotateTopic = autoRotateTopic;
+  if (typeof autoPublishToChannel === 'boolean') db.factoryState.autoPublishToChannel = autoPublishToChannel;
+  if (typeof intervalSec === 'number') db.factoryState.intervalSec = Math.min(Math.max(intervalSec, 15), 300);
+  if (typeof multiplier === 'number') db.factoryState.multiplier = Math.min(Math.max(multiplier, 10), 15);
+  if (typeof generoFocus === 'string') db.factoryState.generoFocus = generoFocus;
+  if (typeof currentTemaBase === 'string' && currentTemaBase.trim()) {
+    db.factoryState.currentTemaBase = currentTemaBase.trim();
+  }
+  if (typeof currentTrend === 'string' && currentTrend.trim()) {
+    db.factoryState.currentTrend = currentTrend.trim();
+  }
+  if (clearQueue === true) {
+    db.factoryState.queue = [];
+  }
+
+  saveDb(db);
+  res.json({ success: true, factoryState: db.factoryState });
+});
+
 app.get('/api/catalog', (_req: Request, res: Response) => {
   res.json({ success: true, catalog: db.catalog });
 });
@@ -1752,6 +2444,8 @@ app.get('/api/monitor', (_req: Request, res: Response) => {
     estimatedRevenueUsd: 142.50 + (now.getHours() * 3.2),
     estimatedRevenueDop: (142.50 + (now.getHours() * 3.2)) * 60.5,
     queueCount: db.channel.length,
+    factoryProducedTotal: db.factoryState.totalProduced,
+    factoryActive: db.factoryState.active,
     activeTransmission: "24/7 EN VIVO ININTERRUMPIDO",
     healthStatus: "100% OPERACIONAL - TASA DE BIT: 320 KBPS AAC+",
   });
@@ -1796,6 +2490,26 @@ async function startServer() {
 
   app.listen(PORT, '0.0.0.0', () => {
     console.log(`🔥 BASA AUDIO VISUAL V11 ULTRA server listening on http://0.0.0.0:${PORT}`);
+
+    // Permanent 24/7 Continuous Factory Background Loop (never stops producing!)
+    if (db.factoryState.active && db.factoryState.queue.length === 0) {
+      setTimeout(() => {
+        runCreative10xFactoryCycle({ forceTrendSearch: true, multiplier: 10 }).catch(() => {});
+      }, 2500);
+    }
+
+    let lastServerRunMs = Date.now();
+    setInterval(() => {
+      if (!db.factoryState.active) return;
+      const intervalMs = Math.max(15, db.factoryState.intervalSec || 45) * 1000;
+      if (Date.now() - lastServerRunMs >= intervalMs) {
+        lastServerRunMs = Date.now();
+        runCreative10xFactoryCycle({
+          forceTrendSearch: db.factoryState.autoRotateTopic,
+          multiplier: db.factoryState.multiplier || 10,
+        }).catch(() => {});
+      }
+    }, 5000);
   });
 }
 

@@ -159,3 +159,47 @@ export interface SavedMediaProject {
   createdAt: string;
   updatedAt: string;
 }
+
+export interface TrendTopic {
+  id: string;
+  title: string;
+  temaBase: string;
+  category: string;
+  source: string;
+  suggestedGenre: string;
+}
+
+export interface FactoryProductionItem {
+  id: string;
+  batchNum: number;
+  title: string;
+  format: 'music' | 'music_video' | 'movie' | 'series';
+  genero: string;
+  bpm: string;
+  tonalidad: string;
+  trendTopic: string;
+  temaBase: string;
+  hook: string;
+  lyrics: string;
+  visualConcept: string;
+  promptSuno: string;
+  publishedToChannel: boolean;
+  timestamp: string;
+}
+
+export interface FactoryState {
+  active: boolean;
+  autoRotateTopic: boolean;
+  autoPublishToChannel: boolean;
+  intervalSec: number;
+  multiplier: number;
+  generoFocus: string;
+  currentTrend: string;
+  currentTemaBase: string;
+  totalProduced: number;
+  cycleCount: number;
+  lastCycleAt: string;
+  trends: TrendTopic[];
+  queue: FactoryProductionItem[];
+}
+
