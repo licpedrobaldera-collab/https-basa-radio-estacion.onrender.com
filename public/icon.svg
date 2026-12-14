@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#0A0A0A"/>
+  <rect x="24" y="24" width="464" height="464" rx="76" fill="none" stroke="#FFD700" stroke-width="10" stroke-opacity="0.7"/>
+  <g fill="#FFD700">
+    <rect x="116" y="210" width="28" height="92" rx="14"/>
+    <rect x="166" y="150" width="28" height="212" rx="14"/>
+    <rect x="216" y="110" width="28" height="292" rx="14"/>
+    <rect x="266" y="136" width="28" height="240" rx="14"/>
+    <rect x="316" y="170" width="28" height="172" rx="14"/>
+    <rect x="366" y="216" width="28" height="80" rx="14"/>
+  </g>
+  <text x="256" y="456" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="900" font-size="44" fill="#FFD700" letter-spacing="6">BASA</text>
+</svg>

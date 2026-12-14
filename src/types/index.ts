@@ -21,6 +21,7 @@ export interface Track {
   fecha: string;
   letra?: string;
   promptSuno?: string;
+  audioDataUrl?: string;
 }
 
 export interface GeneratedTrack {
@@ -36,6 +37,78 @@ export interface GeneratedTrack {
   genero: string;
   protagonista: string;
   lugar: string;
+  chords?: string[];
+  synthPreset?: 'dembow' | 'ripiao' | 'mambo' | 'bachata';
+}
+
+export interface CastMember {
+  id: string;
+  name: string;
+  role: string;
+  photoUrl: string;
+  secondaryPhotoUrl?: string;
+  chapter?: string;
+  traits?: string;
+  assignedByAi?: boolean;
+}
+
+export interface CinemaScene {
+  sceneNumber: number;
+  title: string;
+  location: string;
+  visualPrompt: string;
+  cameraAngle: string;
+  moodColor: string;
+  narration: string;
+  dialogue: { speaker: string; line: string }[];
+  durationSec: number;
+  audioDataUrl?: string;
+}
+
+export interface SeriesEpisode {
+  episodeNumber: number;
+  title: string;
+  duration: string;
+  synopsis: string;
+  scenes: CinemaScene[];
+}
+
+export interface ChannelProduction {
+  id: string;
+  type: 'movie' | 'series' | 'music_video' | 'track';
+  title: string;
+  subtitle: string;
+  synopsis: string;
+  genre: string;
+  year: number;
+  duration: string;
+  rating: string;
+  posterUrl: string;
+  backdropUrl: string;
+  bpm?: string;
+  tonalidad?: string;
+  chords?: string[];
+  synthPreset?: 'dembow' | 'ripiao' | 'mambo' | 'bachata';
+  protagonista: string;
+  lugar: string;
+  cast?: CastMember[];
+  lyrics?: string;
+  sunoPrompt?: string;
+  geminiMusicPrompt?: string;
+  audioDataUrl?: string;
+  videoDataUrl?: string;
+  verticalVideoUrl?: string;
+  narrationAudioUrl?: string;
+  scriptText?: string;
+  youtubeTitle?: string;
+  youtubeDescription?: string;
+  scenes?: CinemaScene[];
+  episodes?: SeriesEpisode[];
+  views: number;
+  likes: number;
+  featured?: boolean;
+  publishedAt: string;
+  autonomous?: boolean;
 }
 
 export interface RadioStation {
@@ -64,4 +137,25 @@ export interface MonitorStats {
   queueCount: number;
   activeTransmission: string;
   healthStatus: string;
+}
+
+export type ProjectCategory =
+  | 'image'
+  | 'composition'
+  | 'video'
+  | 'audio'
+  | 'script'
+  | 'character';
+
+export interface SavedMediaProject {
+  id: string;
+  type: ProjectCategory;
+  title: string;
+  subtitle?: string;
+  previewUrl?: string; // data URL or workspace /media/... URL
+  mediaDataUrl?: string; // PNG/JPG, WAV/MP3, MP4/WEBM
+  textContent?: string;
+  payload?: Record<string, any>; // Editor state for 1-click "Editar / Modificar"
+  createdAt: string;
+  updatedAt: string;
 }

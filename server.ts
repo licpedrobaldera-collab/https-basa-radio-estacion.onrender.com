@@ -1,8 +1,10 @@
 import express, { Request, Response } from 'express';
 import dotenv from 'dotenv';
 import path from 'path';
+import fs from 'fs';
 import { fileURLToPath } from 'url';
 import { GoogleGenAI } from '@google/genai';
+import { renderNarratedMp4 } from './utils/ffmpegRenderer';
 
 dotenv.config();
 
@@ -12,9 +14,9 @@ const __dirname = path.dirname(__filename);
 const app = express();
 const PORT = parseInt(process.env.PORT || '3000', 10);
 
-app.use(express.json());
+app.use(express.json({ limit: '50mb' }));
 
-// Initialize server-side Gemini client
+// Initialize server-side Gemini clients
 const apiKey = process.env.GEMINI_API_KEY || '';
 const ai = apiKey
   ? new GoogleGenAI({
@@ -27,150 +29,195 @@ const ai = apiKey
     })
   : null;
 
+// Dedicated v1beta client for TTS models (gemini-3.8-flash-lite-tts / gemini-3.8-flash-tts)
+const audioAi = apiKey
+  ? new GoogleGenAI({
+      apiKey,
+      apiVersion: 'v1beta',
+      httpOptions: {
+        headers: {
+          'User-Agent': 'aistudio-build',
+        },
+      },
+    })
+  : null;
+
 // Genres definition for Dominican Republic production
-export const GENEROS_RD: Record<string, { bpm: string; base: string; prompt: string; key: string }> = {
+export const GENEROS_RD: Record<string, { bpm: string; base: string; prompt: string; key: string; preset: 'dembow' | 'ripiao' | 'mambo' | 'bachata' }> = {
   "Dembow Dominicano": {
     bpm: "120-135",
-    base: "808 pesado, kick dembow, guira, tambora, flow callejero RD",
+    base: "808 pesado, kick dembow, güira, tambora, flow callejero RD",
     prompt: "Dominican Dembow, 128 BPM, heavy 808, dembow riddim, guira, tambora, male RD flow, Los Frailes street energy",
     key: "F# Minor",
+    preset: "dembow",
   },
   "Dembow Navidad + Perico Ripiao": {
     bpm: "125-140",
     base: "Dembow + merengue típico, acordeón, güira, tambora, campana navideña",
     prompt: "Dominican Dembow Christmas, perico ripiao accordion, guira, tambora, festive RD navidad, 130 BPM",
     key: "A Major",
+    preset: "ripiao",
   },
   "Perico Ripiao / Merengue Típico": {
     bpm: "140-160",
     base: "Acordeón, güira, tambora, marimba, típico Cibao",
     prompt: "Perico Ripiao tipico, accordion lead, guira, tambora, 150 BPM, Cibao Dominican folk",
     key: "D Major",
+    preset: "ripiao",
   },
   "Merengue Clásico": {
     bpm: "130-150",
     base: "Saxo, trompeta, tambora, güira, piano",
     prompt: "Classic Dominican Merengue, brass section, tambora, guira, 140 BPM, danceable",
     key: "C Major",
+    preset: "mambo",
   },
   "Merengue de Calle / Mambo": {
     bpm: "135-145",
     base: "Mambo callejero, sintetizadores, tambora electrónica",
     prompt: "Merengue de calle mambo, electronic synth, tambora, 138 BPM, urban RD",
     key: "G Minor",
+    preset: "mambo",
   },
   "Bachata Tradicional": {
     bpm: "120-132",
-    base: "Guitarra requinto, bongo, maracas, bajo, amargue",
+    base: "Guitarra requinto, bongó, maracas, bajo, amargue",
     prompt: "Traditional Bachata, requinto guitar, bongo, maracas, romantic amargue, 126 BPM",
     key: "E Minor",
+    preset: "bachata",
   },
   "Bachata Moderna / Urbana": {
     bpm: "128-135",
     base: "Bachata + R&B + trap, guitarra eléctrica, 808 suave",
     prompt: "Modern Urban Bachata, R&B fusion, electric guitar, 808, 130 BPM, romantic",
     key: "B Minor",
+    preset: "bachata",
   },
   "Bachata Navidad": {
     bpm: "125",
     base: "Bachata + villancicos, campana, guitarra",
     prompt: "Bachata Christmas, villancico melody, guitar, bongo, festive RD",
     key: "G Major",
+    preset: "bachata",
   },
   "Salsa Dominicana": {
     bpm: "170-190",
     base: "Congas, timbales, piano montuno, trompetas",
     prompt: "Dominican Salsa, congas, timbales, piano montuno, brass, 180 BPM",
     key: "D Minor",
+    preset: "mambo",
   },
   "Reggaeton RD": {
     bpm: "95-100",
     base: "Dembow beat + reggaeton, 808, dembow loop",
     prompt: "Reggaeton RD, dembow loop, 95 BPM, urban Dominican flow",
     key: "A Minor",
+    preset: "dembow",
   },
   "Trap Dominicano": {
     bpm: "140-150",
     base: "Trap 808, hi-hats rápidos, piano oscuro, flow RD",
     prompt: "Dominican Trap, 140 BPM, dark 808, fast hi-hats, RD trap flow",
     key: "C# Minor",
+    preset: "dembow",
   },
   "Drill RD": {
     bpm: "140-145",
     base: "Drill UK + dembow, 808 deslizante",
     prompt: "RD Drill, sliding 808, dark drill, Dominican slang",
     key: "F Minor",
+    preset: "dembow",
   },
   "Afrobeat RD / Afro-Dembow": {
     bpm: "105-115",
     base: "Afrobeat + dembow, log drum, percusión africana",
     prompt: "Afro-Dembow, afrobeat log drum, dembow, 110 BPM, dance",
     key: "G# Minor",
+    preset: "dembow",
   },
   "R&B Dominicano": {
     bpm: "80-95",
     base: "R&B suave, piano, guitarra, voz melódica RD",
     prompt: "Dominican R&B, smooth piano, 90 BPM, soulful RD vocals",
     key: "Eb Major",
+    preset: "bachata",
   },
   "Pop Urbano RD": {
     bpm: "100-110",
     base: "Pop + dembow suave, sintetizadores brillantes",
     prompt: "RD Urban Pop, bright synth, dembow light, 105 BPM, catchy",
     key: "F Major",
+    preset: "dembow",
   },
   "Gaga / Palo / Atabales": {
     bpm: "110-130",
     base: "Palos, atabales, tambores ancestrales, coro",
     prompt: "Dominican Palo Gaga, atabales drums, ancestral chant, 120 BPM",
     key: "D Minor",
+    preset: "ripiao",
   },
   "Son / Bolero RD": {
     bpm: "85-95",
     base: "Son cubano-dominicano, tres, maracas, bolero",
     prompt: "Dominican Son Bolero, tres guitar, maracas, romantic 90 BPM",
     key: "C Major",
+    preset: "bachata",
   },
   "Kizomba / Zouk RD": {
     bpm: "95-100",
     base: "Kizomba sensual, bajo suave, percusión",
     prompt: "Kizomba RD, sensual, 98 BPM, smooth bass",
     key: "Bb Minor",
+    preset: "bachata",
   },
   "Kompa / Zouk": {
     bpm: "110-120",
     base: "Kompa haitiano-dominicano, guitarra, teclado",
     prompt: "Kompa Zouk, guitar, keyboard, 115 BPM, Caribbean",
     key: "Ab Major",
+    preset: "mambo",
   },
   "Jazz Latino RD": {
     bpm: "90-120",
     base: "Jazz + merengue, saxo, piano, tambora suave",
     prompt: "Latin Jazz RD, sax, piano, tambora soft, 110 BPM",
     key: "Eb Minor",
+    preset: "mambo",
   },
   "Dembow Romántico": {
     bpm: "110-120",
     base: "Dembow suave + bachata, piano, voz melódica",
     prompt: "Romantic Dembow, soft 808, piano, melodic RD love",
     key: "Db Major",
+    preset: "dembow",
   },
   "Dembow Rulay / Bellaco": {
     bpm: "130-140",
     base: "Dembow bellaco, 808 agresivo, flow rulay",
     prompt: "Rulay Dembow bellaco, aggressive 808, 135 BPM, street RD",
     key: "G Minor",
+    preset: "dembow",
   },
   "Villancico RD / Aguinaldo": {
     bpm: "120",
     base: "Aguinaldo, tambora, güira, coro navideño",
     prompt: "Dominican Aguinaldo Villancico, tambora, guira, choir, Christmas",
     key: "G Major",
+    preset: "ripiao",
   },
 };
 
-// In-memory catalog state with initial seed hits
-let catalogData = [
+// Persistent JSON Database path
+const DATA_DIR = path.join(__dirname, 'data');
+const DB_PATH = path.join(DATA_DIR, 'basa_db.json');
+
+interface DbSchema {
+  catalog: any[];
+  channel: any[];
+  autonomousLog: any[];
+}
+
+const DEFAULT_CATALOG = [
   {
     id: "track-1",
     ranking: 1,
@@ -243,7 +290,1294 @@ let catalogData = [
   },
 ];
 
-// Production track generator endpoint with Gemini AI + offline Dominican fallback
+const DEFAULT_CHANNEL = [
+  {
+    id: "prod-doc-el-lapiz",
+    type: "movie",
+    title: "EL LÁPIZ PESA MÁS QUE EL PICO",
+    subtitle: "Documental Narrado Oficial · Lic. Pedro Aníbal Baldera Rondón",
+    synopsis: "A los 12 años cargaba ladrillos y cemento en el cementerio rumbo a Matuán desde Pimentel. Con las manos blancas de cal y siguiendo el consejo de su madre Masú («Estudie mijo, no suelte el lápiz»), transformó su historia: «No heredé un futuro distinto, lo escribí.»",
+    genre: "Documental Biográfico / Motivación RD",
+    year: 2026,
+    duration: "1:26 · Full HD + Reel 9:16",
+    rating: "10/10 · Voz Original",
+    posterUrl: "/assets/aistudio/y_tu_que_decides__2__2e5cf85b.jpeg",
+    backdropUrl: "/assets/aistudio/3-EN_LA_NOCHE_EL_LAPIZ_3d9294d8.jpg",
+    videoDataUrl: "/media/el_lapiz_pesa_mas_que_el_pico_16x9.mp4",
+    verticalVideoUrl: "/media/el_lapiz_video1_motivacion_9x16.mp4",
+    narrationAudioUrl: "/assets/aistudio/AUDIO_1-2__2__fc8987f4.mp4",
+    scriptText: "Soy Pedro Aníbal Baldera Rondón, vivo en Santo Domingo y nací en Pimentel, provincia Duarte. A los 12 años cargaba ladrillos y cemento y salía hacia Matuán desde Pimentel. Y camino al cementerio nos paramos con las herramientas al hombro y las manos encalladas. Lo que más recuerdo es salir de ese cementerio con esas manos blancas llenas de cal y luego continuar trabajando y pensar: Yo no quiero construir tumbas. Eso es lo que escribí en «El lápiz pesa más que el pico». El pico me enseñó a resistir, y el lápiz a trascender. Siguiendo el consejo de mi madre Masú: «Estudie, mijo, no suelte el lápiz». Si sientes que tu origen marcó tu destino, recuerda que el destino no es herencia, es decisión. Y yo no heredé un futuro distinto, lo escribí. Y si conversamos del libro te preguntaría: ¿Tú qué decides, el pico o el lápiz?",
+    youtubeTitle: "EL LÁPIZ PESA MÁS QUE EL PICO | Historia Real de Pedro Aníbal Baldera Rondón (Pimentel, RD)",
+    youtubeDescription: "Historia real narrada por el Lic. Pedro Aníbal Baldera Rondón (Licenciado en Contabilidad, Auditor Forense y Autor). Por el día, el pico. Por la noche, el lápiz. No heredé un futuro distinto, lo escribí. Yo cargaba ladrillos. Hoy cargo libros. ¿Tú qué decides?",
+    bpm: "60",
+    tonalidad: "D Minor",
+    synthPreset: "bachata",
+    protagonista: "Lic. Pedro Aníbal Baldera Rondón · Masú",
+    lugar: "Pimentel, Prov. Duarte · Santo Domingo, RD",
+    cast: [
+      {
+        id: "cast-pedro-principal",
+        name: "Lic. Pedro Aníbal Baldera Rondón",
+        role: "Actor Principal · Protagonista y Narrador",
+        photoUrl: "/assets/aistudio/lic_pedro_baldera_bd36bbf0.jpeg",
+        secondaryPhotoUrl: "/assets/aistudio/4-MAYOR_226dbb65.jpg",
+        chapter: "Capítulo 1 · Presentación",
+        traits: "Licenciado en Contabilidad, Auditor Forense y Escritor dominicano; ejemplo de esfuerzo nocturno y superación.",
+        assignedByAi: false,
+      },
+      {
+        id: "cast-masu-2do",
+        name: "Masú (Madre)",
+        role: "2do Personaje · Madre y Guía del Lápiz",
+        photoUrl: "/assets/aistudio/Masu_y_Jhonelfri_33f19ff8.jpg",
+        secondaryPhotoUrl: "/assets/aistudio/2-CONSEJO_MADRE_6abd3218.jpg",
+        chapter: "Capítulo 4 · El Consejo de Masú",
+        traits: "Madre ejemplar de Pimentel cuya frase «Estudie, mijo, no suelte el lápiz» iluminó el futuro de su familia.",
+        assignedByAi: false,
+      }
+    ],
+    views: 48600,
+    likes: 9420,
+    featured: true,
+    publishedAt: "2026-12-13",
+    scenes: [
+      {
+        sceneNumber: 1,
+        title: "Capítulo 1 · Actor Principal: Pedro Baldera y Mayor",
+        location: "Pimentel, Provincia Duarte",
+        visualPrompt: "Retrato formal de Lic. Pedro Baldera junto a su retrato histórico Mayor en apertura de Capítulo 1.",
+        cameraAngle: "Retrato doble 16:9",
+        moodColor: "#FFD700",
+        narration: "Soy Pedro Aníbal Baldera Rondón, vivo en Santo Domingo y nací en Pimentel, provincia Duarte.",
+        dialogue: [],
+        durationSec: 7,
+      },
+      {
+        sceneNumber: 2,
+        title: "Capítulo 2 · Los 12 Años Cargando Ladrillos",
+        location: "Camino a Matuán, Cementerio",
+        visualPrompt: "Niño de 12 años bajo el sol cargando un block de cemento con las manos blancas de cal.",
+        cameraAngle: "Ken Burns lento dramático",
+        moodColor: "#D97706",
+        narration: "Lo que más recuerdo es salir de ese cementerio con esas manos blancas llenas de cal y pensar: Yo no quiero construir tumbas.",
+        dialogue: [],
+        durationSec: 36,
+      },
+      {
+        sceneNumber: 3,
+        title: "Capítulo 3 · Por el Día el Pico, Por la Noche el Lápiz",
+        location: "Escritorio nocturno de estudio",
+        visualPrompt: "Mano curtida sosteniendo un lápiz de madera bajo lámpara cálida sobre cuaderno de contabilidad.",
+        cameraAngle: "Plano detalle con luz cálida",
+        moodColor: "#F59E0B",
+        narration: "El pico me enseñó a resistir, y el lápiz a trascender.",
+        dialogue: [],
+        durationSec: 11,
+      },
+      {
+        sceneNumber: 4,
+        title: "Capítulo 4 · 2do Personaje: Masú y Su Consejo",
+        location: "Hogar familiar, Pimentel",
+        visualPrompt: "Foto real de Masú acompañada de la escena íntima sosteniendo las manos de su hijo.",
+        cameraAngle: "Retrato dual con escena cinematográfica",
+        moodColor: "#FFD700",
+        narration: "Siguiendo el consejo de mi madre Masú: «Estudie, mijo, no suelte el lápiz.»",
+        dialogue: [{ speaker: "Masú", line: "Estudie, mijo, no suelte el lápiz." }],
+        durationSec: 8,
+      },
+      {
+        sceneNumber: 5,
+        title: "Gran Cierre · ¿Tú Qué Decides: El Pico o El Lápiz?",
+        location: "República Dominicana",
+        visualPrompt: "Portada oficial con el lápiz dorado encendido brillando frente al pico.",
+        cameraAngle: "Cierre editorial con lápiz iluminado",
+        moodColor: "#FFD700",
+        narration: "El destino no es herencia, es decisión. Yo cargaba ladrillos. Hoy cargo libros. ¿Tú qué decides?",
+        dialogue: [],
+        durationSec: 25,
+      }
+    ]
+  },
+  {
+    id: "prod-series-doble",
+    type: "series",
+    title: "EL DOBLE SUELDO: CRÓNICAS DE LOS FRAILES",
+    subtitle: "Serie Original BASA · Temporada 1 (3 Episodios)",
+    synopsis: "Cuando el carro no prende, la goma se pincha y el colmado fía hasta diciembre, Lic. Pedro Baldera y El Forense arman el concierto más prendío de Santo Domingo Este para salvar la Navidad del barrio.",
+    genre: "Comedia Urbana / Musical RD",
+    year: 2026,
+    duration: "3 Episodios",
+    rating: "HD · Atmos RD",
+    posterUrl: "/src/assets/images/poster_el_doble_series_1796523354120.jpg",
+    backdropUrl: "/src/assets/images/basa_studio_console_1794460217001.jpg",
+    bpm: "132",
+    tonalidad: "A Major",
+    synthPreset: "ripiao",
+    protagonista: "Lic. Pedro Baldera x El Forense",
+    lugar: "Los Frailes, Santo Domingo Este",
+    views: 184200,
+    likes: 24500,
+    featured: false,
+    publishedAt: "2026-12-01",
+    episodes: [
+      {
+        episodeNumber: 1,
+        title: "Episodio 1: El Carro No Prende",
+        duration: "18 min",
+        synopsis: "Mañana del 5 de diciembre. El Corolla del Forense amanece con la goma en el suelo mientras el doble sueldo tarda en caer.",
+        scenes: [
+          {
+            sceneNumber: 1,
+            title: "Amanecer en Los Frailes",
+            location: "Calle Principal, Los Frailes",
+            visualPrompt: "Plano abierto dorado sobre la avenida de Los Frailes al amanecer, colmado abriendo sus puertas, música suave de perico ripiao.",
+            cameraAngle: "Travelling aéreo descendente",
+            moodColor: "#FFD700",
+            narration: "En Los Frailes nadie se rinde antes del mediodía, aunque el carro no quiera prender.",
+            dialogue: [
+              { speaker: "El Forense", line: "¡Licenciado! La batería dijo adiós y el lechón ya está encargado." },
+              { speaker: "Lic. Pedro Baldera", line: "Tranquilo Forense, prende la consola que hoy sacamos un palo para resolver el bloque entero." }
+            ],
+            durationSec: 8,
+          },
+          {
+            sceneNumber: 2,
+            title: "El Mambo del Colmado",
+            location: "Colmado La Bendición",
+            visualPrompt: "Cámara dinámica dentro del colmado con luces cálidas, vecina bailando, bocinas vibrando al ritmo del 808.",
+            cameraAngle: "Plano medio con steadicam",
+            moodColor: "#F59E0B",
+            narration: "Cuando la güira y la tambora suenan, hasta la goma pinchá coge presión.",
+            dialogue: [
+              { speaker: "Vecina Rulay", line: "¡Suban ese volumen que llegó diciembre y nadie va a estar triste!" }
+            ],
+            durationSec: 8,
+          }
+        ]
+      },
+      {
+        episodeNumber: 2,
+        title: "Episodio 2: La Freidora Encendía",
+        duration: "21 min",
+        synopsis: "La transmisión en vivo de BASA Radio se vuelve viral en todo Santo Domingo y el barrio entero se suma al estreno.",
+        scenes: [
+          {
+            sceneNumber: 1,
+            title: "Cabina en Vivo 24/7",
+            location: "Estudio BASA V11 ULTRA",
+            visualPrompt: "Consola analógica iluminada en oro, medidores VU al máximo, micrófonos listos.",
+            cameraAngle: "Primer plano en consola SSL",
+            moodColor: "#EAB308",
+            narration: "Con 900 oyentes conectados, el estreno rompe los medidores digitales.",
+            dialogue: [
+              { speaker: "Lic. Pedro Baldera", line: "Estamos al aire para New York, Madrid y todo Los Frailes. ¡Esto es BASA!" }
+            ],
+            durationSec: 8,
+          }
+        ]
+      },
+      {
+        episodeNumber: 3,
+        title: "Episodio 3: Concierto del Doble Sueldo",
+        duration: "26 min",
+        synopsis: "Gran cierre navideño con tarima en vivo, fusión de Dembow y Perico Ripiao y distribución global en todas las plataformas.",
+        scenes: [
+          {
+            sceneNumber: 1,
+            title: "Tarima Central",
+            location: "Parque Los Frailes",
+            visualPrompt: "Multitud celebrando bajo luces doradas y fuegos artificiales caribeños.",
+            cameraAngle: "Gran angular cinematográfico",
+            moodColor: "#FFD700",
+            narration: "La música nacida en el barrio conquista las listas internacionales sin perder su raíz.",
+            dialogue: [
+              { speaker: "El Forense", line: "¡Lo logramos Licenciado! ¡Número uno en todo el país!" }
+            ],
+            durationSec: 8,
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "prod-movie-forense",
+    type: "movie",
+    title: "EL FORENSE: CÓDIGO EN LA CONSOLA",
+    subtitle: "Película Original BASA · Estreno Exclusivo",
+    synopsis: "Un ingeniero de sonido de Los Frailes descubre una frecuencia oculta dentro de una vieja cinta de merengue típico. Entre pistas musicales y misterio nocturno en Santo Domingo, debe mezclar el track definitivo antes del amanecer.",
+    genre: "Thriller Musical / Cine RD",
+    year: 2026,
+    duration: "1h 42m",
+    rating: "4K · HDR",
+    posterUrl: "/src/assets/images/poster_el_forense_film_1796523355870.jpg",
+    backdropUrl: "/src/assets/images/urban_producer_crew_1794460218771.jpg",
+    bpm: "140",
+    tonalidad: "F Minor",
+    synthPreset: "dembow",
+    protagonista: "El Forense",
+    lugar: "Santo Domingo Este",
+    views: 96400,
+    likes: 12800,
+    featured: false,
+    publishedAt: "2026-11-28",
+    scenes: [
+      {
+        sceneNumber: 1,
+        title: "Lluvia en la Avenida",
+        location: "Estudio Nocturno, Los Frailes",
+        visualPrompt: "Silueta de ingeniero frente a ventana con lluvia nocturna y neón reflejado en asfalto húmedo.",
+        cameraAngle: "Contrapicado dramático 35mm",
+        moodColor: "#D97706",
+        narration: "A las tres de la madrugada, cuando la ciudad duerme, los verdaderos maestros escuchan lo que otros ignoran.",
+        dialogue: [
+          { speaker: "El Forense", line: "Esta cinta tiene una frecuencia escondida debajo del bajo 808... alguien la dejó aquí a propósito." }
+        ],
+        durationSec: 8,
+      },
+      {
+        sceneNumber: 2,
+        title: "Descifrando el Master",
+        location: "Sala de Mezcla BASA",
+        visualPrompt: "Faders moviéndose en consola, espectrograma dorado brillando en monitor.",
+        cameraAngle: "Paneo lento sobre ecualizadores",
+        moodColor: "#FFD700",
+        narration: "Cada corte de tambora revelaba una coordenada exacta hacia el estudio original.",
+        dialogue: [
+          { speaker: "Lic. Pedro Baldera", line: "Forense, si exportas ese master ahora mismo, cambiamos la historia del sonido urbano." }
+        ],
+        durationSec: 8,
+      }
+    ]
+  },
+  {
+    id: "prod-mv-doble",
+    type: "music_video",
+    title: "SE ACERCA EL DOBLE (VIDEO OFICIAL)",
+    subtitle: "Videoclip Musical · Dembow Navidad + Perico Ripiao",
+    synopsis: "El himno oficial de diciembre en Los Frailes. Fusión explosiva de acordeón cibaeño con bajo 808 callejero producida por Lic. Pedro Baldera x El Forense.",
+    genre: "Dembow Navidad + Perico Ripiao",
+    year: 2026,
+    duration: "3:15",
+    rating: "Hi-Res Audio",
+    posterUrl: "/src/assets/images/cover_dembow_navidad_album_1796523356111.jpg",
+    backdropUrl: "/src/assets/images/basa_studio_console_1794460217001.jpg",
+    bpm: "132",
+    tonalidad: "A Major",
+    synthPreset: "ripiao",
+    protagonista: "Lic. Pedro Baldera x El Forense",
+    lugar: "Los Frailes, RD",
+    lyrics: `[Intro - Dembow Navidad + Perico Ripiao]
+(¡Atención Los Frailes! BASA AUDIO VISUAL V11 ULTRA)
+Llegó El Forense con Lic. Pedro Baldera,
+¡Se acerca el doble, préndelo en la acera!
+
+[Coro - Pegajoso]
+¡Prendan la freidora, llegó la bendición!
+El Forense en la pista, ¡esto es un vacilón!
+Los Frailes entero cantando esta canción,
+BASA V11 ULTRA, ¡pura producción!
+
+[Verso]
+Carro no prende pero el flow está intacto,
+Acordeón y güira dando pleno impacto.
+El lechón asado, la vecina rulay,
+¡En diciembre entero aquí nadie se cae!`,
+    sunoPrompt: "Dominican Dembow Christmas, perico ripiao accordion, guira, tambora, festive RD navidad, 132 BPM, male RD flow, Los Frailes street energy",
+    views: 128400,
+    likes: 15900,
+    featured: false,
+    publishedAt: "2026-11-15",
+    scenes: [
+      {
+        sceneNumber: 1,
+        title: "Intro Acordeón Dorado",
+        location: "Cabina BASA Los Frailes",
+        visualPrompt: "Acordeón dorado vibrando sobre subwoofers iluminados en estudio de mármol negro.",
+        cameraAngle: "Zoom lento rítmico al BPM",
+        moodColor: "#FFD700",
+        narration: "¡Se acerca el doble! Producción oficial BASA V11 ULTRA.",
+        dialogue: [{ speaker: "Coro RD", line: "¡Prendan la freidora, llegó la bendición!" }],
+        durationSec: 7,
+      },
+      {
+        sceneNumber: 2,
+        title: "Calle Encendía",
+        location: "Los Frailes, SDE",
+        visualPrompt: "Celebración nocturna con luces navideñas, música y baile urbano dominicano.",
+        cameraAngle: "Cámara dinámica 24fps",
+        moodColor: "#F59E0B",
+        narration: "Dembow Navidad mezclado con Perico Ripiao auténtico.",
+        dialogue: [{ speaker: "El Forense", line: "¡Que suene la tambora hasta el amanecer!" }],
+        durationSec: 7,
+      }
+    ]
+  },
+  {
+    id: "prod-mv-cabina",
+    type: "music_video",
+    title: "BASA V11 ULTRA: SESIÓN EN CABINA",
+    subtitle: "Live Studio Session · Crew 4 IA x Baldera",
+    synopsis: "Sesión íntima desde la sala de control SSL en Santo Domingo Este creando beats de Dembow, Mambo y Bachata en vivo.",
+    genre: "Dembow Dominicano",
+    year: 2026,
+    duration: "4:08",
+    rating: "Master 24-bit",
+    posterUrl: "/src/assets/images/basa_studio_console_1794460217001.jpg",
+    backdropUrl: "/src/assets/images/basa_studio_console_1794460217001.jpg",
+    bpm: "128",
+    tonalidad: "F# Minor",
+    synthPreset: "dembow",
+    protagonista: "Lic. Pedro Baldera",
+    lugar: "Los Frailes, RD",
+    lyrics: `[Intro]
+Desde la cabina central de BASA V11 ULTRA...
+24/7 sin pausa, directo pal mundo entero.`,
+    sunoPrompt: "Dominican Dembow, 128 BPM, heavy 808, studio analog mix, crisp percussion",
+    views: 42300,
+    likes: 5800,
+    featured: false,
+    publishedAt: "2026-11-22",
+    scenes: [
+      {
+        sceneNumber: 1,
+        title: "Mezcla Maestra",
+        location: "Estudio BASA Control Room",
+        visualPrompt: "Productor ajustando consola analógica con vúmetros en zona dorada.",
+        cameraAngle: "Plano detalle sobre faders",
+        moodColor: "#FFD700",
+        narration: "Grabado en vivo en Santo Domingo Este.",
+        dialogue: [{ speaker: "Baldera", line: "Baja un decibel el sub y suelta el corte de güira ahora." }],
+        durationSec: 8,
+      }
+    ]
+  }
+];
+
+function loadDb(): DbSchema {
+  try {
+    if (!fs.existsSync(DATA_DIR)) {
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+    }
+    if (fs.existsSync(DB_PATH)) {
+      const raw = fs.readFileSync(DB_PATH, 'utf-8');
+      const parsed = JSON.parse(raw);
+      const catalog = Array.isArray(parsed.catalog) && parsed.catalog.length > 0 ? parsed.catalog : [...DEFAULT_CATALOG];
+      let channel = Array.isArray(parsed.channel) && parsed.channel.length > 0 ? parsed.channel : [...DEFAULT_CHANNEL];
+
+      // Ensure flagship narrated documentary exists & has updated MP4 URLs
+      const docDefault = DEFAULT_CHANNEL.find((p) => p.id === 'prod-doc-el-lapiz');
+      if (docDefault) {
+        const existingIdx = channel.findIndex((p: any) => p.id === 'prod-doc-el-lapiz');
+        if (existingIdx === -1) {
+          channel = channel.map((p: any) => ({ ...p, featured: false }));
+          channel.unshift(docDefault);
+        } else {
+          const existingCast = Array.isArray(channel[existingIdx].cast) ? channel[existingIdx].cast : [];
+          const defaultCast = docDefault.cast || [];
+          const mergedCast = [...defaultCast];
+          for (const extra of existingCast) {
+            if (!mergedCast.some((c: any) => c.id === extra.id || c.name?.toLowerCase() === extra.name?.toLowerCase())) {
+              mergedCast.push(extra);
+            }
+          }
+          channel[existingIdx] = {
+            ...docDefault,
+            cast: mergedCast,
+            views: channel[existingIdx].views || docDefault.views,
+            likes: channel[existingIdx].likes || docDefault.likes,
+          };
+        }
+      }
+
+      return {
+        catalog,
+        channel,
+        autonomousLog: Array.isArray(parsed.autonomousLog) ? parsed.autonomousLog : [],
+      };
+    }
+  } catch (err) {
+    console.warn('Could not read DB file, using defaults:', err);
+  }
+  return {
+    catalog: [...DEFAULT_CATALOG],
+    channel: [...DEFAULT_CHANNEL],
+    autonomousLog: [],
+  };
+}
+
+function saveDb(db: DbSchema) {
+  try {
+    if (!fs.existsSync(DATA_DIR)) {
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+    }
+    fs.writeFileSync(DB_PATH, JSON.stringify(db, null, 2), 'utf-8');
+  } catch (err) {
+    console.warn('Could not persist DB file:', err);
+  }
+}
+
+let db = loadDb();
+
+// Helper for safe Gemini text call with optional user key
+async function generateJsonWithGemini(prompt: string, timeoutMs = 8000, customKey?: string): Promise<any | null> {
+  const client =
+    customKey && customKey.trim().length > 10
+      ? new GoogleGenAI({
+          apiKey: customKey.trim(),
+          httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
+        })
+      : ai;
+  if (!client) return null;
+  try {
+    const timeoutPromise = new Promise<never>((_, reject) =>
+      setTimeout(() => reject(new Error('Gemini API timeout')), timeoutMs)
+    );
+    const call = client.models.generateContent({
+      model: 'gemini-4-hydrogen',
+      contents: prompt,
+      config: {
+        responseMimeType: 'application/json',
+      },
+    });
+    const res = await Promise.race([call, timeoutPromise]);
+    const text = (res.text || '{}').trim();
+    return JSON.parse(text);
+  } catch (err) {
+    console.warn('Gemini JSON fallback triggered:', err instanceof Error ? err.message : err);
+    return null;
+  }
+}
+
+// Helper for free Pollinations.ai text generation (no API key needed)
+async function generateTextWithPollinations(prompt: string, timeoutMs = 11000): Promise<string | null> {
+  try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+    const encoded = encodeURIComponent(prompt.slice(0, 1800));
+    const url = `https://text.pollinations.ai/${encoded}`;
+    const resp = await fetch(url, { signal: ctrl.signal });
+    clearTimeout(timer);
+    if (!resp.ok) return null;
+    const text = (await resp.text()).trim();
+    return text.length > 0 ? text : null;
+  } catch (err) {
+    console.warn('Pollinations text fallback:', err instanceof Error ? err.message : err);
+    return null;
+  }
+}
+
+function isSafeExternalUrl(rawUrl: string): boolean {
+  try {
+    const u = new URL(rawUrl);
+    if (!['http:', 'https:'].includes(u.protocol)) return false;
+    const h = u.hostname.toLowerCase();
+    if (
+      h === 'localhost' ||
+      h === '127.0.0.1' ||
+      h === '::1' ||
+      h.startsWith('10.') ||
+      h.startsWith('192.168.') ||
+      h.startsWith('169.254.') ||
+      /^172\.(1[6-9]|2\d|3[01])\./.test(h)
+    ) {
+      return false;
+    }
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+// ==========================================
+// 0. FREE AI STUDIO ENDPOINTS & CORS IMAGE PROXY
+// ==========================================
+app.get('/api/proxy/image', async (req: Request, res: Response) => {
+  const url = String(req.query.url || '').trim();
+  if (!url || !isSafeExternalUrl(url)) {
+    return res.status(400).json({ success: false, error: 'URL de imagen inválida o no permitida' });
+  }
+  try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 16000);
+    const resp = await fetch(url, { signal: ctrl.signal });
+    clearTimeout(timer);
+    if (!resp.ok) {
+      return res.status(resp.status).json({ success: false, error: 'No se pudo descargar la imagen' });
+    }
+    const ct = resp.headers.get('content-type') || 'image/jpeg';
+    const buf = Buffer.from(await resp.arrayBuffer());
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('Content-Type', ct.startsWith('image/') ? ct : 'image/jpeg');
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    res.send(buf);
+  } catch (err) {
+    console.warn('Image proxy error:', err instanceof Error ? err.message : err);
+    res.status(502).json({ success: false, error: 'Error cargando imagen externa' });
+  }
+});
+
+app.post('/api/ai/free-text', async (req: Request, res: Response) => {
+  try {
+    const { prompt = '', customGeminiKey = '', fallbackText = '' } = req.body || {};
+    if (!prompt.trim()) {
+      return res.status(400).json({ success: false, error: 'El prompt es obligatorio' });
+    }
+
+    // 1. Optional user-supplied Gemini API key if provided
+    if (customGeminiKey && String(customGeminiKey).trim().length > 10) {
+      try {
+        const customAi = new GoogleGenAI({
+          apiKey: String(customGeminiKey).trim(),
+          httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
+        });
+        const gRes = await customAi.models.generateContent({
+          model: 'gemini-4-hydrogen',
+          contents: prompt,
+        });
+        if (gRes.text) {
+          return res.json({ success: true, engine: 'gemini-optional', text: gRes.text.trim() });
+        }
+      } catch (e) {
+        console.warn('Optional Gemini key failed, falling back to Modo Libre:', e);
+      }
+    }
+
+    // 2. Default Free Mode: Pollinations.ai text API (Zero API Key required!)
+    const freeText = await generateTextWithPollinations(prompt, 11000);
+    if (freeText) {
+      return res.json({ success: true, engine: 'pollinations-free', text: freeText });
+    }
+
+    // 3. Server Gemini fallback if configured
+    if (ai) {
+      try {
+        const sRes = await ai.models.generateContent({
+          model: 'gemini-4-hydrogen',
+          contents: prompt,
+        });
+        if (sRes.text) {
+          return res.json({ success: true, engine: 'studio-fallback', text: sRes.text.trim() });
+        }
+      } catch {
+        // continue to deterministic fallback
+      }
+    }
+
+    return res.json({
+      success: true,
+      engine: 'basa-smart-offline',
+      text:
+        fallbackText ||
+        `Escena cinematográfica 8K en alta definición, iluminación dorada dramática, composición realista estilo cine dominicano BASA Studio: ${prompt.slice(0, 160)}`,
+    });
+  } catch (err) {
+    console.error('Free text error:', err);
+    res.status(500).json({ success: false, error: 'Error procesando texto IA' });
+  }
+});
+
+app.post('/api/ai/characters/assign', async (req: Request, res: Response) => {
+  try {
+    const {
+      storyTitle = 'Producción BASA',
+      storySynopsis = '',
+      storyGenre = 'Drama Autobiográfico',
+      characters = [],
+      customGeminiKey = '',
+    } = req.body || {};
+
+    if (!Array.isArray(characters) || characters.length === 0) {
+      return res.status(400).json({ success: false, error: 'Agrega al menos un personaje' });
+    }
+
+    // Build prompt for auto-assigning missing roles or enriching traits
+    const charPrompt = `Eres director de casting de cine en BASA AUDIO VISUAL.
+Historia: "${storyTitle}" (${storyGenre}).
+Sinopsis: ${storySynopsis || 'Historia de superación, esfuerzo y triunfo en República Dominicana.'}
+
+Lista de personajes recibidos:
+${characters
+  .map(
+    (c: any, idx: number) =>
+      `${idx + 1}. Nombre: "${c.name}" | Rol indicado por usuario: "${c.userRole || 'POR ASIGNAR POR LA IA'}" | Rasgos/foto: "${c.traits || 'Retrato real'}"`
+  )
+  .join('\n')}
+
+Reglas:
+- Si el usuario ya escribió un rol, respétalo y refínalo con elegancia cinematográfica.
+- Si el rol está vacío ("POR ASIGNAR POR LA IA"), asigna un rol narrativo perfecto acorde al nombre, edad/rasgos y la historia (ej. Actor Principal / Protagonista, 2do Personaje / Mentor o Madre, Coprotagonista, Antagonista, Voz Narradora).
+- Responde ÚNICAMENTE con un arreglo JSON válido: [{"name":"...","role":"...","chapter":"...","traits":"descripción corta en español de su papel y presencia en cámara"}]`;
+
+    let aiList: any[] | null = null;
+    if (customGeminiKey && String(customGeminiKey).trim().length > 10) {
+      aiList = await generateJsonWithGemini(charPrompt, 9000, customGeminiKey);
+    }
+    if (!aiList) {
+      const polyRaw = await generateTextWithPollinations(charPrompt, 10000);
+      if (polyRaw) {
+        try {
+          const m = polyRaw.match(/\[[\s\S]*\]/);
+          if (m) aiList = JSON.parse(m[0]);
+        } catch {
+          aiList = null;
+        }
+      }
+    }
+    if (!aiList) {
+      aiList = await generateJsonWithGemini(charPrompt, 7000);
+    }
+
+    const enriched = characters.map((c: any, idx: number) => {
+      const aiMatch = Array.isArray(aiList) ? aiList[idx] : null;
+      const lowerName = String(c.name || '').toLowerCase();
+      let smartRole = c.userRole?.trim();
+      let smartChapter = c.chapter?.trim();
+      let smartTraits = c.traits?.trim();
+
+      if (!smartRole) {
+        if (aiMatch?.role) {
+          smartRole = String(aiMatch.role);
+        } else if (lowerName.includes('pedro') || lowerName.includes('baldera') || idx === 0) {
+          smartRole = 'Actor Principal · Protagonista';
+        } else if (lowerName.includes('masu') || lowerName.includes('masú') || lowerName.includes('madre')) {
+          smartRole = '2do Personaje · Madre y Guía Moral';
+        } else if (lowerName.includes('forense')) {
+          smartRole = 'Coprotagonista · Productor e Ingeniero';
+        } else {
+          smartRole = `${idx + 1}° Personaje · Reparto Clave`;
+        }
+      }
+
+      if (!smartChapter) {
+        smartChapter = aiMatch?.chapter || (idx === 0 ? 'Capítulo 1 · Presentación' : `Capítulo ${idx + 1}`);
+      }
+      if (!smartTraits) {
+        smartTraits =
+          aiMatch?.traits ||
+          `Presencia auténtica en "${storyTitle}", interpretando el rol de ${smartRole} con carácter cinematográfico.`;
+      }
+
+      return {
+        id: c.id || `cast-${Date.now()}-${idx}`,
+        name: c.name || `Personaje ${idx + 1}`,
+        role: smartRole,
+        photoUrl: c.photoUrl || '/assets/aistudio/lic_pedro_baldera_bd36bbf0.jpeg',
+        secondaryPhotoUrl: c.secondaryPhotoUrl || '',
+        chapter: smartChapter,
+        traits: smartTraits,
+        assignedByAi: !c.userRole?.trim(),
+      };
+    });
+
+    res.json({ success: true, cast: enriched });
+  } catch (err) {
+    console.error('Character assign error:', err);
+    res.status(500).json({ success: false, error: 'Error asignando personajes' });
+  }
+});
+
+// ==========================================
+// 1. CHANNEL (NETFLIX-STYLE BASA TV) ROUTES
+// ==========================================
+app.get('/api/channel', (_req: Request, res: Response) => {
+  res.json({ success: true, productions: db.channel, autonomousLog: db.autonomousLog });
+});
+
+app.post('/api/channel/publish', (req: Request, res: Response) => {
+  const payload = req.body;
+  if (!payload || !payload.title) {
+    return res.status(400).json({ success: false, error: 'El título es obligatorio' });
+  }
+
+  const newProd = {
+    id: payload.id || `prod-${Date.now()}`,
+    type: payload.type || 'music_video',
+    title: String(payload.title).toUpperCase(),
+    subtitle: payload.subtitle || `Estreno BASA · ${payload.genre || 'Dembow RD'}`,
+    synopsis: payload.synopsis || 'Producción original creada en BASA AUDIO VISUAL V11 ULTRA.',
+    genre: payload.genre || 'Dembow Dominicano',
+    year: new Date().getFullYear(),
+    duration: payload.duration || '3:10',
+    rating: payload.rating || 'HD · Master BASA',
+    posterUrl: payload.posterUrl || '/src/assets/images/cover_dembow_navidad_album_1796523356111.jpg',
+    backdropUrl: payload.backdropUrl || '/src/assets/images/basa_studio_console_1794460217001.jpg',
+    bpm: payload.bpm || '128',
+    tonalidad: payload.tonalidad || 'F# Minor',
+    chords: payload.chords || ['Am', 'F', 'C', 'G'],
+    synthPreset: payload.synthPreset || 'dembow',
+    protagonista: payload.protagonista || 'Lic. Pedro Baldera x El Forense',
+    lugar: payload.lugar || 'Los Frailes, Santo Domingo Este',
+    cast: Array.isArray(payload.cast) ? payload.cast : [],
+    lyrics: payload.lyrics || '',
+    sunoPrompt: payload.sunoPrompt || '',
+    geminiMusicPrompt: payload.geminiMusicPrompt || '',
+    audioDataUrl: payload.audioDataUrl || '',
+    videoDataUrl: payload.videoDataUrl || '',
+    verticalVideoUrl: payload.verticalVideoUrl || '',
+    narrationAudioUrl: payload.narrationAudioUrl || '',
+    scriptText: payload.scriptText || '',
+    youtubeTitle: payload.youtubeTitle || `${payload.title} | BASA V11 ULTRA`,
+    youtubeDescription: payload.youtubeDescription || '',
+    scenes: payload.scenes || [],
+    episodes: payload.episodes || [],
+    views: payload.views || 1,
+    likes: payload.likes || 1,
+    featured: Boolean(payload.featured),
+    publishedAt: new Date().toISOString().split('T')[0],
+    autonomous: Boolean(payload.autonomous),
+  };
+
+  if (newProd.featured) {
+    db.channel = db.channel.map((p) => ({ ...p, featured: false }));
+  }
+  db.channel.unshift(newProd);
+  saveDb(db);
+  res.json({ success: true, production: newProd });
+});
+
+app.patch('/api/channel/:id/characters', (req: Request, res: Response) => {
+  const { id } = req.params;
+  const item = db.channel.find((p) => p.id === id);
+  if (!item) return res.status(404).json({ success: false, error: 'Producción no encontrada' });
+
+  const incomingCast = Array.isArray(req.body?.cast) ? req.body.cast : [];
+  item.cast = incomingCast;
+  if (incomingCast.length > 0) {
+    item.protagonista = incomingCast.map((c: any) => c.name).slice(0, 3).join(' · ');
+  }
+  saveDb(db);
+  res.json({ success: true, production: item });
+});
+
+app.patch('/api/channel/:id/interact', (req: Request, res: Response) => {
+  const { id } = req.params;
+  const item = db.channel.find((p) => p.id === id);
+  if (!item) return res.status(404).json({ success: false, error: 'Producción no encontrada' });
+
+  if (req.body.like) item.likes = (item.likes || 0) + 1;
+  if (req.body.view) item.views = (item.views || 0) + 1;
+  saveDb(db);
+  res.json({ success: true, production: item });
+});
+
+// ==========================================
+// 2. SUNO & GEMINI MUSIC STUDIO COMPOSER
+// ==========================================
+app.post('/api/suno-studio/compose', async (req: Request, res: Response) => {
+  try {
+    const {
+      promptIdea = 'Un dembow navideño de Los Frailes sobre el doble sueldo y la fiesta en la acera',
+      customLyrics = '',
+      genero = 'Dembow Navidad + Perico Ripiao',
+      vocalStyle = 'Voz masculina urbana RD con coro callejero',
+      protagonista = 'Lic. Pedro Baldera x El Forense',
+      lugar = 'Los Frailes, Santo Domingo Este',
+      instrumentalOnly = false,
+    } = req.body;
+
+    const genreInfo = GENEROS_RD[genero] || GENEROS_RD['Dembow Dominicano'];
+
+    const aiPrompt = `Eres un compositor de élite estilo Suno AI y Gemini Music experto en música dominicana y latina (BASA AUDIO VISUAL V11 ULTRA).
+Crea una composición musical completa lista para sonar y exportarse a Suno.com y Gemini Music.
+Datos de entrada:
+- Concepto / Vibe: ${promptIdea}
+- Género: ${genero} (BPM: ${genreInfo.bpm}, Tonalidad: ${genreInfo.key}, Base: ${genreInfo.base})
+- Estilo Vocal: ${instrumentalOnly ? 'Solo Instrumental (sin voz)' : vocalStyle}
+- Artista: ${protagonista} | Lugar: ${lugar}
+${customLyrics ? `- Letra base proporcionada por el usuario (mejórala y estructúrala): ${customLyrics}` : ''}
+
+Responde ÚNICAMENTE en JSON válido:
+{
+  "titulo": "TÍTULO COMERCIAL EN MAYÚSCULAS",
+  "bpm": "número exacto ej. 130",
+  "tonalidad": "${genreInfo.key}",
+  "chords": ["Am", "F", "C", "G"],
+  "sunoPrompt": "Prompt detallado en inglés optimizado para Suno.com v4/v5 (incluyendo estilo, instrumentos, BPM, energía vocal y mezcla)",
+  "geminiMusicPrompt": "Prompt detallado optimizado para Gemini Music / Lyria con atmósfera, dinámica e instrumentación",
+  "letra": "${instrumentalOnly ? '[Instrumental]' : 'Letra completa estructurada con [Intro], [Verso 1], [Pre-Coro], [Coro - Pegajoso], [Verso 2], [Puente/Mambo], [Outro] con flow 100% dominicano'}",
+  "djIntroScript": "Frase corta de locución de 12 palabras para presentar el tema en la radio BASA V11 ULTRA",
+  "youtubeTitle": "Título viral SEO para YouTube",
+  "youtubeTags": "#BASA #LosFrailes #Dembow #MusicaDominicana"
+}`;
+
+    const parsed = await generateJsonWithGemini(aiPrompt, 9000);
+
+    const cleanBpm = parsed?.bpm ? String(parsed.bpm).replace(/[^0-9]/g, '') || '130' : genreInfo.bpm.split('-')[0];
+    const result = {
+      id: `song-${Date.now()}`,
+      titulo: (parsed?.titulo || `FLOW LOS FRAILES (${genero.split(' ')[0].toUpperCase()})`).toUpperCase(),
+      genero,
+      bpm: cleanBpm,
+      tonalidad: parsed?.tonalidad || genreInfo.key,
+      chords: Array.isArray(parsed?.chords) && parsed.chords.length > 0 ? parsed.chords : ['Am', 'F', 'C', 'G'],
+      synthPreset: genreInfo.preset,
+      sunoPrompt: parsed?.sunoPrompt || `${genreInfo.prompt}, ${promptIdea}, ${vocalStyle}, crisp 808 and percussion, studio radio master`,
+      geminiMusicPrompt: parsed?.geminiMusicPrompt || `Create a high-energy ${genero} track at ${cleanBpm} BPM inspired by: ${promptIdea}. Instrumentation: ${genreInfo.base}.`,
+      letra: instrumentalOnly
+        ? '[Instrumental — Pista Oficial BASA Studio]'
+        : parsed?.letra ||
+          customLyrics ||
+          `[Intro - ${genero}]\n(BASA V11 ULTRA · ${protagonista})\nDesde ${lugar} pal mundo entero...\n\n[Verso 1]\n${promptIdea}\nEl ritmo retumba, la güira no frena,\nLa calle encendía en la noche serena.\n\n[Coro - Pegajoso]\n¡Sube el volumen, llegó el vacilón!\n${protagonista} marcando el son.\n¡Que tiemble la pista en toda la nación!\n\n[Outro]\nBASA AUDIO VISUAL V11 ULTRA · Los Frailes, RD 🇩🇴`,
+      djIntroScript: parsed?.djIntroScript || `¡Estreno exclusivo en BASA V11 ULTRA! Suena ahora lo nuevo de ${protagonista} desde Los Frailes.`,
+      youtubeTitle: parsed?.youtubeTitle || `${parsed?.titulo || 'ESTRENO RD'} 🔥 ${genero} | BASA V11 ULTRA`,
+      youtubeTags: parsed?.youtubeTags || `#BASA #LosFrailes #${genero.replace(/\s+/g, '')} #MusicaRD`,
+      protagonista,
+      lugar,
+    };
+
+    res.json({ success: true, song: result });
+  } catch (err) {
+    console.error('Suno Studio error:', err);
+    res.status(500).json({ success: false, error: 'Error componiendo canción' });
+  }
+});
+
+// ==========================================
+// 3. NETFLIX CINEMA / SERIES / VIDEOCLIP PRODUCER
+// ==========================================
+app.post('/api/cinema/produce', async (req: Request, res: Response) => {
+  try {
+    const {
+      format = 'series', // 'movie' | 'series' | 'music_video'
+      titleIdea = 'Los Reyes del Estudio en Los Frailes',
+      genre = 'Drama Urbano / Musical RD',
+      protagonista = 'Lic. Pedro Baldera x El Forense',
+      episodesCount = 3,
+      cast = [],
+      customGeminiKey = '',
+    } = req.body;
+
+    const numEpisodes = format === 'series' ? Math.min(Math.max(2, Number(episodesCount) || 3), 6) : 1;
+    const castNames = Array.isArray(cast) && cast.length > 0
+      ? cast.map((c: any) => `${c.name} (${c.role || 'Reparto'})`).join(', ')
+      : protagonista;
+
+    const aiPrompt = `Eres Showrunner y Director Cinematográfico estilo Netflix para BASA AUDIO VISUAL V11 ULTRA en Santo Domingo Este, RD.
+Crea una producción completa de formato: "${format === 'series' ? `Serie de ${numEpisodes} episodios` : format === 'movie' ? 'Película cinematográfica' : 'Videoclip Musical Narrativo'}".
+Idea central: ${titleIdea}
+Género: ${genre}
+Elenco y Personajes: ${castNames}
+
+Responde ÚNICAMENTE en JSON válido con esta estructura exacta:
+{
+  "title": "TÍTULO ÉPICO EN MAYÚSCULAS",
+  "subtitle": "Subtítulo atractivo estilo plataforma streaming",
+  "synopsis": "Sinopsis cinematográfica de 2-3 oraciones con gancho dramático",
+  "duration": "${format === 'series' ? `${numEpisodes} Episodios` : format === 'movie' ? '1h 38m' : '3:30'}",
+  "scenes": [
+    {
+      "sceneNumber": 1,
+      "title": "Nombre de la escena",
+      "location": "Ubicación en RD",
+      "visualPrompt": "Descripción visual detallada para cámara y colorización",
+      "cameraAngle": "Plano cinematográfico",
+      "moodColor": "#FFD700",
+      "narration": "Voz en off dramática corta en español",
+      "dialogue": [
+        { "speaker": "${protagonista.split(' x ')[0]}", "line": "Línea de diálogo auténtica" },
+        { "speaker": "El Forense", "line": "Respuesta con fuerza dramática" }
+      ],
+      "durationSec": 8
+    }
+  ],
+  "episodes": ${
+    format === 'series'
+      ? `[
+    {
+      "episodeNumber": 1,
+      "title": "Episodio 1: ...",
+      "duration": "22 min",
+      "synopsis": "Resumen del episodio",
+      "scenes": [ ...mínimo 2 escenas con el mismo esquema de sceneNumber, title, location, visualPrompt, cameraAngle, moodColor, narration, dialogue, durationSec... ]
+    }
+  ]`
+      : '[]'
+  }
+}`;
+
+    const parsed = await generateJsonWithGemini(aiPrompt, 12000, customGeminiKey);
+
+    const posterMap: Record<string, string> = {
+      movie: '/src/assets/images/poster_el_forense_film_1796523355870.jpg',
+      series: '/src/assets/images/poster_el_doble_series_1796523354120.jpg',
+      music_video: '/src/assets/images/urban_producer_crew_1794460218771.jpg',
+    };
+
+    const defaultScenes = [
+      {
+        sceneNumber: 1,
+        title: 'Apertura en Los Frailes',
+        location: 'Los Frailes, Santo Domingo Este',
+        visualPrompt: `Plano cinematográfico al atardecer dorado sobre ${titleIdea}, neón reflejado y atmósfera urbana.`,
+        cameraAngle: 'Travelling aéreo 4K',
+        moodColor: '#FFD700',
+        narration: `Todo comenzó con una idea que nadie creía posible: ${titleIdea}.`,
+        dialogue: [
+          { speaker: protagonista, line: 'Hoy ponemos el nombre de nuestro estudio en todas las pantallas.' },
+          { speaker: 'El Forense', line: 'Las cámaras están grabando y el master está listo. ¡Acción!' },
+        ],
+        durationSec: 8,
+      },
+      {
+        sceneNumber: 2,
+        title: 'El Clímax en Cabina',
+        location: 'Estudio BASA V11 ULTRA',
+        visualPrompt: 'Luces doradas sobre consola analógica, tensión dramática y energía arrolladora.',
+        cameraAngle: 'Primer plano anamórfico',
+        moodColor: '#F59E0B',
+        narration: 'Cuando la música y el cine se unen, nace un fenómeno imparable.',
+        dialogue: [
+          { speaker: protagonista, line: '¡Suelta la pista maestra y transmite en vivo para todo el país!' },
+        ],
+        durationSec: 8,
+      },
+    ];
+
+    const episodes =
+      format === 'series'
+        ? Array.isArray(parsed?.episodes) && parsed.episodes.length > 0
+          ? parsed.episodes
+          : Array.from({ length: numEpisodes }).map((_, idx) => ({
+              episodeNumber: idx + 1,
+              title: `Episodio ${idx + 1}: ${idx === 0 ? 'El Inicio del Imperio' : idx === 1 ? 'Frecuencia Oculta' : 'Estreno Mundial'}`,
+              duration: `${18 + idx * 3} min`,
+              synopsis: `Capítulo ${idx + 1} de la serie "${titleIdea}" protagonizada por ${protagonista}.`,
+              scenes: defaultScenes,
+            }))
+        : [];
+
+    const production = {
+      id: `prod-${Date.now()}`,
+      type: format,
+      title: (parsed?.title || titleIdea).toUpperCase(),
+      subtitle: parsed?.subtitle || `Producción Original BASA · ${genre}`,
+      synopsis: parsed?.synopsis || `Historia original producida por ${protagonista}: ${titleIdea}.`,
+      genre,
+      year: 2026,
+      duration: parsed?.duration || (format === 'series' ? `${episodes.length} Episodios` : format === 'movie' ? '1h 36m' : '3:25'),
+      rating: '4K · BASA Original',
+      posterUrl: posterMap[format] || posterMap.movie,
+      backdropUrl: '/src/assets/images/basa_studio_console_1794460217001.jpg',
+      bpm: '128',
+      tonalidad: 'F Minor',
+      synthPreset: format === 'music_video' ? 'dembow' : 'bachata',
+      protagonista,
+      lugar: 'Los Frailes, Santo Domingo Este',
+      cast: Array.isArray(cast) ? cast : [],
+      scenes: Array.isArray(parsed?.scenes) && parsed.scenes.length > 0 ? parsed.scenes : defaultScenes,
+      episodes,
+      views: 1,
+      likes: 1,
+      featured: false,
+      publishedAt: new Date().toISOString().split('T')[0],
+    };
+
+    res.json({ success: true, production });
+  } catch (err) {
+    console.error('Cinema produce error:', err);
+    res.status(500).json({ success: false, error: 'Error produciendo película/serie' });
+  }
+});
+
+// ==========================================
+// 3B. NARRATED MP4 DOCUMENTARY & REEL RENDERER (FFMPEG + TTS)
+// ==========================================
+app.post('/api/cinema/render-mp4', async (req: Request, res: Response) => {
+  try {
+    const {
+      title = 'HISTORIA DE SUPERACIÓN BASA',
+      subtitle = 'Lic. Pedro Aníbal Baldera Rondón',
+      aspect = '16:9',
+      scenes = [],
+      narrationAudioUrl = '',
+      narrationAudioDataUrl = '',
+      narrationScript = '',
+      voice = 'Fenrir',
+      includeEmotionalMusic = true,
+      burnSubtitles = true,
+      closingQuote = 'El destino no es herencia, es decisión.',
+    } = req.body;
+
+    let resolvedAudioDataUrl = narrationAudioDataUrl;
+
+    // If user entered a script without uploading voice audio, auto-generate studio voice via Gemini TTS
+    if (!narrationAudioUrl && !resolvedAudioDataUrl && narrationScript && audioAi) {
+      try {
+        const interaction = await audioAi.interactions.create({
+          model: 'gemini-3.8-flash-lite-tts',
+          input: [
+            {
+              type: 'text',
+              text: String(narrationScript).slice(0, 2200),
+              annotations: [
+                {
+                  type: 'speech_metadata',
+                  style: 'Warm, inspiring Dominican documentary narrator, clear and emotional',
+                },
+              ],
+            },
+          ],
+          response_format: { type: 'audio' },
+          generation_config: {
+            speech_config: [{ language: 'es-US', voice }],
+          },
+        });
+        if (interaction.output_audio?.data) {
+          resolvedAudioDataUrl = `data:${interaction.output_audio.mime_type || 'audio/wav'};base64,${interaction.output_audio.data}`;
+        }
+      } catch (ttsErr) {
+        console.warn('Render MP4 TTS fallback to instrumental bed:', ttsErr);
+      }
+    }
+
+    const result = await renderNarratedMp4({
+      rootDir: __dirname,
+      title: String(title),
+      subtitle: String(subtitle),
+      aspect: aspect === '9:16' ? '9:16' : '16:9',
+      scenes: Array.isArray(scenes) ? scenes : [],
+      narrationAudioUrl: narrationAudioUrl || undefined,
+      narrationAudioDataUrl: resolvedAudioDataUrl || undefined,
+      includeEmotionalMusic: Boolean(includeEmotionalMusic),
+      burnSubtitles: Boolean(burnSubtitles),
+      closingQuote: String(closingQuote || ''),
+    });
+
+    res.json({ success: true, ...result });
+  } catch (err) {
+    console.error('Render MP4 error:', err);
+    res.status(500).json({
+      success: false,
+      error: err instanceof Error ? err.message : 'Error renderizando MP4',
+    });
+  }
+});
+
+// ==========================================
+// 4. REAL AI VOICE / TTS ENDPOINT (v1beta)
+// ==========================================
+app.post('/api/ai/tts', async (req: Request, res: Response) => {
+  try {
+    const {
+      text = 'Bienvenidos a BASA AUDIO VISUAL V11 ULTRA desde Los Frailes, Santo Domingo Este.',
+      voice = 'Fenrir',
+      style = 'Locutor de radio urbano dominicano energético y profesional',
+      dialogue = null,
+    } = req.body;
+
+    if (!audioAi) {
+      return res.json({ success: false, fallback: true, message: 'Usando síntesis local del navegador' });
+    }
+
+    if (Array.isArray(dialogue) && dialogue.length >= 2) {
+      // Multi-speaker screenplay TTS
+      const speakerA = dialogue[0].speaker || 'Locutor 1';
+      const speakerB = dialogue[1].speaker || 'Locutor 2';
+      const interaction = await audioAi.interactions.create({
+        model: 'gemini-3.8-flash-tts',
+        input: [
+          {
+            type: 'text',
+            text: `${speakerA}: ${dialogue[0].line}`,
+            annotations: [{ type: 'speech_metadata', speaker: speakerA, style: 'Dramatic expressive Spanish voice' }],
+          },
+          {
+            type: 'text',
+            text: `${speakerB}: ${dialogue[1].line}`,
+            annotations: [{ type: 'speech_metadata', speaker: speakerB, style: 'Confident urban Caribbean voice' }],
+          },
+        ],
+        response_format: { type: 'audio' },
+        generation_config: {
+          speech_config: {
+            speakers: [
+              { speaker: speakerA, voice: 'Fenrir' },
+              { speaker: speakerB, voice: 'Puck' },
+            ],
+          },
+        },
+      });
+
+      const audio = interaction.output_audio;
+      if (audio?.data) {
+        return res.json({
+          success: true,
+          audioDataUrl: `data:${audio.mime_type || 'audio/wav'};base64,${audio.data}`,
+        });
+      }
+    } else {
+      // Single speaker standard TTS
+      const interaction = await audioAi.interactions.create({
+        model: 'gemini-3.8-flash-lite-tts',
+        input: [
+          {
+            type: 'text',
+            text,
+            annotations: [{ type: 'speech_metadata', style }],
+          },
+        ],
+        response_format: { type: 'audio' },
+        generation_config: {
+          speech_config: [
+            {
+              language: 'es-US',
+              voice,
+            },
+          ],
+        },
+      });
+
+      const audio = interaction.output_audio;
+      if (audio?.data) {
+        return res.json({
+          success: true,
+          audioDataUrl: `data:${audio.mime_type || 'audio/wav'};base64,${audio.data}`,
+        });
+      }
+    }
+
+    res.json({ success: false, fallback: true, message: 'No audio returned, fallback to browser TTS' });
+  } catch (err) {
+    console.warn('TTS fallback triggered:', err instanceof Error ? err.message : err);
+    res.json({ success: false, fallback: true, message: 'Fallback a síntesis de voz local' });
+  }
+});
+
+// ==========================================
+// 5. AUTONOMOUS 24/7 CHANNEL LAUNCHER
+// ==========================================
+app.post('/api/autonomous/cycle', async (req: Request, res: Response) => {
+  try {
+    const {
+      contentType = 'music_video', // 'music_video' | 'movie' | 'series'
+      tema = 'Noche Rulay en Los Frailes',
+      genero = 'Dembow Dominicano',
+    } = req.body;
+
+    const genreInfo = GENEROS_RD[genero] || GENEROS_RD['Dembow Dominicano'];
+    const isSeries = contentType === 'series';
+    const isMovie = contentType === 'movie';
+
+    const prompt = `Genera un lanzamiento autónomo para el canal público BASA TV & Radio (Los Frailes, RD).
+Tipo: ${contentType} | Género: ${genero} | Tema: ${tema}
+Responde SOLO en JSON:
+{
+  "title": "TÍTULO EN MAYÚSCULAS",
+  "subtitle": "Subtítulo corto de estreno",
+  "synopsis": "Sinopsis breve de 2 líneas",
+  "lyrics": "Coro y verso corto dominicano",
+  "sunoPrompt": "${genreInfo.prompt}, ${tema}",
+  "narration": "Frase de estreno para la audiencia en vivo"
+}`;
+
+    const parsed = await generateJsonWithGemini(prompt, 7000);
+
+    const prod = {
+      id: `auto-${Date.now()}`,
+      type: contentType,
+      title: (parsed?.title || `${tema.toUpperCase()} (ESTRENO AUTÓNOMO)`),
+      subtitle: parsed?.subtitle || `Lanzamiento Automático 24/7 · ${genero}`,
+      synopsis: parsed?.synopsis || `Producción autónoma de BASA V11 ULTRA transmitiéndose en vivo en PC, Android y iPhone.`,
+      genre: genero,
+      year: 2026,
+      duration: isSeries ? '2 Episodios' : isMovie ? '1h 24m' : '3:05',
+      rating: 'HD · Autónomo 24/7',
+      posterUrl: isSeries
+        ? '/src/assets/images/poster_el_doble_series_1796523354120.jpg'
+        : isMovie
+        ? '/src/assets/images/poster_el_forense_film_1796523355870.jpg'
+        : '/src/assets/images/cover_dembow_navidad_album_1796523356111.jpg',
+      backdropUrl: '/src/assets/images/basa_studio_console_1794460217001.jpg',
+      bpm: genreInfo.bpm.split('-')[0],
+      tonalidad: genreInfo.key,
+      synthPreset: genreInfo.preset,
+      protagonista: 'Lic. Pedro Baldera x El Forense',
+      lugar: 'Los Frailes, Santo Domingo Este',
+      lyrics: parsed?.lyrics || `[Coro]\n${tema} en Los Frailes sonando sin parar,\nBASA V11 ULTRA acaba de estrenar.`,
+      sunoPrompt: parsed?.sunoPrompt || `${genreInfo.prompt}, ${tema}`,
+      views: 1,
+      likes: 1,
+      featured: false,
+      publishedAt: new Date().toISOString().split('T')[0],
+      autonomous: true,
+      scenes: [
+        {
+          sceneNumber: 1,
+          title: 'Estreno En Vivo',
+          location: 'Los Frailes, RD',
+          visualPrompt: `Estreno automático ${tema}`,
+          cameraAngle: 'Plano maestro',
+          moodColor: '#FFD700',
+          narration: parsed?.narration || `Acaba de lanzarse ${tema} en el canal BASA TV & Radio.`,
+          dialogue: [{ speaker: 'Cabina BASA', line: '¡Disponible ahora en toda la red!' }],
+          durationSec: 8,
+        },
+      ],
+      episodes: isSeries
+        ? [
+            {
+              episodeNumber: 1,
+              title: `Episodio 1: ${tema}`,
+              duration: '20 min',
+              synopsis: 'Estreno generado de forma autónoma por Crew 4 IA.',
+              scenes: [
+                {
+                  sceneNumber: 1,
+                  title: 'Escena Inicial',
+                  location: 'Santo Domingo Este',
+                  visualPrompt: tema,
+                  cameraAngle: 'Cinemascope',
+                  moodColor: '#FFD700',
+                  narration: parsed?.narration || 'Capítulo estreno en BASA TV.',
+                  dialogue: [{ speaker: 'El Forense', line: '¡Arrancamos la temporada!' }],
+                  durationSec: 8,
+                },
+              ],
+            },
+          ]
+        : [],
+    };
+
+    db.channel.unshift(prod);
+
+    const catalogEntry = {
+      id: `track-auto-${Date.now()}`,
+      ranking: db.catalog.length + 1,
+      titulo: prod.title,
+      genero,
+      protagonista: 'Crew 4 IA Autónomo',
+      lugar: 'Los Frailes, RD',
+      bpm: `${prod.bpm} BPM`,
+      reproducciones: Math.floor(Math.random() * 1500) + 500,
+      likes: Math.floor(Math.random() * 300) + 80,
+      estado: 'Estreno 🤖',
+      distribuido: true,
+      fecha: prod.publishedAt,
+    };
+    db.catalog.unshift(catalogEntry);
+
+    const logItem = {
+      id: prod.id,
+      time: new Date().toLocaleTimeString('es-DO', { hour12: false }),
+      title: prod.title,
+      type: contentType,
+      genre: genero,
+      status: 'Publicado en Canal TV + Catálogo',
+    };
+    db.autonomousLog.unshift(logItem);
+    db.autonomousLog = db.autonomousLog.slice(0, 30);
+
+    saveDb(db);
+    res.json({ success: true, production: prod, catalogEntry, logItem });
+  } catch (err) {
+    console.error('Autonomous cycle error:', err);
+    res.status(500).json({ success: false, error: 'Error en ciclo autónomo' });
+  }
+});
+
+// ==========================================
+// 6. EXISTING CREW 4 IA + CATALOG + MONITOR
+// ==========================================
 app.post('/api/crew-ai/generate', async (req: Request, res: Response) => {
   try {
     const {
@@ -251,7 +1585,6 @@ app.post('/api/crew-ai/generate', async (req: Request, res: Response) => {
       protagonista = "El Forense",
       lugar = "Los Frailes, Santo Domingo Este",
       genero = "Dembow Navidad + Perico Ripiao",
-      modoProd = "full", // "full", "letra", "prompt"
       cantidad = 1,
     } = req.body;
 
@@ -259,69 +1592,44 @@ app.post('/api/crew-ai/generate', async (req: Request, res: Response) => {
     const results = [];
 
     for (let i = 0; i < Math.min(Math.max(1, cantidad), 10); i++) {
-      let letra = '';
-      let promptSuno = '';
-      let structureNotes = '';
-
-      if (ai) {
-        try {
-          const prompt = `Eres el productor de música urbana y folclórica dominicana más cotizado de Los Frailes, Santo Domingo Este (BASA AUDIO VISUAL V11 ULTRA, en colaboración directa con Lic. Pedro Baldera y El Forense).
-Genera una producción musical completa con estilo 100% auténtico dominicano callejero y profesional.
+      const prompt = `Eres el productor de música urbana y folclórica dominicana más cotizado de Los Frailes, Santo Domingo Este (BASA AUDIO VISUAL V11 ULTRA, con Lic. Pedro Baldera y El Forense).
 Parámetros:
-- Género RD: ${genero} (BPM sugerido: ${genreInfo.bpm}, Base: ${genreInfo.base})
-- Historia / Premisa: ${historia}
-- Protagonista: ${protagonista}
-- Ubicación / Barrio: ${lugar}
-- Tema #${i + 1} del lote de producción.
+- Género RD: ${genero} (BPM: ${genreInfo.bpm}, Base: ${genreInfo.base})
+- Historia: ${historia}
+- Protagonista: ${protagonista} | Lugar: ${lugar}
+- Tema #${i + 1}
 
-Responde ÚNICAMENTE en formato JSON con la siguiente estructura:
+Responde ÚNICAMENTE en JSON:
 {
   "titulo": "TÍTULO EN MAYÚSCULAS",
   "bpm": "${genreInfo.bpm}",
   "tonalidad": "${genreInfo.key}",
-  "letra": "Letra completa con [Intro], [Verso 1], [Pre-Coro], [Coro - Pegajoso], [Verso 2], [Puente/Mambo], [Outro]. Usa jerga dominicana auténtica de Los Frailes (rulay, pampara, que lo que, de lo mío, coro, doble sueldo, freidora, lechón).",
-  "promptSuno": "Prompt en inglés para Suno/Udio que garantice instrumentación exacta: ${genreInfo.prompt}, Story: ${historia}, BPM: ${genreInfo.bpm}, Dominican vocal cadence, radio mix, punchy master",
-  "estructura": "Resumen técnico de la instrumentación y arreglos para estudio",
+  "letra": "Letra completa con [Intro], [Verso 1], [Pre-Coro], [Coro - Pegajoso], [Verso 2], [Puente/Mambo], [Outro].",
+  "promptSuno": "Prompt en inglés para Suno/Udio: ${genreInfo.prompt}, Story: ${historia}",
+  "estructura": "Resumen técnico de instrumentación",
   "potencial": "🔥 Hit Radial / Viral TikTok"
 }`;
 
-          const timeoutPromise = new Promise<never>((_, reject) =>
-            setTimeout(() => reject(new Error('Gemini API timeout')), 4500)
-          );
-
-          const geminiCall = ai.models.generateContent({
-            model: "gemini-3.8-flash",
-            contents: prompt,
-            config: {
-              responseMimeType: "application/json",
-            },
-          });
-
-          const geminiRes = await Promise.race([geminiCall, timeoutPromise]);
-          const parsed = JSON.parse(geminiRes.text || '{}');
-          if (parsed.letra && parsed.promptSuno) {
-            results.push({
-              numero: i + 1,
-              titulo: parsed.titulo || `TEMA #${i + 1} - ${genero.toUpperCase()}`,
-              bpm: parsed.bpm || genreInfo.bpm,
-              tonalidad: parsed.tonalidad || genreInfo.key,
-              base: genreInfo.base,
-              letra: parsed.letra,
-              promptSuno: parsed.promptSuno,
-              estructura: parsed.estructura || "Arreglo optimizado para streaming y radio 24/7",
-              potencial: parsed.potencial || "🔥 Viral RD",
-              genero,
-              protagonista,
-              lugar,
-            });
-            continue;
-          }
-        } catch (genError) {
-          console.warn('Gemini generate fallback used:', genError);
-        }
+      const parsed = await generateJsonWithGemini(prompt, 5500);
+      if (parsed?.letra && parsed?.promptSuno) {
+        results.push({
+          numero: i + 1,
+          titulo: parsed.titulo || `TEMA #${i + 1} - ${genero.toUpperCase()}`,
+          bpm: parsed.bpm || genreInfo.bpm,
+          tonalidad: parsed.tonalidad || genreInfo.key,
+          base: genreInfo.base,
+          letra: parsed.letra,
+          promptSuno: parsed.promptSuno,
+          estructura: parsed.estructura || "Arreglo optimizado para streaming y radio 24/7",
+          potencial: parsed.potencial || "🔥 Viral RD",
+          genero,
+          protagonista,
+          lugar,
+          synthPreset: genreInfo.preset,
+        });
+        continue;
       }
 
-      // High-octane authentic Dominican fallback generator
       const titulosPapeleta = [
         "SE ACERCA EL DOBLE",
         "LOS FRAILES PRENDÍO",
@@ -329,12 +1637,10 @@ Responde ÚNICAMENTE en formato JSON con la siguiente estructura:
         "EL LECHÓN EN LA CAJA",
         "LA FREIDORA ENCENDÍA",
         "BAMBAZO DE DICIEMBRE",
-        "CORO CON EL FORENSE",
-        "PAMPARA EN LOS FRAILES",
       ];
       const selTitulo = titulosPapeleta[(i + Math.floor(Math.random() * 3)) % titulosPapeleta.length];
 
-      letra = `[Intro - ${genero}]
+      const letra = `[Intro - ${genero}]
 (¡Atención Los Frailes! BASA AUDIO VISUAL V11 ULTRA en los controles)
 (Lic. Pedro Baldera x El Forense... ¡esto es producción pura!)
 Llegó ${protagonista} marcando territorio en ${lugar},
@@ -344,41 +1650,17 @@ Se siente el bajo en el pecho, nadie se va a sentar.
 ${historia}
 El carro no prendió pero el piquete está intacto,
 La güira raspando al tiro, la tambora dando impacto.
-Los tigueres en la esquina ya prendieron la bocina,
-Y el sazón dominicano se le pega a la vecina.
-
-[Pre-Coro]
-Diciembre trae el mambo, la calle huele a fiesta,
-El que tenga problema hoy no se molesta.
-¡Suelta la tambora, que suene el metal!
-¡Que en Los Frailes esto es fiesta nacional!
 
 [Coro - Pegajoso & Radial]
 ¡Prendan la freidora, llegó la bendición!
 ${protagonista} en la pista, ¡esto es un vacilón!
 ${lugar} entero cantando esta canción,
 BASA V11 ULTRA, ¡pura producción!
-(¡Pégalo ahí! ¡Cúbrete!)
-
-[Verso 2 - Flow Dominicano]
-Con el doble en el bolsillo ya no hay drama ni lamento,
-El lechón ya ta dorando con to el condimento.
-La vecina ta rulay bailando en la acera,
-Con Baldera y El Forense aquí nadie se queda afuera.
-Goma pinchá pero con flow de un millón,
-¡Así se vive y goza en el corazón de la nación!
-
-[Puente - ${genreInfo.base.includes('acordeón') ? 'Solo de Acordeón Típico' : 'Corte de 808 & Mambo'}]
-(¡Riiiipia! ¡Jala el fuelle! ¡Dale hasta abajo!)
-(Esto no es copia, esto es calibre de Los Frailes)
 
 [Outro]
-BASA AUDIO VISUAL V11 ULTRA
-Lic. Pedro Baldera x El Forense
-Los Frailes, Santo Domingo Este, República Dominicana 🇩🇴
-24/7 en vivo... ¡Y esto sigue sin parar!`;
+BASA AUDIO VISUAL V11 ULTRA · Los Frailes, RD 🇩🇴`;
 
-      promptSuno = `${genreInfo.prompt}, Story: ${historia}, Protagonist: ${protagonista}, Location: ${lugar}, BPM ${genreInfo.bpm}, Dominican urban slang, super catchy hook, studio radio master, Los Frailes energy, crisp brass and percussion`;
+      const promptSuno = `${genreInfo.prompt}, Story: ${historia}, Protagonist: ${protagonista}, Location: ${lugar}, BPM ${genreInfo.bpm}, Dominican urban slang, super catchy hook, studio radio master`;
 
       results.push({
         numero: i + 1,
@@ -388,11 +1670,12 @@ Los Frailes, Santo Domingo Este, República Dominicana 🇩🇴
         base: genreInfo.base,
         letra,
         promptSuno,
-        estructura: `Intro 15s → Verso 1 (8 barras) → Coro (16 barras) → Verso 2 → Corte instrumental ${genreInfo.base} → Outro`,
+        estructura: `Intro 15s → Verso 1 → Coro → Verso 2 → Mambo (${genreInfo.base}) → Outro`,
         potencial: i === 0 ? "🔥 Hit Radial #1" : "🚀 Viral TikTok RD",
         genero,
         protagonista,
         lugar,
+        synthPreset: genreInfo.preset,
       });
     }
 
@@ -403,9 +1686,8 @@ Los Frailes, Santo Domingo Este, República Dominicana 🇩🇴
   }
 });
 
-// Catalog endpoints
-app.get('/api/catalog', (req: Request, res: Response) => {
-  res.json({ success: true, catalog: catalogData });
+app.get('/api/catalog', (_req: Request, res: Response) => {
+  res.json({ success: true, catalog: db.catalog });
 });
 
 app.post('/api/catalog', (req: Request, res: Response) => {
@@ -415,10 +1697,9 @@ app.post('/api/catalog', (req: Request, res: Response) => {
   }
 
   const genreInfo = GENEROS_RD[genero] || { bpm: "130 BPM" };
-
   const newTrack = {
     id: `track-${Date.now()}`,
-    ranking: catalogData.length + 1,
+    ranking: db.catalog.length + 1,
     titulo: String(titulo).toUpperCase(),
     genero,
     protagonista,
@@ -431,36 +1712,26 @@ app.post('/api/catalog', (req: Request, res: Response) => {
     fecha: new Date().toISOString().split('T')[0],
   };
 
-  catalogData.push(newTrack);
-  res.json({ success: true, track: newTrack, total: catalogData.length });
+  db.catalog.unshift(newTrack);
+  saveDb(db);
+  res.json({ success: true, track: newTrack, total: db.catalog.length });
 });
 
-// Update like count or track status
 app.patch('/api/catalog/:id', (req: Request, res: Response) => {
   const { id } = req.params;
-  const track = catalogData.find((t) => t.id === id);
-  if (!track) {
-    return res.status(404).json({ error: "Track no encontrado" });
-  }
+  const track = db.catalog.find((t) => t.id === id);
+  if (!track) return res.status(404).json({ error: "Track no encontrado" });
 
-  if (req.body.like) {
-    track.likes += 1;
-  }
-  if (req.body.reproducciones) {
-    track.reproducciones += Number(req.body.reproducciones);
-  }
-  if (req.body.distribuido !== undefined) {
-    track.distribuido = Boolean(req.body.distribuido);
-  }
-  if (req.body.estado) {
-    track.estado = String(req.body.estado);
-  }
+  if (req.body.like) track.likes += 1;
+  if (req.body.reproducciones) track.reproducciones += Number(req.body.reproducciones);
+  if (req.body.distribuido !== undefined) track.distribuido = Boolean(req.body.distribuido);
+  if (req.body.estado) track.estado = String(req.body.estado);
 
+  saveDb(db);
   res.json({ success: true, track });
 });
 
-// Monitor data endpoint
-app.get('/api/monitor', (req: Request, res: Response) => {
+app.get('/api/monitor', (_req: Request, res: Response) => {
   const now = new Date();
   const baseListeners = 420;
   const minuteVariation = Math.floor(Math.sin(now.getMinutes() / 5) * 80);
@@ -480,24 +1751,45 @@ app.get('/api/monitor', (req: Request, res: Response) => {
     newFollowers: 86 + Math.floor(now.getMinutes() / 2),
     estimatedRevenueUsd: 142.50 + (now.getHours() * 3.2),
     estimatedRevenueDop: (142.50 + (now.getHours() * 3.2)) * 60.5,
-    queueCount: 6,
+    queueCount: db.channel.length,
     activeTransmission: "24/7 EN VIVO ININTERRUMPIDO",
     healthStatus: "100% OPERACIONAL - TASA DE BIT: 320 KBPS AAC+",
   });
 });
 
-// Mount Vite or serve production build
 async function startServer() {
+  // Always serve generated & rendered MP4 media with Range header support for iPhone/Android/Desktop video streaming
+  const mediaDir = path.join(__dirname, 'public', 'media');
+  fs.mkdirSync(mediaDir, { recursive: true });
+  app.use('/media', express.static(mediaDir, { acceptRanges: true, maxAge: '1h' }));
+
   if (process.env.NODE_ENV === 'production') {
-    app.use(express.static(path.join(__dirname, 'dist')));
+    app.use(express.static(path.join(__dirname, 'dist'), { acceptRanges: true }));
     app.get('*', (_req: Request, res: Response) => {
       res.sendFile(path.join(__dirname, 'dist', 'index.html'));
     });
   } else {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: { middlewareMode: true, hmr: false, ws: false },
       appType: 'spa',
+    });
+    app.get('/@vite/client', async (_req: Request, res: Response, next) => {
+      try {
+        const result = await vite.transformRequest('/@vite/client');
+        if (result?.code) {
+          const safeCode = result.code.replace(
+            /const transport = normalizeModuleRunnerTransport\(\(\(\) => \{[\s\S]*?\}\)\(\)\);/,
+            `const transport = normalizeModuleRunnerTransport({\n\tasync connect() {},\n\tasync disconnect() {},\n\tasync send() {}\n});`
+          );
+          res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+          res.send(safeCode);
+          return;
+        }
+      } catch {
+        // fall through to vite.middlewares
+      }
+      next();
     });
     app.use(vite.middlewares);
   }

@@ -2,20 +2,50 @@ import React, { useState } from 'react';
 import { Video, Share2, Check, Copy, ExternalLink, CheckCircle2, Globe, Music } from 'lucide-react';
 
 export const DistributionModule: React.FC = () => {
-  const [ytId, setYtId] = useState('dQw4w9WgXcQ');
+  const [ytId, setYtId] = useState('');
+  const [seoPreset, setSeoPreset] = useState<'documental' | 'musica'>('documental');
   const [ytTitle, setYtTitle] = useState(
-    'SE ACERCA EL DOBLE 🔥 Dembow Navidad + Perico Ripiao | BASA V11 ULTRA | Los Frailes RD'
+    'EL LÁPIZ PESA MÁS QUE EL PICO | Historia Real de Pedro Aníbal Baldera Rondón (Pimentel, RD)'
   );
   const [ytDescription, setYtDescription] = useState(
-    `🔥 BASA AUDIO VISUAL V11 ULTRA — EN VIVO
+    `🎬 HISTORIA REAL NARRADA — EL LÁPIZ PESA MÁS QUE EL PICO
+Lic. Pedro Aníbal Baldera Rondón (Licenciado en Contabilidad, Auditor Forense y Autor)
+📍 Pimentel, Provincia Duarte · Santo Domingo, República Dominicana 🇩🇴
+
+«Todavía recuerdo aquel día, al salir del cementerio con las manos blancas de cal y llenas de callos, y entender que el pico me enseñó a resistir, pero el lápiz me iba a enseñar a trascender.»
+
+Por el día, el pico. Por la noche, el lápiz.
+«No heredé un futuro distinto, lo escribí. Yo cargaba ladrillos. Hoy cargo libros. ¿Tú qué decides?»
+
+#ElLapizPesaMasQueElPico #PedroBaldera #Pimentel #Superacion #HistoriaReal #RepublicaDominicana #BASA #Motivacion`
+  );
+
+  const applySeoPreset = (preset: 'documental' | 'musica') => {
+    setSeoPreset(preset);
+    if (preset === 'documental') {
+      setYtTitle('EL LÁPIZ PESA MÁS QUE EL PICO | Historia Real de Pedro Aníbal Baldera Rondón (Pimentel, RD)');
+      setYtDescription(`🎬 HISTORIA REAL NARRADA — EL LÁPIZ PESA MÁS QUE EL PICO
+Lic. Pedro Aníbal Baldera Rondón (Licenciado en Contabilidad, Auditor Forense y Autor)
+📍 Pimentel, Provincia Duarte · Santo Domingo, República Dominicana 🇩🇴
+
+«Todavía recuerdo aquel día, al salir del cementerio con las manos blancas de cal y llenas de callos, y entender que el pico me enseñó a resistir, pero el lápiz me iba a enseñar a trascender.»
+
+Por el día, el pico. Por la noche, el lápiz.
+«No heredé un futuro distinto, lo escribí. Yo cargaba ladrillos. Hoy cargo libros. ¿Tú qué decides?»
+
+#ElLapizPesaMasQueElPico #PedroBaldera #Pimentel #Superacion #HistoriaReal #RepublicaDominicana #BASA #Motivacion`);
+    } else {
+      setYtTitle('SE ACERCA EL DOBLE 🔥 Dembow Navidad + Perico Ripiao | BASA V11 ULTRA | Los Frailes RD');
+      setYtDescription(`🔥 BASA AUDIO VISUAL V11 ULTRA — EN VIVO
 Lic. Pedro Baldera x El Forense • Los Frailes, Santo Domingo Este, República Dominicana 🇩🇴
 
 🎵 Tema: SE ACERCA EL DOBLE (Fusión Dembow Navideño + Perico Ripiao)
 🥁 Producción y Mezcla: Crew 4 IA x Lic. Pedro Baldera
 📻 Sintoniza nuestra radio 24/7 ininterrumpida desde Los Frailes.
 
-#Dembow #PericoRipiao #NavidadRD #BASA #LosFrailes #DembowDominicano #MerengueTipico #ElForense #Baldera #RDEnVivo`
-  );
+#Dembow #PericoRipiao #NavidadRD #BASA #LosFrailes #DembowDominicano #MerengueTipico #ElForense #Baldera #RDEnVivo`);
+    }
+  };
 
   const [copiedField, setCopiedField] = useState<string | null>(null);
   const [distributionSuccess, setDistributionSuccess] = useState(false);
@@ -102,32 +132,62 @@ Lic. Pedro Baldera x El Forense • Los Frailes, Santo Domingo Este, República 
             Video en Vivo / Estreno en YouTube
           </h3>
 
-          {/* YouTube Video ID & Link */}
+          {/* YouTube Video ID & Preset Selector */}
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              onClick={() => applySeoPreset('documental')}
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold border ${
+                seoPreset === 'documental'
+                  ? 'bg-[#FFD700] text-black border-[#FFD700]'
+                  : 'bg-zinc-900 text-zinc-300 border-zinc-800'
+              }`}
+            >
+              SEO: El Lápiz Pesa Más Que El Pico
+            </button>
+            <button
+              onClick={() => applySeoPreset('musica')}
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold border ${
+                seoPreset === 'musica'
+                  ? 'bg-[#FFD700] text-black border-[#FFD700]'
+                  : 'bg-zinc-900 text-zinc-300 border-zinc-800'
+              }`}
+            >
+              SEO: Se Acerca El Doble
+            </button>
+          </div>
+
           <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
             <div className="sm:col-span-8">
-              <label className="block text-xs font-mono text-zinc-400 mb-1">YouTube Video ID:</label>
+              <label className="block text-xs font-mono text-zinc-400 mb-1">
+                YouTube Video ID (opcional — vacío muestra Master BASA MP4):
+              </label>
               <input
                 type="text"
                 value={ytId}
                 onChange={(e) => setYtId(e.target.value.trim())}
-                placeholder="Ej: dQw4w9WgXcQ"
+                placeholder="Pega tu YouTube Video ID al subirlo..."
                 className="w-full bg-[#181818] border border-zinc-700 rounded-lg p-2 text-xs font-mono text-white focus:outline-none focus:border-[#FFD700]"
               />
             </div>
             <div className="sm:col-span-4 flex items-end">
               <a
-                href={`https://www.youtube.com/watch?v=${ytId}`}
+                href={
+                  ytId
+                    ? `https://www.youtube.com/watch?v=${ytId}`
+                    : '/media/el_lapiz_pesa_mas_que_el_pico_16x9.mp4'
+                }
                 target="_blank"
                 rel="noopener noreferrer"
+                download={ytId ? undefined : 'EL_LAPIZ_PESA_MAS_QUE_EL_PICO_16x9.mp4'}
                 className="w-full py-2 px-3 bg-[#FFD700] hover:bg-[#FFE566] text-black text-xs font-bold rounded-lg flex items-center justify-center gap-1.5 transition-colors"
               >
                 <ExternalLink className="w-3.5 h-3.5" />
-                <span>Ver en YouTube</span>
+                <span>{ytId ? 'Ver en YouTube' : 'Bajar MP4 p/ YouTube'}</span>
               </a>
             </div>
           </div>
 
-          {/* Video Preview Embed */}
+          {/* Video Preview Embed or Direct Master MP4 */}
           <div className="relative aspect-video w-full rounded-lg overflow-hidden border border-zinc-800 bg-black">
             {ytId ? (
               <iframe
@@ -138,9 +198,13 @@ Lic. Pedro Baldera x El Forense • Los Frailes, Santo Domingo Este, República 
                 className="w-full h-full"
               />
             ) : (
-              <div className="flex items-center justify-center h-full text-zinc-600 text-xs font-mono">
-                Ingresa un Video ID válido
-              </div>
+              <video
+                src="/media/el_lapiz_pesa_mas_que_el_pico_16x9.mp4"
+                controls
+                playsInline
+                preload="metadata"
+                className="w-full h-full object-contain bg-black"
+              />
             )}
           </div>
 
@@ -236,6 +300,7 @@ Lic. Pedro Baldera x El Forense • Los Frailes, Santo Domingo Este, República 
                     <input
                       type="checkbox"
                       checked={active}
+                      onClick={(e) => e.stopPropagation()}
                       onChange={() => togglePlatform(key)}
                       className="mt-1 w-4 h-4 accent-[#FFD700] cursor-pointer"
                     />
