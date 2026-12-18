@@ -60,6 +60,9 @@ export default defineConfig(() => {
         '@': path.resolve(import.meta.dirname, '.'),
       },
     },
+    build: {
+      sourcemap: false,
+    },
     server: {
       hmr: false as const,
       ws: false as const,

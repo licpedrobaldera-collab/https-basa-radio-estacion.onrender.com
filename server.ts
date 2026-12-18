@@ -442,7 +442,7 @@ export const OFFICIAL_STUDIO = 'BASA AUDIO VISIÓN INTERNACIONAL';
 // Persistent JSON Database & Runtime Media / Masters Archive Vault (kept outside public/ so vite build stays lean)
 const DATA_DIR = path.join(__dirname, 'data');
 const DB_PATH = path.join(DATA_DIR, 'basa_db.json');
-const STATIC_MEDIA_DIR = path.join(__dirname, 'public', 'media');
+const STATIC_MEDIA_DIR = path.join(DATA_DIR, 'static_media');
 const RUNTIME_MEDIA_DIR = path.join(DATA_DIR, 'runtime_media');
 const MASTERS_ARCHIVE_DIR = path.join(DATA_DIR, 'masters_archive');
 
@@ -2172,8 +2172,38 @@ function savePermanentArchiveRecord(params: {
 
   db.archive.unshift(record);
   db.archive = db.archive.slice(0, 120);
+  pruneMastersArchive(3);
   saveDb(db);
   return record;
+}
+
+function pruneMastersArchive(maxAudioFiles = 3) {
+  try {
+    if (!fs.existsSync(MASTERS_ARCHIVE_DIR)) return;
+    const audioFiles = fs
+      .readdirSync(MASTERS_ARCHIVE_DIR)
+      .filter((n) => /\.(mp3|wav|mp4)$/i.test(n))
+      .map((name) => {
+        const full = path.join(MASTERS_ARCHIVE_DIR, name);
+        try {
+          return { full, mtimeMs: fs.statSync(full).mtimeMs };
+        } catch {
+          return null;
+        }
+      })
+      .filter((x): x is { full: string; mtimeMs: number } => Boolean(x))
+      .sort((a, b) => b.mtimeMs - a.mtimeMs);
+
+    for (const stale of audioFiles.slice(maxAudioFiles)) {
+      try {
+        fs.unlinkSync(stale.full);
+      } catch {
+        // ignore
+      }
+    }
+  } catch {
+    // ignore cleanup error
+  }
 }
 
 async function renderProSongMaster48k(params: {
@@ -2380,7 +2410,7 @@ async function renderProSongMaster48k(params: {
       });
     }
 
-    pruneRuntimeMedia(28);
+    pruneRuntimeMedia(4);
 
     return {
       audioUrl,
@@ -2399,7 +2429,7 @@ async function renderProSongMaster48k(params: {
   }
 }
 
-function pruneRuntimeMedia(maxFiles = 28) {
+function pruneRuntimeMedia(maxFiles = 4) {
   try {
     if (!fs.existsSync(RUNTIME_MEDIA_DIR)) return;
     const files = fs
@@ -2698,7 +2728,7 @@ async function renderYouTube16x9Mp4(params: {
     );
 
     if (res.status === 0 && fs.existsSync(outPath) && fs.statSync(outPath).size > 10_000) {
-      pruneRuntimeMedia(28);
+      pruneRuntimeMedia(4);
       return `/media/${params.outMp4Name}`;
     }
     return undefined;
@@ -3933,7 +3963,7 @@ ${itemHook}
           letra: hit.lyrics,
           djIntroScript: `${OFFICIAL_STUDIO}. ${OFFICIAL_AUTHOR}. ${hit.title}.`,
           includeVocals: true,
-          archiveCopy: true,
+          archiveCopy: false,
           keepWav: false,
           trendTopic: hit.trendTopic,
           temaBase: hit.temaBase,
@@ -3945,17 +3975,7 @@ ${itemHook}
         if (primaryMaster.archiveRecord?.isrcCode) {
           hit.isrcCode = primaryMaster.archiveRecord.isrcCode;
         }
-        // Keep runtime media storage bounded to latest 20 generated tracks so disk never bloats
-        try {
-          const files = fs.readdirSync(RUNTIME_MEDIA_DIR)
-            .map((name) => ({ name, mtime: fs.statSync(path.join(RUNTIME_MEDIA_DIR, name)).mtimeMs }))
-            .sort((a, b) => b.mtime - a.mtime);
-          for (const stale of files.slice(20)) {
-            fs.rmSync(path.join(RUNTIME_MEDIA_DIR, stale.name), { force: true });
-          }
-        } catch {
-          // ignore cleanup error
-        }
+        pruneRuntimeMedia(4);
       } catch (err) {
         console.warn('Auto 48kHz master skipped in cycle:', err);
       }
@@ -5470,6 +5490,7 @@ async function startServer() {
   app.use('/media', express.static(RUNTIME_MEDIA_DIR, { acceptRanges: true, maxAge: '1h' }));
   app.use('/media', express.static(STATIC_MEDIA_DIR, { acceptRanges: true, maxAge: '7d' }));
   app.use('/masters_archive', express.static(MASTERS_ARCHIVE_DIR, { acceptRanges: true, maxAge: '7d' }));
+  app.use('/src/assets/images', express.static(path.join(__dirname, 'src', 'assets', 'images'), { acceptRanges: true, maxAge: '7d' }));
 
   if (process.env.NODE_ENV === 'production') {
     app.use(express.static(path.join(__dirname, 'dist'), { acceptRanges: true }));
