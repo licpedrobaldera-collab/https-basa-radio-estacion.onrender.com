@@ -1,9 +1,32 @@
+export type SynthPreset =
+  | 'dembow'
+  | 'ripiao'
+  | 'mambo'
+  | 'bachata'
+  | 'salsa'
+  | 'reggaeton'
+  | 'trap_drill'
+  | 'afrobeat'
+  | 'rnb_jazz'
+  | 'pop_rock'
+  | 'orchestral';
+
 export interface GenreInfo {
   bpm: string;
   base: string;
   prompt: string;
   key: string;
   description?: string;
+  category?: 'RD' | 'Mundial';
+  preset?: SynthPreset;
+}
+
+export interface LanguageOption {
+  code: string;
+  label: string;
+  nativeName: string;
+  ttsLang: string;
+  voiceStyle: string;
 }
 
 export interface Track {
@@ -38,7 +61,8 @@ export interface GeneratedTrack {
   protagonista: string;
   lugar: string;
   chords?: string[];
-  synthPreset?: 'dembow' | 'ripiao' | 'mambo' | 'bachata';
+  synthPreset?: SynthPreset;
+  language?: string;
 }
 
 export interface CastMember {
@@ -88,7 +112,8 @@ export interface ChannelProduction {
   bpm?: string;
   tonalidad?: string;
   chords?: string[];
-  synthPreset?: 'dembow' | 'ripiao' | 'mambo' | 'bachata';
+  synthPreset?: SynthPreset;
+  language?: string;
   protagonista: string;
   lugar: string;
   cast?: CastMember[];
@@ -152,10 +177,10 @@ export interface SavedMediaProject {
   type: ProjectCategory;
   title: string;
   subtitle?: string;
-  previewUrl?: string; // data URL or workspace /media/... URL
-  mediaDataUrl?: string; // PNG/JPG, WAV/MP3, MP4/WEBM
+  previewUrl?: string;
+  mediaDataUrl?: string;
   textContent?: string;
-  payload?: Record<string, any>; // Editor state for 1-click "Editar / Modificar"
+  payload?: Record<string, any>;
   createdAt: string;
   updatedAt: string;
 }
@@ -202,4 +227,3 @@ export interface FactoryState {
   trends: TrendTopic[];
   queue: FactoryProductionItem[];
 }
-

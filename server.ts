@@ -42,8 +42,35 @@ const audioAi = apiKey
     })
   : null;
 
-// Genres definition for Dominican Republic production
-export const GENEROS_RD: Record<string, { bpm: string; base: string; prompt: string; key: string; preset: 'dembow' | 'ripiao' | 'mambo' | 'bachata' }> = {
+// Dedicated v1beta client with 300s timeout for Lyria 4 / 3.5 / 3 Clip Interactions API
+const mediaBetaAi = apiKey
+  ? new GoogleGenAI({
+      apiKey,
+      apiVersion: 'v1beta',
+      httpOptions: {
+        timeout: 300_000,
+        headers: {
+          'User-Agent': 'aistudio-build',
+        },
+      },
+    })
+  : null;
+
+export type ServerSynthPreset =
+  | 'dembow'
+  | 'ripiao'
+  | 'mambo'
+  | 'bachata'
+  | 'salsa'
+  | 'reggaeton'
+  | 'trap_drill'
+  | 'afrobeat'
+  | 'rnb_jazz'
+  | 'pop_rock'
+  | 'orchestral';
+
+// Genres definition for Dominican Republic & Worldwide production
+export const GENEROS_RD: Record<string, { bpm: string; base: string; prompt: string; key: string; preset: ServerSynthPreset }> = {
   "Dembow Dominicano": {
     bpm: "120-135",
     base: "808 pesado, kick dembow, güira, tambora, flow callejero RD",
@@ -105,49 +132,49 @@ export const GENEROS_RD: Record<string, { bpm: string; base: string; prompt: str
     base: "Congas, timbales, piano montuno, trompetas",
     prompt: "Dominican Salsa, congas, timbales, piano montuno, brass, 180 BPM",
     key: "D Minor",
-    preset: "mambo",
+    preset: "salsa",
   },
   "Reggaeton RD": {
     bpm: "95-100",
     base: "Dembow beat + reggaeton, 808, dembow loop",
     prompt: "Reggaeton RD, dembow loop, 95 BPM, urban Dominican flow",
     key: "A Minor",
-    preset: "dembow",
+    preset: "reggaeton",
   },
   "Trap Dominicano": {
     bpm: "140-150",
     base: "Trap 808, hi-hats rápidos, piano oscuro, flow RD",
     prompt: "Dominican Trap, 140 BPM, dark 808, fast hi-hats, RD trap flow",
     key: "C# Minor",
-    preset: "dembow",
+    preset: "trap_drill",
   },
   "Drill RD": {
     bpm: "140-145",
     base: "Drill UK + dembow, 808 deslizante",
     prompt: "RD Drill, sliding 808, dark drill, Dominican slang",
     key: "F Minor",
-    preset: "dembow",
+    preset: "trap_drill",
   },
   "Afrobeat RD / Afro-Dembow": {
     bpm: "105-115",
     base: "Afrobeat + dembow, log drum, percusión africana",
     prompt: "Afro-Dembow, afrobeat log drum, dembow, 110 BPM, dance",
     key: "G# Minor",
-    preset: "dembow",
+    preset: "afrobeat",
   },
   "R&B Dominicano": {
     bpm: "80-95",
     base: "R&B suave, piano, guitarra, voz melódica RD",
     prompt: "Dominican R&B, smooth piano, 90 BPM, soulful RD vocals",
     key: "Eb Major",
-    preset: "bachata",
+    preset: "rnb_jazz",
   },
   "Pop Urbano RD": {
     bpm: "100-110",
     base: "Pop + dembow suave, sintetizadores brillantes",
     prompt: "RD Urban Pop, bright synth, dembow light, 105 BPM, catchy",
     key: "F Major",
-    preset: "dembow",
+    preset: "pop_rock",
   },
   "Gaga / Palo / Atabales": {
     bpm: "110-130",
@@ -168,21 +195,21 @@ export const GENEROS_RD: Record<string, { bpm: string; base: string; prompt: str
     base: "Kizomba sensual, bajo suave, percusión",
     prompt: "Kizomba RD, sensual, 98 BPM, smooth bass",
     key: "Bb Minor",
-    preset: "bachata",
+    preset: "afrobeat",
   },
   "Kompa / Zouk": {
     bpm: "110-120",
     base: "Kompa haitiano-dominicano, guitarra, teclado",
     prompt: "Kompa Zouk, guitar, keyboard, 115 BPM, Caribbean",
     key: "Ab Major",
-    preset: "mambo",
+    preset: "afrobeat",
   },
   "Jazz Latino RD": {
     bpm: "90-120",
     base: "Jazz + merengue, saxo, piano, tambora suave",
     prompt: "Latin Jazz RD, sax, piano, tambora soft, 110 BPM",
     key: "Eb Minor",
-    preset: "mambo",
+    preset: "rnb_jazz",
   },
   "Dembow Romántico": {
     bpm: "110-120",
@@ -206,6 +233,205 @@ export const GENEROS_RD: Record<string, { bpm: string; base: string; prompt: str
     preset: "ripiao",
   },
 };
+
+export const GENEROS_MUNDIALES: Record<string, { bpm: string; base: string; prompt: string; key: string; preset: ServerSynthPreset }> = {
+  "Pop Internacional": {
+    bpm: "115-124",
+    base: "Batería pop, bajo eléctrico, sintetizador brillante, guitarra rítmica",
+    prompt: "Modern International Pop, polished drums, electric bass, bright synths, radio hook, 118 BPM",
+    key: "C Major",
+    preset: "pop_rock",
+  },
+  "R&B / Neo-Soul Global": {
+    bpm: "84-96",
+    base: "Rhodes 7th chords, bajo profundo, snare suave, groove R&B",
+    prompt: "Smooth Global R&B Neo-Soul, lush Rhodes piano chords, deep bassline, crisp pocket groove, 88 BPM",
+    key: "Eb Major",
+    preset: "rnb_jazz",
+  },
+  "Hip-Hop / Trap Global": {
+    bpm: "136-148",
+    base: "808 afinado en tono, hi-hats rápidos, piano oscuro, clap seco",
+    prompt: "Global Trap Hip-Hop, tuned heavy 808 bass, rolling hi-hats, dark cinematic piano, 140 BPM",
+    key: "C# Minor",
+    preset: "trap_drill",
+  },
+  "Reggaeton Internacional": {
+    bpm: "92-98",
+    base: "Kick dembow pesado, snare reggaetón, plucks sintéticos, bajo sub",
+    prompt: "International Reggaeton, punchy dembow beat, warm sub bass, melodic synth plucks, 94 BPM",
+    key: "A Minor",
+    preset: "reggaeton",
+  },
+  "Afrobeats / Amapiano": {
+    bpm: "105-116",
+    base: "Log drum afrobeats, shakers vivos, rimshot, guitarra cálida",
+    prompt: "Global Afrobeats Amapiano, resonant log drum bass, crisp shakers, warm guitar plucks, 108 BPM",
+    key: "G# Minor",
+    preset: "afrobeat",
+  },
+  "Rock / Pop-Rock": {
+    bpm: "120-132",
+    base: "Batería acústica potente, bajo driving, guitarras armónicas, riff",
+    prompt: "Arena Pop Rock, driving live drums, electric guitars, warm bassline, anthem chorus, 124 BPM",
+    key: "E Minor",
+    preset: "pop_rock",
+  },
+  "Jazz / Lo-Fi Chill": {
+    bpm: "80-92",
+    base: "Acordes de 7ma, bajo caminante, batería lo-fi suave, flauta",
+    prompt: "Warm Jazz Lo-Fi Chill, 7th chord electric piano, soft brushed drums, upright bass, 84 BPM",
+    key: "F Major",
+    preset: "rnb_jazz",
+  },
+  "Country / Folk Acústico": {
+    bpm: "100-112",
+    base: "Guitarra acústica arpegiada, bajo folk, caja limpia, melodía cálida",
+    prompt: "Modern Acoustic Country Folk, fingerpicked acoustic guitar, warm bass, storytelling vocals, 104 BPM",
+    key: "G Major",
+    preset: "bachata",
+  },
+  "EDM / House Club": {
+    bpm: "124-128",
+    base: "Four-on-the-floor kick, bajo sidechain, supersaw, clap house",
+    prompt: "Melodic Dance House EDM, four-on-the-floor kick, pumping bass, bright synth leads, 126 BPM",
+    key: "D Minor",
+    preset: "mambo",
+  },
+  "K-Pop / Dance Pop": {
+    bpm: "120-130",
+    base: "Kick punchy, bajo funky synth, acordes brillantes, plucks modernos",
+    prompt: "Modern K-Pop Dance, tight punchy drums, funky synth bass, shimmering chords, dynamic chorus, 125 BPM",
+    key: "F# Minor",
+    preset: "pop_rock",
+  },
+  "Chanson Française / Balada": {
+    bpm: "90-104",
+    base: "Piano expresivo, acordeón suave, contrabajo, batería escobilla",
+    prompt: "French Chanson Pop Ballad, expressive grand piano, warm upright bass, poetic vocal melody, 96 BPM",
+    key: "Bb Major",
+    preset: "rnb_jazz",
+  },
+  "Cine Orquestal / Épico": {
+    bpm: "86-100",
+    base: "Cuerdas sinfónicas, timbales, trompas, arpa/piano cinematográfico",
+    prompt: "Cinematic Orchestral Score, lush symphonic strings, deep timpani drums, brass swells, 92 BPM",
+    key: "D Minor",
+    preset: "orchestral",
+  },
+};
+
+export const ALL_GENRES: Record<string, { bpm: string; base: string; prompt: string; key: string; preset: ServerSynthPreset }> = {
+  ...GENEROS_RD,
+  ...GENEROS_MUNDIALES,
+};
+
+const LANGUAGE_META: Record<string, { name: string; ttsLang: string; defaultIntro: (artist: string, genre: string) => string }> = {
+  es: {
+    name: 'Español',
+    ttsLang: 'es-US',
+    defaultIntro: (artist, genre) => `¡Estreno mundial en BASA V11 ULTRA! Suena ahora lo nuevo de ${artist} al ritmo de ${genre}.`,
+  },
+  en: {
+    name: 'English',
+    ttsLang: 'en-US',
+    defaultIntro: (artist, genre) => `World premiere on BASA V11 ULTRA! Now playing ${artist} with a fresh ${genre} groove.`,
+  },
+  fr: {
+    name: 'Français',
+    ttsLang: 'fr-FR',
+    defaultIntro: (artist, genre) => `Première mondiale sur BASA V11 ULTRA ! Découvrez le nouveau titre de ${artist} en style ${genre}.`,
+  },
+  pt: {
+    name: 'Português',
+    ttsLang: 'pt-BR',
+    defaultIntro: (artist, genre) => `Estreia mundial na BASA V11 ULTRA! Tocando agora ${artist} no ritmo de ${genre}.`,
+  },
+  it: {
+    name: 'Italiano',
+    ttsLang: 'it-IT',
+    defaultIntro: (artist, genre) => `Anteprima mondiale su BASA V11 ULTRA! Ora in onda ${artist} con il sound ${genre}.`,
+  },
+  de: {
+    name: 'Deutsch',
+    ttsLang: 'de-DE',
+    defaultIntro: (artist, genre) => `Weltpremiere bei BASA V11 ULTRA! Jetzt läuft der neue Sound von ${artist} im ${genre}-Stil.`,
+  },
+  ja: {
+    name: '日本語 (Japanese)',
+    ttsLang: 'ja-JP',
+    defaultIntro: (artist, genre) => `BASA V11 ULTRA ワールドプレミア！${artist} の最新 ${genre} トラックをお届けします。`,
+  },
+  ko: {
+    name: '한국어 (Korean)',
+    ttsLang: 'ko-KR',
+    defaultIntro: (artist, genre) => `BASA V11 ULTRA 월드 프리미어! ${artist}의 새로운 ${genre} 사운드를 지금 감상하세요.`,
+  },
+  ar: {
+    name: 'العربية (Arabic)',
+    ttsLang: 'ar-XA',
+    defaultIntro: (artist, genre) => `عرض حصري عالمي على BASA V11 ULTRA! استمعوا الآن إلى ${artist} بإيقاع ${genre}.`,
+  },
+};
+
+function buildFreeMultilangLyrics(language: string, genero: string, idea: string, protagonista: string, lugar: string): { titulo: string; letra: string } {
+  const safeIdea = idea.trim() || 'Night lights, passion and rhythm across the city';
+  const shortGenre = genero.split('/')[0].trim();
+
+  if (language === 'en') {
+    return {
+      titulo: `GOLDEN NIGHTS (${shortGenre.toUpperCase()})`,
+      letra: `[Intro - ${genero} · English Edition]\n(BASA V11 ULTRA · ${protagonista})\nFrom ${lugar} straight to the world tonight...\n\n[Verse 1]\nNeon lights are glowing as the rhythm starts to rise,\n${safeIdea},\nEvery chord is speaking truth beneath the open skies,\nFeel the bassline breathing life into the night.\n\n[Chorus - Radio Hook]\nTurn the music louder, let the whole world sing along,\n${protagonista} bringing fire in this ${shortGenre} song!\nDoesn't matter where you're from, tonight we move as one,\nDancing till the morning light, until the night is gone.\n\n[Bridge]\nGuitar and percussion locked in timeless harmony,\nPure emotion flowing through the melody.\n\n[Outro]\nBASA AUDIO VISUAL V11 ULTRA · Global Master Edition.`,
+    };
+  }
+  if (language === 'fr') {
+    return {
+      titulo: `NUITS D'OR (${shortGenre.toUpperCase()})`,
+      letra: `[Intro - ${genero} · Édition Française]\n(BASA V11 ULTRA · ${protagonista})\nDe ${lugar} jusqu'au bout du monde...\n\n[Couplet 1]\nLes lumières s'allument quand le rythme prend vie,\n${safeIdea},\nSous le ciel étoilé la mélodie nous unit,\nChaque note résonne au cœur de la nuit.\n\n[Refrain]\nMonte le son, que tout le monde chante en chœur,\n${protagonista} fait vibrer la piste avec ferveur !\nUn rythme universel, une flamme qui ne s'éteint pas,\nDanse jusqu'à l'aube sur ce ${shortGenre} plein d'éclat.\n\n[Outro]\nBASA AUDIO VISUAL V11 ULTRA · Master International.`,
+    };
+  }
+  if (language === 'pt') {
+    return {
+      titulo: `NOITE DE OURO (${shortGenre.toUpperCase()})`,
+      letra: `[Intro - ${genero} · Edição Português]\n(BASA V11 ULTRA · ${protagonista})\nDe ${lugar} para o mundo inteiro...\n\n[Verso 1]\nO grave bate forte e acende o coração,\n${safeIdea},\nCada acorde traz magia e pura emoção,\nSente o swing perfeito dessa nova vibração.\n\n[Refrão]\nAumenta o som que a festa vai começar,\n${protagonista} chegou pra conquistar!\nDe corpo e alma na batida do ${shortGenre},\nAté o sol nascer ninguém vai parar.\n\n[Outro]\nBASA AUDIO VISUAL V11 ULTRA · Edição Global.`,
+    };
+  }
+  if (language === 'it') {
+    return {
+      titulo: `NOTTE D'ORO (${shortGenre.toUpperCase()})`,
+      letra: `[Intro - ${genero}]\n(BASA V11 ULTRA · ${protagonista})\n\n[Strofa 1]\nSotto le stelle il ritmo ci fa volare,\n${safeIdea},\nOgni nota ci porta lontano sul mare,\nCon questo suono che non si può fermare.\n\n[Ritornello]\nAlza il volume, canta insieme a noi,\n${protagonista} accende i sogni tuoi!\n\n[Outro]\nBASA AUDIO VISUAL V11 ULTRA · Global Edition.`,
+    };
+  }
+  if (language === 'de') {
+    return {
+      titulo: `GOLDENE NACHT (${shortGenre.toUpperCase()})`,
+      letra: `[Intro - ${genero}]\n(BASA V11 ULTRA · ${protagonista})\n\n[Strophe 1]\nDie Lichter glänzen, der Bass setzt ein,\n${safeIdea},\nDieser Rhythmus lässt uns nicht allein.\n\n[Refrain]\nDreh die Musik laut bis in die Nacht,\n${protagonista} hat den Welt-Sound gebracht!\n\n[Outro]\nBASA AUDIO VISUAL V11 ULTRA · Studio Master.`,
+    };
+  }
+  if (language === 'ja') {
+    return {
+      titulo: `GOLDEN GROOVE (${shortGenre.toUpperCase()})`,
+      letra: `[Intro - ${genero}]\n(BASA V11 ULTRA · ${protagonista})\n\n[Verse 1]\n街の明かりがリズムに合わせて光る\n${safeIdea}\n心揺らすメロディ 今夜鳴り響く\n\n[Chorus]\n音を上げて 世界中が踊りだす\n${protagonista} 奏でる ${shortGenre} の輝き\n\n[Outro]\nBASA AUDIO VISUAL V11 ULTRA · Global Studio.`,
+    };
+  }
+  if (language === 'ko') {
+    return {
+      titulo: `GOLDEN WAVE (${shortGenre.toUpperCase()})`,
+      letra: `[Intro - ${genero}]\n(BASA V11 ULTRA · ${protagonista})\n\n[Verse 1]\n밤하늘 아래 리듬이 번져가\n${safeIdea}\n심장을 울리는 멜로디 지금 시작해\n\n[Chorus]\n볼륨을 높여 모두가 하나 되는 밤\n${protagonista} 의 ${shortGenre} 스테이지!\n\n[Outro]\nBASA AUDIO VISUAL V11 ULTRA · Global Edition.`,
+    };
+  }
+  if (language === 'ar') {
+    return {
+      titulo: `LAYALI AL-NOOR (${shortGenre.toUpperCase()})`,
+      letra: `[Intro - ${genero}]\n(BASA V11 ULTRA · ${protagonista})\n\n[Verse 1]\nتحت أضواء المدينة يبدأ الإيقاع بالنبض\n${safeIdea}\nلحنٌ عالمي يجمع القلوب في كل مكان\n\n[Chorus]\nارفع الصوت وغنِّ معنا هذه الليلة\n${protagonista} يبدع في عالم ${shortGenre}!\n\n[Outro]\nBASA AUDIO VISUAL V11 ULTRA · Global Master.`,
+    };
+  }
+
+  return {
+    titulo: `FLOW ${shortGenre.toUpperCase()} (${lugar.split(',')[0].toUpperCase()})`,
+    letra: `[Intro - ${genero}]\n(BASA V11 ULTRA · ${protagonista})\nDesde ${lugar} pal mundo entero...\n\n[Verso 1]\n${safeIdea}\nEl ritmo retumba, cada instrumento suena fino,\nLa calle encendía trazando el camino.\n\n[Coro - Pegajoso]\n¡Sube el volumen, llegó el vacilón!\n${protagonista} marcando el son.\n¡Que tiemble la pista en toda la nación!\n\n[Outro]\nBASA AUDIO VISUAL V11 ULTRA · ${lugar} 🇩🇴`,
+  };
+}
 
 // Persistent JSON Database path
 const DATA_DIR = path.join(__dirname, 'data');
@@ -1128,7 +1354,7 @@ app.patch('/api/channel/:id/interact', (req: Request, res: Response) => {
 });
 
 // ==========================================
-// 2. SUNO & GEMINI MUSIC STUDIO COMPOSER
+// 2. SUNO & GEMINI MUSIC STUDIO COMPOSER (MULTI-LANGUAGE + GLOBAL)
 // ==========================================
 app.post('/api/suno-studio/compose', async (req: Request, res: Response) => {
   try {
@@ -1140,54 +1366,90 @@ app.post('/api/suno-studio/compose', async (req: Request, res: Response) => {
       protagonista = 'Lic. Pedro Baldera x El Forense',
       lugar = 'Los Frailes, Santo Domingo Este',
       instrumentalOnly = false,
+      language = 'es',
     } = req.body;
 
-    const genreInfo = GENEROS_RD[genero] || GENEROS_RD['Dembow Dominicano'];
+    const genreInfo = ALL_GENRES[genero] || GENEROS_RD['Dembow Dominicano'];
+    const langMeta = LANGUAGE_META[language] || LANGUAGE_META.es;
 
-    const aiPrompt = `Eres un compositor de élite estilo Suno AI y Gemini Music experto en música dominicana y latina (BASA AUDIO VISUAL V11 ULTRA).
-Crea una composición musical completa lista para sonar y exportarse a Suno.com y Gemini Music.
+    const aiPrompt = `Eres un compositor de élite mundial estilo Suno AI y Gemini Music / Lyria (BASA AUDIO VISUAL V11 ULTRA).
+Crea una composición musical profesional completa con instrumentación coordinada y letra 100% en idioma: ${langMeta.name} (${language}).
 Datos de entrada:
 - Concepto / Vibe: ${promptIdea}
-- Género: ${genero} (BPM: ${genreInfo.bpm}, Tonalidad: ${genreInfo.key}, Base: ${genreInfo.base})
+- Género Musical: ${genero} (BPM: ${genreInfo.bpm}, Tonalidad: ${genreInfo.key}, Base: ${genreInfo.base})
+- Idioma objetivo de la canción y voz: ${langMeta.name} (${language})
 - Estilo Vocal: ${instrumentalOnly ? 'Solo Instrumental (sin voz)' : vocalStyle}
 - Artista: ${protagonista} | Lugar: ${lugar}
-${customLyrics ? `- Letra base proporcionada por el usuario (mejórala y estructúrala): ${customLyrics}` : ''}
+${customLyrics ? `- Letra base proporcionada por el usuario (mejórala, adáptala y estructúrala en ${langMeta.name}): ${customLyrics}` : ''}
 
 Responde ÚNICAMENTE en JSON válido:
 {
-  "titulo": "TÍTULO COMERCIAL EN MAYÚSCULAS",
-  "bpm": "número exacto ej. 130",
+  "titulo": "TÍTULO COMERCIAL EN MAYÚSCULAS EN ${langMeta.name.toUpperCase()}",
+  "bpm": "número exacto ej. 128",
   "tonalidad": "${genreInfo.key}",
   "chords": ["Am", "F", "C", "G"],
-  "sunoPrompt": "Prompt detallado en inglés optimizado para Suno.com v4/v5 (incluyendo estilo, instrumentos, BPM, energía vocal y mezcla)",
-  "geminiMusicPrompt": "Prompt detallado optimizado para Gemini Music / Lyria con atmósfera, dinámica e instrumentación",
-  "letra": "${instrumentalOnly ? '[Instrumental]' : 'Letra completa estructurada con [Intro], [Verso 1], [Pre-Coro], [Coro - Pegajoso], [Verso 2], [Puente/Mambo], [Outro] con flow 100% dominicano'}",
-  "djIntroScript": "Frase corta de locución de 12 palabras para presentar el tema en la radio BASA V11 ULTRA",
-  "youtubeTitle": "Título viral SEO para YouTube",
-  "youtubeTags": "#BASA #LosFrailes #Dembow #MusicaDominicana"
+  "sunoPrompt": "Detailed English prompt optimized for Suno.com v4/v5 specifying ${genero}, language (${langMeta.name}), instruments (${genreInfo.base}), exact BPM, tight bass+percussion pocket, and vocal timbre",
+  "geminiMusicPrompt": "Detailed prompt optimized for Lyria 4 specifying ${genero}, ${langMeta.name} vocals, clean stereo mix, tempo, and arrangement",
+  "letra": "${instrumentalOnly ? '[Instrumental]' : `Full structured lyrics written natively in ${langMeta.name} with [Intro], [Verse 1], [Pre-Chorus], [Chorus], [Verse 2], [Bridge], [Outro] matching the groove of ${genero}`}",
+  "djIntroScript": "Short 12-word radio presenter intro written natively in ${langMeta.name} announcing this track on BASA V11 ULTRA",
+  "youtubeTitle": "Viral SEO YouTube title in ${langMeta.name}",
+  "youtubeTags": "#BASA #${genero.replace(/\s+/g, '')} #${language.toUpperCase()} #Music"
 }`;
 
-    const parsed = await generateJsonWithGemini(aiPrompt, 9000);
+    let parsed = await generateJsonWithGemini(aiPrompt, 9500);
 
-    const cleanBpm = parsed?.bpm ? String(parsed.bpm).replace(/[^0-9]/g, '') || '130' : genreInfo.bpm.split('-')[0];
+    // Free Modo Libre AI fallback via Pollinations when Gemini quota is resting
+    if (!parsed && !instrumentalOnly) {
+      const polyPrompt = `Write a complete song in JSON with keys "titulo" and "letra" strictly in ${langMeta.name} language for genre "${genero}". Concept: "${promptIdea}". Include [Intro], [Verse 1], [Chorus], [Verse 2], [Outro]. Respond ONLY with valid JSON.`;
+      const polyRaw = await generateTextWithPollinations(polyPrompt, 9500);
+      if (polyRaw) {
+        try {
+          const jsonMatch = polyRaw.match(/\{[\s\S]*\}/);
+          if (jsonMatch) {
+            const p = JSON.parse(jsonMatch[0]);
+            if (p?.letra) parsed = p;
+          }
+        } catch {
+          // fall through to clean multi-language studio fallback
+        }
+      }
+    }
+
+    const freeFallback = buildFreeMultilangLyrics(language, genero, promptIdea, protagonista, lugar);
+    const cleanBpm = parsed?.bpm ? String(parsed.bpm).replace(/[^0-9]/g, '') || genreInfo.bpm.split('-')[0] : genreInfo.bpm.split('-')[0];
+    const defaultChordsByPreset: Record<string, string[]> = {
+      bachata: ['Em', 'C', 'G', 'D'],
+      salsa: ['Dm', 'Bb', 'C', 'A'],
+      rnb_jazz: ['Ebmaj7', 'Cm7', 'Fm7', 'Bb7'],
+      trap_drill: ['C#m', 'A', 'E', 'B'],
+      orchestral: ['Dm', 'Bb', 'Gm', 'A'],
+      pop_rock: ['C', 'G', 'Am', 'F'],
+    };
+
     const result = {
       id: `song-${Date.now()}`,
-      titulo: (parsed?.titulo || `FLOW LOS FRAILES (${genero.split(' ')[0].toUpperCase()})`).toUpperCase(),
+      titulo: (parsed?.titulo || freeFallback.titulo).toUpperCase(),
       genero,
+      language,
       bpm: cleanBpm,
       tonalidad: parsed?.tonalidad || genreInfo.key,
-      chords: Array.isArray(parsed?.chords) && parsed.chords.length > 0 ? parsed.chords : ['Am', 'F', 'C', 'G'],
+      chords:
+        Array.isArray(parsed?.chords) && parsed.chords.length > 0
+          ? parsed.chords
+          : defaultChordsByPreset[genreInfo.preset] || ['Am', 'F', 'C', 'G'],
       synthPreset: genreInfo.preset,
-      sunoPrompt: parsed?.sunoPrompt || `${genreInfo.prompt}, ${promptIdea}, ${vocalStyle}, crisp 808 and percussion, studio radio master`,
-      geminiMusicPrompt: parsed?.geminiMusicPrompt || `Create a high-energy ${genero} track at ${cleanBpm} BPM inspired by: ${promptIdea}. Instrumentation: ${genreInfo.base}.`,
+      sunoPrompt:
+        parsed?.sunoPrompt ||
+        `${genreInfo.prompt}, sung in ${langMeta.name}, tight harmonic coordination between bass and rhythm section, ${promptIdea}, ${vocalStyle}, 48kHz studio master`,
+      geminiMusicPrompt:
+        parsed?.geminiMusicPrompt ||
+        `Create a ${genero} song at ${cleanBpm} BPM in ${langMeta.name} inspired by: ${promptIdea}. Coordinated instruments: ${genreInfo.base}.`,
       letra: instrumentalOnly
-        ? '[Instrumental — Pista Oficial BASA Studio]'
-        : parsed?.letra ||
-          customLyrics ||
-          `[Intro - ${genero}]\n(BASA V11 ULTRA · ${protagonista})\nDesde ${lugar} pal mundo entero...\n\n[Verso 1]\n${promptIdea}\nEl ritmo retumba, la güira no frena,\nLa calle encendía en la noche serena.\n\n[Coro - Pegajoso]\n¡Sube el volumen, llegó el vacilón!\n${protagonista} marcando el son.\n¡Que tiemble la pista en toda la nación!\n\n[Outro]\nBASA AUDIO VISUAL V11 ULTRA · Los Frailes, RD 🇩🇴`,
-      djIntroScript: parsed?.djIntroScript || `¡Estreno exclusivo en BASA V11 ULTRA! Suena ahora lo nuevo de ${protagonista} desde Los Frailes.`,
-      youtubeTitle: parsed?.youtubeTitle || `${parsed?.titulo || 'ESTRENO RD'} 🔥 ${genero} | BASA V11 ULTRA`,
-      youtubeTags: parsed?.youtubeTags || `#BASA #LosFrailes #${genero.replace(/\s+/g, '')} #MusicaRD`,
+        ? `[Instrumental — Pista Oficial Coordinada BASA Studio · ${genero}]`
+        : parsed?.letra || customLyrics || freeFallback.letra,
+      djIntroScript: parsed?.djIntroScript || langMeta.defaultIntro(protagonista, genero),
+      youtubeTitle: parsed?.youtubeTitle || `${parsed?.titulo || freeFallback.titulo} | ${genero} (${langMeta.name}) | BASA V11 ULTRA`,
+      youtubeTags: parsed?.youtubeTags || `#BASA #${genero.replace(/[^a-zA-Z0-9]/g, '')} #${language.toUpperCase()}`,
       protagonista,
       lugar,
     };
@@ -1196,6 +1458,339 @@ Responde ÚNICAMENTE en JSON válido:
   } catch (err) {
     console.error('Suno Studio error:', err);
     res.status(500).json({ success: false, error: 'Error componiendo canción' });
+  }
+});
+
+// ==========================================
+// 2B. MUSICAL LANGUAGE, VOICE & GENRE TRANSFORMER (E.G. BACHATA ES -> EN 100/100)
+// ==========================================
+app.post('/api/music/transform', async (req: Request, res: Response) => {
+  try {
+    const {
+      song,
+      targetLanguage = 'en',
+      targetGenre = '',
+      targetVocalStyle = '',
+      keepRhythmAndChords = true,
+    } = req.body || {};
+
+    if (!song || !song.titulo) {
+      return res.status(400).json({ success: false, error: 'Canción requerida para transformar' });
+    }
+
+    const finalGenre = targetGenre && ALL_GENRES[targetGenre] ? targetGenre : song.genero || 'Bachata Tradicional';
+    const genreInfo = ALL_GENRES[finalGenre] || GENEROS_RD['Bachata Tradicional'];
+    const langMeta = LANGUAGE_META[targetLanguage] || LANGUAGE_META.en;
+    const finalVocal = targetVocalStyle || `${langMeta.name} expressive studio vocal (${finalGenre})`;
+
+    const transformPrompt = `You are a bilingual Grammy-winning songwriter and music producer for BASA AUDIO VISUAL V11 ULTRA.
+Transform and adapt the following song 100% into target language "${langMeta.name}" (${targetLanguage}) while keeping musicality, rhyme, rhythm, and groove natural for singing!
+Original Song:
+- Title: ${song.titulo}
+- Genre: ${song.genero} -> Target Genre: ${finalGenre} (${genreInfo.base}, ${keepRhythmAndChords ? `keep BPM ${song.bpm} and chords ${JSON.stringify(song.chords)}` : `new BPM ${genreInfo.bpm}`})
+- Original Lyrics:
+${String(song.letra || '').slice(0, 2200)}
+
+Return ONLY valid JSON:
+{
+  "titulo": "TRANSLATED CATCHY TITLE IN ${langMeta.name.toUpperCase()}",
+  "letra": "Complete singable lyrics translated & culturally adapted idiomatically into ${langMeta.name}, preserving [Intro], [Verse], [Chorus], [Outro] song structure and rhythmic phrasing",
+  "sunoPrompt": "Updated English Suno prompt for ${finalGenre} sung natively in ${langMeta.name}, ${finalVocal}, coordinated ${genreInfo.base}, BPM ${keepRhythmAndChords ? song.bpm : genreInfo.bpm.split('-')[0]}",
+  "geminiMusicPrompt": "Updated Lyria 4 prompt to perform this ${finalGenre} arrangement in ${langMeta.name} with tight studio mix",
+  "djIntroScript": "12-word presenter intro spoken natively in ${langMeta.name}",
+  "youtubeTitle": "Translated viral YouTube title in ${langMeta.name}"
+}`;
+
+    let parsed = await generateJsonWithGemini(transformPrompt, 10000);
+
+    // Free Modo Libre translation via Pollinations when Gemini quota is unavailable
+    if (!parsed) {
+      const polyPrompt = `Translate and adapt these song lyrics into natural, singable ${langMeta.name} (${targetLanguage}) keeping [Intro]/[Verse]/[Chorus] tags and the exact ${finalGenre} feel. Return ONLY JSON with {"titulo":"...","letra":"..."}. Lyrics:\n${String(song.letra || song.titulo).slice(0, 1400)}`;
+      const polyRaw = await generateTextWithPollinations(polyPrompt, 11000);
+      if (polyRaw) {
+        try {
+          const m = polyRaw.match(/\{[\s\S]*\}/);
+          if (m) {
+            const p = JSON.parse(m[0]);
+            if (p?.letra) parsed = p;
+          }
+        } catch {
+          // fallback below
+        }
+      }
+    }
+
+    const fallbackTranslated = buildFreeMultilangLyrics(
+      targetLanguage,
+      finalGenre,
+      song.titulo,
+      song.protagonista || 'Lic. Pedro Baldera x El Forense',
+      song.lugar || 'Los Frailes, RD'
+    );
+
+    const nextBpm = keepRhythmAndChords
+      ? String(song.bpm || genreInfo.bpm.split('-')[0])
+      : genreInfo.bpm.split('-')[0];
+
+    const transformedSong = {
+      ...song,
+      id: `song-tr-${Date.now()}`,
+      titulo: (parsed?.titulo || `${song.titulo} (${targetLanguage.toUpperCase()})`).toUpperCase(),
+      genero: finalGenre,
+      language: targetLanguage,
+      bpm: nextBpm,
+      tonalidad: keepRhythmAndChords ? (song.tonalidad || genreInfo.key) : genreInfo.key,
+      chords: keepRhythmAndChords && Array.isArray(song.chords) && song.chords.length > 0 ? song.chords : ['Am', 'F', 'C', 'G'],
+      synthPreset: genreInfo.preset,
+      letra: parsed?.letra || fallbackTranslated.letra,
+      sunoPrompt:
+        parsed?.sunoPrompt ||
+        `${genreInfo.prompt}, vocals completely in ${langMeta.name} (${finalVocal}), ${nextBpm} BPM, perfectly quantized instruments, studio master`,
+      geminiMusicPrompt:
+        parsed?.geminiMusicPrompt ||
+        `Transform and perform this ${finalGenre} arrangement natively in ${langMeta.name} at ${nextBpm} BPM with clean stereo separation.`,
+      djIntroScript: parsed?.djIntroScript || langMeta.defaultIntro(song.protagonista || 'BASA Artist', finalGenre),
+      youtubeTitle:
+        parsed?.youtubeTitle ||
+        `${(parsed?.titulo || song.titulo).toUpperCase()} · ${finalGenre} (${langMeta.name}) | BASA V11 ULTRA`,
+    };
+
+    res.json({ success: true, song: transformedSong, ttsLang: langMeta.ttsLang });
+  } catch (err) {
+    console.error('Music transform error:', err);
+    res.status(500).json({ success: false, error: 'Error transformando idioma/género musical' });
+  }
+});
+
+// ==========================================
+// 2C. LYRIA 4 / 3.5 / 3 CLIP INTERACTIONS API STUDIO (v1beta)
+// ==========================================
+function extractLyriaErrorDetails(err: unknown): { status: number; message: string } {
+  const raw = err instanceof Error ? err.message : String(err || 'Lyria API error');
+  if (raw.includes('PROHIBITED_CONTENT') || raw.includes('prohibited_content')) {
+    return {
+      status: 400,
+      message:
+        'Contenido rechazado por filtro de audio Lyria: las pistas de referencia subidas a Lyria 4 deben ser 100% instrumentales (sin voz ni tarareo). Para editar canciones con voz generadas por Lyria, usa el editor multi-turno (previous_interaction_id).',
+    };
+  }
+  if (raw.includes('429') || raw.includes('RESOURCE_EXHAUSTED') || raw.includes('billing') || raw.includes('paid')) {
+    return {
+      status: 402,
+      message:
+        'Lyria 4 / 3.5 requiere una clave API de pago activa en Google AI Studio (Paid Tier). Puedes seguir produciendo al instante con el Motor Estudio PRO Gratis o activar tu clave de pago.',
+    };
+  }
+  if (raw.includes('404')) {
+    return { status: 404, message: `Endpoint Lyria v1beta no disponible: ${raw.slice(0, 180)}` };
+  }
+  return { status: 500, message: raw.slice(0, 280) };
+}
+
+function saveLyriaAudioBuffer(audioDataBase64: string, mimeType: string): { audioUrl: string; ext: string } {
+  const mediaDir = path.join(__dirname, 'public', 'media');
+  fs.mkdirSync(mediaDir, { recursive: true });
+  const isWav = mimeType.toLowerCase().includes('wav');
+  const ext = isWav ? 'wav' : 'mp3';
+  const fileName = `lyria_${Date.now()}_${Math.random().toString(36).slice(2, 6)}.${ext}`;
+  const filePath = path.join(mediaDir, fileName);
+  const buffer = Buffer.from(audioDataBase64, 'base64');
+  fs.writeFileSync(filePath, buffer);
+  return { audioUrl: `/media/${fileName}`, ext };
+}
+
+function parseLyriaInteractionOutput(interaction: any): { audioData?: string; mimeType: string; textOutput: string } {
+  let audioData: string | undefined = interaction?.output_audio?.data;
+  let mimeType: string = interaction?.output_audio?.mime_type || 'audio/mpeg';
+  let textOutput: string = interaction?.output_text || '';
+
+  if ((!audioData || !textOutput) && Array.isArray(interaction?.steps)) {
+    for (const step of interaction.steps) {
+      if (step?.type === 'model_output' && Array.isArray(step?.content)) {
+        for (const block of step.content) {
+          if (block?.type === 'audio' && block?.data && !audioData) {
+            audioData = block.data;
+            mimeType = block.mime_type || mimeType;
+          } else if (block?.type === 'text' && block?.text) {
+            textOutput = textOutput ? `${textOutput}\n${block.text}` : block.text;
+          }
+        }
+      }
+    }
+  }
+  return { audioData, mimeType, textOutput };
+}
+
+app.post('/api/lyria/generate', async (req: Request, res: Response) => {
+  try {
+    if (!mediaBetaAi) {
+      return res.status(402).json({
+        success: false,
+        error: 'No hay clave GEMINI_API_KEY configurada en el servidor para Lyria. Activa la clave de pago o usa el Motor Estudio PRO Gratis.',
+      });
+    }
+
+    const {
+      model = 'lyria-4',
+      prompt = '',
+      outputFormat = 'mp3', // 'mp3' | 'wav'
+      imageBase64 = '',
+      imageMimeType = 'image/jpeg',
+      instrumentalBase64 = '',
+      instrumentalMimeType = '',
+      instrumentalMode = 'style', // 'style' | 'arrange'
+    } = req.body || {};
+
+    const allowedModels = ['lyria-4', 'lyria-3.5', 'lyria-3-clip-preview'];
+    const selectedModel = allowedModels.includes(model) ? model : 'lyria-4';
+
+    if (!prompt.trim() && !imageBase64) {
+      return res.status(400).json({ success: false, error: 'Escribe una descripción musical o sube una imagen.' });
+    }
+
+    // Strict image routing rule: never pass images to lyria-4
+    if (imageBase64 && selectedModel === 'lyria-4') {
+      return res.status(400).json({
+        success: false,
+        error: 'Lyria 4 no admite imágenes; selecciona Lyria 3.5 o Lyria 3 Clip para generar música desde imagen.',
+      });
+    }
+
+    let inputPayload: any = prompt.trim();
+
+    if (imageBase64 && (selectedModel === 'lyria-3.5' || selectedModel === 'lyria-3-clip-preview')) {
+      const cleanImg = String(imageBase64).replace(/^data:image\/[a-zA-Z+]+;base64,/, '');
+      inputPayload = [
+        { type: 'text', text: prompt.trim() || 'Compose a full song matching the mood, culture, and atmosphere of this image.' },
+        { type: 'image', data: cleanImg, mime_type: imageMimeType || 'image/jpeg' },
+      ];
+    } else if (instrumentalBase64 && selectedModel === 'lyria-4') {
+      const rawMime = String(instrumentalMimeType || '').toLowerCase();
+      const normMime =
+        rawMime === 'audio/mp3' || rawMime === 'audio/mpeg'
+          ? 'audio/mpeg'
+          : rawMime === 'audio/wav' || rawMime === 'audio/x-wav' || rawMime === 'audio/wave'
+          ? 'audio/wav'
+          : '';
+      if (!normMime) {
+        return res.status(400).json({
+          success: false,
+          error: 'Formato de referencia no soportado. Usa únicamente audio instrumental MP3 o WAV.',
+        });
+      }
+      const cleanAudioB64 = String(instrumentalBase64).replace(/^data:audio\/[^;]+;base64,/, '');
+      const audioBuf = Buffer.from(cleanAudioB64, 'base64');
+      const arrangeInstruction =
+        instrumentalMode === 'arrange'
+          ? `${prompt.trim() || 'Keep the exact timeline of this instrumental audio and arrange a full studio band around it.'}`
+          : `${prompt.trim() || 'Create a new full song inspired by the musical style, tempo, and mood of this instrumental reference.'}`;
+
+      // For larger files (> 4MB), upload via Files API; otherwise inline base64 persists cleanly across edits
+      if (audioBuf.length > 4 * 1024 * 1024) {
+        const uploaded = await mediaBetaAi.files.upload({
+          file: new Blob([new Uint8Array(audioBuf)], { type: normMime }),
+          config: { mimeType: normMime },
+        });
+        if (!uploaded?.uri) {
+          throw new Error('Audio reference upload failed: missing URI');
+        }
+        inputPayload = [
+          { type: 'text', text: arrangeInstruction },
+          { type: 'audio', uri: uploaded.uri, mime_type: normMime },
+        ];
+      } else {
+        inputPayload = [
+          { type: 'text', text: arrangeInstruction },
+          { type: 'audio', data: cleanAudioB64, mime_type: normMime },
+        ];
+      }
+    }
+
+    const requestBody: any = {
+      model: selectedModel,
+      input: inputPayload,
+      store: selectedModel === 'lyria-4',
+    };
+
+    if (outputFormat === 'wav' && (selectedModel === 'lyria-4' || selectedModel === 'lyria-3.5')) {
+      requestBody.response_format = { type: 'audio', mime_type: 'audio/wav' };
+    }
+
+    const interaction = await mediaBetaAi.interactions.create(requestBody);
+    const { audioData, mimeType, textOutput } = parseLyriaInteractionOutput(interaction);
+    if (!audioData) {
+      return res.status(502).json({
+        success: false,
+        error: `Lyria no devolvió audio (${interaction?.status || 'sin estado'}).`,
+      });
+    }
+
+    const { audioUrl } = saveLyriaAudioBuffer(audioData, mimeType);
+    res.json({
+      success: true,
+      model: selectedModel,
+      interactionId: interaction.id,
+      audioUrl,
+      mimeType,
+      lyrics: textOutput,
+    });
+  } catch (err) {
+    const parsedErr = extractLyriaErrorDetails(err);
+    console.warn('Lyria generate error:', parsedErr.message);
+    res.status(parsedErr.status).json({ success: false, error: parsedErr.message });
+  }
+});
+
+app.post('/api/lyria/edit', async (req: Request, res: Response) => {
+  try {
+    if (!mediaBetaAi) {
+      return res.status(402).json({
+        success: false,
+        error: 'No hay clave GEMINI_API_KEY configurada para edición multi-turno en Lyria 4.',
+      });
+    }
+
+    const { previousInteractionId, editInstruction, outputFormat = 'mp3' } = req.body || {};
+    if (!previousInteractionId || !String(editInstruction || '').trim()) {
+      return res.status(400).json({
+        success: false,
+        error: 'Se requiere previousInteractionId y una instrucción de edición (ej: reemplazar 0:30-0:45, extender final o traducir letra).',
+      });
+    }
+
+    const requestBody: any = {
+      model: 'lyria-4',
+      previous_interaction_id: String(previousInteractionId),
+      input: String(editInstruction).trim(),
+      store: true,
+    };
+
+    if (outputFormat === 'wav') {
+      requestBody.response_format = { type: 'audio', mime_type: 'audio/wav' };
+    }
+
+    const interaction = await mediaBetaAi.interactions.create(requestBody);
+    const { audioData, mimeType, textOutput } = parseLyriaInteractionOutput(interaction);
+    if (!audioData) {
+      return res.status(502).json({
+        success: false,
+        error: `Lyria 4 edit no devolvió audio (${interaction?.status || 'sin estado'}).`,
+      });
+    }
+
+    const { audioUrl } = saveLyriaAudioBuffer(audioData, mimeType);
+    res.json({
+      success: true,
+      model: 'lyria-4',
+      interactionId: interaction.id,
+      audioUrl,
+      mimeType,
+      lyrics: textOutput,
+    });
+  } catch (err) {
+    const parsedErr = extractLyriaErrorDetails(err);
+    console.warn('Lyria edit error:', parsedErr.message);
+    res.status(parsedErr.status).json({ success: false, error: parsedErr.message });
   }
 });
 
@@ -1429,6 +2024,7 @@ app.post('/api/ai/tts', async (req: Request, res: Response) => {
       text = 'Bienvenidos a BASA AUDIO VISUAL V11 ULTRA desde Los Frailes, Santo Domingo Este.',
       voice = 'Fenrir',
       style = 'Locutor de radio urbano dominicano energético y profesional',
+      language = 'es-US',
       dialogue = null,
     } = req.body;
 
@@ -1446,12 +2042,12 @@ app.post('/api/ai/tts', async (req: Request, res: Response) => {
           {
             type: 'text',
             text: `${speakerA}: ${dialogue[0].line}`,
-            annotations: [{ type: 'speech_metadata', speaker: speakerA, style: 'Dramatic expressive Spanish voice' }],
+            annotations: [{ type: 'speech_metadata', speaker: speakerA, style: 'Dramatic expressive voice' }],
           },
           {
             type: 'text',
             text: `${speakerB}: ${dialogue[1].line}`,
-            annotations: [{ type: 'speech_metadata', speaker: speakerB, style: 'Confident urban Caribbean voice' }],
+            annotations: [{ type: 'speech_metadata', speaker: speakerB, style: 'Confident rhythmic vocal voice' }],
           },
         ],
         response_format: { type: 'audio' },
@@ -1473,7 +2069,7 @@ app.post('/api/ai/tts', async (req: Request, res: Response) => {
         });
       }
     } else {
-      // Single speaker standard TTS
+      // Single speaker multi-language TTS
       const interaction = await audioAi.interactions.create({
         model: 'gemini-3.8-flash-lite-tts',
         input: [
@@ -1487,7 +2083,7 @@ app.post('/api/ai/tts', async (req: Request, res: Response) => {
         generation_config: {
           speech_config: [
             {
-              language: 'es-US',
+              language: String(language || 'es-US'),
               voice,
             },
           ],
