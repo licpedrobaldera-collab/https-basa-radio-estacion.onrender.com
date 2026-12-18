@@ -653,6 +653,7 @@ export default function App() {
             setAutoRefresh={setAutoRefresh}
             countdown={countdown}
             onRefreshNow={handleManualRefresh}
+            onSyncAllData={loadServerData}
           />
         )}
 

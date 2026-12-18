@@ -15,6 +15,14 @@ import {
   Radio,
   Download,
   RefreshCw,
+  BarChart3,
+  Eye,
+  DollarSign,
+  Rocket,
+  Activity,
+  History,
+  CheckCircle,
+  AlertCircle,
 } from 'lucide-react';
 import { BroadcastLogEntry, ChannelProduction, WebhookEndpoint } from '../../types';
 
@@ -51,18 +59,38 @@ export const DistributionModule: React.FC<DistributionModuleProps> = ({ producti
   const [hookFeedback, setHookFeedback] = useState<string | null>(null);
   const [isBroadcasting, setIsBroadcasting] = useState(false);
 
+  // Online Probe, Batch Publish & Analytics Ledger
+  const [onlineChecks, setOnlineChecks] = useState<{ name: string; ok: boolean; detail: string }[]>([]);
+  const [isTestingOnline, setIsTestingOnline] = useState(false);
+  const [isPublishingAll, setIsPublishingAll] = useState(false);
+  const [publishAllNotice, setPublishAllNotice] = useState<string | null>(null);
+  const [ledgerData, setLedgerData] = useState<any>(null);
+  const [rpmInput, setRpmInput] = useState<string>('3.50');
+
   const origin = typeof window !== 'undefined' ? window.location.origin : '';
   const rssFeedUrl = `${origin}/feed.xml`;
   const jsonFeedUrl = `${origin}/api/public/basa-feed.json`;
 
   const loadSyndicationState = useCallback(async () => {
     try {
-      const res = await fetch('/api/distribution/webhooks');
-      if (res.ok) {
-        const data = await res.json();
+      const [whRes, ledRes] = await Promise.all([
+        fetch('/api/distribution/webhooks'),
+        fetch('/api/analytics/ledger'),
+      ]);
+      if (whRes.ok) {
+        const data = await whRes.json();
         if (data.success) {
           setWebhooks(data.webhooks || []);
           setBroadcasts(data.broadcasts || []);
+        }
+      }
+      if (ledRes.ok) {
+        const led = await ledRes.json();
+        if (led.success) {
+          setLedgerData(led);
+          if (led.analyticsConfig?.rpmUsd) {
+            setRpmInput(String(led.analyticsConfig.rpmUsd));
+          }
         }
       }
     } catch {
@@ -73,6 +101,72 @@ export const DistributionModule: React.FC<DistributionModuleProps> = ({ producti
   useEffect(() => {
     loadSyndicationState();
   }, [loadSyndicationState]);
+
+  const handleRunOnlineTest = async () => {
+    setIsTestingOnline(true);
+    try {
+      const res = await fetch('/api/system/online-test');
+      const data = await res.json();
+      if (data.success) {
+        setOnlineChecks(data.checks || []);
+      }
+    } catch {
+      setOnlineChecks([{ name: 'Conexión API', ok: false, detail: 'Error consultando servidor' }]);
+    } finally {
+      setIsTestingOnline(false);
+    }
+  };
+
+  const handlePublishAll = async () => {
+    setIsPublishingAll(true);
+    setPublishAllNotice(null);
+    try {
+      const res = await fetch('/api/distribution/publish-all', { method: 'POST' });
+      const data = await res.json();
+      if (data.success) {
+        setPublishAllNotice(
+          `✓ ${data.publishedCount} obras publicadas en RSS 2.0 y JSON Feed 1.1 · Webhooks enviados: ${data.webhooksSent} (activos: ${data.webhooksActiveCount}).`
+        );
+        await loadSyndicationState();
+      } else {
+        setPublishAllNotice(data.error || 'Error ejecutando subida masiva');
+      }
+    } catch {
+      setPublishAllNotice('Error de red al subir catálogo a feeds y webhooks');
+    } finally {
+      setIsPublishingAll(false);
+    }
+  };
+
+  const handleRecordPlayEvent = async (platform: string) => {
+    try {
+      await fetch('/api/analytics/record-play', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          productionId: selectedProd?.id || selectedProdId,
+          title: selectedProd?.title || ytTitle.split('|')[0].trim(),
+          platform,
+          isrcCode: selectedProd?.isrcCode || '',
+          deltaViews: 1,
+        }),
+      });
+      await loadSyndicationState();
+    } catch {
+      // ignore
+    }
+  };
+
+  const handleSaveRpm = async () => {
+    const val = parseFloat(rpmInput);
+    if (Number.isNaN(val) || val <= 0) return;
+    await fetch('/api/analytics/config', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ rpmUsd: val }),
+    });
+    await loadSyndicationState();
+  };
 
   const selectedProd = productions.find((p) => p.id === selectedProdId) || null;
 
@@ -296,11 +390,66 @@ ${ytDescription}
           </p>
         </div>
 
-        <div className="text-right text-xs font-mono">
-          <div className="text-zinc-400">Webhooks Conectados: <strong className="text-[#FFD700]">{webhooks.filter((w) => w.active).length}</strong></div>
-          <div className="text-zinc-400">DSPs Preparados: <strong className="text-emerald-400">{progressPercent}%</strong></div>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <button
+            onClick={handleRunOnlineTest}
+            disabled={isTestingOnline}
+            className="px-3.5 py-2 bg-zinc-800 hover:bg-zinc-700 text-white border border-zinc-700 rounded-lg text-xs font-bold flex items-center gap-1.5"
+          >
+            <Activity className={`w-3.5 h-3.5 text-emerald-400 ${isTestingOnline ? 'animate-spin' : ''}`} />
+            <span>{isTestingOnline ? 'Probando...' : 'Probar Sistema Online'}</span>
+          </button>
+
+          <button
+            onClick={handlePublishAll}
+            disabled={isPublishingAll}
+            className="px-4 py-2 bg-[#FFD700] hover:bg-amber-300 text-black font-black text-xs rounded-lg flex items-center gap-1.5 shadow-lg disabled:opacity-60"
+          >
+            <Rocket className={`w-3.5 h-3.5 ${isPublishingAll ? 'animate-bounce' : ''}`} />
+            <span>{isPublishingAll ? 'Subiendo Todo...' : 'Subir Todo a Feeds y Webhooks'}</span>
+          </button>
+
+          <div className="text-right text-xs font-mono pl-2">
+            <div className="text-zinc-400">Webhooks: <strong className="text-[#FFD700]">{webhooks.filter((w) => w.active).length}</strong></div>
+            <div className="text-zinc-400">DSPs: <strong className="text-emerald-400">{progressPercent}%</strong></div>
+          </div>
         </div>
       </div>
+
+      {/* Live Online Verification Results & Batch Notice */}
+      {(onlineChecks.length > 0 || publishAllNotice) && (
+        <div className="bg-[#0E0E12] border border-zinc-800 rounded-xl p-4 space-y-3">
+          {publishAllNotice && (
+            <div className="p-2.5 rounded-lg bg-[#FFD700]/10 border border-[#FFD700]/40 text-xs font-mono text-[#FFD700]">
+              {publishAllNotice}
+            </div>
+          )}
+          {onlineChecks.length > 0 && (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5">
+              {onlineChecks.map((chk, idx) => (
+                <div
+                  key={idx}
+                  className={`p-3 rounded-lg border text-xs flex items-start gap-2.5 ${
+                    chk.ok
+                      ? 'bg-emerald-950/20 border-emerald-500/30 text-emerald-200'
+                      : 'bg-amber-950/20 border-amber-500/30 text-amber-200'
+                  }`}
+                >
+                  {chk.ok ? (
+                    <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  ) : (
+                    <AlertCircle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                  )}
+                  <div className="min-w-0">
+                    <div className="font-bold text-white">{chk.name}</div>
+                    <div className="text-[11px] opacity-85 break-words">{chk.detail}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Autonomous RSS / JSON Feeds + Real Multi-Network Webhooks */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -639,7 +788,12 @@ ${ytDescription}
                 <div className="text-xs font-mono text-zinc-400">
                   {selectedProd.authorCredit || 'Lic. Pedro Baldera · El Forense de la Música'} · {selectedProd.isrcCode}
                 </div>
-                <audio controls src={selectedProd.masterAudioUrl} className="w-full" />
+                <audio
+                  controls
+                  src={selectedProd.masterAudioUrl}
+                  onPlay={() => handleRecordPlayEvent('Reproductor Distribución BASA')}
+                  className="w-full"
+                />
               </div>
             ) : (
               <video
@@ -647,6 +801,7 @@ ${ytDescription}
                 controls
                 playsInline
                 preload="metadata"
+                onPlay={() => handleRecordPlayEvent('Video Master Distribución BASA')}
                 className="w-full h-full object-contain bg-black"
               />
             )}
@@ -770,6 +925,199 @@ ${ytDescription}
                 ✓ ¡Catálogo sincronizado con todas las plataformas digitales!
               </div>
             )}
+          </div>
+        </div>
+      </div>
+
+      {/* Persistent Publication History, Real View Ledger & RPM Revenue Statistics */}
+      <div className="bg-[#121212] border border-[#FFD700]/35 rounded-xl p-5 space-y-5 shadow-2xl">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-800 pb-4">
+          <div>
+            <h3 className="text-lg font-black text-white flex items-center gap-2">
+              <BarChart3 className="w-5 h-5 text-[#FFD700]" />
+              <span>Historial de Publicaciones, Vistas Reales e Ingresos por Reproducción (RPM)</span>
+            </h3>
+            <p className="text-xs text-zinc-400 mt-0.5">
+              Registro persistente de cada obra, plataforma donde se publicó, reproducciones verificadas y cálculo real por tasa RPM configurada.
+            </p>
+          </div>
+
+          <div className="flex items-center gap-2 text-xs">
+            <span className="font-mono text-zinc-400">Tasa RPM ($/1K vistas):</span>
+            <input
+              type="number"
+              step="0.25"
+              min="0.1"
+              value={rpmInput}
+              onChange={(e) => setRpmInput(e.target.value)}
+              className="w-20 bg-zinc-900 border border-zinc-700 rounded px-2 py-1 text-white font-mono text-xs"
+            />
+            <button
+              onClick={handleSaveRpm}
+              className="px-2.5 py-1 bg-[#FFD700] text-black font-bold rounded text-xs hover:bg-amber-300"
+            >
+              Aplicar RPM
+            </button>
+          </div>
+        </div>
+
+        {/* Honest Monetization & Traffic Notice */}
+        <div className="p-3.5 rounded-xl bg-amber-950/25 border border-amber-500/30 text-xs text-amber-200 leading-relaxed">
+          <strong>Transparencia de Monetización y Tráfico Real:</strong> Este panel registra cada publicación y reproducción real ocurrida en tu plataforma y feeds conectados, calculando ingresos estimados según tu RPM configurado (sin inventar tráfico artificial ni bots de 20 millones de vistas). Para cobrar dinero real en tus cuentas debes vincular tus obras exportadas con YouTube Partner Program (AdSense), DistroKid o TuneCore y recibir reproducciones reales de audiencia.
+        </div>
+
+        {/* KPI Summary */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div className="bg-[#0D0D11] border border-zinc-800 rounded-xl p-4">
+            <div className="flex items-center justify-between text-zinc-400 font-mono mb-1">
+              <span>VISTAS REALES REGISTRADAS</span>
+              <Eye className="w-4 h-4 text-[#FFD700]" />
+            </div>
+            <div className="text-2xl font-black text-white font-mono">
+              {(ledgerData?.summary?.realTrackedEventPlays ?? 0).toLocaleString()}
+            </div>
+            <div className="text-[11px] text-zinc-500 mt-1">
+              Catálogo + Canal acumulado: {(ledgerData?.summary?.totalCombinedPlays ?? 0).toLocaleString()}
+            </div>
+          </div>
+
+          <div className="bg-[#0D0D11] border border-zinc-800 rounded-xl p-4">
+            <div className="flex items-center justify-between text-zinc-400 font-mono mb-1">
+              <span>PUBLICACIONES HISTÓRICAS</span>
+              <History className="w-4 h-4 text-emerald-400" />
+            </div>
+            <div className="text-2xl font-black text-white font-mono">
+              {ledgerData?.summary?.totalPublicationsLogged ?? 0}
+            </div>
+            <div className="text-[11px] text-zinc-500 mt-1">
+              Obras activas en archivo: {ledgerData?.summary?.totalWorks ?? 0}
+            </div>
+          </div>
+
+          <div className="bg-[#0D0D11] border border-zinc-800 rounded-xl p-4">
+            <div className="flex items-center justify-between text-zinc-400 font-mono mb-1">
+              <span>INGRESO EST. (EVENTOS REALES)</span>
+              <DollarSign className="w-4 h-4 text-emerald-400" />
+            </div>
+            <div className="text-2xl font-black text-emerald-400 font-mono">
+              ${Number(ledgerData?.summary?.realTrackedRevenueUsd ?? 0).toFixed(4)}
+            </div>
+            <div className="text-[11px] text-zinc-500 mt-1">
+              RD$ {Number(ledgerData?.summary?.realTrackedRevenueDop ?? 0).toLocaleString()} DOP @ ${ledgerData?.analyticsConfig?.rpmUsd ?? 3.5}/1K
+            </div>
+          </div>
+
+          <div className="bg-[#0D0D11] border border-zinc-800 rounded-xl p-4">
+            <div className="flex items-center justify-between text-zinc-400 font-mono mb-1">
+              <span>PROYECCIÓN CATÁLOGO TOTAL</span>
+              <DollarSign className="w-4 h-4 text-[#FFD700]" />
+            </div>
+            <div className="text-2xl font-black text-[#FFD700] font-mono">
+              ${Number(ledgerData?.summary?.portfolioProjectedUsd ?? 0).toFixed(2)}
+            </div>
+            <div className="text-[11px] text-zinc-500 mt-1">
+              RD$ {Number(ledgerData?.summary?.portfolioProjectedDop ?? 0).toLocaleString()} DOP
+            </div>
+          </div>
+        </div>
+
+        {/* Table: Where Each Work Was Published + Real View Stats */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div className="lg:col-span-7 space-y-2">
+            <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-zinc-300">
+              Estadísticas por Obra y Dónde se Publicó
+            </h4>
+            <div className="overflow-x-auto border border-zinc-800 rounded-xl max-h-80 overflow-y-auto">
+              <table className="w-full text-left text-xs">
+                <thead className="bg-zinc-900 text-zinc-400 font-mono text-[10px] sticky top-0">
+                  <tr>
+                    <th className="p-2.5">Obra / ISRC</th>
+                    <th className="p-2.5">Dónde se Publicó</th>
+                    <th className="p-2.5 text-right">Vistas</th>
+                    <th className="p-2.5 text-right">Est. USD (RPM)</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-zinc-800/80">
+                  {(ledgerData?.topWorks || []).map((w: any) => (
+                    <tr key={w.id} className="hover:bg-zinc-900/50">
+                      <td className="p-2.5">
+                        <div className="font-bold text-white truncate max-w-[200px]">{w.title}</div>
+                        <div className="text-[10px] font-mono text-zinc-500">
+                          {w.genre} {w.isrcCode ? `· ${w.isrcCode}` : ''}
+                        </div>
+                      </td>
+                      <td className="p-2.5">
+                        <div className="flex flex-wrap gap-1">
+                          {(w.destinations || []).slice(0, 3).map((d: string, i: number) => (
+                            <span
+                              key={i}
+                              className="px-1.5 py-0.5 rounded bg-zinc-800 text-[#FFD700] text-[10px] font-mono"
+                            >
+                              {d}
+                            </span>
+                          ))}
+                        </div>
+                      </td>
+                      <td className="p-2.5 text-right font-mono font-bold text-white">
+                        {Number(w.views || 0).toLocaleString()}
+                      </td>
+                      <td className="p-2.5 text-right font-mono text-emerald-400">
+                        ${Number(w.estimatedUsd || 0).toFixed(4)}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {/* Publication & Live View Event Audit Log */}
+          <div className="lg:col-span-5 space-y-2">
+            <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-zinc-300">
+              Historial Cronológico de Publicaciones y Vistas
+            </h4>
+            <div className="border border-zinc-800 rounded-xl p-3 space-y-2 max-h-80 overflow-y-auto bg-[#0D0D11]">
+              {(ledgerData?.publicationHistory || []).slice(0, 12).map((pub: any) => (
+                <div key={pub.id} className="p-2 rounded bg-zinc-900/70 border border-zinc-800 text-xs">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-bold text-white truncate">{pub.title}</span>
+                    <span
+                      className={`text-[10px] font-mono px-1.5 py-0.5 rounded ${
+                        pub.status === 'published'
+                          ? 'bg-emerald-950 text-emerald-300'
+                          : 'bg-red-950 text-red-300'
+                      }`}
+                    >
+                      {pub.status === 'published' ? 'PUBLICADO' : 'ERROR'}
+                    </span>
+                  </div>
+                  <div className="text-[11px] text-[#FFD700] truncate mt-0.5">{pub.destination}</div>
+                  <div className="text-[10px] font-mono text-zinc-500 flex items-center justify-between mt-0.5">
+                    <span>{pub.isrcCode || pub.genre}</span>
+                    <span>{new Date(pub.publishedAt).toLocaleString('es-DO')}</span>
+                  </div>
+                </div>
+              ))}
+
+              {(ledgerData?.viewEvents || []).slice(0, 8).map((ev: any) => (
+                <div key={ev.id} className="p-2 rounded bg-black/60 border border-zinc-800/80 text-xs flex items-center justify-between gap-2">
+                  <div className="min-w-0">
+                    <div className="font-bold text-emerald-300 truncate">+{ev.deltaViews} vista · {ev.title}</div>
+                    <div className="text-[10px] font-mono text-zinc-500 truncate">{ev.platform}</div>
+                  </div>
+                  <span className="text-[10px] font-mono text-emerald-400 shrink-0">
+                    +${Number(ev.estimatedUsd || 0).toFixed(5)}
+                  </span>
+                </div>
+              ))}
+
+              {(ledgerData?.publicationHistory || []).length === 0 &&
+                (ledgerData?.viewEvents || []).length === 0 && (
+                  <div className="text-[11px] text-zinc-500 font-mono py-4 text-center">
+                    Usa &ldquo;Subir Todo a Feeds y Webhooks&rdquo; o reproduce una obra para registrar entradas en tiempo real.
+                  </div>
+                )}
+            </div>
           </div>
         </div>
       </div>

@@ -287,3 +287,32 @@ export interface BroadcastLogEntry {
   timestamp: string;
 }
 
+export interface LiveChartHit {
+  id: string;
+  rank: number;
+  title: string;
+  artist: string;
+  genre: string;
+  mappedStudioGenre: string;
+  market: 'RD' | 'US/Global' | 'Latino' | 'Europa';
+  previewAudioUrl?: string;
+  artworkUrl?: string;
+  releaseDate?: string;
+  externalUrl?: string;
+  outperformed?: boolean;
+}
+
+export interface DiscoveredGenreRecord {
+  id: string;
+  name: string;
+  sourceMarket: string;
+  mappedPreset: SynthPreset;
+  mappedStudioGenre: string;
+  suggestedBpm: string;
+  suggestedKey: string;
+  sampleHitTitle: string;
+  sampleArtist: string;
+  detectedAt: string;
+  createdCount: number;
+}
+
