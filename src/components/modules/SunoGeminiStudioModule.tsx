@@ -99,6 +99,9 @@ export const SunoGeminiStudioModule: React.FC<SunoGeminiStudioModuleProps> = ({
 
   // Audio & Video Rendering States
   const [wavUrl, setWavUrl] = useState<string | null>(null);
+  const [masterMp3Url, setMasterMp3Url] = useState<string | null>(null);
+  const [masterWavUrl, setMasterWavUrl] = useState<string | null>(null);
+  const [masterHasVocals, setMasterHasVocals] = useState<boolean>(false);
   const [isRenderingWav, setIsRenderingWav] = useState(false);
   const [ttsUrl, setTtsUrl] = useState<string | null>(null);
   const [isGeneratingTts, setIsGeneratingTts] = useState(false);
@@ -131,9 +134,57 @@ export const SunoGeminiStudioModule: React.FC<SunoGeminiStudioModuleProps> = ({
   const getLangOption = (code: string) =>
     SUPPORTED_LANGUAGES.find((l) => l.code === code) || SUPPORTED_LANGUAGES[0];
 
+  const renderFullMasterSong = async (song: ComposedSong, isInstrOnly: boolean) => {
+    setIsRenderingWav(true);
+    try {
+      const res = await fetch('/api/suno-studio/render-master', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          titulo: song.titulo,
+          genero: song.genero,
+          language: song.language || language,
+          bpm: song.bpm,
+          chords: song.chords,
+          synthPreset: song.synthPreset,
+          letra: song.letra,
+          djIntroScript: song.djIntroScript,
+          vocalStyle,
+          instrumentalOnly: isInstrOnly,
+        }),
+      });
+      const mData = await res.json();
+      if (mData.success && (mData.audioUrl || mData.wavUrl)) {
+        setWavUrl(mData.audioUrl || mData.wavUrl);
+        setMasterMp3Url(mData.mp3Url || mData.audioUrl);
+        setMasterWavUrl(mData.wavUrl || mData.audioUrl);
+        setMasterHasVocals(Boolean(mData.hasVocals));
+        return;
+      }
+    } catch (e) {
+      console.warn('Master render fallback to browser synth:', e);
+    }
+
+    // Fallback to browser 48kHz synthesizer if server master fails
+    const bpmNum = parseInt(song.bpm, 10) || 128;
+    const { blobUrl } = await renderDominicanTrackWav({
+      bpm: bpmNum,
+      chords: song.chords,
+      preset: song.synthPreset,
+      bars: 8,
+    });
+    setWavUrl(blobUrl);
+    setMasterMp3Url(null);
+    setMasterWavUrl(blobUrl);
+    setMasterHasVocals(false);
+  };
+
   const handleCompose = async () => {
     setIsComposing(true);
     setWavUrl(null);
+    setMasterMp3Url(null);
+    setMasterWavUrl(null);
+    setMasterHasVocals(false);
     setTtsUrl(null);
     setVideoUrl(null);
     setPublishedSuccess(false);
@@ -157,18 +208,7 @@ export const SunoGeminiStudioModule: React.FC<SunoGeminiStudioModuleProps> = ({
       if (data.success && data.song) {
         setComposedSong(data.song);
         setLyriaPrompt(data.song.geminiMusicPrompt || data.song.sunoPrompt);
-
-        // Immediately render 44.1kHz Stereo Harmonically Coordinated WAV
-        setIsRenderingWav(true);
-        const bpmNum = parseInt(data.song.bpm, 10) || 128;
-        const { blobUrl } = await renderDominicanTrackWav({
-          bpm: bpmNum,
-          chords: data.song.chords,
-          preset: data.song.synthPreset,
-          bars: 8,
-        });
-        setWavUrl(blobUrl);
-        setIsRenderingWav(false);
+        await renderFullMasterSong(data.song, instrumentalOnly);
       }
     } catch (err) {
       console.error('Compose error:', err);
@@ -203,18 +243,7 @@ export const SunoGeminiStudioModule: React.FC<SunoGeminiStudioModuleProps> = ({
 
         const langLabel = getLangOption(transformLang).label;
         setTransformBadge(`Transformada 100/100 a ${langLabel} · ${data.song.genero}`);
-
-        // Re-render audio if genre/rhythm changed or keep crisp WAV synced
-        setIsRenderingWav(true);
-        const bpmNum = parseInt(data.song.bpm, 10) || 128;
-        const { blobUrl } = await renderDominicanTrackWav({
-          bpm: bpmNum,
-          chords: data.song.chords,
-          preset: data.song.synthPreset,
-          bars: 8,
-        });
-        setWavUrl(blobUrl);
-        setIsRenderingWav(false);
+        await renderFullMasterSong(data.song, instrumentalOnly);
       }
     } catch (err) {
       console.error('Transform error:', err);
@@ -297,6 +326,7 @@ export const SunoGeminiStudioModule: React.FC<SunoGeminiStudioModuleProps> = ({
       protagonista: composedSong.protagonista,
       lugar: composedSong.lugar,
       lyrics: composedSong.letra,
+      audioDataUrl: masterMp3Url || wavUrl || '',
       sunoPrompt: composedSong.sunoPrompt,
       geminiMusicPrompt: composedSong.geminiMusicPrompt,
       youtubeTitle: composedSong.youtubeTitle,
@@ -1003,34 +1033,49 @@ export const SunoGeminiStudioModule: React.FC<SunoGeminiStudioModuleProps> = ({
                   </label>
                 </div>
 
-                {/* Audio Master WAV Player */}
-                <div className="p-4 rounded-xl bg-zinc-900/90 border border-zinc-800 space-y-3">
-                  <div className="flex items-center justify-between text-xs">
+                {/* Audio Master 48kHz Player (Full Vocal + Band) */}
+                <div className="p-4 rounded-xl bg-zinc-900/90 border border-[#FFD700]/30 space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                     <span className="font-bold text-white flex items-center gap-2">
                       <Volume2 className="w-4 h-4 text-[#FFD700]" />
-                      Pista Coordinada Estéreo 44.1 kHz (Audio WAV Real)
+                      {masterHasVocals
+                        ? 'Master 48 kHz Estéreo (Voz Cantada + Banda Física Real)'
+                        : 'Master 48 kHz Estéreo (Instrumentación Física Real)'}
                     </span>
-                    {wavUrl && (
-                      <a
-                        href={wavUrl}
-                        download={`${composedSong.titulo.replace(/\s+/g, '_')}.wav`}
-                        className="text-emerald-400 hover:underline font-mono flex items-center gap-1"
-                      >
-                        <Download className="w-3.5 h-3.5" />
-                        <span>Descargar .WAV</span>
-                      </a>
-                    )}
+                    <div className="flex items-center gap-3">
+                      {masterMp3Url && (
+                        <a
+                          href={masterMp3Url}
+                          download={`${composedSong.titulo.replace(/\s+/g, '_')}_320k.mp3`}
+                          className="text-[#FFD700] hover:underline font-mono flex items-center gap-1"
+                        >
+                          <Download className="w-3.5 h-3.5" />
+                          <span>.MP3 (320k)</span>
+                        </a>
+                      )}
+                      {(masterWavUrl || wavUrl) && (
+                        <a
+                          href={masterWavUrl || wavUrl || '#'}
+                          download={`${composedSong.titulo.replace(/\s+/g, '_')}_48kHz.wav`}
+                          className="text-emerald-400 hover:underline font-mono flex items-center gap-1"
+                        >
+                          <Download className="w-3.5 h-3.5" />
+                          <span>.WAV (48kHz)</span>
+                        </a>
+                      )}
+                    </div>
                   </div>
 
                   {isRenderingWav ? (
-                    <div className="text-xs font-mono text-zinc-400">
-                      Sincronizando bajo, percusión, acordes y melodía en estéreo...
+                    <div className="text-xs font-mono text-[#FFD700] flex items-center gap-2 py-2">
+                      <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+                      <span>Mezclando voz en {getLangOption(composedSong.language || 'es').nativeName} + banda física 48 kHz con sidechain & mastering...</span>
                     </div>
                   ) : wavUrl ? (
                     <audio src={wavUrl} controls className="w-full h-10" />
                   ) : null}
 
-                  {/* Multi-language AI Voice Preview Button */}
+                  {/* Standalone AI Voice / Intro Button */}
                   <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-zinc-800">
                     <button
                       onClick={handleGenerateVoiceIntro}
@@ -1041,7 +1086,7 @@ export const SunoGeminiStudioModule: React.FC<SunoGeminiStudioModuleProps> = ({
                       <span>
                         {isGeneratingTts
                           ? 'Generando Voz IA...'
-                          : `Voz / Locución IA (${getLangOption(composedSong.language || 'es').nativeName})`}
+                          : `Voz A Capella / Locución (${getLangOption(composedSong.language || 'es').nativeName})`}
                       </span>
                     </button>
                     {ttsUrl && <audio src={ttsUrl} controls className="h-8 max-w-[240px]" />}

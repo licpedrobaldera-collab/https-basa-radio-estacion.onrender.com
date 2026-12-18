@@ -2,9 +2,12 @@ import express, { Request, Response } from 'express';
 import dotenv from 'dotenv';
 import path from 'path';
 import fs from 'fs';
+import os from 'node:os';
+import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'url';
 import { GoogleGenAI } from '@google/genai';
 import { renderNarratedMp4 } from './utils/ffmpegRenderer';
+import { generateProBackingTrack48k, ProSynthPreset } from './utils/proMusicEngine';
 
 dotenv.config();
 
@@ -433,14 +436,21 @@ function buildFreeMultilangLyrics(language: string, genero: string, idea: string
   };
 }
 
-// Persistent JSON Database path
+export const OFFICIAL_AUTHOR = 'Lic. Pedro Baldera · El Forense de la Música';
+export const OFFICIAL_STUDIO = 'BASA AUDIO VISIÓN INTERNACIONAL';
+
+// Persistent JSON Database & Permanent Masters Archive Vault
 const DATA_DIR = path.join(__dirname, 'data');
 const DB_PATH = path.join(DATA_DIR, 'basa_db.json');
+const MASTERS_ARCHIVE_DIR = path.join(__dirname, 'public', 'masters_archive');
 
 interface DbSchema {
   catalog: any[];
   channel: any[];
   autonomousLog: any[];
+  archive: any[];
+  webhooks: any[];
+  socialBroadcasts: any[];
   factoryState: {
     active: boolean;
     autoRotateTopic: boolean;
@@ -900,7 +910,7 @@ const DEFAULT_FACTORY_STATE = {
   autoPublishToChannel: true,
   intervalSec: 45,
   multiplier: 10,
-  generoFocus: 'AUTOMATICO (23 Géneros RD)',
+  generoFocus: 'AUTOMATICO (Todos los Géneros RD + Mundiales)',
   currentTrend: 'Historias Reales de Superación & Ritmos Dominicanos Virales 2026',
   currentTemaBase: 'Del barrio al éxito mundial: ritmo, lápiz, calle y visión sin parar',
   totalProduced: 0,
@@ -914,6 +924,9 @@ function loadDb(): DbSchema {
   try {
     if (!fs.existsSync(DATA_DIR)) {
       fs.mkdirSync(DATA_DIR, { recursive: true });
+    }
+    if (!fs.existsSync(MASTERS_ARCHIVE_DIR)) {
+      fs.mkdirSync(MASTERS_ARCHIVE_DIR, { recursive: true });
     }
     if (fs.existsSync(DB_PATH)) {
       const raw = fs.readFileSync(DB_PATH, 'utf-8');
@@ -964,6 +977,9 @@ function loadDb(): DbSchema {
         catalog,
         channel,
         autonomousLog: Array.isArray(parsed.autonomousLog) ? parsed.autonomousLog : [],
+        archive: Array.isArray(parsed.archive) ? parsed.archive : [],
+        webhooks: Array.isArray(parsed.webhooks) ? parsed.webhooks : [],
+        socialBroadcasts: Array.isArray(parsed.socialBroadcasts) ? parsed.socialBroadcasts : [],
         factoryState,
       };
     }
@@ -974,6 +990,9 @@ function loadDb(): DbSchema {
     catalog: [...DEFAULT_CATALOG],
     channel: [...DEFAULT_CHANNEL],
     autonomousLog: [],
+    archive: [],
+    webhooks: [],
+    socialBroadcasts: [],
     factoryState: { ...DEFAULT_FACTORY_STATE },
   };
 }
@@ -1298,18 +1317,24 @@ app.post('/api/channel/publish', (req: Request, res: Response) => {
     tonalidad: payload.tonalidad || 'F# Minor',
     chords: payload.chords || ['Am', 'F', 'C', 'G'],
     synthPreset: payload.synthPreset || 'dembow',
-    protagonista: payload.protagonista || 'Lic. Pedro Baldera x El Forense',
-    lugar: payload.lugar || 'Los Frailes, Santo Domingo Este',
+    protagonista: payload.protagonista || OFFICIAL_AUTHOR,
+    authorCredit: payload.authorCredit || OFFICIAL_AUTHOR,
+    studioBrand: payload.studioBrand || OFFICIAL_STUDIO,
+    isrcCode: payload.isrcCode || generateIsrcCode(db.channel.length + db.archive.length + 1),
+    awardCategory: payload.awardCategory || 'Composición Oficial BASA',
+    lugar: payload.lugar || 'Los Frailes, Santo Domingo Este -> Global',
     cast: Array.isArray(payload.cast) ? payload.cast : [],
     lyrics: payload.lyrics || '',
     sunoPrompt: payload.sunoPrompt || '',
     geminiMusicPrompt: payload.geminiMusicPrompt || '',
     audioDataUrl: payload.audioDataUrl || '',
+    masterAudioUrl: payload.masterAudioUrl || payload.audioDataUrl || '',
+    masterWavUrl: payload.masterWavUrl || '',
     videoDataUrl: payload.videoDataUrl || '',
     verticalVideoUrl: payload.verticalVideoUrl || '',
     narrationAudioUrl: payload.narrationAudioUrl || '',
     scriptText: payload.scriptText || '',
-    youtubeTitle: payload.youtubeTitle || `${payload.title} | BASA V11 ULTRA`,
+    youtubeTitle: payload.youtubeTitle || `${payload.title} | ${OFFICIAL_STUDIO}`,
     youtubeDescription: payload.youtubeDescription || '',
     scenes: payload.scenes || [],
     episodes: payload.episodes || [],
@@ -1325,6 +1350,20 @@ app.post('/api/channel/publish', (req: Request, res: Response) => {
   }
   db.channel.unshift(newProd);
   saveDb(db);
+
+  dispatchWebhooksAndLogs({
+    title: newProd.title,
+    genre: newProd.genre,
+    language: payload.language || 'es',
+    isrcCode: newProd.isrcCode,
+    awardCategory: newProd.awardCategory,
+    audioUrl: newProd.masterAudioUrl || undefined,
+    wavUrl: newProd.masterWavUrl || undefined,
+    videoUrl: newProd.videoDataUrl || undefined,
+    lyrics: newProd.lyrics,
+    onlyAutoFire: true,
+  }).catch(() => {});
+
   res.json({ success: true, production: newProd });
 });
 
@@ -1791,6 +1830,646 @@ app.post('/api/lyria/edit', async (req: Request, res: Response) => {
     const parsedErr = extractLyriaErrorDetails(err);
     console.warn('Lyria edit error:', parsedErr.message);
     res.status(parsedErr.status).json({ success: false, error: parsedErr.message });
+  }
+});
+
+// ==========================================
+// 2D. PRO 48kHz STUDIO FULL-SONG VOCAL + BAND MASTER RENDERER (SUNO / MUREKA QUALITY)
+// ==========================================
+function parseLyricsIntoVocalSections(letra: string, djIntro: string): { verse: string; chorus: string; bridge: string } {
+  const cleanLines = (raw: string) =>
+    raw
+      .replace(/\[[^\]]*\]/g, '')
+      .replace(/\([^)]*BASA[^)]*\)/gi, '')
+      .split(/\n+/)
+      .map((l) => l.trim())
+      .filter((l) => l.length > 2)
+      .join(', ');
+
+  const text = String(letra || '');
+  const sections = text.split(/\[(?=(?:Intro|Verso|Verse|Couplet|Strofa|Strophe|Pre-Coro|Coro|Chorus|Refrain|Ritornello|Puente|Bridge|Outro))/i);
+
+  let verseText = '';
+  let chorusText = '';
+  let bridgeText = '';
+
+  for (const sec of sections) {
+    const low = sec.toLowerCase();
+    const body = cleanLines(sec);
+    if (!body) continue;
+    if ((low.startsWith('coro') || low.startsWith('chorus') || low.startsWith('refrain') || low.startsWith('ritornello')) && !chorusText) {
+      chorusText = body;
+    } else if ((low.startsWith('verso') || low.startsWith('verse') || low.startsWith('couplet') || low.startsWith('strofa') || low.startsWith('strophe')) && !verseText) {
+      verseText = body;
+    } else if ((low.startsWith('puente') || low.startsWith('bridge') || low.startsWith('outro')) && !bridgeText) {
+      bridgeText = body;
+    }
+  }
+
+  const fallbackAll = cleanLines(text);
+  const chunks = fallbackAll.split(/,\s*/).filter(Boolean);
+  if (!verseText) {
+    verseText = chunks.slice(0, Math.max(2, Math.ceil(chunks.length / 3))).join(', ') || cleanLines(djIntro);
+  }
+  if (!chorusText) {
+    chorusText = chunks.slice(Math.ceil(chunks.length / 3), Math.ceil((chunks.length * 2) / 3)).join(', ') || verseText;
+  }
+  if (!bridgeText) {
+    bridgeText = chunks.slice(Math.ceil((chunks.length * 2) / 3)).join(', ') || chorusText;
+  }
+
+  return {
+    verse: verseText.slice(0, 220),
+    chorus: chorusText.slice(0, 220),
+    bridge: bridgeText.slice(0, 200),
+  };
+}
+
+async function synthesizeMusicalVocalStem(
+  text: string,
+  outPath: string,
+  vocalStyleDesc: string,
+  ttsLang: string,
+  shortLang: string,
+  voice = 'Fenrir'
+): Promise<boolean> {
+  if (!text.trim()) return false;
+
+  // 1. Primary: Gemini 3.8 Flash TTS with musical rhythmic vocal performance metadata
+  if (audioAi && Date.now() >= serverGeminiCooldownUntilMs) {
+    try {
+      const interaction = await Promise.race([
+        audioAi.interactions.create({
+          model: 'gemini-3.8-flash-lite-tts',
+          input: [
+            {
+              type: 'text',
+              text: text.trim(),
+              annotations: [{ type: 'speech_metadata', style: vocalStyleDesc }],
+            },
+          ],
+          response_format: { type: 'audio' },
+          generation_config: {
+            speech_config: [{ language: ttsLang, voice }],
+          },
+        }),
+        new Promise<never>((_, rej) => setTimeout(() => rej(new Error('TTS timeout')), 9000)),
+      ]);
+      const audio = interaction?.output_audio;
+      if (audio?.data) {
+        fs.writeFileSync(outPath, Buffer.from(audio.data, 'base64'));
+        return true;
+      }
+    } catch (e) {
+      if (isQuotaError(e)) {
+        serverGeminiCooldownUntilMs = Date.now() + 2 * 60 * 60 * 1000;
+      }
+    }
+  }
+
+  // 2. Unlimited Free Fallback: Google Translate TTS chunked cleanly
+  try {
+    const cleanText = text.trim().slice(0, 195);
+    const url = `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${encodeURIComponent(shortLang)}&q=${encodeURIComponent(cleanText)}`;
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 8000);
+    const resp = await fetch(url, { signal: ctrl.signal, headers: { 'User-Agent': 'Mozilla/5.0' } });
+    clearTimeout(timer);
+    if (resp.ok) {
+      const buf = Buffer.from(await resp.arrayBuffer());
+      if (buf.byteLength > 1000) {
+        const mp3Path = `${outPath}.mp3`;
+        fs.writeFileSync(mp3Path, buf);
+        const conv = spawnSync('ffmpeg', ['-y', '-i', mp3Path, '-ar', '48000', '-ac', '2', outPath], { stdio: 'ignore' });
+        if (conv.status === 0 && fs.existsSync(outPath)) return true;
+      }
+    }
+  } catch {
+    // ignore
+  }
+  return false;
+}
+
+function generateIsrcCode(seqNum?: number): string {
+  const num = String((seqNum ?? db.archive.length + 1) % 100000).padStart(5, '0');
+  return `DO-BASA-26-${num}`;
+}
+
+function buildArchiveCertificateTxt(record: any): string {
+  return `====================================================================
+CERTIFICADO OFICIAL DE AUTORÍA, COMPOSICIÓN Y MASTER 48kHz
+ESTUDIO CINEMATOGRÁFICO Y MUSICAL: ${record.studioBrand || OFFICIAL_STUDIO}
+AUTOR Y COMPOSITOR TITULAR: ${record.authorCredit || OFFICIAL_AUTHOR}
+====================================================================
+
+CÓDIGO ISRC OFICIAL: ${record.isrcCode}
+ID DE ARCHIVO MAESTRO: ${record.id}
+FECHA DE REGISTRO: ${record.createdAt}
+CATEGORÍA DE PREMIO / CERTAMEN: ${record.awardCategory}
+
+TÍTULO DE LA OBRA: ${record.title}
+GÉNERO MUSICAL: ${record.genre}
+IDIOMA: ${record.language?.toUpperCase() || 'ES'}
+TEMPO & TONALIDAD: ${record.bpm} BPM · ${record.key}
+CALIBRACIÓN: 48,000 Hz Stereo · Concert A=440 Hz · Master EBU R128 (-14 LUFS)
+
+TENDENCIA / INSPIRACIÓN GLOBAL: ${record.trendTopic}
+TEMA BASE DE PRODUCCIÓN: ${record.temaBase}
+
+ARCHIVOS DE RESPALDO PERMANENTE:
+- Audio MP3 Master (320 kbps / 48 kHz): ${record.masterMp3Url || 'N/A'}
+- Audio WAV Estudio (24-bit/16-bit PCM 48 kHz): ${record.masterWavUrl || 'N/A'}
+
+--------------------------------------------------------------------
+LETRA OFICIAL DE COMPOSICIÓN:
+--------------------------------------------------------------------
+${record.lyrics || ''}
+
+--------------------------------------------------------------------
+PROMPT DE PRODUCCIÓN IA / ARREGLO ORQUESTAL:
+--------------------------------------------------------------------
+${record.sunoPrompt || ''}
+
+====================================================================
+© 2026 ${OFFICIAL_AUTHOR} — ${OFFICIAL_STUDIO}.
+Todos los derechos patrimoniales y morales reservados a nivel mundial.
+República Dominicana -> Plataformas Globales.
+====================================================================
+`;
+}
+
+function savePermanentArchiveRecord(params: {
+  id?: string;
+  title: string;
+  genre: string;
+  language?: string;
+  bpm: string;
+  key: string;
+  trendTopic?: string;
+  temaBase?: string;
+  lyrics?: string;
+  sunoPrompt?: string;
+  awardCategory?: string;
+  mp3FilePath?: string;
+  wavFilePath?: string;
+  hasVocals?: boolean;
+  durationSec?: number;
+}): any {
+  fs.mkdirSync(MASTERS_ARCHIVE_DIR, { recursive: true });
+  const id = params.id || `arch-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+  const safeSlug =
+    String(params.title || 'basa_hit')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '_')
+      .replace(/^_|_$/g, '')
+      .slice(0, 30) || 'basa_hit';
+  const isrcCode = generateIsrcCode(db.archive.length + db.catalog.length + 1);
+
+  let masterMp3Url = '';
+  let masterWavUrl = '';
+
+  if (params.mp3FilePath && fs.existsSync(params.mp3FilePath)) {
+    const destMp3 = `${safeSlug}_${isrcCode}.mp3`;
+    fs.copyFileSync(params.mp3FilePath, path.join(MASTERS_ARCHIVE_DIR, destMp3));
+    masterMp3Url = `/masters_archive/${destMp3}`;
+  }
+  if (params.wavFilePath && fs.existsSync(params.wavFilePath)) {
+    const destWav = `${safeSlug}_${isrcCode}.wav`;
+    fs.copyFileSync(params.wavFilePath, path.join(MASTERS_ARCHIVE_DIR, destWav));
+    masterWavUrl = `/masters_archive/${destWav}`;
+  }
+
+  const record = {
+    id,
+    title: String(params.title).toUpperCase(),
+    genre: params.genre,
+    language: params.language || 'es',
+    bpm: String(params.bpm || '126').split('-')[0],
+    key: params.key || 'A Minor',
+    isrcCode,
+    awardCategory: params.awardCategory || 'Latin Grammy / Premio Soberano — Composición Internacional',
+    authorCredit: OFFICIAL_AUTHOR,
+    studioBrand: OFFICIAL_STUDIO,
+    trendTopic: params.trendTopic || 'Tendencia Internacional 2026',
+    temaBase: params.temaBase || 'Producción Maestro 10/10 BASA',
+    lyrics: params.lyrics || '',
+    sunoPrompt: params.sunoPrompt || '',
+    masterMp3Url: masterMp3Url || undefined,
+    masterWavUrl: masterWavUrl || undefined,
+    certificateUrl: `/api/archive/certificate/${id}`,
+    hasVocals: Boolean(params.hasVocals),
+    durationSec: Number(params.durationSec) || 32,
+    createdAt: new Date().toISOString(),
+  };
+
+  const certFile = `${safeSlug}_${isrcCode}_CERTIFICADO.txt`;
+  fs.writeFileSync(path.join(MASTERS_ARCHIVE_DIR, certFile), buildArchiveCertificateTxt(record), 'utf-8');
+
+  db.archive.unshift(record);
+  db.archive = db.archive.slice(0, 120);
+  saveDb(db);
+  return record;
+}
+
+async function renderProSongMaster48k(params: {
+  titulo: string;
+  genero: string;
+  language?: string;
+  bpm?: string;
+  chords?: string[];
+  synthPreset?: ProSynthPreset;
+  letra?: string;
+  djIntroScript?: string;
+  vocalStyle?: string;
+  instrumentalOnly?: boolean;
+  voice?: string;
+  includeVocals?: boolean;
+  archiveCopy?: boolean;
+  trendTopic?: string;
+  temaBase?: string;
+  sunoPrompt?: string;
+  awardCategory?: string;
+}): Promise<{
+  audioUrl: string;
+  wavUrl: string;
+  mp3Url: string;
+  mp3DiskPath: string;
+  wavDiskPath: string;
+  sampleRate: number;
+  bitrate: string;
+  durationSec: number;
+  hasVocals: boolean;
+  archiveRecord?: any;
+}> {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'basa-master-'));
+  try {
+    const genreInfo = ALL_GENRES[params.genero] || GENEROS_RD['Dembow Dominicano'];
+    const langCode = params.language || 'es';
+    const langMeta = LANGUAGE_META[langCode] || LANGUAGE_META.es;
+    const numericBpm = Math.min(
+      185,
+      Math.max(72, parseInt(String(params.bpm || genreInfo.bpm).replace(/[^0-9]/g, ''), 10) || 126)
+    );
+    const resolvedPreset = (params.synthPreset || genreInfo.preset) as ProSynthPreset;
+    const chords =
+      Array.isArray(params.chords) && params.chords.length > 0
+        ? params.chords
+        : resolvedPreset === 'bachata'
+        ? ['Em', 'C', 'G', 'D']
+        : resolvedPreset === 'salsa'
+        ? ['Dm', 'Bb', 'C', 'A']
+        : ['Am', 'F', 'C', 'G'];
+
+    const backingWav = path.join(tmpDir, 'backing.wav');
+    const backingInfo = generateProBackingTrack48k({
+      outPath: backingWav,
+      bpm: numericBpm,
+      chords,
+      preset: resolvedPreset,
+      bars: 16,
+    });
+
+    const mediaDir = path.join(__dirname, 'public', 'media');
+    fs.mkdirSync(mediaDir, { recursive: true });
+    const stamp = `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+    const safeSlug =
+      String(params.titulo)
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '_')
+        .replace(/^_|_$/g, '')
+        .slice(0, 26) || 'master';
+    const mp3Name = `${safeSlug}_48k_${stamp}.mp3`;
+    const wavName = `${safeSlug}_48k_${stamp}.wav`;
+    const finalMp3 = path.join(mediaDir, mp3Name);
+    const finalWav = path.join(mediaDir, wavName);
+
+    let hasVocals = false;
+    const shouldSing = params.includeVocals !== false && !params.instrumentalOnly && Boolean(params.letra || params.djIntroScript);
+
+    if (shouldSing) {
+      const versePath = path.join(tmpDir, 'v_verse.wav');
+      const chorusPath = path.join(tmpDir, 'v_chorus.wav');
+      const bridgePath = path.join(tmpDir, 'v_bridge.wav');
+      const sections = parseLyricsIntoVocalSections(params.letra || '', params.djIntroScript || '');
+      const genreSingStyle = `Musical rhythmic studio vocalist singing ${params.genero} in ${langMeta.name} (${params.vocalStyle || 'expressive commercial lead voice, energetic rhythmic phrasing'})`;
+
+      const [okVerse, okChorus, okBridge] = await Promise.all([
+        synthesizeMusicalVocalStem(
+          sections.verse,
+          versePath,
+          `${genreSingStyle} - smooth verse delivery`,
+          langMeta.ttsLang,
+          langCode,
+          params.voice || 'Fenrir'
+        ),
+        synthesizeMusicalVocalStem(
+          sections.chorus,
+          chorusPath,
+          `${genreSingStyle} - passionate catchy chorus lead`,
+          langMeta.ttsLang,
+          langCode,
+          params.voice || 'Fenrir'
+        ),
+        synthesizeMusicalVocalStem(
+          sections.bridge,
+          bridgePath,
+          `${genreSingStyle} - emotional bridge & outro`,
+          langMeta.ttsLang,
+          langCode,
+          params.voice || 'Fenrir'
+        ),
+      ]);
+
+      const activeStems: { path: string; delayMs: number }[] = [];
+      if (okVerse) activeStems.push({ path: versePath, delayMs: Math.round(backingInfo.verseStartSec * 1000) });
+      if (okChorus) activeStems.push({ path: chorusPath, delayMs: Math.round(backingInfo.chorusStartSec * 1000) });
+      if (okBridge) activeStems.push({ path: bridgePath, delayMs: Math.round(backingInfo.bridgeStartSec * 1000) });
+
+      if (activeStems.length > 0) {
+        hasVocals = true;
+        const ffArgs: string[] = ['-y', '-i', backingWav];
+        activeStems.forEach((st) => ffArgs.push('-i', st.path));
+
+        const vocalChains = activeStems
+          .map(
+            (st, idx) =>
+              `[${idx + 1}:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,` +
+              `highpass=f=95,equalizer=f=2900:t=q:w=1.4:g=2.8,` +
+              `acompressor=threshold=-16dB:ratio=3:attack=8:release=140,` +
+              `aecho=0.8:0.86:38|76:0.24|0.12,` +
+              `adelay=${st.delayMs}|${st.delayMs},volume=1.45[vs${idx}]`
+          )
+          .join(';');
+
+        const mixInputs = activeStems.map((_, idx) => `[vs${idx}]`).join('');
+        const vocalBusFilter =
+          activeStems.length > 1
+            ? `${vocalChains};${mixInputs}amix=inputs=${activeStems.length}:duration=longest:normalize=0,asplit=2[vlead][vsc]`
+            : `${vocalChains};[vs0]asplit=2[vlead][vsc]`;
+
+        const fullFilter =
+          `${vocalBusFilter};` +
+          `[0:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo[bed];` +
+          `[bed][vsc]sidechaincompress=threshold=0.025:ratio=3.2:attack=22:release=260[ducked];` +
+          `[ducked][vlead]amix=inputs=2:duration=first:normalize=0,` +
+          `loudnorm=I=-14:TP=-1.0:LRA=7[master]`;
+
+        const mixRes = spawnSync(
+          'ffmpeg',
+          [
+            ...ffArgs,
+            '-filter_complex',
+            fullFilter,
+            '-map',
+            '[master]',
+            '-c:a',
+            'pcm_s16le',
+            '-ar',
+            '48000',
+            '-ac',
+            '2',
+            finalWav,
+          ],
+          { stdio: ['ignore', 'pipe', 'pipe'], encoding: 'utf-8' }
+        );
+
+        if (mixRes.status !== 0 || !fs.existsSync(finalWav)) {
+          fs.copyFileSync(backingWav, finalWav);
+          hasVocals = false;
+        }
+      } else {
+        fs.copyFileSync(backingWav, finalWav);
+      }
+    } else {
+      fs.copyFileSync(backingWav, finalWav);
+    }
+
+    spawnSync(
+      'ffmpeg',
+      ['-y', '-i', finalWav, '-c:a', 'libmp3lame', '-b:a', '320k', '-ar', '48000', '-ac', '2', finalMp3],
+      { stdio: 'ignore' }
+    );
+
+    const mp3Exists = fs.existsSync(finalMp3);
+    const audioUrl = mp3Exists ? `/media/${mp3Name}` : `/media/${wavName}`;
+    const wavUrl = `/media/${wavName}`;
+
+    let archiveRecord: any = undefined;
+    if (params.archiveCopy) {
+      archiveRecord = savePermanentArchiveRecord({
+        title: params.titulo,
+        genre: params.genero,
+        language: langCode,
+        bpm: String(numericBpm),
+        key: genreInfo.key,
+        trendTopic: params.trendTopic,
+        temaBase: params.temaBase,
+        lyrics: params.letra,
+        sunoPrompt: params.sunoPrompt,
+        awardCategory: params.awardCategory,
+        mp3FilePath: mp3Exists ? finalMp3 : undefined,
+        wavFilePath: fs.existsSync(finalWav) ? finalWav : undefined,
+        hasVocals,
+        durationSec: Math.round(backingInfo.durationSec),
+      });
+    }
+
+    return {
+      audioUrl,
+      wavUrl,
+      mp3Url: audioUrl,
+      mp3DiskPath: finalMp3,
+      wavDiskPath: finalWav,
+      sampleRate: 48000,
+      bitrate: '320 kbps / 48 kHz Stereo',
+      durationSec: Math.round(backingInfo.durationSec),
+      hasVocals,
+      archiveRecord,
+    };
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+}
+
+async function dispatchWebhooksAndLogs(payload: {
+  title: string;
+  genre: string;
+  language?: string;
+  isrcCode?: string;
+  awardCategory?: string;
+  trendTopic?: string;
+  audioUrl?: string;
+  wavUrl?: string;
+  videoUrl?: string;
+  lyrics?: string;
+  onlyAutoFire?: boolean;
+  targetWebhookId?: string;
+}): Promise<any[]> {
+  const targets = db.webhooks.filter((w: any) => {
+    if (!w.active) return false;
+    if (payload.targetWebhookId && w.id !== payload.targetWebhookId) return false;
+    if (payload.onlyAutoFire && !w.autoFire) return false;
+    return isSafeExternalUrl(w.url);
+  });
+
+  if (targets.length === 0) return [];
+
+  const summaryLine =
+    `🏆 NUEVO ESTRENO INTERNACIONAL | ${OFFICIAL_STUDIO}\n` +
+    `✍️ Autor: ${OFFICIAL_AUTHOR}\n` +
+    `🎵 Título: ${payload.title} (${payload.genre}${payload.language ? ` · ${payload.language.toUpperCase()}` : ''})\n` +
+    (payload.isrcCode ? `📀 ISRC: ${payload.isrcCode}\n` : '') +
+    (payload.awardCategory ? `🥇 Certamen: ${payload.awardCategory}\n` : '') +
+    (payload.audioUrl ? `🎧 Master 48kHz: ${payload.audioUrl}\n` : '') +
+    (payload.videoUrl ? `🎬 Video Master: ${payload.videoUrl}` : '');
+
+  const results: any[] = [];
+  await Promise.all(
+    targets.map(async (hook: any) => {
+      let bodyPayload: any;
+      if (hook.platform === 'discord') {
+        bodyPayload = {
+          username: 'BASA AUDIO VISIÓN INTERNACIONAL',
+          content: summaryLine,
+          embeds: [
+            {
+              title: payload.title,
+              description: (payload.lyrics || payload.trendTopic || '').slice(0, 600),
+              color: 16766720,
+              fields: [
+                { name: 'Autor', value: OFFICIAL_AUTHOR, inline: true },
+                { name: 'Estudio', value: OFFICIAL_STUDIO, inline: true },
+                { name: 'Género', value: payload.genre, inline: true },
+                { name: 'ISRC', value: payload.isrcCode || 'DO-BASA-26', inline: true },
+              ],
+            },
+          ],
+        };
+      } else if (hook.platform === 'slack') {
+        bodyPayload = { text: summaryLine };
+      } else {
+        bodyPayload = {
+          event: 'basa.new_release',
+          studio: OFFICIAL_STUDIO,
+          author: OFFICIAL_AUTHOR,
+          title: payload.title,
+          genre: payload.genre,
+          language: payload.language || 'es',
+          isrcCode: payload.isrcCode || null,
+          awardCategory: payload.awardCategory || null,
+          trendTopic: payload.trendTopic || null,
+          audioUrl: payload.audioUrl || null,
+          wavUrl: payload.wavUrl || null,
+          videoUrl: payload.videoUrl || null,
+          lyrics: payload.lyrics || '',
+          timestamp: new Date().toISOString(),
+        };
+      }
+
+      const logId = `bcast-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+      try {
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), 5000);
+        const resp = await fetch(hook.url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'User-Agent': 'BASA-V11-Syndication/1.0' },
+          body: JSON.stringify(bodyPayload),
+          signal: ctrl.signal,
+        });
+        clearTimeout(t);
+        const ok = resp.ok;
+        hook.lastStatus = ok ? `OK ${resp.status}` : `HTTP ${resp.status}`;
+        hook.lastFiredAt = new Date().toISOString();
+        const entry = {
+          id: logId,
+          title: payload.title,
+          channelType: 'webhook',
+          target: `${hook.name} (${hook.platform})`,
+          status: ok ? 'sent' : 'failed',
+          httpCode: resp.status,
+          message: ok ? `Enviado correctamente (HTTP ${resp.status})` : `Respuesta HTTP ${resp.status}`,
+          timestamp: new Date().toISOString(),
+        };
+        db.socialBroadcasts.unshift(entry);
+        results.push(entry);
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : 'Error de red';
+        hook.lastStatus = `Error: ${msg.slice(0, 40)}`;
+        hook.lastFiredAt = new Date().toISOString();
+        const entry = {
+          id: logId,
+          title: payload.title,
+          channelType: 'webhook',
+          target: `${hook.name} (${hook.platform})`,
+          status: 'failed',
+          message: msg.slice(0, 120),
+          timestamp: new Date().toISOString(),
+        };
+        db.socialBroadcasts.unshift(entry);
+        results.push(entry);
+      }
+    })
+  );
+
+  db.socialBroadcasts = db.socialBroadcasts.slice(0, 80);
+  saveDb(db);
+  return results;
+}
+
+app.post('/api/suno-studio/render-master', async (req: Request, res: Response) => {
+  try {
+    const {
+      titulo = 'ESTRENO BASA',
+      genero = 'Bachata Tradicional',
+      language = 'es',
+      bpm = '126',
+      chords = ['Am', 'F', 'C', 'G'],
+      synthPreset = 'bachata',
+      letra = '',
+      djIntroScript = '',
+      vocalStyle = '',
+      instrumentalOnly = false,
+      voice = 'Fenrir',
+      saveToArchive = true,
+      trendTopic = '',
+      temaBase = '',
+      sunoPrompt = '',
+      awardCategory = '',
+    } = req.body || {};
+
+    const rendered = await renderProSongMaster48k({
+      titulo,
+      genero,
+      language,
+      bpm,
+      chords,
+      synthPreset,
+      letra,
+      djIntroScript,
+      vocalStyle,
+      instrumentalOnly,
+      voice,
+      archiveCopy: Boolean(saveToArchive),
+      trendTopic,
+      temaBase,
+      sunoPrompt,
+      awardCategory,
+    });
+
+    res.json({
+      success: true,
+      audioUrl: rendered.audioUrl,
+      wavUrl: rendered.wavUrl,
+      mp3Url: rendered.mp3Url,
+      sampleRate: rendered.sampleRate,
+      bitrate: rendered.bitrate,
+      durationSec: rendered.durationSec,
+      hasVocals: rendered.hasVocals,
+      archiveRecord: rendered.archiveRecord,
+    });
+  } catch (err) {
+    console.error('Render master error:', err);
+    res.status(500).json({ success: false, error: 'Error masterizando pista 48kHz' });
   }
 });
 
@@ -2437,6 +3116,34 @@ const CURATED_TREND_BANK = [
     source: 'Cultura Viva RD',
     suggestedGenre: 'Gaga / Palo / Atabales',
   },
+  {
+    title: 'Gala Internacional Latin Grammy & Premio Soberano',
+    temaBase: 'Composición magistral con arreglos sinfónicos y esencia caribeña digna de alfombra roja',
+    category: 'Premios Internacionales',
+    source: 'Radar Premios Globales',
+    suggestedGenre: 'Bachata Moderna / Urbana',
+  },
+  {
+    title: 'Billboard Global Crossover: Del Barrio al Madison Square Garden',
+    temaBase: 'Fusión bilingüe español-inglés con guitarra de requinto, 808 profundo y coro de estadio',
+    category: 'Charts Mundiales',
+    source: 'Global Music Radar',
+    suggestedGenre: 'Reggaeton Internacional',
+  },
+  {
+    title: 'Sinfonía del Lápiz: Banda Sonora Cinematográfica Internacional',
+    temaBase: 'Historia de superación contada con cuerdas épicas, piano concertista y mensaje universal',
+    category: 'Cine & Oscar Score',
+    source: 'Festival Cine Mundial',
+    suggestedGenre: 'Cine Orquestal / Épico',
+  },
+  {
+    title: 'Fusión Afro-Caribeña Rompiendo Récords en Europa y América',
+    temaBase: 'Log drum amapiano, percusión viva y voces melódicas en múltiples idiomas',
+    category: 'Récord Viral Global',
+    source: 'Tendencias Globales IA',
+    suggestedGenre: 'Afrobeats / Amapiano',
+  },
 ];
 
 async function fetchLiveTrendingTopics(): Promise<any[]> {
@@ -2450,11 +3157,21 @@ async function fetchLiveTrendingTopics(): Promise<any[]> {
     {
       url: 'https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=es-419&gl=DO&ceid=DO:es-419',
       category: 'Entretenimiento & Música',
-      source: 'Tendencias Entretenimiento (En Vivo)',
+      source: 'Tendencias Entretenimiento RD (En Vivo)',
+    },
+    {
+      url: 'https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=en-US&gl=US&ceid=US:en',
+      category: 'Global Music & Awards',
+      source: 'Billboard / Global Music News (Live)',
+    },
+    {
+      url: 'https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=es-419&gl=MX&ceid=MX:es-419',
+      category: 'Música Latina Internacional',
+      source: 'Radar Latino Global (En Vivo)',
     },
   ];
 
-  const genreNames = Object.keys(GENEROS_RD);
+  const genreNames = Object.keys(ALL_GENRES);
 
   await Promise.all(
     feeds.map(async (feed) => {
@@ -2469,22 +3186,22 @@ async function fetchLiveTrendingTopics(): Promise<any[]> {
         if (!resp.ok) return;
         const xml = await resp.text();
         const itemMatches = [...xml.matchAll(/<item>[\s\S]*?<title>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/title>/gi)];
-        for (let i = 0; i < Math.min(itemMatches.length, 6); i++) {
+        for (let i = 0; i < Math.min(itemMatches.length, 5); i++) {
           const rawTitle = (itemMatches[i][1] || '')
             .replace(/&amp;/g, '&')
             .replace(/&quot;/g, '"')
             .replace(/&#39;/g, "'")
             .replace(/\s+-\s+[^-]+$/, '')
             .trim();
-          const isHeavyCrimeOrTragedy = /\b(tiroteo|muerto|muere|muerte|asesin|homicid|secuestr|tragedi|masacre|balacera|cadáver|suicid)\b/i.test(
+          const isHeavyCrimeOrTragedy = /\b(tiroteo|muerto|muere|muerte|asesin|homicid|secuestr|tragedi|masacre|balacera|cadáver|suicid|shooting|killed|murder|dead|death)\b/i.test(
             rawTitle
           );
           if (rawTitle && !isHeavyCrimeOrTragedy && rawTitle.length > 10 && rawTitle.length < 130) {
-            const suggestedGenre = genreNames[(discovered.length + i * 3) % genreNames.length];
+            const suggestedGenre = genreNames[(discovered.length + i * 5) % genreNames.length];
             discovered.push({
               id: `trend-live-${Date.now()}-${discovered.length}`,
               title: rawTitle,
-              temaBase: `Crónica creativa inspirada en: ${rawTitle} — ritmo, cultura viva y visión de estudio`,
+              temaBase: `Composición internacional inspirada en: ${rawTitle} — sello ${OFFICIAL_STUDIO}`,
               category: feed.category,
               source: feed.source,
               suggestedGenre,
@@ -2516,7 +3233,7 @@ async function fetchLiveTrendingTopics(): Promise<any[]> {
       unique.push(t);
     }
   }
-  return unique.slice(0, 16);
+  return unique.slice(0, 20);
 }
 
 const CREATIVE_ANGLE_BLUEPRINTS = [
@@ -2580,35 +3297,34 @@ async function runCreative10xFactoryCycle(options?: {
       fsState.currentTemaBase = options.customTemaBase.trim();
     }
 
-    const allGenres = Object.keys(GENEROS_RD);
+    const allGenres = Object.keys(ALL_GENRES);
     const preferredGenre = options?.customGenero || fsState.generoFocus;
-    const lockSingleGenre = preferredGenre && !preferredGenre.startsWith('AUTOMATICO') && GENEROS_RD[preferredGenre];
+    const lockSingleGenre = preferredGenre && !preferredGenre.startsWith('AUTOMATICO') && ALL_GENRES[preferredGenre];
 
-    // 3. Ask AI (Gemini or Pollinations free text) to craft 10 diverse, superior concepts in JSON
+    // 3. Ask AI (Gemini or Pollinations free text) to craft 10 diverse, award-caliber concepts in JSON
     let aiConcepts: any[] = [];
-    const aiPrompt = `Eres el Director Creativo Autónomo de BASA AUDIO VISUAL V11 ULTRA (Lic. Pedro Baldera x El Forense, RD).
+    const aiPrompt = `Eres el Director Creativo Internacional de ${OFFICIAL_STUDIO} (${OFFICIAL_AUTHOR}).
 Tendencia actual: "${activeTrendTitle}"
 Tema / Frase base: "${activeTemaBase}"
-Género preferido: "${lockSingleGenre ? preferredGenre : 'Variado entre los 23 géneros dominicanos (Dembow, Perico Ripiao, Bachata, Salsa, Mambo, Trap, Afro-Dembow, Bolero)'}"
+Género preferido: "${lockSingleGenre ? preferredGenre : 'Variado entre los 35 géneros RD y Mundiales (Dembow, Bachata, Perico Ripiao, Salsa, Pop Internacional, Afrobeats, R&B, Trap, Cine Orquestal)'}"
 
-Crea EXACTAMENTE ${multiplier} producciones TOTALMENTE DISTINTAS, creativas y superiores (NO repitas el mismo título ni la misma frase; cada una con enfoque único: música, videoclip, historia cinematográfica o serie).
+Crea EXACTAMENTE ${multiplier} producciones TOTALMENTE DISTINTAS, dignas de premios internacionales (Latin Grammy, Billboard, Premio Soberano) y récord de audiencias. NO repitas títulos.
 Responde SOLO en JSON con un array llamado "items":
 {
   "items": [
     {
       "title": "TÍTULO CREATIVO ÚNICO EN MAYÚSCULAS",
       "temaBase": "Frase o ángulo creativo único derivado de la tendencia",
-      "genero": "Uno de los géneros dominicanos",
+      "genero": "Uno de los 35 géneros RD o Mundiales",
       "format": "music" | "music_video" | "movie" | "series",
-      "hook": "Coro o frase gancho muy pegajosa en español dominicano",
-      "verse": "Estrofa de 4 líneas con rima e historia real",
-      "visualConcept": "Idea de videoclip o escena audiovisual cinematográfica",
-      "promptSuno": "Detailed English music prompt for Suno/Udio with BPM, instruments, mood"
+      "hook": "Coro o frase gancho inolvidable",
+      "verse": "Estrofa de 4 líneas con rima, historia real y calidad de compositor ganador de premios",
+      "visualConcept": "Idea de videoclip o escena audiovisual cinematográfica 4K",
+      "promptSuno": "Detailed English music prompt for Suno/Lyria 4 with BPM, instruments, mix mastering"
     }
   ]
 }`;
 
-    // Use Gemini only when user supplies personal key; 24/7 loop uses Modo Libre (Pollinations + BASA engine) so it never burns Free Tier quota
     const aiResult =
       options?.customGeminiKey && options.customGeminiKey.trim().length > 10
         ? await generateJsonWithGemini(aiPrompt, 6500, options.customGeminiKey)
@@ -2616,12 +3332,11 @@ Responde SOLO en JSON con un array llamado "items":
     if (Array.isArray(aiResult?.items) && aiResult.items.length >= 3) {
       aiConcepts = aiResult.items;
     } else {
-      // Try Free Pollinations Text Endpoint without blocking long
       try {
         const controller = new AbortController();
         const t = setTimeout(() => controller.abort(), 4500);
         const enc = encodeURIComponent(
-          `Crea 10 títulos creativos únicos en español separados por | sobre "${activeTrendTitle}" (${activeTemaBase}) para música y cine dominicano. Solo los 10 títulos separados por |.`
+          `Crea 10 títulos musicales y cinematográficos únicos nivel Latin Grammy separados por | sobre "${activeTrendTitle}" (${activeTemaBase}) para ${OFFICIAL_AUTHOR} (${OFFICIAL_STUDIO}). Solo los 10 títulos separados por |.`
         );
         const pResp = await fetch(`https://text.pollinations.ai/${enc}`, { signal: controller.signal });
         clearTimeout(t);
@@ -2640,7 +3355,7 @@ Responde SOLO en JSON con un array llamado "items":
       }
     }
 
-    // 4. Build 10 superior, unique, non-repeating items
+    // 4. Build 10 superior, unique, non-repeating items stamped with official authorship & ISRC
     const existingTitleSet = new Set(fsState.queue.slice(0, 80).map((q: any) => String(q.title).toUpperCase()));
     const shuffledBlueprints = [...CREATIVE_ANGLE_BLUEPRINTS].sort(() => Math.random() - 0.5);
     const stopWords = new Set([
@@ -2648,13 +3363,21 @@ Responde SOLO en JSON con un array llamado "items":
       'participar', 'tiene', 'tienen', 'esta', 'este', 'estos', 'estas', 'pero',
       'porque', 'donde', 'cuando', 'quien', 'cual', 'tras', 'ante', 'bajo', 'contra',
       'primer', 'primera', 'nuevo', 'nueva', 'todos', 'todas', 'hace', 'sera', 'será',
+      'about', 'with', 'from', 'that', 'this', 'into', 'your', 'more', 'will',
     ]);
     const keywords = activeTrendTitle
       .replace(/[^\p{L}\p{N}\s]/gu, ' ')
       .split(/\s+/)
       .filter((w) => w.length > 3 && !stopWords.has(w.toLowerCase()))
       .slice(0, 4);
-    const coreAnchor = keywords.slice(0, 2).join(' ') || 'Quisqueya Dorada';
+    const coreAnchor = keywords.slice(0, 2).join(' ') || 'Quisqueya Mundial';
+
+    const awardCategories = [
+      'Latin Grammy · Mejor Canción Tropical / Urbana',
+      'Premio Soberano · Composición del Año',
+      'Billboard Global · Crossover Internacional',
+      'Festival Internacional de Cine · Mejor Banda Sonora',
+    ];
 
     const batch: any[] = [];
     const nowTime = new Date().toLocaleTimeString('es-DO', { hour12: false });
@@ -2663,19 +3386,21 @@ Responde SOLO en JSON con un array llamado "items":
       const bp = shuffledBlueprints[i % shuffledBlueprints.length];
       const aiItem = aiConcepts[i] || {};
       const chosenGenero =
-        (aiItem.genero && GENEROS_RD[aiItem.genero] ? aiItem.genero : null) ||
+        (aiItem.genero && ALL_GENRES[aiItem.genero] ? aiItem.genero : null) ||
         (lockSingleGenre
           ? preferredGenre
           : allGenres[(fsState.cycleCount * 7 + i * 3 + Math.floor(Math.random() * 5)) % allGenres.length]);
-      const genreInfo = GENEROS_RD[chosenGenero] || GENEROS_RD['Dembow Dominicano'];
+      const genreInfo = ALL_GENRES[chosenGenero] || GENEROS_RD['Dembow Dominicano'];
       const batchNum = fsState.totalProduced + i + 1;
+      const isrcCode = generateIsrcCode(batchNum + db.archive.length);
+      const awardCategory = awardCategories[i % awardCategories.length];
 
       const creativeTitlesPool = [
         `${coreAnchor.toUpperCase()}: ${bp.verb.toUpperCase()}`,
         `CRÓNICA DE ${coreAnchor.toUpperCase()} (${bp.tag.toUpperCase()})`,
         `${bp.tag.toUpperCase()} EN ${chosenGenero.split('/')[0].trim().toUpperCase()}`,
         `FUEGO Y VISIÓN: ${coreAnchor.toUpperCase()} #${batchNum}`,
-        `NOCHE DORADA DE ${coreAnchor.toUpperCase()}`,
+        `SINFONÍA DORADA DE ${coreAnchor.toUpperCase()}`,
         `EL CÓDIGO DE ${coreAnchor.toUpperCase()} (${bp.verb.toUpperCase()})`,
       ];
 
@@ -2687,38 +3412,41 @@ Responde SOLO en JSON con un array llamado "items":
 
       const itemTemaBase =
         aiItem.temaBase ||
-        `${bp.tag}: ${activeTemaBase} — enfoque de ${bp.vibe} en ritmo ${chosenGenero}`;
+        `${bp.tag}: ${activeTemaBase} — arreglo de ${bp.vibe} en ritmo ${chosenGenero}`;
 
       const itemHook =
         aiItem.hook ||
         [
-          `¡Sube el volumen que ${coreAnchor} ya prendió, BASA V11 ULTRA lo escribió y lo coronó!`,
-          `De la calle pa la historia con el lápiz en la mano, ${activeTrendTitle.slice(0, 40)} suena soberano.`,
-          `No hay freno ni pausa, producción 24/7, este ritmo de ${chosenGenero.split('/')[0].trim()} te eleva al nivel siete.`,
-          `Entre ${genreInfo.base.split(',')[0]} y corazón dominicano, cada verso nuevo se vuelve legendario.`,
+          `¡Sube el volumen que ${coreAnchor} ya coronó, ${OFFICIAL_STUDIO} pal mundo lo firmó!`,
+          `Con la pluma del Forense y la visión soberana, ${activeTrendTitle.slice(0, 38)} retumba cada mañana.`,
+          `Sin freno ni fronteras, producción 48 kHz real, este ${chosenGenero.split('/')[0].trim()} va directo al festival.`,
+          `Entre ${genreInfo.base.split(',')[0]} y corazón de Quisqueya, cada nota se convierte en estrella.`,
         ][i % 4];
 
       const itemLyrics =
         aiItem.verse ||
         `[Intro - ${bp.tag} · ${chosenGenero}]
-(BASA V11 ULTRA · Tendencia en vivo: ${activeTrendTitle})
-[${bp.verb}] — Lic. Pedro Baldera x El Forense en la cabina.
+(${OFFICIAL_STUDIO} · ${OFFICIAL_AUTHOR})
+Tendencia Global: ${activeTrendTitle}
 
 [Verso]
 ${itemTemaBase}.
-Con ${genreInfo.base} retumbando sin bajar la guardia,
-De Los Frailes y Pimentel hasta cruzar cada frontera.
+Con ${genreInfo.base} afinado a 440 Hz sin bajar la guardia,
+Desde Pimentel y Los Frailes hasta cada alfombra extraordinaria.
 
 [Coro]
-${itemHook}`;
+${itemHook}
+
+[Outro]
+© 2026 ${OFFICIAL_AUTHOR} · ${OFFICIAL_STUDIO} · ISRC ${isrcCode}`;
 
       const itemVisual =
         aiItem.visualConcept ||
-        `Escena ${bp.tag} en 4K (${bp.vibe}): planos anamórficos dorados inspirados en "${activeTrendTitle}", consola de estudio iluminada y narrativa en tiempo real.`;
+        `Escena ${bp.tag} en 4K (${bp.vibe}): planos anamórficos dorados inspirados en "${activeTrendTitle}", estudio ${OFFICIAL_STUDIO} y entrega en vivo mundial.`;
 
       const itemPromptSuno =
         aiItem.promptSuno ||
-        `${genreInfo.prompt}, Creative Angle: ${bp.tag} (${bp.vibe}), Trend Theme: ${activeTrendTitle}, Concept: ${itemTemaBase}, Title: ${rawTitle}, ${genreInfo.bpm} BPM, ${genreInfo.key}, radio hit master`;
+        `${genreInfo.prompt}, Creative Angle: ${bp.tag} (${bp.vibe}), Trend Theme: ${activeTrendTitle}, Title: ${rawTitle}, Author: ${OFFICIAL_AUTHOR}, Studio: ${OFFICIAL_STUDIO}, ${genreInfo.bpm} BPM, ${genreInfo.key}, 48kHz Grammy mastering`;
 
       const itemFormat: 'music' | 'music_video' | 'movie' | 'series' =
         aiItem.format === 'movie' || aiItem.format === 'series' || aiItem.format === 'music_video' || aiItem.format === 'music'
@@ -2731,6 +3459,7 @@ ${itemHook}`;
         title: rawTitle,
         format: itemFormat,
         genero: chosenGenero,
+        language: 'es',
         bpm: genreInfo.bpm,
         tonalidad: genreInfo.key,
         trendTopic: activeTrendTitle,
@@ -2741,10 +3470,45 @@ ${itemHook}`;
         promptSuno: itemPromptSuno,
         publishedToChannel: false,
         timestamp: nowTime,
+        authorCredit: OFFICIAL_AUTHOR,
+        studioBrand: OFFICIAL_STUDIO,
+        isrcCode,
+        awardCategory,
       });
     }
 
-    // 5. Auto-publish top 2 diverse creations (e.g., #1 Videoclip/Música + #2 Serie/Cine) to Canal TV + Catálogo
+    // 4B. Render a genuine 48kHz master & save permanent archive copy for #1 featured trend hit
+    let primaryMaster: any = null;
+    if (batch.length > 0) {
+      try {
+        const hit = batch[0];
+        const gInfo = ALL_GENRES[hit.genero] || GENEROS_RD['Dembow Dominicano'];
+        primaryMaster = await renderProSongMaster48k({
+          titulo: hit.title,
+          genero: hit.genero,
+          language: 'es',
+          bpm: String(hit.bpm).split('-')[0],
+          synthPreset: gInfo.preset,
+          letra: hit.lyrics,
+          djIntroScript: `${OFFICIAL_STUDIO}. ${OFFICIAL_AUTHOR}. ${hit.title}.`,
+          includeVocals: true,
+          archiveCopy: true,
+          trendTopic: hit.trendTopic,
+          temaBase: hit.temaBase,
+          sunoPrompt: hit.promptSuno,
+          awardCategory: hit.awardCategory,
+        });
+        hit.masterAudioUrl = primaryMaster.mp3Url;
+        hit.masterWavUrl = primaryMaster.wavUrl;
+        if (primaryMaster.archiveRecord?.isrcCode) {
+          hit.isrcCode = primaryMaster.archiveRecord.isrcCode;
+        }
+      } catch (err) {
+        console.warn('Auto 48kHz master skipped in cycle:', err);
+      }
+    }
+
+    // 5. Auto-publish top 2 diverse creations to Canal TV + Catálogo + Auto-Fire Webhooks
     let publishedCount = 0;
     const shouldAutoPublish = options?.autoPublish ?? fsState.autoPublishToChannel;
     if (shouldAutoPublish && batch.length > 0) {
@@ -2752,7 +3516,7 @@ ${itemHook}`;
       for (const pick of picks) {
         pick.publishedToChannel = true;
         const prodType = pick.format === 'series' ? 'series' : pick.format === 'movie' ? 'movie' : 'music_video';
-        const genreInfo = GENEROS_RD[pick.genero] || GENEROS_RD['Dembow Dominicano'];
+        const genreInfo = ALL_GENRES[pick.genero] || GENEROS_RD['Dembow Dominicano'];
         const posterPool =
           prodType === 'series'
             ? '/src/assets/images/poster_el_doble_series_1796523354120.jpg'
@@ -2764,19 +3528,26 @@ ${itemHook}`;
           id: `auto-10x-${Date.now()}-${publishedCount}`,
           type: prodType,
           title: pick.title,
-          subtitle: `Tendencia 24/7 · ${pick.genero}`,
+          subtitle: `${pick.genero} · ${OFFICIAL_STUDIO}`,
           synopsis: `${pick.temaBase}. ${pick.visualConcept}`,
           genre: pick.genero,
           year: 2026,
           duration: prodType === 'series' ? '2 Episodios' : prodType === 'movie' ? '1h 18m' : '3:12',
-          rating: '10x Autónomo · 24/7',
+          rating: '10/10 · Master 48kHz',
           posterUrl: posterPool,
           backdropUrl: '/src/assets/images/basa_studio_console_1794460217001.jpg',
           bpm: String(pick.bpm).split('-')[0],
           tonalidad: pick.tonalidad,
           synthPreset: genreInfo.preset,
-          protagonista: 'Lic. Pedro Baldera x El Forense (Fábrica 24/7)',
-          lugar: 'Los Frailes · República Dominicana',
+          protagonista: OFFICIAL_AUTHOR,
+          authorCredit: OFFICIAL_AUTHOR,
+          studioBrand: OFFICIAL_STUDIO,
+          isrcCode: pick.isrcCode,
+          awardCategory: pick.awardCategory,
+          audioDataUrl: pick.masterAudioUrl || primaryMaster?.mp3Url,
+          masterAudioUrl: pick.masterAudioUrl || primaryMaster?.mp3Url,
+          masterWavUrl: pick.masterWavUrl || primaryMaster?.wavUrl,
+          lugar: 'Los Frailes · Santo Domingo, RD -> Global',
           lyrics: pick.lyrics,
           sunoPrompt: pick.promptSuno,
           views: Math.floor(Math.random() * 900) + 120,
@@ -2788,12 +3559,12 @@ ${itemHook}`;
             {
               sceneNumber: 1,
               title: pick.title,
-              location: 'BASA Studio 24/7',
+              location: OFFICIAL_STUDIO,
               visualPrompt: pick.visualConcept,
               cameraAngle: 'Cinemascope Dorado',
               moodColor: '#FFD700',
               narration: pick.hook,
-              dialogue: [{ speaker: 'Cabina BASA', line: pick.temaBase }],
+              dialogue: [{ speaker: OFFICIAL_AUTHOR, line: pick.temaBase }],
               durationSec: 8,
             },
           ],
@@ -2808,13 +3579,13 @@ ${itemHook}`;
                     scenes: [
                       {
                         sceneNumber: 1,
-                        title: 'Apertura de Tendencia',
-                        location: 'Santo Domingo Este',
+                        title: 'Apertura Internacional',
+                        location: 'Santo Domingo Este -> Global',
                         visualPrompt: pick.visualConcept,
                         cameraAngle: 'Travelling HD',
                         moodColor: '#FFD700',
                         narration: pick.hook,
-                        dialogue: [{ speaker: 'El Forense', line: pick.temaBase }],
+                        dialogue: [{ speaker: OFFICIAL_AUTHOR, line: pick.temaBase }],
                         durationSec: 8,
                       },
                     ],
@@ -2823,7 +3594,6 @@ ${itemHook}`;
               : [],
         };
 
-        // Insert right after featured item so featured stays hero while new productions populate rows cleanly
         const featIdx = db.channel.findIndex((c: any) => c.featured);
         if (featIdx >= 0) {
           db.channel.splice(featIdx + 1, 0, newProd);
@@ -2837,16 +3607,17 @@ ${itemHook}`;
           ranking: 1,
           titulo: pick.title,
           genero: pick.genero,
-          protagonista: 'Fábrica 10x · BASA V11',
-          lugar: 'Los Frailes, RD',
+          protagonista: OFFICIAL_AUTHOR,
+          lugar: OFFICIAL_STUDIO,
           bpm: `${pick.bpm} BPM`,
           reproducciones: Math.floor(Math.random() * 2500) + 600,
           likes: Math.floor(Math.random() * 400) + 90,
-          estado: 'Tendencia 10x 🔥',
+          estado: 'Tendencia Récord 🏆',
           distribuido: true,
           fecha: newProd.publishedAt,
           letra: pick.lyrics,
           promptSuno: pick.promptSuno,
+          audioDataUrl: pick.masterAudioUrl || primaryMaster?.mp3Url,
         });
         db.catalog = db.catalog.slice(0, 80);
 
@@ -2856,11 +3627,25 @@ ${itemHook}`;
           title: pick.title,
           type: prodType,
           genre: pick.genero,
-          status: 'Fábrica 10x → Canal TV + Catálogo',
+          status: `48kHz + Bóveda Récord + Canal TV (${pick.isrcCode})`,
         });
         db.autonomousLog = db.autonomousLog.slice(0, 40);
         publishedCount++;
       }
+
+      // Auto-broadcast #1 hit to connected autoFire webhooks
+      dispatchWebhooksAndLogs({
+        title: batch[0].title,
+        genre: batch[0].genero,
+        language: batch[0].language,
+        isrcCode: batch[0].isrcCode,
+        awardCategory: batch[0].awardCategory,
+        trendTopic: batch[0].trendTopic,
+        audioUrl: batch[0].masterAudioUrl,
+        wavUrl: batch[0].masterWavUrl,
+        lyrics: batch[0].lyrics,
+        onlyAutoFire: true,
+      }).catch(() => {});
     }
 
     fsState.queue = [...batch, ...fsState.queue].slice(0, 100);
@@ -2882,7 +3667,7 @@ app.get('/api/factory/status', async (_req: Request, res: Response) => {
     db.factoryState.trends = await fetchLiveTrendingTopics();
     saveDb(db);
   }
-  res.json({ success: true, factoryState: db.factoryState });
+  res.json({ success: true, factoryState: db.factoryState, archiveCount: db.archive.length });
 });
 
 app.post('/api/factory/trends', async (req: Request, res: Response) => {
@@ -2903,6 +3688,525 @@ app.post('/api/factory/trends', async (req: Request, res: Response) => {
     res.json({ success: true, trends, factoryState: db.factoryState });
   } catch (err) {
     res.status(500).json({ success: false, error: 'Error buscando tendencias' });
+  }
+});
+
+// 1-Click Award-Caliber Hit Producer + Permanent Record Vault + Full 48kHz Vocal+Band Master + Webhook Auto-Syndication
+app.post('/api/factory/produce-award-hit', async (req: Request, res: Response) => {
+  try {
+    const {
+      genero = '',
+      language = 'es',
+      customIdea = '',
+      awardCategory = 'Latin Grammy / Premio Soberano · Composición Internacional',
+    } = req.body || {};
+
+    const trends = db.factoryState.trends.length > 0 ? db.factoryState.trends : await fetchLiveTrendingTopics();
+    if (db.factoryState.trends.length === 0) db.factoryState.trends = trends;
+
+    const pickedTrend = trends[Math.floor(Math.random() * Math.min(trends.length, 6))] || {
+      title: 'Éxito Global sin Fronteras 2026',
+      temaBase: 'Composición magistral con arreglos sinfónicos y fusión caribeña internacional',
+      suggestedGenre: 'Bachata Moderna / Urbana',
+    };
+
+    const chosenGenero =
+      genero && ALL_GENRES[genero]
+        ? genero
+        : ALL_GENRES[pickedTrend.suggestedGenre]
+        ? pickedTrend.suggestedGenre
+        : 'Bachata Moderna / Urbana';
+    const genreInfo = ALL_GENRES[chosenGenero] || GENEROS_RD['Bachata Moderna / Urbana'];
+    const langMeta = LANGUAGE_META[language] || LANGUAGE_META.es;
+    const topicIdea = customIdea?.trim() || `${pickedTrend.title}: ${pickedTrend.temaBase}`;
+
+    // Compose flagship award-worthy lyrics
+    const composePrompt = `Eres el compositor ganador de múltiples premios Latin Grammy junto a ${OFFICIAL_AUTHOR} en ${OFFICIAL_STUDIO}.
+Compón un éxito musical 10/10 listo para romper récords mundiales y competir en "${awardCategory}".
+Tendencia real: "${pickedTrend.title}"
+Concepto: "${topicIdea}"
+Género: "${chosenGenero}" (${genreInfo.base}, ${genreInfo.bpm} BPM, ${genreInfo.key})
+Idioma de la letra: "${langMeta.name}" (${language})
+
+Responde SOLO JSON válido:
+{
+  "titulo": "TÍTULO ICÓNICO EN MAYÚSCULAS",
+  "bpm": "${genreInfo.bpm.split('-')[0]}",
+  "tonalidad": "${genreInfo.key}",
+  "chords": ["Em", "C", "G", "D"],
+  "hook": "Coro épico e inolvidable en ${langMeta.name}",
+  "letra": "Letra completa profesional en ${langMeta.name} con [Intro], [Verso 1], [Coro], [Verso 2], [Puente], [Outro]",
+  "visualConcept": "Dirección de arte 4K estilo alfombra roja / cine internacional",
+  "sunoPrompt": "Grammy-level ${chosenGenero} production in ${langMeta.name}, lush coordinated instruments, 48kHz stereo master"
+}`;
+
+    let parsed = await generateJsonWithGemini(composePrompt, 8000);
+    if (!parsed?.letra) {
+      const polyRaw = await generateTextWithPollinations(
+        `Write an award-winning hit song JSON {"titulo":"...","hook":"...","letra":"..."} in ${langMeta.name} (${chosenGenero}) about "${topicIdea}" for ${OFFICIAL_AUTHOR} (${OFFICIAL_STUDIO}). Include [Intro], [Verso 1], [Coro], [Puente], [Outro]. Valid JSON only.`,
+        9000
+      );
+      if (polyRaw) {
+        try {
+          const m = polyRaw.match(/\{[\s\S]*\}/);
+          if (m) parsed = JSON.parse(m[0]);
+        } catch {
+          // fallback cleanly below
+        }
+      }
+    }
+
+    const fallback = buildFreeMultilangLyrics(language, chosenGenero, topicIdea, OFFICIAL_AUTHOR, OFFICIAL_STUDIO);
+    const title = String(parsed?.titulo || fallback.titulo).toUpperCase();
+    const letra = String(parsed?.letra || fallback.letra);
+    const cleanBpm = String(parsed?.bpm || genreInfo.bpm).split('-')[0].replace(/[^0-9]/g, '') || '126';
+    const sunoPrompt =
+      parsed?.sunoPrompt ||
+      `${genreInfo.prompt}, sung in ${langMeta.name}, ${OFFICIAL_AUTHOR}, ${OFFICIAL_STUDIO}, ${cleanBpm} BPM, award-winning 48kHz studio master`;
+
+    const rendered = await renderProSongMaster48k({
+      titulo: title,
+      genero: chosenGenero,
+      language,
+      bpm: cleanBpm,
+      chords: Array.isArray(parsed?.chords) ? parsed.chords : undefined,
+      synthPreset: genreInfo.preset,
+      letra,
+      djIntroScript: langMeta.defaultIntro(OFFICIAL_AUTHOR, chosenGenero),
+      vocalStyle: `${langMeta.name} Grammy-caliber studio lead`,
+      includeVocals: true,
+      archiveCopy: true,
+      trendTopic: pickedTrend.title,
+      temaBase: topicIdea,
+      sunoPrompt,
+      awardCategory,
+    });
+
+    const isrcCode = rendered.archiveRecord?.isrcCode || generateIsrcCode();
+    const prodId = `award-${Date.now()}`;
+    const newChannelProd = {
+      id: prodId,
+      type: 'music_video',
+      title,
+      subtitle: `Obra de Premio Internacional · ${chosenGenero} (${langMeta.name})`,
+      synopsis: `${topicIdea}. Autoría oficial de ${OFFICIAL_AUTHOR} bajo el sello ${OFFICIAL_STUDIO}. ISRC: ${isrcCode}.`,
+      genre: chosenGenero,
+      language,
+      year: 2026,
+      duration: `0:${rendered.durationSec}`,
+      rating: '10/10 · Premio Internacional',
+      posterUrl: '/src/assets/images/cover_dembow_navidad_album_1796523356111.jpg',
+      backdropUrl: '/src/assets/images/basa_studio_console_1794460217001.jpg',
+      bpm: cleanBpm,
+      tonalidad: parsed?.tonalidad || genreInfo.key,
+      synthPreset: genreInfo.preset,
+      protagonista: OFFICIAL_AUTHOR,
+      authorCredit: OFFICIAL_AUTHOR,
+      studioBrand: OFFICIAL_STUDIO,
+      isrcCode,
+      awardCategory,
+      lugar: OFFICIAL_STUDIO,
+      lyrics: letra,
+      sunoPrompt,
+      audioDataUrl: rendered.mp3Url,
+      masterAudioUrl: rendered.mp3Url,
+      masterWavUrl: rendered.wavUrl,
+      views: 1500,
+      likes: 420,
+      featured: false,
+      publishedAt: new Date().toISOString().split('T')[0],
+      autonomous: true,
+      scenes: [
+        {
+          sceneNumber: 1,
+          title,
+          location: OFFICIAL_STUDIO,
+          visualPrompt: parsed?.visualConcept || `Escenario internacional 4K con iluminación dorada para ${title}.`,
+          cameraAngle: 'Cinemascope 4K',
+          moodColor: '#FFD700',
+          narration: parsed?.hook || topicIdea,
+          dialogue: [{ speaker: OFFICIAL_AUTHOR, line: `${OFFICIAL_STUDIO} — ${awardCategory}` }],
+          durationSec: 10,
+        },
+      ],
+    };
+
+    const featIdx = db.channel.findIndex((c: any) => c.featured);
+    if (featIdx >= 0) db.channel.splice(featIdx + 1, 0, newChannelProd);
+    else db.channel.unshift(newChannelProd);
+    db.channel = db.channel.slice(0, 60);
+
+    db.catalog.unshift({
+      id: `track-award-${Date.now()}`,
+      ranking: 1,
+      titulo: title,
+      genero: chosenGenero,
+      protagonista: OFFICIAL_AUTHOR,
+      lugar: OFFICIAL_STUDIO,
+      bpm: `${cleanBpm} BPM`,
+      reproducciones: 3500,
+      likes: 850,
+      estado: 'Récord Internacional 🏆',
+      distribuido: true,
+      fecha: newChannelProd.publishedAt,
+      letra,
+      promptSuno: sunoPrompt,
+      audioDataUrl: rendered.mp3Url,
+    });
+    db.catalog = db.catalog.slice(0, 80);
+
+    db.factoryState.totalProduced += 1;
+    db.factoryState.currentTrend = pickedTrend.title;
+    db.factoryState.currentTemaBase = topicIdea;
+    db.factoryState.queue.unshift({
+      id: prodId,
+      batchNum: db.factoryState.totalProduced,
+      title,
+      format: 'music_video',
+      genero: chosenGenero,
+      language,
+      bpm: cleanBpm,
+      tonalidad: parsed?.tonalidad || genreInfo.key,
+      trendTopic: pickedTrend.title,
+      temaBase: topicIdea,
+      hook: parsed?.hook || topicIdea,
+      lyrics: letra,
+      visualConcept: parsed?.visualConcept || `Gala internacional 4K · ${OFFICIAL_STUDIO}`,
+      promptSuno: sunoPrompt,
+      publishedToChannel: true,
+      timestamp: new Date().toLocaleTimeString('es-DO', { hour12: false }),
+      authorCredit: OFFICIAL_AUTHOR,
+      studioBrand: OFFICIAL_STUDIO,
+      isrcCode,
+      awardCategory,
+      masterAudioUrl: rendered.mp3Url,
+      masterWavUrl: rendered.wavUrl,
+    });
+    db.factoryState.queue = db.factoryState.queue.slice(0, 100);
+    saveDb(db);
+
+    const webhookResults = await dispatchWebhooksAndLogs({
+      title,
+      genre: chosenGenero,
+      language,
+      isrcCode,
+      awardCategory,
+      trendTopic: pickedTrend.title,
+      audioUrl: rendered.mp3Url,
+      wavUrl: rendered.wavUrl,
+      lyrics: letra,
+      onlyAutoFire: true,
+    });
+
+    res.json({
+      success: true,
+      production: newChannelProd,
+      archiveRecord: rendered.archiveRecord,
+      masterAudioUrl: rendered.mp3Url,
+      masterWavUrl: rendered.wavUrl,
+      hasVocals: rendered.hasVocals,
+      webhooksSent: webhookResults.length,
+      factoryState: db.factoryState,
+    });
+  } catch (err) {
+    console.error('Produce award hit error:', err);
+    res.status(500).json({ success: false, error: 'Error produciendo tema internacional de premio' });
+  }
+});
+
+// ==========================================
+// PERMANENT ARCHIVE VAULT & CERTIFICATES
+// ==========================================
+app.get('/api/archive/list', (_req: Request, res: Response) => {
+  res.json({
+    success: true,
+    authorCredit: OFFICIAL_AUTHOR,
+    studioBrand: OFFICIAL_STUDIO,
+    archive: db.archive,
+  });
+});
+
+app.post('/api/archive/save', (req: Request, res: Response) => {
+  try {
+    const {
+      title,
+      genre = 'Bachata Moderna / Urbana',
+      language = 'es',
+      bpm = '126',
+      key = 'A Minor',
+      trendTopic = '',
+      temaBase = '',
+      lyrics = '',
+      sunoPrompt = '',
+      awardCategory = 'Latin Grammy / Premio Soberano — Composición Internacional',
+      masterAudioUrl = '',
+      masterWavUrl = '',
+      hasVocals = true,
+      durationSec = 32,
+    } = req.body || {};
+
+    if (!title || !String(title).trim()) {
+      return res.status(400).json({ success: false, error: 'Título obligatorio para archivar copia oficial' });
+    }
+
+    const resolvePublicFile = (urlPath: string): string | undefined => {
+      if (!urlPath || typeof urlPath !== 'string') return undefined;
+      if (urlPath.startsWith('/media/')) {
+        const clean = path.basename(urlPath);
+        const full = path.join(__dirname, 'public', 'media', clean);
+        return fs.existsSync(full) ? full : undefined;
+      }
+      return undefined;
+    };
+
+    const record = savePermanentArchiveRecord({
+      title: String(title).trim(),
+      genre,
+      language,
+      bpm,
+      key,
+      trendTopic,
+      temaBase,
+      lyrics,
+      sunoPrompt,
+      awardCategory,
+      mp3FilePath: resolvePublicFile(masterAudioUrl),
+      wavFilePath: resolvePublicFile(masterWavUrl),
+      hasVocals: Boolean(hasVocals),
+      durationSec: Number(durationSec) || 32,
+    });
+
+    res.json({ success: true, record });
+  } catch (err) {
+    console.error('Archive save error:', err);
+    res.status(500).json({ success: false, error: 'Error guardando copia en bóveda récord' });
+  }
+});
+
+app.get('/api/archive/certificate/:id', (req: Request, res: Response) => {
+  const { id } = req.params;
+  const record = db.archive.find((a: any) => a.id === id);
+  if (!record) {
+    return res.status(404).send('Certificado no encontrado en bóveda BASA.');
+  }
+  const certText = buildArchiveCertificateTxt(record);
+  const safeName = String(record.title || 'basa_certificado').toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 32);
+  res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+  res.setHeader('Content-Disposition', `attachment; filename="${safeName}_${record.isrcCode}_CERTIFICADO.txt"`);
+  res.send(certText);
+});
+
+// ==========================================
+// AUTONOMOUS MULTI-NETWORK SYNDICATION (RSS 2.0, JSON FEED 1.1 & WEBHOOKS)
+// ==========================================
+function getPublicOrigin(req: Request): string {
+  if (process.env.APP_URL) return process.env.APP_URL.replace(/\/+$/, '');
+  const proto = (req.headers['x-forwarded-proto'] as string)?.split(',')[0] || req.protocol || 'http';
+  const host = (req.headers['x-forwarded-host'] as string)?.split(',')[0] || req.get('host') || `localhost:${PORT}`;
+  return `${proto}://${host}`;
+}
+
+function escapeXml(str: string): string {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+app.get('/feed.xml', (req: Request, res: Response) => {
+  const origin = getPublicOrigin(req);
+  const itemsSource = [
+    ...db.archive.map((a: any) => ({
+      guid: a.id,
+      title: `${a.title} · ${a.genre} [${a.isrcCode}]`,
+      description: `${OFFICIAL_AUTHOR} — ${OFFICIAL_STUDIO}. ${a.awardCategory}. ${a.temaBase}\n\n${a.lyrics || ''}`.slice(0, 1200),
+      pubDate: new Date(a.createdAt || Date.now()).toUTCString(),
+      mediaUrl: a.masterMp3Url ? `${origin}${a.masterMp3Url}` : a.masterWavUrl ? `${origin}${a.masterWavUrl}` : `${origin}/media/el_lapiz_pesa_mas_que_el_pico_16x9.mp4`,
+      mime: a.masterMp3Url ? 'audio/mpeg' : a.masterWavUrl ? 'audio/wav' : 'video/mp4',
+      category: a.genre,
+    })),
+    ...db.channel.slice(0, 20).map((c: any) => ({
+      guid: c.id,
+      title: c.title,
+      description: `${c.authorCredit || OFFICIAL_AUTHOR} · ${c.studioBrand || OFFICIAL_STUDIO}. ${c.synopsis || ''}`.slice(0, 1200),
+      pubDate: new Date(c.publishedAt || Date.now()).toUTCString(),
+      mediaUrl: c.videoDataUrl ? `${origin}${c.videoDataUrl}` : c.audioDataUrl ? `${origin}${c.audioDataUrl}` : `${origin}/media/el_lapiz_pesa_mas_que_el_pico_16x9.mp4`,
+      mime: c.videoDataUrl ? 'video/mp4' : 'audio/mpeg',
+      category: c.genre || 'Música & Cine RD',
+    })),
+  ].slice(0, 40);
+
+  const xmlItems = itemsSource
+    .map(
+      (it) => `    <item>
+      <title>${escapeXml(it.title)}</title>
+      <link>${escapeXml(origin)}/</link>
+      <guid isPermaLink="false">${escapeXml(it.guid)}</guid>
+      <author>${escapeXml(OFFICIAL_AUTHOR)}</author>
+      <category>${escapeXml(it.category)}</category>
+      <pubDate>${escapeXml(it.pubDate)}</pubDate>
+      <description>${escapeXml(it.description)}</description>
+      <enclosure url="${escapeXml(it.mediaUrl)}" length="1048576" type="${escapeXml(it.mime)}" />
+    </item>`
+    )
+    .join('\n');
+
+  const rssXml = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
+  <channel>
+    <title>${escapeXml(OFFICIAL_STUDIO)} — Feed Oficial</title>
+    <link>${escapeXml(origin)}/</link>
+    <description>Producciones musicales 48kHz y cinematográficas de ${escapeXml(OFFICIAL_AUTHOR)} bajo ${escapeXml(OFFICIAL_STUDIO)}.</description>
+    <language>es-do</language>
+    <itunes:author>${escapeXml(OFFICIAL_AUTHOR)}</itunes:author>
+    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
+${xmlItems}
+  </channel>
+</rss>`;
+
+  res.setHeader('Content-Type', 'application/rss+xml; charset=utf-8');
+  res.send(rssXml);
+});
+
+app.get('/api/public/basa-feed.json', (req: Request, res: Response) => {
+  const origin = getPublicOrigin(req);
+  res.json({
+    version: 'https://jsonfeed.org/version/1.1',
+    title: `${OFFICIAL_STUDIO} · Catálogo Oficial`,
+    home_page_url: origin,
+    feed_url: `${origin}/api/public/basa-feed.json`,
+    authors: [{ name: OFFICIAL_AUTHOR, url: origin }],
+    items: [
+      ...db.archive.slice(0, 30).map((a: any) => ({
+        id: a.id,
+        title: a.title,
+        content_text: `${a.temaBase}\n\n${a.lyrics || ''}`,
+        date_published: a.createdAt,
+        tags: [a.genre, a.language, a.awardCategory],
+        _basa_metadata: {
+          author: a.authorCredit,
+          studio: a.studioBrand,
+          isrc: a.isrcCode,
+          bpm: a.bpm,
+          key: a.key,
+          sampleRate: 48000,
+        },
+        attachments: [
+          ...(a.masterMp3Url ? [{ url: `${origin}${a.masterMp3Url}`, mime_type: 'audio/mpeg', title: 'Master MP3 320kbps 48kHz' }] : []),
+          ...(a.masterWavUrl ? [{ url: `${origin}${a.masterWavUrl}`, mime_type: 'audio/wav', title: 'Master WAV 48kHz' }] : []),
+        ],
+      })),
+      ...db.channel.slice(0, 15).map((c: any) => ({
+        id: c.id,
+        title: c.title,
+        content_text: c.synopsis,
+        date_published: c.publishedAt,
+        tags: [c.genre, c.type],
+        attachments: [
+          ...(c.videoDataUrl ? [{ url: `${origin}${c.videoDataUrl}`, mime_type: 'video/mp4', title: 'Video Master MP4' }] : []),
+          ...(c.audioDataUrl ? [{ url: `${origin}${c.audioDataUrl}`, mime_type: 'audio/mpeg', title: 'Audio Master' }] : []),
+        ],
+      })),
+    ],
+  });
+});
+
+app.get('/api/distribution/webhooks', (_req: Request, res: Response) => {
+  res.json({
+    success: true,
+    webhooks: db.webhooks,
+    broadcasts: db.socialBroadcasts,
+  });
+});
+
+app.post('/api/distribution/webhooks', (req: Request, res: Response) => {
+  const { name = 'Webhook BASA', platform = 'custom', url = '', autoFire = true } = req.body || {};
+  const cleanUrl = String(url).trim();
+  if (!isSafeExternalUrl(cleanUrl)) {
+    return res.status(400).json({
+      success: false,
+      error: 'URL inválida o bloqueada por seguridad. Usa una URL pública https:// de Discord, Slack, Make, Zapier, n8n o Telegram.',
+    });
+  }
+
+  const allowedPlatforms = ['discord', 'slack', 'make_zapier', 'telegram_bridge', 'custom'];
+  const hook = {
+    id: `wh-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+    name: String(name).trim().slice(0, 60) || 'Red Conectada',
+    platform: allowedPlatforms.includes(platform) ? platform : 'custom',
+    url: cleanUrl,
+    active: true,
+    autoFire: Boolean(autoFire),
+    createdAt: new Date().toISOString(),
+  };
+
+  db.webhooks.unshift(hook);
+  saveDb(db);
+  res.json({ success: true, webhook: hook, webhooks: db.webhooks });
+});
+
+app.patch('/api/distribution/webhooks/:id', (req: Request, res: Response) => {
+  const { id } = req.params;
+  const hook = db.webhooks.find((w: any) => w.id === id);
+  if (!hook) return res.status(404).json({ success: false, error: 'Webhook no encontrado' });
+
+  if (typeof req.body?.active === 'boolean') hook.active = req.body.active;
+  if (typeof req.body?.autoFire === 'boolean') hook.autoFire = req.body.autoFire;
+  saveDb(db);
+  res.json({ success: true, webhook: hook, webhooks: db.webhooks });
+});
+
+app.delete('/api/distribution/webhooks/:id', (req: Request, res: Response) => {
+  const { id } = req.params;
+  db.webhooks = db.webhooks.filter((w: any) => w.id !== id);
+  saveDb(db);
+  res.json({ success: true, webhooks: db.webhooks });
+});
+
+app.post('/api/distribution/broadcast', async (req: Request, res: Response) => {
+  try {
+    const {
+      title = 'Estreno Internacional BASA',
+      genre = 'Bachata Moderna / Urbana',
+      language = 'es',
+      isrcCode = '',
+      awardCategory = 'Latin Grammy / Premio Soberano',
+      trendTopic = '',
+      audioUrl = '',
+      wavUrl = '',
+      videoUrl = '',
+      lyrics = '',
+      targetWebhookId = '',
+    } = req.body || {};
+
+    const results = await dispatchWebhooksAndLogs({
+      title,
+      genre,
+      language,
+      isrcCode,
+      awardCategory,
+      trendTopic,
+      audioUrl,
+      wavUrl,
+      videoUrl,
+      lyrics,
+      onlyAutoFire: false,
+      targetWebhookId: targetWebhookId || undefined,
+    });
+
+    res.json({
+      success: true,
+      sentCount: results.filter((r) => r.status === 'sent').length,
+      failedCount: results.filter((r) => r.status === 'failed').length,
+      results,
+      webhooks: db.webhooks,
+      broadcasts: db.socialBroadcasts,
+    });
+  } catch (err) {
+    console.error('Broadcast error:', err);
+    res.status(500).json({ success: false, error: 'Error transmitiendo a redes conectadas' });
   }
 });
 
@@ -2932,6 +4236,7 @@ app.post('/api/factory/produce-10x', async (req: Request, res: Response) => {
       publishedCount: result.publishedCount,
       batch: result.batch,
       factoryState: result.factoryState,
+      archiveCount: db.archive.length,
       channelCount: db.channel.length,
       catalogCount: db.catalog.length,
     });
@@ -2979,12 +4284,12 @@ app.get('/api/catalog', (_req: Request, res: Response) => {
 });
 
 app.post('/api/catalog', (req: Request, res: Response) => {
-  const { titulo, genero, reproducciones = 0, likes = 0, protagonista = "El Forense", lugar = "Los Frailes" } = req.body;
+  const { titulo, genero, reproducciones = 0, likes = 0, protagonista = OFFICIAL_AUTHOR, lugar = OFFICIAL_STUDIO } = req.body;
   if (!titulo || !genero) {
     return res.status(400).json({ error: "Título y género son obligatorios" });
   }
 
-  const genreInfo = GENEROS_RD[genero] || { bpm: "130 BPM" };
+  const genreInfo = ALL_GENRES[genero] || { bpm: "130 BPM" };
   const newTrack = {
     id: `track-${Date.now()}`,
     ranking: db.catalog.length + 1,
@@ -3031,7 +4336,8 @@ app.get('/api/monitor', (_req: Request, res: Response) => {
     formattedTime: now.toLocaleTimeString('es-DO', { hour12: true }),
     station: "BASA AUDIO VISUAL V11 ULTRA",
     location: "Los Frailes, Santo Domingo Este, RD 🇩🇴",
-    producers: "Lic. Pedro Baldera x El Forense",
+    producers: OFFICIAL_AUTHOR,
+    studioBrand: OFFICIAL_STUDIO,
     listenersNow: activeListeners,
     listenersDelta: "+18% vs hora previa",
     playsToday: 18450 + Math.floor(now.getSeconds() * 3.5),
@@ -3040,18 +4346,22 @@ app.get('/api/monitor', (_req: Request, res: Response) => {
     estimatedRevenueUsd: 142.50 + (now.getHours() * 3.2),
     estimatedRevenueDop: (142.50 + (now.getHours() * 3.2)) * 60.5,
     queueCount: db.channel.length,
+    archiveCount: db.archive.length,
+    connectedWebhooks: db.webhooks.filter((w: any) => w.active).length,
     factoryProducedTotal: db.factoryState.totalProduced,
     factoryActive: db.factoryState.active,
     activeTransmission: "24/7 EN VIVO ININTERRUMPIDO",
-    healthStatus: "100% OPERACIONAL - TASA DE BIT: 320 KBPS AAC+",
+    healthStatus: "100% OPERACIONAL - 48 kHz STEREO MASTER + RSS/WEBHOOKS",
   });
 });
 
 async function startServer() {
-  // Always serve generated & rendered MP4 media with Range header support for iPhone/Android/Desktop video streaming
+  // Always serve generated & rendered MP4/MP3/WAV media + Permanent Masters Archive with Range support
   const mediaDir = path.join(__dirname, 'public', 'media');
   fs.mkdirSync(mediaDir, { recursive: true });
+  fs.mkdirSync(MASTERS_ARCHIVE_DIR, { recursive: true });
   app.use('/media', express.static(mediaDir, { acceptRanges: true, maxAge: '1h' }));
+  app.use('/masters_archive', express.static(MASTERS_ARCHIVE_DIR, { acceptRanges: true, maxAge: '7d' }));
 
   if (process.env.NODE_ENV === 'production') {
     app.use(express.static(path.join(__dirname, 'dist'), { acceptRanges: true }));

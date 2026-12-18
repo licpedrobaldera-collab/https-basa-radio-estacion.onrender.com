@@ -34,7 +34,7 @@ const INITIAL_FACTORY_STATE: FactoryState = {
   autoPublishToChannel: true,
   intervalSec: 45,
   multiplier: 10,
-  generoFocus: 'AUTOMATICO (23 Géneros RD)',
+  generoFocus: 'AUTOMATICO (Todos los Géneros RD + Mundiales)',
   currentTrend: 'Historias Reales de Superación & Ritmos Dominicanos Virales 2026',
   currentTemaBase: 'Del barrio al éxito mundial: ritmo, lápiz, calle y visión sin parar',
   totalProduced: 0,
@@ -78,7 +78,7 @@ export default function App() {
     formattedTime: new Date().toLocaleTimeString('es-DO', { hour12: false }),
     station: 'BASA AUDIO VISUAL V11 ULTRA',
     location: 'Los Frailes, Santo Domingo Este, RD 🇩🇴',
-    producers: 'Lic. Pedro Baldera x El Forense',
+    producers: 'Lic. Pedro Baldera · El Forense de la Música',
     listenersNow: 485,
     listenersDelta: '+18% vs hora previa',
     playsToday: 18450,
@@ -656,7 +656,7 @@ export default function App() {
           />
         )}
 
-        {activeTab === 'youtube' && <DistributionModule />}
+        {activeTab === 'youtube' && <DistributionModule productions={channelProductions} />}
 
         {activeTab === 'factory' && (
           <FactoryModule
@@ -670,6 +670,7 @@ export default function App() {
             onProduce10xNow={handleProduce10xNow}
             onPublishItemToChannel={handlePublishFactoryItemToChannel}
             onSaveItemToProjects={handleSaveFactoryItemToProjects}
+            onSyncAllData={loadServerData}
           />
         )}
       </main>
@@ -712,9 +713,10 @@ export default function App() {
       <footer className="border-t border-zinc-900 bg-[#080808] py-4 text-center text-xs text-zinc-500">
         <div className="max-w-7xl mx-auto px-4 flex flex-wrap items-center justify-between gap-2">
           <span>
-            BASA AUDIO VISUAL V11 ULTRA · <strong className="text-zinc-400">Lic. Pedro Baldera x El Forense</strong>
+            <strong className="text-[#FFD700]">BASA AUDIO VISIÓN INTERNACIONAL</strong> ·{' '}
+            <strong className="text-zinc-300">Lic. Pedro Baldera · El Forense de la Música</strong>
           </span>
-          <span>Los Frailes, Santo Domingo Este, RD 🇩🇴 · Canal TV, Radio &amp; Estudio Audiovisual IA</span>
+          <span>República Dominicana 🇩🇴 · Producción Autónoma 48 kHz, Cine 4K &amp; Sindicación Global</span>
         </div>
       </footer>
     </div>

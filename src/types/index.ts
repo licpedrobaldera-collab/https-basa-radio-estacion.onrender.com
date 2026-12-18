@@ -127,6 +127,12 @@ export interface ChannelProduction {
   scriptText?: string;
   youtubeTitle?: string;
   youtubeDescription?: string;
+  authorCredit?: string;
+  studioBrand?: string;
+  isrcCode?: string;
+  awardCategory?: string;
+  masterAudioUrl?: string;
+  masterWavUrl?: string;
   scenes?: CinemaScene[];
   episodes?: SeriesEpisode[];
   views: number;
@@ -200,6 +206,7 @@ export interface FactoryProductionItem {
   title: string;
   format: 'music' | 'music_video' | 'movie' | 'series';
   genero: string;
+  language?: string;
   bpm: string;
   tonalidad: string;
   trendTopic: string;
@@ -210,6 +217,12 @@ export interface FactoryProductionItem {
   promptSuno: string;
   publishedToChannel: boolean;
   timestamp: string;
+  authorCredit?: string;
+  studioBrand?: string;
+  isrcCode?: string;
+  awardCategory?: string;
+  masterAudioUrl?: string;
+  masterWavUrl?: string;
 }
 
 export interface FactoryState {
@@ -227,3 +240,50 @@ export interface FactoryState {
   trends: TrendTopic[];
   queue: FactoryProductionItem[];
 }
+
+export interface ArchiveRecord {
+  id: string;
+  title: string;
+  genre: string;
+  language: string;
+  bpm: string;
+  key: string;
+  isrcCode: string;
+  awardCategory: string;
+  authorCredit: string;
+  studioBrand: string;
+  trendTopic: string;
+  temaBase: string;
+  lyrics: string;
+  sunoPrompt: string;
+  masterMp3Url?: string;
+  masterWavUrl?: string;
+  certificateUrl?: string;
+  hasVocals: boolean;
+  durationSec: number;
+  createdAt: string;
+}
+
+export interface WebhookEndpoint {
+  id: string;
+  name: string;
+  platform: 'discord' | 'slack' | 'make_zapier' | 'telegram_bridge' | 'custom';
+  url: string;
+  active: boolean;
+  autoFire: boolean;
+  createdAt: string;
+  lastStatus?: string;
+  lastFiredAt?: string;
+}
+
+export interface BroadcastLogEntry {
+  id: string;
+  title: string;
+  channelType: 'webhook' | 'rss' | 'json_feed' | 'social_share';
+  target: string;
+  status: 'sent' | 'failed';
+  httpCode?: number;
+  message: string;
+  timestamp: string;
+}
+

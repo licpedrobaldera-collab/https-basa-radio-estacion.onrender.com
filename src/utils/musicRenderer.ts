@@ -299,7 +299,7 @@ export async function renderDominicanTrackWav(options: {
   const arr = ARRANGEMENTS[preset] || ARRANGEMENTS.dembow;
   const bars = options.bars || 8;
 
-  const sampleRate = 44100; // Full studio 44.1 kHz stereo quality
+  const sampleRate = 48000; // Concert A=440Hz -> 48 kHz Studio Stereo Fidelity
   const beatDur = 60 / bpm;
   const stepDur = beatDur / 4; // 16th note
   const totalSteps = bars * 16;

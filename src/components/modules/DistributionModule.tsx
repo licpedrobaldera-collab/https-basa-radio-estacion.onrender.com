@@ -1,56 +1,122 @@
-import React, { useState } from 'react';
-import { Video, Share2, Check, Copy, ExternalLink, CheckCircle2, Globe, Music } from 'lucide-react';
+import React, { useState, useEffect, useCallback } from 'react';
+import {
+  Video,
+  Share2,
+  Check,
+  Copy,
+  ExternalLink,
+  CheckCircle2,
+  Globe,
+  Rss,
+  Webhook,
+  Plus,
+  Trash2,
+  Send,
+  Radio,
+  Download,
+  RefreshCw,
+} from 'lucide-react';
+import { BroadcastLogEntry, ChannelProduction, WebhookEndpoint } from '../../types';
 
-export const DistributionModule: React.FC = () => {
+interface DistributionModuleProps {
+  productions?: ChannelProduction[];
+}
+
+export const DistributionModule: React.FC<DistributionModuleProps> = ({ productions = [] }) => {
+  const [selectedProdId, setSelectedProdId] = useState<string>('custom-doc');
   const [ytId, setYtId] = useState('');
-  const [seoPreset, setSeoPreset] = useState<'documental' | 'musica'>('documental');
   const [ytTitle, setYtTitle] = useState(
     'EL LÁPIZ PESA MÁS QUE EL PICO | Historia Real de Pedro Aníbal Baldera Rondón (Pimentel, RD)'
   );
   const [ytDescription, setYtDescription] = useState(
-    `🎬 HISTORIA REAL NARRADA — EL LÁPIZ PESA MÁS QUE EL PICO
-Lic. Pedro Aníbal Baldera Rondón (Licenciado en Contabilidad, Auditor Forense y Autor)
-📍 Pimentel, Provincia Duarte · Santo Domingo, República Dominicana 🇩🇴
+    `🎬 BASA AUDIO VISIÓN INTERNACIONAL — PRODUCCIÓN OFICIAL
+✍️ Autor y Compositor: Lic. Pedro Aníbal Baldera Rondón (El Forense de la Música)
+📍 República Dominicana 🇩🇴 -> Plataformas Globales
 
-«Todavía recuerdo aquel día, al salir del cementerio con las manos blancas de cal y llenas de callos, y entender que el pico me enseñó a resistir, pero el lápiz me iba a enseñar a trascender.»
-
-Por el día, el pico. Por la noche, el lápiz.
 «No heredé un futuro distinto, lo escribí. Yo cargaba ladrillos. Hoy cargo libros. ¿Tú qué decides?»
 
-#ElLapizPesaMasQueElPico #PedroBaldera #Pimentel #Superacion #HistoriaReal #RepublicaDominicana #BASA #Motivacion`
+#BASAInternacional #PedroBaldera #ElForenseDeLaMusica #ElLapizPesaMasQueElPico #LatinGrammy`
   );
-
-  const applySeoPreset = (preset: 'documental' | 'musica') => {
-    setSeoPreset(preset);
-    if (preset === 'documental') {
-      setYtTitle('EL LÁPIZ PESA MÁS QUE EL PICO | Historia Real de Pedro Aníbal Baldera Rondón (Pimentel, RD)');
-      setYtDescription(`🎬 HISTORIA REAL NARRADA — EL LÁPIZ PESA MÁS QUE EL PICO
-Lic. Pedro Aníbal Baldera Rondón (Licenciado en Contabilidad, Auditor Forense y Autor)
-📍 Pimentel, Provincia Duarte · Santo Domingo, República Dominicana 🇩🇴
-
-«Todavía recuerdo aquel día, al salir del cementerio con las manos blancas de cal y llenas de callos, y entender que el pico me enseñó a resistir, pero el lápiz me iba a enseñar a trascender.»
-
-Por el día, el pico. Por la noche, el lápiz.
-«No heredé un futuro distinto, lo escribí. Yo cargaba ladrillos. Hoy cargo libros. ¿Tú qué decides?»
-
-#ElLapizPesaMasQueElPico #PedroBaldera #Pimentel #Superacion #HistoriaReal #RepublicaDominicana #BASA #Motivacion`);
-    } else {
-      setYtTitle('SE ACERCA EL DOBLE 🔥 Dembow Navidad + Perico Ripiao | BASA V11 ULTRA | Los Frailes RD');
-      setYtDescription(`🔥 BASA AUDIO VISUAL V11 ULTRA — EN VIVO
-Lic. Pedro Baldera x El Forense • Los Frailes, Santo Domingo Este, República Dominicana 🇩🇴
-
-🎵 Tema: SE ACERCA EL DOBLE (Fusión Dembow Navideño + Perico Ripiao)
-🥁 Producción y Mezcla: Crew 4 IA x Lic. Pedro Baldera
-📻 Sintoniza nuestra radio 24/7 ininterrumpida desde Los Frailes.
-
-#Dembow #PericoRipiao #NavidadRD #BASA #LosFrailes #DembowDominicano #MerengueTipico #ElForense #Baldera #RDEnVivo`);
-    }
-  };
 
   const [copiedField, setCopiedField] = useState<string | null>(null);
   const [distributionSuccess, setDistributionSuccess] = useState(false);
 
-  // Distribution checklist state
+  // Autonomous Multi-Network Webhooks & RSS/JSON Feeds
+  const [webhooks, setWebhooks] = useState<WebhookEndpoint[]>([]);
+  const [broadcasts, setBroadcasts] = useState<BroadcastLogEntry[]>([]);
+  const [hookName, setHookName] = useState('');
+  const [hookPlatform, setHookPlatform] = useState<WebhookEndpoint['platform']>('discord');
+  const [hookUrl, setHookUrl] = useState('');
+  const [hookAutoFire, setHookAutoFire] = useState(true);
+  const [hookFeedback, setHookFeedback] = useState<string | null>(null);
+  const [isBroadcasting, setIsBroadcasting] = useState(false);
+
+  const origin = typeof window !== 'undefined' ? window.location.origin : '';
+  const rssFeedUrl = `${origin}/feed.xml`;
+  const jsonFeedUrl = `${origin}/api/public/basa-feed.json`;
+
+  const loadSyndicationState = useCallback(async () => {
+    try {
+      const res = await fetch('/api/distribution/webhooks');
+      if (res.ok) {
+        const data = await res.json();
+        if (data.success) {
+          setWebhooks(data.webhooks || []);
+          setBroadcasts(data.broadcasts || []);
+        }
+      }
+    } catch {
+      // ignore offline
+    }
+  }, []);
+
+  useEffect(() => {
+    loadSyndicationState();
+  }, [loadSyndicationState]);
+
+  const selectedProd = productions.find((p) => p.id === selectedProdId) || null;
+
+  const applySelectedProduction = (prodId: string) => {
+    setSelectedProdId(prodId);
+    if (prodId === 'custom-doc') {
+      setYtTitle('EL LÁPIZ PESA MÁS QUE EL PICO | Historia Real de Pedro Aníbal Baldera Rondón (Pimentel, RD)');
+      setYtDescription(`🎬 BASA AUDIO VISIÓN INTERNACIONAL — DOCUMENTAL OFICIAL
+✍️ Lic. Pedro Baldera · El Forense de la Música
+📍 Pimentel, Prov. Duarte · Santo Domingo, RD 🇩🇴
+
+«No heredé un futuro distinto, lo escribí. Yo cargaba ladrillos. Hoy cargo libros.»
+#ElLapizPesaMasQueElPico #PedroBaldera #BASAInternacional`);
+      return;
+    }
+    if (prodId === 'custom-musica') {
+      setYtTitle('SE ACERCA EL DOBLE 🔥 Dembow Navidad + Perico Ripiao | BASA AUDIO VISIÓN INTERNACIONAL');
+      setYtDescription(`🔥 BASA AUDIO VISIÓN INTERNACIONAL — ESTRENO GLOBAL 48 kHz
+✍️ Lic. Pedro Baldera · El Forense de la Música
+🎵 Tema: SE ACERCA EL DOBLE (${origin})
+#Dembow #PericoRipiao #BASAInternacional #ElForenseDeLaMusica #RDEnVivo`);
+      return;
+    }
+    const found = productions.find((p) => p.id === prodId);
+    if (found) {
+      setYtTitle(
+        found.youtubeTitle ||
+          `${found.title} | ${found.genre} | ${found.authorCredit || 'Lic. Pedro Baldera · El Forense de la Música'}`
+      );
+      setYtDescription(
+        `${found.title} — ${found.genre}${found.isrcCode ? ` [ISRC: ${found.isrcCode}]` : ''}
+✍️ Autor: ${found.authorCredit || found.protagonista || 'Lic. Pedro Baldera · El Forense de la Música'}
+🏛️ Estudio: ${found.studioBrand || 'BASA AUDIO VISIÓN INTERNACIONAL'}
+${found.awardCategory ? `🏆 Categoría: ${found.awardCategory}\n` : ''}
+${found.synopsis || ''}
+
+${found.lyrics ? `🎤 LETRA:\n${found.lyrics.slice(0, 600)}` : ''}
+
+#BASAInternacional #ElForenseDeLaMusica #PedroBaldera #${found.genre.replace(/[^a-zA-Z0-9]/g, '')}`
+      );
+    }
+  };
+
+  // Global DSP Checklist
   const [platforms, setPlatforms] = useState<Record<string, boolean>>({
     distrokid: true,
     tunecore: true,
@@ -59,18 +125,18 @@ Lic. Pedro Baldera x El Forense • Los Frailes, Santo Domingo Este, República 
     tiktok: true,
     appleMusic: true,
     audiomack: true,
-    deezer: false,
+    deezer: true,
   });
 
   const platformLabels: Record<string, { label: string; desc: string }> = {
-    distrokid: { label: 'DistroKid Master Relay', desc: 'Distribución global con 100% de regalías' },
-    tunecore: { label: 'TuneCore Publishing', desc: 'Recaudación de derechos de autor y sincronización' },
-    spotify: { label: 'Spotify for Artists', desc: 'Pitching a playlists editoriales (Dembow Mania, Merengue Hoy)' },
+    distrokid: { label: 'DistroKid Master Relay', desc: 'Envío global 48 kHz WAV con ISRC oficial DO-BASA-26' },
+    tunecore: { label: 'TuneCore Publishing', desc: 'Recaudación de derechos de autoría mundial' },
+    spotify: { label: 'Spotify for Artists', desc: 'Metadatos editoriales listos para playlists globales' },
     ytMusic: { label: 'YouTube Music & Content ID', desc: 'Monetización automática en videos de terceros' },
-    tiktok: { label: 'TikTok & Instagram Audio Library', desc: 'Fragmentos oficiales de 60s para trends virales' },
-    appleMusic: { label: 'Apple Music Lossless', desc: 'Audio espacial Dolby Atmos y masterizado para Apple' },
-    audiomack: { label: 'Audiomack Caribbean', desc: 'Plataforma líder para música urbana y mixtape de calle' },
-    deezer: { label: 'Deezer Latino', desc: 'Presencia en Europa y el Caribe hispano' },
+    tiktok: { label: 'TikTok & Instagram Audio', desc: 'Fragmentos virales de coro 60s y Reels' },
+    appleMusic: { label: 'Apple Music Lossless', desc: 'Audio 48 kHz calibrado para catálogo internacional' },
+    audiomack: { label: 'Audiomack Caribbean', desc: 'Plataforma líder urbana y caribeña' },
+    deezer: { label: 'Deezer Internacional', desc: 'Presencia en Europa, América Latina y el Caribe' },
   };
 
   const handleCopy = (text: string, field: string) => {
@@ -79,18 +145,132 @@ Lic. Pedro Baldera x El Forense • Los Frailes, Santo Domingo Este, República 
     setTimeout(() => setCopiedField(null), 2000);
   };
 
-  const togglePlatform = (key: string) => {
-    setPlatforms((prev) => ({ ...prev, [key]: !prev[key] }));
+  const handleAddWebhook = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setHookFeedback(null);
+    if (!hookUrl.trim()) return;
+    try {
+      const res = await fetch('/api/distribution/webhooks', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: hookName.trim() || `${hookPlatform.toUpperCase()} BASA`,
+          platform: hookPlatform,
+          url: hookUrl.trim(),
+          autoFire: hookAutoFire,
+        }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setWebhooks(data.webhooks || []);
+        setHookName('');
+        setHookUrl('');
+        setHookFeedback('✓ Red conectada automáticamente. Se disparará en cada estreno nuevo.');
+      } else {
+        setHookFeedback(data.error || 'No se pudo agregar el webhook.');
+      }
+    } catch {
+      setHookFeedback('Error de red al guardar el webhook.');
+    }
   };
 
-  const markAllDistributed = () => {
-    const allTrue: Record<string, boolean> = {};
-    Object.keys(platforms).forEach((k) => {
-      allTrue[k] = true;
+  const handleToggleWebhook = async (id: string, patch: { active?: boolean; autoFire?: boolean }) => {
+    const res = await fetch(`/api/distribution/webhooks/${id}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(patch),
     });
-    setPlatforms(allTrue);
-    setDistributionSuccess(true);
-    setTimeout(() => setDistributionSuccess(false), 3000);
+    const data = await res.json();
+    if (data.success) setWebhooks(data.webhooks || []);
+  };
+
+  const handleDeleteWebhook = async (id: string) => {
+    const res = await fetch(`/api/distribution/webhooks/${id}`, { method: 'DELETE' });
+    const data = await res.json();
+    if (data.success) setWebhooks(data.webhooks || []);
+  };
+
+  const handleBroadcastNow = async (targetWebhookId?: string) => {
+    setIsBroadcasting(true);
+    setHookFeedback(null);
+    try {
+      const res = await fetch('/api/distribution/broadcast', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          title: selectedProd?.title || ytTitle.split('|')[0].trim(),
+          genre: selectedProd?.genre || 'Bachata Moderna / Urbana',
+          language: selectedProd?.language || 'es',
+          isrcCode: selectedProd?.isrcCode || 'DO-BASA-26-00001',
+          awardCategory: selectedProd?.awardCategory || 'Latin Grammy / Premio Soberano',
+          audioUrl: selectedProd?.masterAudioUrl || selectedProd?.audioDataUrl || '',
+          wavUrl: selectedProd?.masterWavUrl || '',
+          videoUrl: selectedProd?.videoDataUrl || '/media/el_lapiz_pesa_mas_que_el_pico_16x9.mp4',
+          lyrics: ytDescription,
+          targetWebhookId: targetWebhookId || '',
+        }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setWebhooks(data.webhooks || []);
+        setBroadcasts(data.broadcasts || []);
+        setHookFeedback(
+          data.results?.length
+            ? `✓ Transmisión ejecutada: ${data.sentCount} enviados, ${data.failedCount} fallidos.`
+            : 'Agrega al menos un Webhook activo arriba para transmitir en vivo.'
+        );
+      }
+    } finally {
+      setIsBroadcasting(false);
+    }
+  };
+
+  const handleNativeShare = async () => {
+    const shareText = `${ytTitle}\n\n${ytDescription}\nFeed Oficial: ${rssFeedUrl}`;
+    if (typeof navigator !== 'undefined' && navigator.share) {
+      try {
+        await navigator.share({
+          title: ytTitle,
+          text: shareText,
+          url: window.location.href,
+        });
+        return;
+      } catch {
+        // user canceled or fallback
+      }
+    }
+    handleCopy(shareText, 'native-share');
+  };
+
+  const shareTextEncoded = encodeURIComponent(`${ytTitle}\n${origin}\n${ytDescription.slice(0, 220)}`);
+  const urlEncoded = encodeURIComponent(origin || 'https://basa.local');
+
+  const exportDspMetadataTxt = () => {
+    const content = `PAQUETE OFICIAL DE DISTRIBUCIÓN DSP — BASA AUDIO VISIÓN INTERNACIONAL
+========================================================================
+AUTOR / COMPOSITOR: Lic. Pedro Baldera · El Forense de la Música
+ESTUDIO: BASA AUDIO VISIÓN INTERNACIONAL
+CÓDIGO ISRC: ${selectedProd?.isrcCode || 'DO-BASA-26-00001'}
+CATEGORÍA: ${selectedProd?.awardCategory || 'Composición Internacional'}
+
+TÍTULO OFICIAL: ${ytTitle}
+GÉNERO PRINCIPAL: ${selectedProd?.genre || 'Música & Documental RD'}
+BPM / TONALIDAD: ${selectedProd?.bpm || '128'} BPM · ${selectedProd?.tonalidad || 'A Minor'}
+RSS FEED OFICIAL: ${rssFeedUrl}
+JSON FEED 1.1: ${jsonFeedUrl}
+
+DESCRIPCIÓN & LETRA:
+${ytDescription}
+`;
+    const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+    const u = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = u;
+    a.download = `basa_dsp_kit_${Date.now()}.txt`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(u), 2000);
   };
 
   const completedCount = Object.values(platforms).filter(Boolean).length;
@@ -99,67 +279,324 @@ Lic. Pedro Baldera x El Forense • Los Frailes, Santo Domingo Este, República 
   return (
     <div className="space-y-6">
       {/* Header Banner */}
-      <div className="bg-[#121212] border border-zinc-800 rounded-xl p-5 shadow-lg flex flex-wrap items-center justify-between gap-4">
+      <div className="bg-[#121212] border border-[#FFD700]/35 rounded-xl p-5 shadow-lg flex flex-wrap items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1">
             <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-[#FFD700] text-black">
-              DISTRIBUCIÓN DIGITAL
+              CONEXIÓN AUTÓNOMA MULTI-RED
             </span>
-            <span className="text-xs text-zinc-400 font-mono">DSPs + YouTube Content ID</span>
+            <span className="text-xs text-zinc-400 font-mono">RSS 2.0 · JSON Feed · Webhooks · DSPs · Redes</span>
           </div>
           <h2 className="text-2xl font-black text-white font-display flex items-center gap-2">
-            <Video className="w-6 h-6 text-[#FFD700]" />
-            YouTube + Distribución Full en Plataformas
+            <Globe className="w-6 h-6 text-[#FFD700]" />
+            <span>Distribución Autónoma Mundial · BASA AUDIO VISIÓN INTERNACIONAL</span>
           </h2>
           <p className="text-xs sm:text-sm text-zinc-400">
-            Exportación de metadatos SEO, subida a DSPs mundiales y sincronización de Content ID para Los Frailes.
+            Conecta tu estudio a Discord, Slack, Make, Zapier, n8n, lectores RSS/Podcast y comparte con un clic a YouTube, WhatsApp, Telegram, X y Facebook cada tema de Lic. Pedro Baldera (El Forense de la Música).
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
-          <div className="text-right text-xs font-mono">
-            <span className="text-zinc-400">Progreso Global: </span>
-            <strong className="text-emerald-400 font-bold">{progressPercent}%</strong>
+        <div className="text-right text-xs font-mono">
+          <div className="text-zinc-400">Webhooks Conectados: <strong className="text-[#FFD700]">{webhooks.filter((w) => w.active).length}</strong></div>
+          <div className="text-zinc-400">DSPs Preparados: <strong className="text-emerald-400">{progressPercent}%</strong></div>
+        </div>
+      </div>
+
+      {/* Autonomous RSS / JSON Feeds + Real Multi-Network Webhooks */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div className="lg:col-span-6 bg-[#121212] border border-zinc-800 rounded-xl p-5 space-y-4 shadow-xl">
+          <div className="flex items-center justify-between">
+            <h3 className="text-base font-bold text-white flex items-center gap-2">
+              <Webhook className="w-4 h-4 text-[#FFD700]" />
+              <span>Webhooks Automáticos (Disparo Real en Cada Estreno)</span>
+            </h3>
+            <button
+              onClick={loadSyndicationState}
+              className="p-1.5 rounded bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-[#FFD700]"
+              title="Actualizar estado"
+            >
+              <RefreshCw className="w-3.5 h-3.5" />
+            </button>
+          </div>
+
+          {/* Public Live Feeds */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <div className="p-3 rounded-lg bg-[#0D0D0D] border border-zinc-800 space-y-1.5">
+              <div className="flex items-center justify-between font-mono text-[11px] text-[#FFD700]">
+                <span className="flex items-center gap-1"><Rss className="w-3.5 h-3.5" /> RSS 2.0 / Podcast</span>
+                <a href="/feed.xml" target="_blank" rel="noopener noreferrer" className="hover:underline">Abrir XML</a>
+              </div>
+              <div className="flex gap-1.5">
+                <input readOnly value={rssFeedUrl} className="flex-1 bg-black border border-zinc-800 rounded px-2 py-1 text-[10px] font-mono text-zinc-300" />
+                <button
+                  onClick={() => handleCopy(rssFeedUrl, 'rss')}
+                  className="px-2 py-1 rounded bg-zinc-800 hover:bg-zinc-700 text-white text-[10px] font-bold"
+                >
+                  {copiedField === 'rss' ? 'OK' : 'Copiar'}
+                </button>
+              </div>
+            </div>
+
+            <div className="p-3 rounded-lg bg-[#0D0D0D] border border-zinc-800 space-y-1.5">
+              <div className="flex items-center justify-between font-mono text-[11px] text-emerald-400">
+                <span className="flex items-center gap-1"><Radio className="w-3.5 h-3.5" /> JSON Feed 1.1 API</span>
+                <a href="/api/public/basa-feed.json" target="_blank" rel="noopener noreferrer" className="hover:underline">Ver JSON</a>
+              </div>
+              <div className="flex gap-1.5">
+                <input readOnly value={jsonFeedUrl} className="flex-1 bg-black border border-zinc-800 rounded px-2 py-1 text-[10px] font-mono text-zinc-300" />
+                <button
+                  onClick={() => handleCopy(jsonFeedUrl, 'json')}
+                  className="px-2 py-1 rounded bg-zinc-800 hover:bg-zinc-700 text-white text-[10px] font-bold"
+                >
+                  {copiedField === 'json' ? 'OK' : 'Copiar'}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Add Webhook Form */}
+          <form onSubmit={handleAddWebhook} className="p-3.5 rounded-xl bg-[#0D0D0D] border border-zinc-800 space-y-2.5 text-xs">
+            <div className="font-bold text-white">Conectar Nueva Red / Automatización</div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input
+                type="text"
+                value={hookName}
+                onChange={(e) => setHookName(e.target.value)}
+                placeholder="Nombre (ej: Canal Discord VIP)"
+                className="bg-[#181818] border border-zinc-700 rounded-lg p-2 text-white focus:border-[#FFD700] focus:outline-none"
+              />
+              <select
+                value={hookPlatform}
+                onChange={(e) => setHookPlatform(e.target.value as WebhookEndpoint['platform'])}
+                className="bg-[#181818] border border-zinc-700 rounded-lg p-2 text-white focus:border-[#FFD700] focus:outline-none"
+              >
+                <option value="discord">Discord Webhook</option>
+                <option value="slack">Slack Webhook</option>
+                <option value="make_zapier">Make / Zapier / n8n (IG, TikTok, FB, YT)</option>
+                <option value="telegram_bridge">Bot Bridge Telegram</option>
+                <option value="custom">API Webhook Personalizado</option>
+              </select>
+            </div>
+            <input
+              type="url"
+              required
+              value={hookUrl}
+              onChange={(e) => setHookUrl(e.target.value)}
+              placeholder="https://discord.com/api/webhooks/... o URL de Make/Zapier/n8n"
+              className="w-full bg-[#181818] border border-zinc-700 rounded-lg p-2 font-mono text-white focus:border-[#FFD700] focus:outline-none"
+            />
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <label className="flex items-center gap-2 text-zinc-300 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={hookAutoFire}
+                  onChange={(e) => setHookAutoFire(e.target.checked)}
+                  className="accent-[#FFD700] w-3.5 h-3.5"
+                />
+                <span>Disparar automáticamente al crear música</span>
+              </label>
+              <button
+                type="submit"
+                className="px-3.5 py-2 rounded-lg bg-[#FFD700] hover:bg-[#FFE566] text-black font-black flex items-center gap-1.5"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                <span>Conectar Red</span>
+              </button>
+            </div>
+          </form>
+
+          {hookFeedback && (
+            <div className="p-2.5 rounded-lg bg-zinc-900 border border-[#FFD700]/40 text-xs text-[#FFD700] font-mono">
+              {hookFeedback}
+            </div>
+          )}
+
+          {/* Connected Webhooks List */}
+          <div className="space-y-2 max-h-52 overflow-y-auto">
+            {webhooks.length === 0 ? (
+              <div className="text-xs text-zinc-500 font-mono py-2">
+                Pega un Webhook de Discord, Slack, Make o Zapier arriba para que cada hit nuevo se publique solo en tus redes.
+              </div>
+            ) : (
+              webhooks.map((w) => (
+                <div key={w.id} className="p-2.5 rounded-lg bg-[#161616] border border-zinc-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div className="min-w-0 flex-1">
+                    <div className="font-bold text-white flex items-center gap-1.5">
+                      <span>{w.name}</span>
+                      <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-zinc-800 text-[#FFD700]">{w.platform}</span>
+                      {w.lastStatus && (
+                        <span className="text-[10px] font-mono text-emerald-400">{w.lastStatus}</span>
+                      )}
+                    </div>
+                    <div className="text-[10px] font-mono text-zinc-500 truncate">{w.url}</div>
+                  </div>
+
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      onClick={() => handleBroadcastNow(w.id)}
+                      disabled={isBroadcasting}
+                      className="px-2 py-1 rounded bg-zinc-800 hover:bg-[#FFD700] hover:text-black text-[11px] font-bold"
+                    >
+                      Probar
+                    </button>
+                    <button
+                      onClick={() => handleToggleWebhook(w.id, { active: !w.active })}
+                      className={`px-2 py-1 rounded text-[11px] font-bold ${
+                        w.active ? 'bg-emerald-900/60 text-emerald-300' : 'bg-zinc-900 text-zinc-500'
+                      }`}
+                    >
+                      {w.active ? 'ON' : 'OFF'}
+                    </button>
+                    <button
+                      onClick={() => handleDeleteWebhook(w.id)}
+                      className="p-1 rounded bg-zinc-900 hover:bg-red-950 text-zinc-400 hover:text-red-400"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+              ))
+            )}
+          </div>
+
+          <button
+            onClick={() => handleBroadcastNow()}
+            disabled={isBroadcasting}
+            className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#FFD700] to-amber-500 hover:brightness-110 text-black font-black text-xs flex items-center justify-center gap-2 disabled:opacity-50"
+          >
+            <Send className="w-4 h-4" />
+            <span>{isBroadcasting ? 'Transmitiendo en Vivo...' : 'Transmitir Obra Seleccionada a Todos los Webhooks'}</span>
+          </button>
+        </div>
+
+        {/* Live Share & Broadcast Log */}
+        <div className="lg:col-span-6 bg-[#121212] border border-zinc-800 rounded-xl p-5 space-y-4 shadow-xl flex flex-col justify-between">
+          <div className="space-y-4">
+            <h3 className="text-base font-bold text-white flex items-center gap-2">
+              <Share2 className="w-4 h-4 text-[#FFD700]" />
+              <span>Difusión Directa 1-Clic en Redes Sociales &amp; Bitácora</span>
+            </h3>
+
+            <div className="space-y-1.5 text-xs">
+              <label className="block font-mono text-zinc-400">Obra / Estreno Activo a Distribuir:</label>
+              <select
+                value={selectedProdId}
+                onChange={(e) => applySelectedProduction(e.target.value)}
+                className="w-full bg-[#181818] border border-zinc-700 rounded-lg p-2.5 text-white font-bold focus:border-[#FFD700] focus:outline-none"
+              >
+                <option value="custom-doc">EL LÁPIZ PESA MÁS QUE EL PICO (Documental Oficial)</option>
+                <option value="custom-musica">SE ACERCA EL DOBLE (Dembow Navidad + Perico Ripiao)</option>
+                {productions.slice(0, 20).map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.title} · {p.genre} {p.isrcCode ? `(${p.isrcCode})` : ''}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+              <button
+                onClick={handleNativeShare}
+                className="p-2.5 rounded-lg bg-[#FFD700] hover:bg-[#FFE566] text-black font-black flex items-center justify-center gap-1.5"
+              >
+                <Share2 className="w-3.5 h-3.5" />
+                <span>{copiedField === 'native-share' ? 'Copiado OK' : 'Compartir Nativo'}</span>
+              </button>
+
+              <a
+                href={`https://wa.me/?text=${shareTextEncoded}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-2.5 rounded-lg bg-emerald-950/70 hover:bg-emerald-900 border border-emerald-700/60 text-emerald-300 font-bold flex items-center justify-center gap-1.5"
+              >
+                <ExternalLink className="w-3.5 h-3.5" />
+                <span>WhatsApp</span>
+              </a>
+
+              <a
+                href={`https://t.me/share/url?url=${urlEncoded}&text=${shareTextEncoded}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-2.5 rounded-lg bg-sky-950/70 hover:bg-sky-900 border border-sky-700/60 text-sky-300 font-bold flex items-center justify-center gap-1.5"
+              >
+                <ExternalLink className="w-3.5 h-3.5" />
+                <span>Telegram</span>
+              </a>
+
+              <a
+                href={`https://twitter.com/intent/tweet?text=${shareTextEncoded}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-2.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-white font-bold flex items-center justify-center gap-1.5"
+              >
+                <ExternalLink className="w-3.5 h-3.5" />
+                <span>X / Twitter</span>
+              </a>
+
+              <a
+                href={`https://www.facebook.com/sharer/sharer.php?u=${urlEncoded}&quote=${shareTextEncoded}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-2.5 rounded-lg bg-blue-950/70 hover:bg-blue-900 border border-blue-700/60 text-blue-300 font-bold flex items-center justify-center gap-1.5"
+              >
+                <ExternalLink className="w-3.5 h-3.5" />
+                <span>Facebook</span>
+              </a>
+
+              <button
+                onClick={exportDspMetadataTxt}
+                className="p-2.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-600 text-[#FFD700] font-bold flex items-center justify-center gap-1.5"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>Kit DSPs (.TXT)</span>
+              </button>
+            </div>
+
+            {/* Live Broadcast Log */}
+            <div className="space-y-2 pt-2 border-t border-zinc-800">
+              <div className="text-xs font-mono text-zinc-400">Bitácora de Envíos Autónomos en Vivo:</div>
+              <div className="space-y-1.5 max-h-48 overflow-y-auto text-xs">
+                {broadcasts.length === 0 ? (
+                  <div className="text-zinc-500 font-mono text-[11px] py-3">
+                    Sin transmisiones recientes. Los feeds RSS/JSON están en línea 24/7.
+                  </div>
+                ) : (
+                  broadcasts.slice(0, 12).map((b) => (
+                    <div key={b.id} className="p-2 rounded bg-[#0D0D0D] border border-zinc-800/80 flex items-center justify-between gap-2">
+                      <div className="min-w-0">
+                        <div className="font-bold text-white truncate">{b.title}</div>
+                        <div className="text-[10px] font-mono text-zinc-400 truncate">
+                          {b.target} · {b.message}
+                        </div>
+                      </div>
+                      <span
+                        className={`text-[10px] font-mono px-1.5 py-0.5 rounded shrink-0 ${
+                          b.status === 'sent' ? 'bg-emerald-950 text-emerald-300' : 'bg-red-950 text-red-300'
+                        }`}
+                      >
+                        {b.status === 'sent' ? `OK ${b.httpCode || ''}` : 'ERROR'}
+                      </span>
+                    </div>
+                  ))
+                )}
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
+      {/* Original YouTube Preview + Global DSP Readiness Matrix */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Left: YouTube Video & SEO Optimizer */}
         <div className="lg:col-span-7 bg-[#121212] border border-zinc-800 rounded-xl p-5 space-y-4 shadow-xl">
           <h3 className="text-base font-bold text-white flex items-center gap-2">
             <Video className="w-4 h-4 text-[#FFD700]" />
-            Video en Vivo / Estreno en YouTube
+            <span>Previsualización Master &amp; Metadatos YouTube SEO</span>
           </h3>
-
-          {/* YouTube Video ID & Preset Selector */}
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              onClick={() => applySeoPreset('documental')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold border ${
-                seoPreset === 'documental'
-                  ? 'bg-[#FFD700] text-black border-[#FFD700]'
-                  : 'bg-zinc-900 text-zinc-300 border-zinc-800'
-              }`}
-            >
-              SEO: El Lápiz Pesa Más Que El Pico
-            </button>
-            <button
-              onClick={() => applySeoPreset('musica')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold border ${
-                seoPreset === 'musica'
-                  ? 'bg-[#FFD700] text-black border-[#FFD700]'
-                  : 'bg-zinc-900 text-zinc-300 border-zinc-800'
-              }`}
-            >
-              SEO: Se Acerca El Doble
-            </button>
-          </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
             <div className="sm:col-span-8">
               <label className="block text-xs font-mono text-zinc-400 mb-1">
-                YouTube Video ID (opcional — vacío muestra Master BASA MP4):
+                YouTube Video ID (opcional — vacío muestra Master local):
               </label>
               <input
                 type="text"
@@ -174,21 +611,20 @@ Lic. Pedro Baldera x El Forense • Los Frailes, Santo Domingo Este, República 
                 href={
                   ytId
                     ? `https://www.youtube.com/watch?v=${ytId}`
-                    : '/media/el_lapiz_pesa_mas_que_el_pico_16x9.mp4'
+                    : selectedProd?.masterAudioUrl || selectedProd?.videoDataUrl || '/media/el_lapiz_pesa_mas_que_el_pico_16x9.mp4'
                 }
                 target="_blank"
                 rel="noopener noreferrer"
-                download={ytId ? undefined : 'EL_LAPIZ_PESA_MAS_QUE_EL_PICO_16x9.mp4'}
-                className="w-full py-2 px-3 bg-[#FFD700] hover:bg-[#FFE566] text-black text-xs font-bold rounded-lg flex items-center justify-center gap-1.5 transition-colors"
+                download={ytId ? undefined : true}
+                className="w-full py-2 px-3 bg-[#FFD700] hover:bg-[#FFE566] text-black text-xs font-bold rounded-lg flex items-center justify-center gap-1.5"
               >
                 <ExternalLink className="w-3.5 h-3.5" />
-                <span>{ytId ? 'Ver en YouTube' : 'Bajar MP4 p/ YouTube'}</span>
+                <span>{ytId ? 'Ver en YouTube' : 'Bajar Master'}</span>
               </a>
             </div>
           </div>
 
-          {/* Video Preview Embed or Direct Master MP4 */}
-          <div className="relative aspect-video w-full rounded-lg overflow-hidden border border-zinc-800 bg-black">
+          <div className="relative aspect-video w-full rounded-lg overflow-hidden border border-zinc-800 bg-black flex items-center justify-center">
             {ytId ? (
               <iframe
                 src={`https://www.youtube-nocookie.com/embed/${ytId}`}
@@ -197,9 +633,17 @@ Lic. Pedro Baldera x El Forense • Los Frailes, Santo Domingo Este, República 
                 allowFullScreen
                 className="w-full h-full"
               />
+            ) : selectedProd?.masterAudioUrl && !selectedProd?.videoDataUrl ? (
+              <div className="p-6 text-center space-y-3 w-full max-w-md">
+                <div className="text-sm font-black text-[#FFD700]">{selectedProd.title}</div>
+                <div className="text-xs font-mono text-zinc-400">
+                  {selectedProd.authorCredit || 'Lic. Pedro Baldera · El Forense de la Música'} · {selectedProd.isrcCode}
+                </div>
+                <audio controls src={selectedProd.masterAudioUrl} className="w-full" />
+              </div>
             ) : (
               <video
-                src="/media/el_lapiz_pesa_mas_que_el_pico_16x9.mp4"
+                src={selectedProd?.videoDataUrl || '/media/el_lapiz_pesa_mas_que_el_pico_16x9.mp4'}
                 controls
                 playsInline
                 preload="metadata"
@@ -208,22 +652,15 @@ Lic. Pedro Baldera x El Forense • Los Frailes, Santo Domingo Este, República 
             )}
           </div>
 
-          {/* SEO Title & Description */}
           <div className="space-y-3 pt-2">
             <div>
               <div className="flex items-center justify-between mb-1">
-                <label className="text-xs font-mono font-bold text-zinc-300">
-                  TÍTULO YOUTUBE SEO OPTIMIZADO:
-                </label>
+                <label className="text-xs font-mono font-bold text-zinc-300">TÍTULO YOUTUBE / DSP OPTIMIZADO:</label>
                 <button
                   onClick={() => handleCopy(ytTitle, 'title')}
                   className="text-xs text-zinc-400 hover:text-[#FFD700] flex items-center gap-1"
                 >
-                  {copiedField === 'title' ? (
-                    <Check className="w-3 h-3 text-emerald-400" />
-                  ) : (
-                    <Copy className="w-3 h-3" />
-                  )}
+                  {copiedField === 'title' ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
                   <span>Copiar Título</span>
                 </button>
               </div>
@@ -237,18 +674,12 @@ Lic. Pedro Baldera x El Forense • Los Frailes, Santo Domingo Este, República 
 
             <div>
               <div className="flex items-center justify-between mb-1">
-                <label className="text-xs font-mono font-bold text-zinc-300">
-                  DESCRIPCIÓN + HASHTAGS OFICIALES:
-                </label>
+                <label className="text-xs font-mono font-bold text-zinc-300">DESCRIPCIÓN + CRÉDITOS INTERNACIONALES:</label>
                 <button
                   onClick={() => handleCopy(ytDescription, 'desc')}
                   className="text-xs text-zinc-400 hover:text-[#FFD700] flex items-center gap-1"
                 >
-                  {copiedField === 'desc' ? (
-                    <Check className="w-3 h-3 text-emerald-400" />
-                  ) : (
-                    <Copy className="w-3 h-3" />
-                  )}
+                  {copiedField === 'desc' ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
                   <span>Copiar Descripción</span>
                 </button>
               </div>
@@ -262,20 +693,19 @@ Lic. Pedro Baldera x El Forense • Los Frailes, Santo Domingo Este, República 
           </div>
         </div>
 
-        {/* Right: Multi-platform Distribution Checklist */}
+        {/* Right: DSP Readiness Checklist */}
         <div className="lg:col-span-5 bg-[#121212] border border-zinc-800 rounded-xl p-5 space-y-4 shadow-xl flex flex-col justify-between">
           <div className="space-y-4">
             <div className="flex items-center justify-between pb-2 border-b border-zinc-800">
               <h3 className="text-base font-bold text-white flex items-center gap-2">
                 <Share2 className="w-4 h-4 text-[#FFD700]" />
-                🚀 Matriz de Distribución Digital
+                <span>Matriz de Distribución DSPs Globales</span>
               </h3>
               <span className="text-xs font-mono text-[#FFD700]">
                 {completedCount}/{Object.keys(platforms).length} Activas
               </span>
             </div>
 
-            {/* Progress Bar */}
             <div className="w-full bg-zinc-800 h-2 rounded-full overflow-hidden">
               <div
                 className="bg-[#FFD700] h-full transition-all duration-300 shadow-[0_0_8px_#FFD700]"
@@ -283,25 +713,22 @@ Lic. Pedro Baldera x El Forense • Los Frailes, Santo Domingo Este, República 
               />
             </div>
 
-            {/* Platform Checkboxes */}
             <div className="space-y-2.5">
               {Object.entries(platforms).map(([key, active]) => {
                 const info = platformLabels[key] || { label: key, desc: '' };
                 return (
                   <div
                     key={key}
-                    onClick={() => togglePlatform(key)}
+                    onClick={() => setPlatforms((prev) => ({ ...prev, [key]: !prev[key] }))}
                     className={`p-3 rounded-lg border transition-all cursor-pointer flex items-start gap-3 ${
-                      active
-                        ? 'bg-zinc-900 border-zinc-700'
-                        : 'bg-zinc-950/60 border-zinc-900 opacity-60'
+                      active ? 'bg-zinc-900 border-zinc-700' : 'bg-zinc-950/60 border-zinc-900 opacity-60'
                     }`}
                   >
                     <input
                       type="checkbox"
                       checked={active}
                       onClick={(e) => e.stopPropagation()}
-                      onChange={() => togglePlatform(key)}
+                      onChange={() => setPlatforms((prev) => ({ ...prev, [key]: !prev[key] }))}
                       className="mt-1 w-4 h-4 accent-[#FFD700] cursor-pointer"
                     />
                     <div className="flex-1 min-w-0">
@@ -325,15 +752,21 @@ Lic. Pedro Baldera x El Forense • Los Frailes, Santo Domingo Este, República 
 
           <div className="pt-4 border-t border-zinc-800 space-y-2">
             <button
-              onClick={markAllDistributed}
-              className="w-full py-2.5 px-4 bg-[#FFD700] hover:bg-[#FFE566] text-black font-bold text-xs rounded-lg transition-transform active:scale-98 shadow-[0_0_15px_rgba(255,215,0,0.25)] flex items-center justify-center gap-2"
+              onClick={() => {
+                const allTrue: Record<string, boolean> = {};
+                Object.keys(platforms).forEach((k) => { allTrue[k] = true; });
+                setPlatforms(allTrue);
+                setDistributionSuccess(true);
+                setTimeout(() => setDistributionSuccess(false), 3000);
+              }}
+              className="w-full py-2.5 px-4 bg-[#FFD700] hover:bg-[#FFE566] text-black font-bold text-xs rounded-lg shadow-[0_0_15px_rgba(255,215,0,0.25)] flex items-center justify-center gap-2"
             >
               <CheckCircle2 className="w-4 h-4" />
               <span>Marcar Como Distribuido en Todo</span>
             </button>
 
             {distributionSuccess && (
-              <div className="text-center text-xs font-bold text-emerald-400 font-mono animate-in fade-in">
+              <div className="text-center text-xs font-bold text-emerald-400 font-mono">
                 ✓ ¡Catálogo sincronizado con todas las plataformas digitales!
               </div>
             )}
