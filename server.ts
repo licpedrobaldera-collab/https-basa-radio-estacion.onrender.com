@@ -9,6 +9,8 @@ import { GoogleGenAI } from '@google/genai';
 import { renderNarratedMp4 } from './utils/ffmpegRenderer';
 import { generateProBackingTrack48k, ProSynthPreset } from './utils/proMusicEngine';
 import { mountYoelfriStudio } from './utils/yoelfriRoutes';
+import { mountCinema8kStudio } from './utils/cinema8kRoutes';
+import type { DualBroadcastController } from './utils/dualBroadcastEngine';
 
 dotenv.config();
 
@@ -17,6 +19,7 @@ const __dirname = path.dirname(__filename);
 
 const app = express();
 const PORT = parseInt(process.env.PORT || '3000', 10);
+let dualBroadcastRef: DualBroadcastController | null = null;
 
 app.use(express.json({ limit: '50mb' }));
 
@@ -2411,7 +2414,7 @@ async function renderProSongMaster48k(params: {
       });
     }
 
-    pruneRuntimeMedia(4);
+    pruneRuntimeMedia(2);
 
     return {
       audioUrl,
@@ -2729,7 +2732,7 @@ async function renderYouTube16x9Mp4(params: {
     );
 
     if (res.status === 0 && fs.existsSync(outPath) && fs.statSync(outPath).size > 10_000) {
-      pruneRuntimeMedia(4);
+      pruneRuntimeMedia(2);
       return `/media/${params.outMp4Name}`;
     }
     return undefined;
@@ -3976,7 +3979,7 @@ ${itemHook}
         if (primaryMaster.archiveRecord?.isrcCode) {
           hit.isrcCode = primaryMaster.archiveRecord.isrcCode;
         }
-        pruneRuntimeMedia(4);
+        pruneRuntimeMedia(2);
       } catch (err) {
         console.warn('Auto 48kHz master skipped in cycle:', err);
       }
@@ -4105,6 +4108,19 @@ ${itemHook}
         });
         db.autonomousLog = db.autonomousLog.slice(0, 40);
         publishedCount++;
+      }
+
+      // Push Studio Line A newly recorded creation to Live Dual Broadcast while factory continues recording
+      if (dualBroadcastRef && batch[0]) {
+        dualBroadcastRef.pushToAirWhileRecording({
+          lineId: 'A',
+          title: batch[0].title,
+          format: `${batch[0].genero} · 48kHz Master`,
+          mediaUrl: batch[0].masterAudioUrl || '/media/el_lapiz_pesa_mas_que_el_pico_16x9.mp4',
+          mediaType: batch[0].masterAudioUrl ? 'audio' : 'video',
+          posterUrl: '/src/assets/images/cover_dembow_navidad_album_1796523356111.jpg',
+          queueCount: fsState.queue.length + batch.length,
+        });
       }
 
       // Auto-broadcast #1 hit to connected autoFire webhooks
@@ -5519,6 +5535,16 @@ async function startServer() {
     synthesizeVocal: synthesizeMusicalVocalStem,
   });
 
+  // Mount BASA HOLLYWOOD ULTRA 8K STUDIO (Studio B) + Dual-Line Broadcast Failover Engine
+  const cinema8kHandles = mountCinema8kStudio(app, {
+    rootDir: __dirname,
+    dataDir: DATA_DIR,
+    generateJsonWithGemini: (prompt: string, timeoutMs = 9500) => generateJsonWithGemini(prompt, timeoutMs),
+    generateTextWithPollinations: (prompt: string, timeoutMs = 9500) => generateTextWithPollinations(prompt, timeoutMs),
+    synthesizeVocal: synthesizeMusicalVocalStem,
+  });
+  dualBroadcastRef = cinema8kHandles.dualBroadcast;
+
   if (process.env.NODE_ENV === 'production') {
     app.use(express.static(path.join(__dirname, 'dist'), { acceptRanges: true }));
     app.get('*', (_req: Request, res: Response) => {
@@ -5570,6 +5596,7 @@ async function startServer() {
 
     let lastServerRunMs = Date.now();
     setInterval(() => {
+      dualBroadcastRef?.tickHeartbeat();
       if (!db.factoryState.active) return;
       const intervalMs = Math.max(15, db.factoryState.intervalSec || 45) * 1000;
       if (Date.now() - lastServerRunMs >= intervalMs) {

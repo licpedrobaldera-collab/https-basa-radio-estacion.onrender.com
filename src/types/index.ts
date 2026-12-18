@@ -399,4 +399,95 @@ export interface YoelfriPromptHistory {
   createdAt: string;
 }
 
+export type Cinema8kFormat = 'Película' | 'Serie' | 'Telenovela' | 'Muñequitos 2D/3D/Anime';
+export type BroadcastOperationMode = 'simultaneous' | 'independent' | 'auto_failover';
 
+export interface Cinema8kProject {
+  id: number;
+  title: string;
+  studioLine: 'A' | 'B';
+  formatType: Cinema8kFormat;
+  visualStyle: string;
+  aspectRatio: '16:9' | '9:16';
+  targetResolution: string;
+  fps: 24 | 30 | 60;
+  synopsis: string;
+  bible: Record<string, any>;
+  dubbingLanguage: string;
+  lutProfile: string;
+  updatedAt: string;
+}
+
+export interface Cinema8kCharacter {
+  id: number;
+  projectId: number;
+  name: string;
+  role: string;
+  appearance: string;
+  wardrobe: string;
+  voiceProfile: string;
+  seedLock: number;
+  refImagePath: string;
+}
+
+export interface Cinema8kScene {
+  id: number;
+  projectId: number;
+  chapterNum: number;
+  shotOrder: number;
+  title: string;
+  location: string;
+  cameraLens: string;
+  cameraMove: string;
+  lighting: string;
+  environmentFx: string;
+  dialogue: string;
+  speakerName: string;
+  vocalEmotion: string;
+  visualPrompt: string;
+  musicMood: string;
+  foleyFx: string;
+  durationSec: number;
+  storyboardPath: string;
+  clipPath: string;
+  audioPath: string;
+  status: 'Pendiente' | 'Grabando' | 'Renderizado' | 'Error';
+}
+
+export interface BroadcastLineState {
+  lineId: 'A' | 'B';
+  name: string;
+  studioLabel: string;
+  status: 'ON_AIR' | 'RECORDING_LIVE' | 'STANDBY' | 'OFFLINE_FAULT';
+  healthy: boolean;
+  isRecording: boolean;
+  isPlaying: boolean;
+  autonomousMode: boolean;
+  currentTitle: string;
+  currentFormat: string;
+  currentMediaUrl: string;
+  currentMediaType: 'video' | 'audio';
+  posterUrl: string;
+  queueCount: number;
+  cyclesCompleted: number;
+  uptimeSec: number;
+  lastHeartbeatAt: string;
+}
+
+export interface BroadcastFailoverEvent {
+  id: string;
+  timestamp: string;
+  type: 'failover' | 'recovery' | 'mode_change' | 'live_record_air';
+  sourceLine: 'A' | 'B' | 'SYSTEM';
+  targetLine: 'A' | 'B' | 'BOTH';
+  message: string;
+}
+
+export interface DualBroadcastSnapshot {
+  operationMode: BroadcastOperationMode;
+  activeMasterLine: 'A' | 'B' | 'BOTH';
+  failoverBackupReady: boolean;
+  lineA: BroadcastLineState;
+  lineB: BroadcastLineState;
+  events: BroadcastFailoverEvent[];
+}

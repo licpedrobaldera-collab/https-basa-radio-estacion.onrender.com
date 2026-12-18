@@ -597,7 +597,7 @@ Responde ÚNICAMENTE en JSON válido:
                 soloed: false,
               })),
             });
-            studioDb.pruneMediaFiles(3);
+            studioDb.pruneMediaFiles(2);
           } catch (err) {
             console.error(`Failed rendering variant ${qv.variantSlug}:`, err);
             studioDb.upsertTrackVersion({
@@ -642,7 +642,7 @@ Responde ÚNICAMENTE en JSON válido:
           ...parent,
           videoMp4Url: `/yoelfri_media/${vidName}`,
         });
-        studioDb.pruneMediaFiles(3);
+        studioDb.pruneMediaFiles(2);
         return res.json({ success: true, version: updated });
       }
 
@@ -716,7 +716,7 @@ Responde ÚNICAMENTE en JSON válido:
                 soloed: false,
               })),
             });
-            studioDb.pruneMediaFiles(3);
+            studioDb.pruneMediaFiles(2);
           } catch {
             studioDb.upsertTrackVersion({ ...queued, status: 'failed' });
           }

@@ -1,0 +1,103 @@
+{
+  "id": 1,
+  "title": "EL FORENSE: CÓDIGO EN 8K",
+  "studioLine": "B",
+  "formatType": "Muñequitos 2D/3D/Anime",
+  "visualStyle": "Pixar / Disney 3D Ultra HD",
+  "aspectRatio": "16:9",
+  "targetResolution": "8K UHD (7680x4320)",
+  "fps": 24,
+  "synopsis": "Muñequitos 2D/3D/Anime original en Pixar / Disney 3D Ultra HD: \"Una banda musical infantil animada viaja por el espacio en 8K\". Producida en tiempo real por BASA HOLLYWOOD ULTRA 8K STUDIO bajo la dirección de Lic. Pedro Baldera.",
+  "bible": {
+    "arcThreeActs": "",
+    "targetFormat": "Muñequitos 2D/3D/Anime",
+    "visualStyle": "Pixar / Disney 3D Ultra HD"
+  },
+  "dubbingLanguage": "es",
+  "lutProfile": "Hollywood Teal & Gold",
+  "updatedAt": "2026-12-18T21:45:16.474Z",
+  "characters": [
+    {
+      "id": 10,
+      "projectId": 1,
+      "name": "Leo Quisqueya",
+      "role": "Protagonista Héroe",
+      "appearance": "Joven inventor caribeño de ojos expresivos, chaqueta neón azul y sonrisa valiente",
+      "wardrobe": "Chaqueta cian luminosa con insignia dorada BASA y botas tecnológicas",
+      "voiceProfile": "Voz Juvenil Energética",
+      "seedLock": 884210,
+      "refImagePath": "/src/assets/images/poster_el_forense_film_1796523355870.jpg"
+    },
+    {
+      "id": 11,
+      "projectId": 1,
+      "name": "Maya Estrella",
+      "role": "Coprotagonista Estratega",
+      "appearance": "Chica ágil con cabello rizado brillante y visor holográfico dorado",
+      "wardrobe": "Traje futurista blanco y dorado estilo estudio animación",
+      "voiceProfile": "Voz Femenina Dinámica",
+      "seedLock": 884229,
+      "refImagePath": "/src/assets/images/basa_studio_console_1794460217001.jpg"
+    },
+    {
+      "id": 12,
+      "projectId": 1,
+      "name": "Maestro Drum",
+      "role": "Mentor Musical Mágico",
+      "appearance": "Sabio productor con gafas doradas y consola flotante de luz",
+      "wardrobe": "Abrigo clásico de maestro con detalles luminosos",
+      "voiceProfile": "Voz Sabia Profunda",
+      "seedLock": 884245,
+      "refImagePath": "/src/assets/images/cover_dembow_navidad_album_1796523356111.jpg"
+    }
+  ],
+  "scenes": [
+    {
+      "id": 9,
+      "projectId": 1,
+      "chapterNum": 1,
+      "shotOrder": 1,
+      "title": "Cap 1 · Establecimiento Aéreo #1",
+      "location": "Estudio BASA Internacional · Horizonte Nocturno",
+      "cameraLens": "50mm Cine Prime",
+      "cameraMove": "Drone 360 Aéreo",
+      "lighting": "Hora Dorada Volumétrica",
+      "environmentFx": "Partículas de luz mágica flotando, color vibrante",
+      "dialogue": "Todo comenzó con una señal en EL FORENSE: CÓDIGO EN 8K: Una banda musical infantil animada viaja por el espacio en 8K.",
+      "speakerName": "Leo Quisqueya",
+      "vocalEmotion": "Dramática Intensa",
+      "visualPrompt": "Pixar / Disney 3D Ultra HD, 50mm Cine Prime, Leo Quisqueya (Joven inventor caribeño de ojos expresivos, chaqueta neón azul y sonrisa valiente), Una banda musical infantil animada viaja por el espacio en 8K, ultra detailed 8K film frame",
+      "musicMood": "Aventura Animada Vibrante",
+      "foleyFx": "Destellos mágicos + viento suave",
+      "durationSec": 4,
+      "storyboardPath": "/cinema8k_media/sb_1_9_1797630424990.jpg",
+      "clipPath": "/cinema8k_media/clip_1_9_1797630425215.mp4",
+      "audioPath": "/cinema8k_media/aud_1_9_1797630425215.mp3",
+      "status": "Renderizado"
+    },
+    {
+      "id": 10,
+      "projectId": 1,
+      "chapterNum": 1,
+      "shotOrder": 2,
+      "title": "Cap 1 · Clímax y Giro Dramático #2",
+      "location": "Estudio BASA Internacional · Horizonte Nocturno",
+      "cameraLens": "85mm Retrato Bokeh",
+      "cameraMove": "Panorámica Cinematográfica",
+      "lighting": "Contraluz Dorado + Neón Cian 8K",
+      "environmentFx": "Partículas de luz mágica flotando, color vibrante",
+      "dialogue": "¡Nada detendrá la transmisión 8K de BASA! El mundo nos está viendo ahora.",
+      "speakerName": "Maya Estrella",
+      "vocalEmotion": "Épica Triunfal",
+      "visualPrompt": "Pixar / Disney 3D Ultra HD, 85mm Retrato Bokeh, Maya Estrella (Chica ágil con cabello rizado brillante y visor holográfico dorado), Una banda musical infantil animada viaja por el espacio en 8K, ultra detailed 8K film frame",
+      "musicMood": "Aventura Animada Vibrante",
+      "foleyFx": "Destellos mágicos + viento suave",
+      "durationSec": 4,
+      "storyboardPath": "/cinema8k_media/sb_1_10_1797630316782.png",
+      "clipPath": "",
+      "audioPath": "",
+      "status": "Pendiente"
+    }
+  ],
+  "autosavedAt": "2026-12-18T21:47:17.187Z"
+}

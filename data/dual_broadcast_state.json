@@ -1,0 +1,133 @@
+{
+  "operationMode": "simultaneous",
+  "activeMasterLine": "BOTH",
+  "failoverBackupReady": true,
+  "lineA": {
+    "lineId": "A",
+    "name": "ESTUDIO A · CANAL BASA PRINCIPAL",
+    "studioLabel": "Señal A (Música 48kHz, Documentales & Radio 24/7)",
+    "status": "RECORDING_LIVE",
+    "healthy": true,
+    "isRecording": true,
+    "isPlaying": true,
+    "autonomousMode": true,
+    "currentTitle": "CHRISTIAN NODAL: RETUMBA EN LA CIUDAD",
+    "currentFormat": "Urbano latino · 48kHz Master",
+    "currentMediaUrl": "/media/christian_nodal_retumba_en_48k_1797630563356_0bpj.mp3",
+    "currentMediaType": "audio",
+    "posterUrl": "/src/assets/images/cover_dembow_navidad_album_1796523356111.jpg",
+    "queueCount": 110,
+    "cyclesCompleted": 7,
+    "uptimeSec": 350,
+    "lastHeartbeatAt": "2026-12-18T21:49:40.800Z"
+  },
+  "lineB": {
+    "lineId": "B",
+    "name": "ESTUDIO B · HOLLYWOOD ULTRA 8K STUDIO",
+    "studioLabel": "Señal B (Cine 8K, Series, Telenovelas & Muñequitos 2D/3D)",
+    "status": "RECORDING_LIVE",
+    "healthy": true,
+    "isRecording": true,
+    "isPlaying": true,
+    "autonomousMode": true,
+    "currentTitle": "EL FORENSE: CÓDIGO EN 8K — Cap 1 · Establecimiento Aéreo #1",
+    "currentFormat": "Muñequitos 2D/3D/Anime · Hollywood Teal & Gold",
+    "currentMediaUrl": "/cinema8k_media/clip_1_9_1797630425215.mp4",
+    "currentMediaType": "video",
+    "posterUrl": "/cinema8k_media/sb_1_9_1797630424990.jpg",
+    "queueCount": 2,
+    "cyclesCompleted": 3,
+    "uptimeSec": 350,
+    "lastHeartbeatAt": "2026-12-18T21:49:29.346Z"
+  },
+  "events": [
+    {
+      "id": "evt-1797630580800-ll0z",
+      "timestamp": "2026-12-18T21:49:40.800Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"CHRISTIAN NODAL: RETUMBA EN LA CIUDAD\"."
+    },
+    {
+      "id": "evt-1797630534317-3hhp",
+      "timestamp": "2026-12-18T21:48:54.317Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"JUSTIN TIMBERLAKE: PISTA ENCENDÍA\"."
+    },
+    {
+      "id": "evt-1797630488618-0d6o",
+      "timestamp": "2026-12-18T21:48:08.618Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"ESTÁ PLANIFICANDO: SIN GUION EN VIVO · EDICIÓN 573\"."
+    },
+    {
+      "id": "evt-1797630461652-4hv0",
+      "timestamp": "2026-12-18T21:47:41.652Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"PREVÉ INTENSIFICAR: RETUMBA EN LA CIUDAD\"."
+    },
+    {
+      "id": "evt-1797630437189-t7e8",
+      "timestamp": "2026-12-18T21:47:17.189Z",
+      "type": "live_record_air",
+      "sourceLine": "B",
+      "targetLine": "B",
+      "message": "Estudio B transmitiendo al aire mientras graba: \"EL FORENSE: CÓDIGO EN 8K — Cap 1 · Establecimiento Aéreo #1\"."
+    },
+    {
+      "id": "evt-1797630414922-m474",
+      "timestamp": "2026-12-18T21:46:54.922Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"AVENGERS DOOMSDAY: RETUMBA EN LA CIUDAD\"."
+    },
+    {
+      "id": "evt-1797630363093-u7r6",
+      "timestamp": "2026-12-18T21:46:03.093Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"TRUMP DICE: RETUMBA EN LA CIUDAD\"."
+    },
+    {
+      "id": "evt-1797630329776-w3js",
+      "timestamp": "2026-12-18T21:45:29.776Z",
+      "type": "recovery",
+      "sourceLine": "A",
+      "targetLine": "BOTH",
+      "message": "Estudio A recuperado en línea; transmisión reintegrada en modo simultaneous."
+    },
+    {
+      "id": "evt-1797630329771-i8z2",
+      "timestamp": "2026-12-18T21:45:29.771Z",
+      "type": "failover",
+      "sourceLine": "A",
+      "targetLine": "B",
+      "message": "¡Caída detectada en Estudio A! Respaldo autónomo conmutó emisión 100% hacia Estudio B sin corte al aire."
+    },
+    {
+      "id": "evt-1797630329762-zb8v",
+      "timestamp": "2026-12-18T21:45:29.762Z",
+      "type": "live_record_air",
+      "sourceLine": "B",
+      "targetLine": "B",
+      "message": "Estudio B transmitiendo al aire mientras graba: \"EL FORENSE: CÓDIGO EN 8K — Cap 1 · Establecimiento Aéreo #1\"."
+    },
+    {
+      "id": "evt-1797630298877",
+      "timestamp": "2026-12-18T21:44:58.876Z",
+      "type": "mode_change",
+      "sourceLine": "SYSTEM",
+      "targetLine": "BOTH",
+      "message": "Estudio A y Estudio B iniciados en producción simultánea 24/7 con respaldo autónomo activo."
+    }
+  ]
+}

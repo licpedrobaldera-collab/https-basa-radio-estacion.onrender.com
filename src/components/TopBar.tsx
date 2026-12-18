@@ -52,6 +52,7 @@ export const TopBar: React.FC<TopBarProps> = ({
   ];
 
   const studioTools = [
+    { id: 'studio8k', label: 'Studio B 8K (Cine/Dual)', icon: Film },
     { id: 'yoelfri', label: 'Yoelfri Studio DAW', icon: Sliders },
     { id: 'personajes', label: 'Personajes IA', icon: Users },
     {
@@ -109,9 +110,20 @@ export const TopBar: React.FC<TopBarProps> = ({
           })}
         </nav>
 
-        {/* Zone 3: PWA Install + Yoelfri DAW + Studio Action */}
+        {/* Zone 3: PWA Install + Studio B 8K + Yoelfri DAW + Studio Action */}
         <div className="flex items-center gap-2 shrink-0">
           <PWAInstallButton />
+          <button
+            onClick={() => setActiveTab('studio8k')}
+            className={`px-3 py-1.5 text-xs font-bold border rounded-lg transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5 ${
+              activeTab === 'studio8k'
+                ? 'bg-[#FFD700] text-black border-[#FFD700]'
+                : 'bg-[#090b0e] text-[#FFD700] border-[#FFD700]/50 hover:bg-[#FFD700]/15'
+            }`}
+          >
+            <Film className="w-3.5 h-3.5" />
+            <span>Studio B 8K</span>
+          </button>
           <button
             onClick={() => setActiveTab('yoelfri')}
             className="px-3 py-1.5 text-xs font-bold bg-[#0d1112] text-[#48e1eb] border border-[#48e1eb]/50 rounded-lg hover:bg-[#48e1eb]/15 transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5"

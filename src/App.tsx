@@ -17,6 +17,7 @@ import { MonitorModule } from './components/modules/MonitorModule';
 import { DistributionModule } from './components/modules/DistributionModule';
 import { FactoryModule } from './components/modules/FactoryModule';
 import { YoelfriStudioModule } from './components/modules/YoelfriStudioModule';
+import { Hollywood8kStudioModule } from './components/modules/Hollywood8kStudioModule';
 import {
   Track,
   MonitorStats,
@@ -618,6 +619,8 @@ export default function App() {
             autonomousLog={autonomousLog}
           />
         )}
+
+        {activeTab === 'studio8k' && <Hollywood8kStudioModule onNotify={showToast} />}
 
         {activeTab === 'imagen' && (
           <ImageStudioModule
