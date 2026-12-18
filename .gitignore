@@ -6,3 +6,5 @@ coverage/
 *.log
 .env*
 !.env.example
+data/runtime_media/
+data/masters_archive/

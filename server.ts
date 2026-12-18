@@ -439,10 +439,12 @@ function buildFreeMultilangLyrics(language: string, genero: string, idea: string
 export const OFFICIAL_AUTHOR = 'Lic. Pedro Baldera · El Forense de la Música';
 export const OFFICIAL_STUDIO = 'BASA AUDIO VISIÓN INTERNACIONAL';
 
-// Persistent JSON Database & Permanent Masters Archive Vault
+// Persistent JSON Database & Runtime Media / Masters Archive Vault (kept outside public/ so vite build stays lean)
 const DATA_DIR = path.join(__dirname, 'data');
 const DB_PATH = path.join(DATA_DIR, 'basa_db.json');
-const MASTERS_ARCHIVE_DIR = path.join(__dirname, 'public', 'masters_archive');
+const STATIC_MEDIA_DIR = path.join(__dirname, 'public', 'media');
+const RUNTIME_MEDIA_DIR = path.join(DATA_DIR, 'runtime_media');
+const MASTERS_ARCHIVE_DIR = path.join(DATA_DIR, 'masters_archive');
 
 interface DbSchema {
   catalog: any[];
@@ -1627,12 +1629,11 @@ function extractLyriaErrorDetails(err: unknown): { status: number; message: stri
 }
 
 function saveLyriaAudioBuffer(audioDataBase64: string, mimeType: string): { audioUrl: string; ext: string } {
-  const mediaDir = path.join(__dirname, 'public', 'media');
-  fs.mkdirSync(mediaDir, { recursive: true });
+  fs.mkdirSync(RUNTIME_MEDIA_DIR, { recursive: true });
   const isWav = mimeType.toLowerCase().includes('wav');
   const ext = isWav ? 'wav' : 'mp3';
   const fileName = `lyria_${Date.now()}_${Math.random().toString(36).slice(2, 6)}.${ext}`;
-  const filePath = path.join(mediaDir, fileName);
+  const filePath = path.join(RUNTIME_MEDIA_DIR, fileName);
   const buffer = Buffer.from(audioDataBase64, 'base64');
   fs.writeFileSync(filePath, buffer);
   return { audioUrl: `/media/${fileName}`, ext };
@@ -2085,16 +2086,17 @@ async function renderProSongMaster48k(params: {
   voice?: string;
   includeVocals?: boolean;
   archiveCopy?: boolean;
+  keepWav?: boolean;
   trendTopic?: string;
   temaBase?: string;
   sunoPrompt?: string;
   awardCategory?: string;
 }): Promise<{
   audioUrl: string;
-  wavUrl: string;
+  wavUrl?: string;
   mp3Url: string;
   mp3DiskPath: string;
-  wavDiskPath: string;
+  wavDiskPath?: string;
   sampleRate: number;
   bitrate: string;
   durationSec: number;
@@ -2129,8 +2131,7 @@ async function renderProSongMaster48k(params: {
       bars: 16,
     });
 
-    const mediaDir = path.join(__dirname, 'public', 'media');
-    fs.mkdirSync(mediaDir, { recursive: true });
+    fs.mkdirSync(RUNTIME_MEDIA_DIR, { recursive: true });
     const stamp = `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
     const safeSlug =
       String(params.titulo)
@@ -2140,8 +2141,8 @@ async function renderProSongMaster48k(params: {
         .slice(0, 26) || 'master';
     const mp3Name = `${safeSlug}_48k_${stamp}.mp3`;
     const wavName = `${safeSlug}_48k_${stamp}.wav`;
-    const finalMp3 = path.join(mediaDir, mp3Name);
-    const finalWav = path.join(mediaDir, wavName);
+    const finalMp3 = path.join(RUNTIME_MEDIA_DIR, mp3Name);
+    const finalWav = params.keepWav === false ? path.join(tmpDir, wavName) : path.join(RUNTIME_MEDIA_DIR, wavName);
 
     let hasVocals = false;
     const shouldSing = params.includeVocals !== false && !params.instrumentalOnly && Boolean(params.letra || params.djIntroScript);
@@ -2251,8 +2252,9 @@ async function renderProSongMaster48k(params: {
     );
 
     const mp3Exists = fs.existsSync(finalMp3);
-    const audioUrl = mp3Exists ? `/media/${mp3Name}` : `/media/${wavName}`;
-    const wavUrl = `/media/${wavName}`;
+    const wavSaved = params.keepWav !== false && fs.existsSync(finalWav);
+    const audioUrl = mp3Exists ? `/media/${mp3Name}` : wavSaved ? `/media/${wavName}` : '';
+    const wavUrl = wavSaved ? `/media/${wavName}` : undefined;
 
     let archiveRecord: any = undefined;
     if (params.archiveCopy) {
@@ -2268,7 +2270,7 @@ async function renderProSongMaster48k(params: {
         sunoPrompt: params.sunoPrompt,
         awardCategory: params.awardCategory,
         mp3FilePath: mp3Exists ? finalMp3 : undefined,
-        wavFilePath: fs.existsSync(finalWav) ? finalWav : undefined,
+        wavFilePath: wavSaved ? finalWav : undefined,
         hasVocals,
         durationSec: Math.round(backingInfo.durationSec),
       });
@@ -2279,7 +2281,7 @@ async function renderProSongMaster48k(params: {
       wavUrl,
       mp3Url: audioUrl,
       mp3DiskPath: finalMp3,
-      wavDiskPath: finalWav,
+      wavDiskPath: wavSaved ? finalWav : undefined,
       sampleRate: 48000,
       bitrate: '320 kbps / 48 kHz Stereo',
       durationSec: Math.round(backingInfo.durationSec),
@@ -3493,6 +3495,7 @@ ${itemHook}
           djIntroScript: `${OFFICIAL_STUDIO}. ${OFFICIAL_AUTHOR}. ${hit.title}.`,
           includeVocals: true,
           archiveCopy: true,
+          keepWav: false,
           trendTopic: hit.trendTopic,
           temaBase: hit.temaBase,
           sunoPrompt: hit.promptSuno,
@@ -3502,6 +3505,17 @@ ${itemHook}
         hit.masterWavUrl = primaryMaster.wavUrl;
         if (primaryMaster.archiveRecord?.isrcCode) {
           hit.isrcCode = primaryMaster.archiveRecord.isrcCode;
+        }
+        // Keep runtime media storage bounded to latest 20 generated tracks so disk never bloats
+        try {
+          const files = fs.readdirSync(RUNTIME_MEDIA_DIR)
+            .map((name) => ({ name, mtime: fs.statSync(path.join(RUNTIME_MEDIA_DIR, name)).mtimeMs }))
+            .sort((a, b) => b.mtime - a.mtime);
+          for (const stale of files.slice(20)) {
+            fs.rmSync(path.join(RUNTIME_MEDIA_DIR, stale.name), { force: true });
+          }
+        } catch {
+          // ignore cleanup error
         }
       } catch (err) {
         console.warn('Auto 48kHz master skipped in cycle:', err);
@@ -3953,8 +3967,10 @@ app.post('/api/archive/save', (req: Request, res: Response) => {
       if (!urlPath || typeof urlPath !== 'string') return undefined;
       if (urlPath.startsWith('/media/')) {
         const clean = path.basename(urlPath);
-        const full = path.join(__dirname, 'public', 'media', clean);
-        return fs.existsSync(full) ? full : undefined;
+        const runtimeFull = path.join(RUNTIME_MEDIA_DIR, clean);
+        if (fs.existsSync(runtimeFull)) return runtimeFull;
+        const staticFull = path.join(STATIC_MEDIA_DIR, clean);
+        return fs.existsSync(staticFull) ? staticFull : undefined;
       }
       return undefined;
     };
@@ -4356,11 +4372,12 @@ app.get('/api/monitor', (_req: Request, res: Response) => {
 });
 
 async function startServer() {
-  // Always serve generated & rendered MP4/MP3/WAV media + Permanent Masters Archive with Range support
-  const mediaDir = path.join(__dirname, 'public', 'media');
-  fs.mkdirSync(mediaDir, { recursive: true });
+  // Serve runtime generated media first, then bundled static media, plus Permanent Masters Archive outside public/
+  fs.mkdirSync(STATIC_MEDIA_DIR, { recursive: true });
+  fs.mkdirSync(RUNTIME_MEDIA_DIR, { recursive: true });
   fs.mkdirSync(MASTERS_ARCHIVE_DIR, { recursive: true });
-  app.use('/media', express.static(mediaDir, { acceptRanges: true, maxAge: '1h' }));
+  app.use('/media', express.static(RUNTIME_MEDIA_DIR, { acceptRanges: true, maxAge: '1h' }));
+  app.use('/media', express.static(STATIC_MEDIA_DIR, { acceptRanges: true, maxAge: '7d' }));
   app.use('/masters_archive', express.static(MASTERS_ARCHIVE_DIR, { acceptRanges: true, maxAge: '7d' }));
 
   if (process.env.NODE_ENV === 'production') {
