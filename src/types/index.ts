@@ -316,3 +316,87 @@ export interface DiscoveredGenreRecord {
   createdCount: number;
 }
 
+export type YoelfriMode = 'agent' | 'custom' | 'remix';
+export type YoelfriStemType = 'lead_vocal' | 'backing_vocals' | 'bass' | 'percussion' | 'harmony';
+
+export interface YoelfriStemAsset {
+  id: string;
+  versionId: string;
+  stemType: YoelfriStemType;
+  label: string;
+  fileUrl: string;
+  gainDb: number;
+  pan: number;
+  muted: boolean;
+  soloed: boolean;
+  createdAt: string;
+}
+
+export interface YoelfriTrackVersion {
+  id: string;
+  projectId: string;
+  title: string;
+  variantLabel: string;
+  variantSlug: 'original' | 'acustica' | 'bailable' | 'remix' | 'extended';
+  status: 'queued' | 'rendering' | 'ready' | 'failed';
+  bpm: number;
+  musicalKey: string;
+  durationSec: number;
+  lufsIntegrated: number;
+  engineUsed: string;
+  masterMp3Url: string;
+  masterWavUrl: string;
+  instrumentalUrl: string;
+  vocalUrl: string;
+  videoMp4Url: string;
+  coverUrl: string;
+  waveform: number[];
+  lyrics: string;
+  genres: string[];
+  vocalType: string;
+  language: string;
+  stems: YoelfriStemAsset[];
+  createdAt: string;
+}
+
+export interface YoelfriProject {
+  id: string;
+  title: string;
+  mode: YoelfriMode;
+  genres: string[];
+  region: string;
+  bpm: number;
+  musicalKey: string;
+  targetDurationSec: number;
+  vocalType: string;
+  language: string;
+  prompt: string;
+  lyrics: string;
+  tags: string[];
+  referenceId: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface YoelfriAudioReference {
+  id: string;
+  filename: string;
+  sourceType: 'upload' | 'hum_20s';
+  durationSec: number;
+  detectedBpm: number;
+  fileUrl: string;
+  pitchContour: number[];
+  createdAt: string;
+}
+
+export interface YoelfriPromptHistory {
+  id: string;
+  projectId: string;
+  mode: YoelfriMode;
+  modelUsed: string;
+  promptText: string;
+  genres: string[];
+  createdAt: string;
+}
+
+

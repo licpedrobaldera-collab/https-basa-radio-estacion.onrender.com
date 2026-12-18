@@ -18,7 +18,19 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <script>
+      (function () {
+        var path = window.location.pathname;
+        var isStudioPage = path === '/studio' || path.startsWith('/studio/') || window.location.hash === '#yoelfri';
+        window.__YOELFRI_STUDIO_ISOLATED__ = isStudioPage;
+        // Disable external analytics scripts inside isolated /studio COEP view
+        if (isStudioPage) {
+          window.gtag = function () {};
+          window.dataLayer = [];
+        }
+      })();
+    </script>
   </head>
   <body class="bg-[#0A0A0A] text-slate-100 antialiased selection:bg-[#FFD700] selection:text-black">
     <div id="root"></div>

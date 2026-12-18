@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="en" data-theme="themegreen">
+  <head>
+    <link rel="preload" href="https://static-cos.mureka.ai/cos-prod/mureka/static/woff2/PlusJakartaSans-Bold-DZO1RB9b.woff2" type="font/woff2" as="font" crossorigin="anonymous">
+    <link rel="preload" href="https://static-cos.mureka.ai/cos-prod/mureka/static/woff2/PlusJakartaSans-Medium-D6tFOS5a.woff2" type="font/woff2" as="font" crossorigin="anonymous">
+    <link rel="preload" href="https://static-cos.mureka.ai/cos-prod/mureka/static/woff2/PlusJakartaSans-Regular-CZQ0Adlq.woff2" type="font/woff2" as="font" crossorigin="anonymous">
+    <link rel="preload" href="https://static-cos.mureka.ai/cos-prod/mureka/static/woff2/PlusJakartaSans-SemiBold-DMUATshP.woff2" type="font/woff2" as="font" crossorigin="anonymous">
+    <link rel="preload" href="https://static-cos.mureka.ai/cos-prod/mureka/static/woff2/SpaceGrotesk-Ampersand-Bold-CS94czLj.woff2" type="font/woff2" as="font" crossorigin="anonymous">
+    <link rel="preload" href="https://static-cos.mureka.ai/cos-prod/mureka/static/woff2/SpaceGrotesk-Ampersand-Medium-w4-Ncjem.woff2" type="font/woff2" as="font" crossorigin="anonymous">
+    <link rel="preload" href="https://static-cos.mureka.ai/cos-prod/mureka/static/woff2/SpaceGrotesk-Ampersand-Regular-PJN22JFL.woff2" type="font/woff2" as="font" crossorigin="anonymous">
+    <link rel="preload" href="https://static-cos.mureka.ai/cos-prod/mureka/static/woff2/SpaceGrotesk-Ampersand-SemiBold-DgG2sr_S.woff2" type="font/woff2" as="font" crossorigin="anonymous">
+
+    <meta charset="UTF-8" />
+    <script>
+      const staticAssetCdnEnabled =
+        "true" === "true";
+      const staticAssetBase = staticAssetCdnEnabled
+        ? "https://static-cos.mureka.ai/cos-prod/mureka/"
+        : `${window.location.origin}/`;
+      const resolveStaticAssetUrl = (path) =>
+        `${staticAssetBase.replace(/\/+$/, "")}/${path.replace(/^\/+/, "")}`;
+
+      [
+        {
+          rel: "icon",
+          id: "header_favicon",
+          type: "image/svg+xml",
+          href: resolveStaticAssetUrl("favicon.ico"),
+        },
+        {
+          rel: "apple-touch-icon-precomposed",
+          href: resolveStaticAssetUrl("favicon-90deg.png"),
+        },
+      ].forEach((attrs) => {
+        const link = document.createElement("link");
+        Object.entries(attrs).forEach(([key, value]) =>
+          link.setAttribute(key, value)
+        );
+        document.head.appendChild(link);
+      });
+    </script>
+    <meta
+      http-equiv="Cache-Control"
+      content="no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0"
+    />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <meta
+      id="meta_viewport"
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no,viewport-fit=cover"
+    />
+    <meta name="appleid-signin-client-id" content="ai.mureka.service" />
+    <meta name="appleid-signin-scope" content="name email" />
+    <meta name="appleid-signin-use-popup" content="false" />
+    <meta
+      name="appleid-signin-redirect-uri"
+      content="https://www.mureka.ai/create"
+    />
+    <!-- Apple / Facebook 登录 SDK 改为点击登录时按需加载（见 src/utils/loadAuthSdk.js），不再首屏 eager 加载 -->
+    <script>
+      function isStudioPage() {
+        // Keep aligned with the Studio document boundary in app.js.
+        return /^(?:\/(?:zh-Hans|zh-Hant|ja|ko|fr|de|es|it|pt|ru))?\/studio(?:\/|$)/.test(
+          window.location.pathname
+        );
+      }
+
+      function runAfterPageLoadIdle(callback) {
+        const run = function () {
+          if ("requestIdleCallback" in window) {
+            window.requestIdleCallback(callback, { timeout: 3000 });
+          } else {
+            window.setTimeout(callback, 1500);
+          }
+        };
+
+        if (document.readyState === "complete") {
+          run();
+        } else {
+          window.addEventListener("load", run, { once: true });
+        }
+      }
+
+      function shouldEnableGoogleAnalytics() {
+        const hostname = window.location.hostname;
+        const allowedHostnames = new Set([
+          "mureka.ai",
+          "www.mureka.ai",
+          "mureka.cn",
+          "www.mureka.cn",
+        ]);
+        return allowedHostnames.has(hostname);
+      }
+
+      function sanitizeInitialAuthParams() {
+        var authQueryKeys = ["id_token", "code", "auth_key"];
+        var authHashKeys = ["access_token"];
+        try {
+          var currentUrl = new URL(window.location.href);
+          var stashed = {};
+          var hasAuthParam = false;
+
+          for (var i = 0; i < authQueryKeys.length; i++) {
+            var key = authQueryKeys[i];
+            if (currentUrl.searchParams.has(key)) {
+              stashed[key] = currentUrl.searchParams.get(key) || "";
+              currentUrl.searchParams.delete(key);
+              hasAuthParam = true;
+            }
+          }
+
+          if (currentUrl.hash && currentUrl.hash.length > 1) {
+            var rawHash = currentUrl.hash.slice(1);
+            var hashParams = new URLSearchParams(rawHash);
+            var hashChanged = false;
+            for (var j = 0; j < authHashKeys.length; j++) {
+              var hashKey = authHashKeys[j];
+              if (hashParams.has(hashKey)) {
+                stashed[hashKey] = hashParams.get(hashKey) || "";
+                hashParams.delete(hashKey);
+                hashChanged = true;
+                hasAuthParam = true;
+              }
+            }
+            if (hashChanged) {
+              var nextHash = hashParams.toString();
+              currentUrl.hash = nextHash ? "#" + nextHash : "";
+            }
+          }
+
+          if (!hasAuthParam) {
+            return null;
+          }
+
+          window.__murekaInitialAuthParams = Object.assign(
+            {},
+            window.__murekaInitialAuthParams,
+            stashed
+          );
+
+          var cleanUrl = currentUrl.toString();
+          if (
+            window.history &&
+            typeof window.history.replaceState === "function"
+          ) {
+            try {
+              window.history.replaceState(window.history.state, "", cleanUrl);
+            } catch (e) {
+              // Fall back to explicit sanitized page_location below.
+            }
+          }
+          return cleanUrl;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      window.dataLayer = window.dataLayer || [];
+      window.gtag =
+        window.gtag ||
+        function () {
+          window.dataLayer.push(arguments);
+        };
+
+      (function initGoogleAnalytics() {
+        var sanitizedPageLocation = sanitizeInitialAuthParams();
+        if (!shouldEnableGoogleAnalytics()) {
+          return;
+        }
+
+        const script = document.createElement("script");
+        script.async = true;
+        script.src = "https://www.mureka.ai/metrics/gtag.js?id=G-FY4GZWS3Q4";
+        document.head.appendChild(script);
+
+        window.gtag("js", new Date());
+        if (sanitizedPageLocation) {
+          window.gtag("config", "G-FY4GZWS3Q4", {
+            page_location: sanitizedPageLocation,
+          });
+        } else {
+          window.gtag("config", "G-FY4GZWS3Q4");
+        }
+      })();
+    </script>
+    <script>
+      (function (w, r) {
+        // Studio uses COEP require-corp; these marketing SDKs are disabled here.
+        if (isStudioPage()) return;
+
+        w._rwq = r;
+        w[r] =
+          w[r] ||
+          function () {
+            (w[r].q = w[r].q || []).push(arguments);
+          };
+        runAfterPageLoadIdle(function loadRewardful() {
+          const script = document.createElement("script");
+          script.async = true;
+          script.src = "https://r.wdfl.co/rw.js";
+          script.dataset.rewardful = "77fe80";
+          document.head.appendChild(script);
+        });
+      })(window, "rewardful");
+    </script>
+    <script>
+      (function (w, d, t, r, u) {
+        // UET also loads the linked Clarity integration.
+        if (isStudioPage()) return;
+
+        w[u] = w[u] || [];
+
+        runAfterPageLoadIdle(function loadBingUet() {
+          var f, n, i;
+          (f = function () {
+            var isChinaApp = "Mureka" === "MurekaCn";
+            var o = {
+              ti: isChinaApp ? "343249127" : "97199631",
+              enableAutoSpaTracking: true,
+            };
+            ((o.q = w[u]), (w[u] = new UET(o)), w[u].push("pageLoad"));
+          }),
+          (n = d.createElement(t)),
+          (n.src = r),
+          (n.async = 1),
+          (n.onload = n.onreadystatechange =
+            function () {
+              var s = this.readyState;
+              (s && s !== "loaded" && s !== "complete") ||
+                (f(), (n.onload = n.onreadystatechange = null));
+            }),
+          (i = d.getElementsByTagName(t)[0]),
+          i.parentNode.insertBefore(n, i);
+        });
+      })(window, document, "script", "https://bat.bing.net/bat.js", "uetq");
+    </script>
+    <script type="text/javascript">
+      const YANDEX_METRIKA_ENABLED =
+        "false" === "true";
+
+      function getYandexMetrikaId() {
+        const hostname = window.location.hostname;
+        const isDev =
+          hostname.includes("localhost") ||
+          hostname.includes("127.0.0.1") ||
+          hostname.includes("dev");
+        const isTest = hostname.includes("test");
+        const isPre = hostname.includes("pre");
+        if (isDev || isTest || isPre) {
+          return "104182896";
+        } else {
+          return "104182377";
+        }
+      }
+
+      // 开发环境以及未显式开启埋点时，均不初始化 Yandex Metrica。
+      function isDevEnvironment() {
+        const hostname = window.location.hostname;
+        return hostname.includes("localhost") || hostname.includes("127.0.0.1");
+      }
+
+      (function () {
+        if (!YANDEX_METRIKA_ENABLED || isDevEnvironment()) {
+          console.log("[Yandex Metrica] 已禁用");
+          return;
+        }
+
+        const YANDEX_METRIKA_ID = getYandexMetrikaId();
+        window.ym =
+          window.ym ||
+          function () {
+            (window.ym.a = window.ym.a || []).push(arguments);
+          };
+        window.ym.l = 1 * new Date();
+
+        runAfterPageLoadIdle(function loadYandexMetrica() {
+          (function (m, e, t, r, i, k, a) {
+            m[i] =
+              m[i] ||
+              function () {
+                (m[i].a = m[i].a || []).push(arguments);
+              };
+            m[i].l = 1 * new Date();
+            for (var j = 0; j < document.scripts.length; j++) {
+              if (document.scripts[j].src === r) {
+                return;
+              }
+            }
+            ((k = e.createElement(t)),
+              (a = e.getElementsByTagName(t)[0]),
+              (k.async = 1),
+              (k.src = r),
+              a.parentNode.insertBefore(k, a));
+          })(
+            window,
+            document,
+            "script",
+            "https://mc.yandex.ru/metrika/tag.js?id=" + YANDEX_METRIKA_ID,
+            "ym"
+          );
+          window.ym(YANDEX_METRIKA_ID, "init", {
+            ssr: true,
+            ecommerce: "dataLayer",
+            webvisor: false,
+          });
+        });
+      })();
+    </script>
+
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Music Generator | Mureka</title>
+<meta name="description" content="Create full songs, vocals, lyrics, and instrumentals from text prompts with Mureka, an AI music generator for creators.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.mureka.ai/create">
+<script type="application/ld+json" data-hid="mureka-software-application">{
+  "@context": "https://schema.org",
+  "@graph": [
+  {
+    "@type": "SoftwareApplication",
+    "name": "Mureka.ai - AI Music Generator",
+    "operatingSystem": "Web",
+    "applicationCategory": "MultimediaApplication",
+    "image": "https://www.mureka.ai/favicon.png",
+    "url": "https://www.mureka.ai/create",
+    "description": "Mureka.ai is an AI-powered music generator that lets creators produce original songs, beats, and soundtracks instantly.",
+    "creator": {
+      "@type": "Organization",
+      "name": "Mureka.ai",
+      "url": "https://www.mureka.ai/"
+    },
+    "offers": {
+      "@type": "Offer",
+      "url": "https://www.mureka.ai/pricing",
+      "price": "8.00",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock"
+    }
+  },
+  {
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is an AI music generator and how does it work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "AI music generators create original music using artificial intelligence and machine learning. They analyze millions of songs to understand musical patterns and structures. You provide a text prompt, and the AI produces unique, royalty-free music matching your specs. These tools process your input through neural networks. In seconds, they generate music that fits your desired style or mood."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I use AI-generated music for commercial projects without copyright issues?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Most AI music generators offer original tracks with full commercial rights. You can use these in videos, podcasts, and other projects without copyright concerns. Always check the specific usage rights and terms of your chosen AI music tool."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What file formats can I download my AI-generated music in?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "AI music generators typically offer MP3, WAV, and sometimes MIDI file formats. WAV files provide studio-quality audio for professional projects. MP3 files work well for social media and web content. Some platforms offer multi-track downloads and instrumental versions. This gives you flexibility in your music production workflow."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How long does it take to generate music using AI technology?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "AI music generation is incredibly fast. Most AI song generators produce a complete track in 30 seconds to 2 minutes. The time depends on the length and complexity of your request. This speed is great for content creators needing quick background music. It's also useful for music producers seeking rapid inspiration."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What music genres and styles can AI music generators create?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "AI music generators can create music in virtually any genre. This includes pop, rock, electronic, classical, jazz, hip-hop, indie, and country. They can also generate background tracks, soundtracks, jingles, and soundscapes. The AI's generative nature allows for endless style experimentation. You can create unique combinations of different musical elements."
+        }
+      }
+    ]
+  }
+  ]
+}</script>
+<link rel="alternate" hreflang="en" href="https://www.mureka.ai/create">
+<link rel="alternate" hreflang="zh-Hans" href="https://www.mureka.ai/zh-Hans/create">
+<link rel="alternate" hreflang="zh-Hant" href="https://www.mureka.ai/zh-Hant/create">
+<link rel="alternate" hreflang="ja" href="https://www.mureka.ai/ja/create">
+<link rel="alternate" hreflang="ko" href="https://www.mureka.ai/ko/create">
+<link rel="alternate" hreflang="fr" href="https://www.mureka.ai/fr/create">
+<link rel="alternate" hreflang="de" href="https://www.mureka.ai/de/create">
+<link rel="alternate" hreflang="es" href="https://www.mureka.ai/es/create">
+<link rel="alternate" hreflang="it" href="https://www.mureka.ai/it/create">
+<link rel="alternate" hreflang="pt" href="https://www.mureka.ai/pt/create">
+<link rel="alternate" hreflang="ru" href="https://www.mureka.ai/ru/create">
+<link rel="alternate" hreflang="x-default" href="https://www.mureka.ai/create">
+<meta property="og:title" content="Mureka.ai - AI Music Generator for Original Tracks">
+<meta property="og:description" content="Discover Mureka.ai, the ultimate AI music generator. Create, customize, and download unique music tracks effortlessly with cutting-edge AI technology.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.mureka.ai/create">
+<meta property="og:image" content="https://www.mureka.ai/favicon-new.png">
+<meta property="og:image:alt" content="Mureka.ai AI Music Generator Interface">
+<meta property="og:site_name" content="Mureka.ai">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mureka.ai - AI Music Generator for Original Tracks">
+<meta name="twitter:description" content="Create unique music with Mureka.ai's AI music generator. Compose and customize tracks in minutes with advanced AI technology.">
+<meta name="twitter:image" content="https://www.mureka.ai/favicon-new.png">
+<meta name="twitter:image:alt" content="Mureka.ai AI Music Generator Interface">
+<meta name="twitter:site" content="@MurekaAI">
+    <style>
+      html,
+      body {
+        background: #000;
+        overflow: hidden;
+        height: 100%;
+      }
+      #app {
+        background: #000;
+        overflow: hidden;
+        height: 100%;
+      }
+    </style>
+    
+    <script type="module" crossorigin src="https://static-cos.mureka.ai/cos-prod/mureka/static/js/index-7M9kuItt.js"></script>
+    <link rel="stylesheet" crossorigin href="https://static-cos.mureka.ai/cos-prod/mureka/static/css/index-BiLapNJT.css">
+    <link rel="stylesheet" crossorigin href="https://static-cos.mureka.ai/cos-prod/mureka/static/css/index-DTu3Hh-P.css">
+  <link rel="modulepreload" crossorigin href="https://static-cos.mureka.ai/cos-prod/mureka/static/js/i18nbox-cy8sElIt.js"><link rel="modulepreload" crossorigin href="https://static-cos.mureka.ai/cos-prod/mureka/static/js/main-HT82buay.js"><link rel="stylesheet" href="https://static-cos.mureka.ai/cos-prod/mureka/static/css/main-DUW3_oda.css"><link rel="modulepreload" crossorigin href="https://static-cos.mureka.ai/cos-prod/mureka/static/js/createEdit-Cz_xawSV.js"><link rel="stylesheet" href="https://static-cos.mureka.ai/cos-prod/mureka/static/css/createEdit-cjLhK4Ki.css"><link rel="modulepreload" crossorigin href="https://static-cos.mureka.ai/cos-prod/mureka/static/js/nav-BqJlFs7C.js"><link rel="stylesheet" href="https://static-cos.mureka.ai/cos-prod/mureka/static/css/nav-SdP3mujm.css"><link rel="modulepreload" crossorigin href="https://static-cos.mureka.ai/cos-prod/mureka/static/js/bubble-DI42LUBo.js"><link rel="stylesheet" href="https://static-cos.mureka.ai/cos-prod/mureka/static/css/bubble-Dwc9RCt0.css"><link rel="modulepreload" crossorigin href="https://static-cos.mureka.ai/cos-prod/mureka/static/js/index-okBRWI7p.js"><link rel="stylesheet" href="https://static-cos.mureka.ai/cos-prod/mureka/static/css/index-BiLapNJT.css"><link rel="modulepreload" crossorigin href="https://static-cos.mureka.ai/cos-prod/mureka/static/js/create-Cg8FznXp.js"><link rel="stylesheet" href="https://static-cos.mureka.ai/cos-prod/mureka/static/css/create-BJhHYPPz.css"><link rel="modulepreload" crossorigin href="https://static-cos.mureka.ai/cos-prod/mureka/static/js/referMusicListUpload-CrBW-zZ-.js"><link rel="stylesheet" href="https://static-cos.mureka.ai/cos-prod/mureka/static/css/referMusicListUpload-CXPyQ21a.css"><link rel="modulepreload" crossorigin href="https://static-cos.mureka.ai/cos-prod/mureka/static/js/NotEnoughGoldDialogRouter-Dm3Ii0pN.js"><link rel="modulepreload" crossorigin href="https://static-cos.mureka.ai/cos-prod/mureka/static/js/AudioPlayer-Ddoq3V8i.js"><link rel="stylesheet" href="https://static-cos.mureka.ai/cos-prod/mureka/static/css/AudioPlayer-Clgde-4X.css"><link rel="modulepreload" crossorigin href="https://static-cos.mureka.ai/cos-prod/mureka/static/js/LoaderCircle-DVzhqHZq.js"><link rel="stylesheet" href="https://static-cos.mureka.ai/cos-prod/mureka/static/css/LoaderCircle-CD9tR27u.css"><link rel="modulepreload" crossorigin href="https://static-cos.mureka.ai/cos-prod/mureka/static/js/VueSlider-DMJTgiBl.js"><link rel="stylesheet" href="https://static-cos.mureka.ai/cos-prod/mureka/static/css/VueSlider-DCpuApC7.css"><link rel="modulepreload" crossorigin href="https://static-cos.mureka.ai/cos-prod/mureka/static/js/audioItem-DrE6fPiz.js"><link rel="stylesheet" href="https://static-cos.mureka.ai/cos-prod/mureka/static/css/audioItem-C1GbyrEo.css"><link rel="modulepreload" crossorigin href="https://static-cos.mureka.ai/cos-prod/mureka/static/js/AudioItemMoreMenuList-BKxOe9tw.js"><link rel="stylesheet" href="https://static-cos.mureka.ai/cos-prod/mureka/static/css/AudioItemMoreMenuList-DKXsomvd.css"><link rel="modulepreload" crossorigin href="https://static-cos.mureka.ai/cos-prod/mureka/static/js/PullTo-V4sgZRjk.js"><link rel="stylesheet" href="https://static-cos.mureka.ai/cos-prod/mureka/static/css/PullTo-C5Eby8tu.css"><link rel="modulepreload" crossorigin href="https://static-cos.mureka.ai/cos-prod/mureka/static/js/LegacyNotEnoughGoldDialog-B5ATtxsZ.js"><link rel="stylesheet" href="https://static-cos.mureka.ai/cos-prod/mureka/static/css/LegacyNotEnoughGoldDialog-2EnR8IAN.css">
+  </head>
+  <body>
+    <div id="app"><!--[--><div class="height-all main-page main-page--pc main-page-fullrouter--false main-page-summon-visible main-page--undefined main-page-bottom-player-visible--false main-page--en" data-v-20fe9e35><div class="height-all main-page-content-box" data-v-20fe9e35><div class="main-page-content-bg" data-v-20fe9e35><div class="height-all main-bg-effect main-bg-effect--pc" data-v-20fe9e35></div></div><!----><div class="main-page-inner-box height-all" data-v-20fe9e35><div class="main-page-content height-all flex-column" data-v-20fe9e35><div class="main-header" data-v-20fe9e35><!--[--><div class="main-header-wraper--pc main-header-wraper-summon-visible main-header-wraper flex"><div class="header-left"><div class="logo"><i class="logo-icon fe-icon" style="display:inline-flex;align-items:center;justify-content:center;line-height:0;width:29px;height:29px;color:#fff;"></i><span class="logo-wordmark">Mureka</span></div><div class="header-left-actions"><i title="Get started" class="header-left-learn fe-icon" style="display:inline-flex;align-items:center;justify-content:center;line-height:0;width:18px;height:18px;color:#fff;"></i><i class="header-left-toggle fe-icon" style="display:inline-flex;align-items:center;justify-content:center;line-height:0;width:18px;height:18px;"></i></div></div><div class="flex1 width-0"><!----><!----><div class="create-promo-banner create-promo-banner--header create-promo-banner--clickable create-header-top" data-v-9d27f813><div class="create-promo-banner__content" data-v-9d27f813><!--[--><!--]--><span class="create-promo-banner__text" data-v-9d27f813>🎵 AI Singer MIDI Vocals | Just 20s of your voice | Click to try →</span><i class="create-promo-banner__arrow fe-icon" style="display:inline-flex;align-items:center;justify-content:center;line-height:0;width:20px;height:20px;color:var(--create-promo-banner-arrow-color, rgba(255, 255, 255, 0.6));" data-v-9d27f813></i><button type="button" class="create-promo-banner__close" data-v-9d27f813><i class="fe-icon" style="display:inline-flex;align-items:center;justify-content:center;line-height:0;width:14px;height:14px;color:rgba(255, 255, 255, 0.6);" data-v-9d27f813></i></button></div></div><div class="flex-space-between flex1 content"><div class="title"><div class="olh">Create Music</div></div><div class="flex-center fixed-right"><div class="language-icon"><i class="fe-icon" style="display:inline-flex;align-items:center;justify-content:center;line-height:0;width:20px;height:20px;"></i></div><div class="invite"><i class="fe-icon" style="display:inline-flex;align-items:center;justify-content:center;line-height:0;width:20px;height:20px;"></i></div><div class="header-login-entry"><div class="subcribe-trail">$1 Trial for 7 Days</div></div></div></div><!----></div></div><!----><!----><!--]--></div><div class="main-body flex1 height-0 flex" data-v-20fe9e35><div class="main-nav" data-v-20fe9e35><div class="flex-column height-all" data-v-20fe9e35><div class="main-nav-avatar" data-v-20fe9e35><div class="main-nav-avatar-unique pointer" data-v-20fe9e35><div class="pc" data-v-20fe9e35><div class="el-dropdown-link" data-v-20fe9e35><img src="https://static-cos.mureka.ai/cos-prod/skm/users/73216001310721/20260412/GQZVANyUbb9T4ZBUquW9yP.png?x-oss-process=image/resize,h_360/format,webp" alt="header" data-v-20fe9e35><!----><div class="username" data-v-20fe9e35><div class="username-stage-name" data-v-20fe9e35><div class="username-stage-name-text" data-v-20fe9e35>Lic. Pedro Baldera</div></div><div class="pro-box-container" data-v-20fe9e35><!--[--><span class="mu-badge mu-badge--preset-upload" tone="neutral" data-v-aa97ab3d data-v-20fe9e35><!--[--><!----><span class="mu-badge__content" data-v-aa97ab3d><!--[--> Free <!--]--></span><!----><!--]--></span><!--]--></div></div><button type="button" class="main-nav-avatar-notification" aria-label="Notifications" data-notifications-trigger data-v-20fe9e35><i class="main-nav-avatar-notification-icon fe-icon" style="display:inline-flex;align-items:center;justify-content:center;line-height:0;width:18px;height:18px;" data-v-20fe9e35></i><!----></button></div></div><!----></div></div><div class="main-nav-scroll-area flex1 height-0" data-v-20fe9e35><div id="main-nav-scroll-content" class="main-nav-box height-all" data-v-20fe9e35><div class="nav-wraper nav-wraper--pc" data-v-20fe9e35 data-v-6f52bad8><div class="height-all nav-box" data-v-6f52bad8><div class="nav-wraper-main" data-v-6f52bad8><!--[--><a href="/home" aria-label="Explore" class="nav-item tl pointer" data-v-6f52bad8><!--[--><div class="nav-item-level-1 nav-item-name--home el-tooltip__trigger el-tooltip__trigger" data-v-6f52bad8><i class="fn-inline ico fe-icon" style="display:inline-flex;align-items:center;justify-content:center;line-height:0;width:18px;height:18px;" data-v-6f52bad8></i><span class="fn-inline text olh" data-v-6f52bad8>Explore</span><!----><!----><!----><!----><!----></div><!--teleport start--><!--teleport end--><!--]--></a><div class="nav-item tl pointer active" data-v-6f52bad8><!--[--><div class="nav-item-level-1 nav-item-name--create el-tooltip__trigger el-tooltip__trigger" data-v-6f52bad8><i class="fn-inline ico fe-icon" style="display:inline-flex;align-items:center;justify-content:center;line-height:0;width:18px;height:18px;color:#48e1eb;" data-v-6f52bad8></i><span class="fn-inline text olh" data-v-6f52bad8>Create Music</span><!----><!----><!----><!----><!----></div><!--teleport start--><!--teleport end--><!--]--></div><div class="nav-item tl pointer nav-item--mobile-hidden" data-v-6f52bad8><!--[--><div class="nav-item-level-1 nav-item-name--videoDetail el-tooltip__trigger el-tooltip__trigger" data-v-6f52bad8><i class="fn-inline ico fe-icon" style="display:inline-flex;align-items:center;justify-content:center;line-height:0;width:18px;height:18px;" data-v-6f52bad8></i><span class="fn-inline text olh" data-v-6f52bad8>Create Video</span><!----><!----><span class="mu-badge mu-badge--preset-new-mini mu-badge--svg nav-new-tag" role="img" aria-label="NEW" data-v-aa97ab3d data-v-6f52bad8><!--[--><svg data-test="new-mini-wordmark" class="mu-badge__new-wordmark" viewBox="0 0 15 6" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" data-v-aa97ab3d><path d="M0 6V0H1.12259L2.88078 4.98904C2.86977 4.83014 2.85601 4.6411 2.8395 4.42192C2.823 4.20274 2.80924 3.97534 2.79823 3.73973C2.79273 3.50411 2.78998 3.29041 2.78998 3.09863V0H3.61542V6H2.49282L0.742893 1.01096C0.753899 1.15342 0.764905 1.33151 0.775911 1.54521C0.79242 1.7589 0.803426 1.98082 0.808928 2.21096C0.819934 2.4411 0.825437 2.65479 0.825437 2.85205V6H0Z" fill="currentColor" data-v-aa97ab3d></path><path d="M5.55197 6V0H9.09309V0.789041H6.42693V2.49041H8.80419V3.27123H6.42693V5.21096H9.09309V6H5.55197Z" fill="currentColor" data-v-aa97ab3d></path><path d="M11.0462 6L10.3941 0H11.1947L11.5992 4.30685C11.6102 4.41644 11.6185 4.53699 11.624 4.66849C11.635 4.8 11.6432 4.92877 11.6487 5.05479C11.6597 5.18082 11.6652 5.29041 11.6652 5.38356C11.6762 5.29041 11.6872 5.18082 11.6982 5.05479C11.7093 4.92877 11.7203 4.8 11.7313 4.66849C11.7478 4.53699 11.7643 4.41644 11.7808 4.30685L12.3008 0H13.1263L13.6133 4.30685C13.6243 4.41644 13.6353 4.53699 13.6463 4.66849C13.6628 4.8 13.6793 4.92877 13.6958 5.05479C13.7123 5.18082 13.7233 5.29041 13.7288 5.38356C13.7343 5.29041 13.7398 5.18082 13.7453 5.05479C13.7563 4.92877 13.7673 4.8 13.7784 4.66849C13.7894 4.53699 13.8004 4.41644 13.8114 4.30685L14.2241 0H15L14.3231 6H13.2913L12.8043 1.63562C12.7933 1.52055 12.7823 1.4 12.7713 1.27397C12.7603 1.14247 12.7493 1.01644 12.7383 0.89589C12.7273 0.769863 12.7163 0.665753 12.7053 0.583561C12.6998 0.665753 12.6915 0.769863 12.6805 0.89589C12.6695 1.01644 12.6585 1.14247 12.6475 1.27397C12.6365 1.4 12.6227 1.52055 12.6062 1.63562L12.0862 6H11.0462Z" fill="currentColor" data-v-aa97ab3d></path></svg><!--]--></span><!----><!----></div><!--teleport start--><!--teleport end--><!--]--></div><div class="nav-item tl pointer nav-item--mobile-hidden" data-v-6f52bad8><!--[--><div class="nav-item-level-1 nav-item-name--studio el-tooltip__trigger el-tooltip__trigger" data-v-6f52bad8><i class="fn-inline ico fe-icon" style="display:inline-flex;align-items:center;justify-content:center;line-height:0;width:18px;height:18px;" data-v-6f52bad8></i><span class="fn-inline text olh" data-v-6f52bad8>Studio</span><!----><!----><!----><!----><!----></div><!--teleport start--><!--teleport end--><!--]--></div><div class="nav-item tl pointer nav-item--mobile-hidden" data-v-6f52bad8><!--[--><div class="nav-item-level-1 nav-item-name--editor el-tooltip__trigger el-tooltip__trigger" data-v-6f52bad8><i class="fn-inline ico fe-icon" style="display:inline-flex;align-items:center;justify-content:center;line-height:0;width:18px;height:18px;" data-v-6f52bad8></i><span class="fn-inline text olh" data-v-6f52bad8>Tools</span><!----><!----><!----><!----><!----></div><!--teleport start--><!--teleport end--><!--]--></div><div class="nav-item tl pointer" data-v-6f52bad8><!--[--><div class="nav-item-level-1 nav-item-name--library el-tooltip__trigger el-tooltip__trigger" data-v-6f52bad8><i class="fn-inline ico fe-icon" style="display:inline-flex;align-items:center;justify-content:center;line-height:0;width:18px;height:18px;" data-v-6f52bad8></i><span class="fn-inline text olh" data-v-6f52bad8>Library</span><!----><!----><!----><!----><!----></div><!--teleport start--><!--teleport end--><!--]--></div><div class="nav-item tl pointer" data-v-6f52bad8><!--[--><div class="nav-item-level-1 nav-item-name--subscribe el-tooltip__trigger el-tooltip__trigger" data-v-6f52bad8><i class="fn-inline ico fe-icon" style="display:inline-flex;align-items:center;justify-content:center;line-height:0;width:18px;height:18px;" data-v-6f52bad8></i><span class="fn-inline text olh" data-v-6f52bad8>Subscribe</span><!----><!----><!----><!----><!----></div><!--teleport start--><!--teleport end--><!--]--></div><!--]--><div class="platfrom-line" data-v-6f52bad8></div><!--[--><div class="user-nav-box" data-v-a66df325><!--[--><!--]--></div><!--teleport start--><!--teleport end--><!----><!--]--></div><div class="user-nav-list" data-v-6f52bad8><div class="go-subscribe-box" data-v-6f52bad8 data-v-351d058d><!--[--><div class="go-subscribe" style="--go-subscribe-bg-image:url(&quot;https://static-cos.mureka.ai/mureka/icons/biz-premier-upsell-card-bg-04b367ac.webp&quot;);--go-subscribe-animation-state:paused;" data-v-351d058d><div class="go-subscribe-content" data-v-351d058d><div class="go-subscribe-copy" data-v-351d058d><div class="go-test" data-v-351d058d>Upgrade for $1</div><div class="go-test-content" data-v-351d058d>Exclusive price for new users</div></div><div class="go-subscribe-gold" data-v-351d058d><i class="go-subscribe-gold-icon fe-icon" style="display:inline-flex;align-items:center;justify-content:center;line-height:0;width:16px;height:16px;color:#FFFFFF;" data-v-351d058d></i><div class="go-subscribe-gold-text" data-v-351d058d><span data-v-351d058d>0</span> Gold</div></div><button type="button" class="mu-button mu-button mu-button--primary mu-button--appearance-inverse mu-button--medium go-button-upgrade" data-v-e59338a3 data-v-351d058d><!----><span class="mu-button__content" data-v-e59338a3><!--[-->Upgrade Now<!--]--></span><!----></button></div></div><!--]--></div></div></div></div></div><div style="display:none;" class="main-nav-scrollbar" data-v-20fe9e35 data-v-fc2d6927><div class="main-nav-scrollbar-thumb" style="height:0px;transform:translateY(0px);" role="scrollbar" tabindex="0" aria-label="Scroll navigation" aria-controls="main-nav-scroll-content" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" data-v-fc2d6927></div></div></div></div></div><div class="main-content flex1" data-v-20fe9e35><div class="flex-column main-content-router-box" data-v-20fe9e35><div class="main-content-top flex1 height-0" data-v-20fe9e35><!--[--><!----><div class="create-wraper create-wraper--pc create-wraper--library-expanded" style="--create-library-collapsed-panel-width:0px;--create-easy-chat-max-width:800px;"><div class="el-splitter el-splitter__horizontal el-splitter__horizontal-mobile-only-tl" style=""><!--[--><!--[--><div class="el-splitter-panel" style="flex-basis:0px;"><!--[--><!--[--><div class="create-edit-content-box create-edit-content-box--custom-remix-experiment create-edit-content-box--pc create-edit--playerMin"><div class="create-edit"><div class="create-edit-content flex" style="height:100%;"><div class="create-mode-switch-box flex-row-center"><div class="flex1 width-0"><div class="create-mode-tab-switch create-mode-tab-switch--custom-remix-experiment flex create-mode-tab-switch--pc"><div class="create-mode-tab-switch-item-active-mask" style="width:0px;transform:translateX(0px);visibility:hidden;transition:none;"><div class="create-mode-tab-switch-item-active-mask-line"></div></div><div class="create-mode-tab-switch-guid-mask"></div><div class="create-mode-tab-switch-content"><div class="create-mode-tab-switch-item pointer flex-center"><div class="create-mode-tab-switch-item-content create-mode-tab-switch-item-content--first"><span class="olh">Agent</span><!----></div><!----></div><div class="create-mode-tab-switch-item pointer flex-center"><div class="create-mode-tab-switch-item-content"><span class="olh">Custom</span><!----></div><!----></div><div class="create-mode-tab-switch-item pointer flex-center"><div class="create-mode-tab-switch-item-content"><span class="olh">Remix</span><!----></div></div></div></div></div><!----><!----><div class="model-box"><div class="version-wrapper flex-row-center" data-v-3391e6f2><!----><!--[--><div class="el-dropdown-link flex-center pointer el-tooltip__trigger el-tooltip__trigger" data-v-3391e6f2><div class="name flex1 olh" data-v-3391e6f2><!--[--><!--]--></div><img class="select" src="data:image/svg+xml,%3csvg%20width=&#39;20&#39;%20height=&#39;20&#39;%20viewBox=&#39;0%200%2020%2020&#39;%20fill=&#39;none&#39;%20xmlns=&#39;http://www.w3.org/2000/svg&#39;%3e%3cpath%20d=&#39;M15%207.5L10%2012.5L5%207.5&#39;%20stroke=&#39;white&#39;%20stroke-opacity=&#39;0.8&#39;%20stroke-width=&#39;1.33333&#39;%20stroke-linecap=&#39;round&#39;%20stroke-linejoin=&#39;round&#39;%20/%3e%3c/svg%3e" alt width="12" height="12" data-v-3391e6f2><!----></div><!--teleport start--><!--teleport end--><!--]--><!----><!----><!----><!----></div></div><!----></div><!----><!----><!----><!----><!----><!----></div></div></div><!----><!--]--><!--]--></div><!--v-if--><!--]--><!--[--><div class="el-splitter-panel" style="flex-basis:0px;"><!--[--><!--[--><div class="create-result create-result--with-title"><div class="create-library-title"><div class="create-library-title__main"><div class="library-folder-dropdown" data-v-d650adfe><!--[--><button type="button" class="library-folder-dropdown__trigger el-tooltip__trigger el-tooltip__trigger" data-v-d650adfe><span data-v-d650adfe>My workspace</span><i class="fe-icon" style="display:inline-flex;align-items:center;justify-content:center;line-height:0;width:16px;height:16px;color:currentColor;opacity:var(--fe-icon-opacity, 0.6);" data-v-d650adfe></i></button><!--teleport start--><!--teleport end--><!--]--></div></div><!----></div><!----><!----></div><!--]--><!--]--></div><!--v-if--><!--]--><!--]--><!----><!-- Prevent iframe touch events from breaking --><!--v-if--></div><!----><div class="seo-html"><div hidden aria-hidden="true">
+  <!-- Content pending approval -->
+
+<p><em>Generate music effortlessly with our advanced AI music generator. Download high-quality, royalty-free tracks instantly. Perfect creator tool for unique music production - create original background music and soundscapes with advanced AI technology.</em></p>
+<h1>Generate Music Effortlessly: Your Ultimate AI Music Generator Creator</h1>
+<h2>Customize Your Sound: How Our Advanced AI Music Generator Works to Create Original Music</h2>
+<p>Our cutting-edge <strong>ai music generator</strong> harnesses advanced AI technology to <strong>generate music</strong> effortlessly, producing original compositions in seconds. This sophisticated <strong>song generator</strong> combines machine learning algorithms with professional music production capabilities, empowering <strong>content creators</strong>, producers, and musicians to craft exceptional <strong>background music</strong> and complete compositions. Unlike traditional music creation methods, our <strong>ai music generator</strong> delivers consistent quality across all genres and styles. The system analyzes melodies, harmonies, <strong>stems</strong>, and <strong>sound effects</strong> to <strong>create unique</strong> musical arrangements using our <strong>advanced ai music</strong> technology.</p>
+<p>The creative process begins when you input a <strong>prompt</strong> and configure parameters such as genre, mood, tempo, and instrumentation. Our <strong>advanced ai music generator</strong> employs deep learning models to produce adaptive, <strong>royalty-free</strong> compositions. Users can <strong>customize</strong> every aspect of their tracks to match their <strong>creative vision</strong>. Whether you need atmospheric <strong>background tracks</strong>, dynamic <strong>soundscapes</strong>, or complete songs for <strong>streaming platforms</strong>, this innovative platform provides seamless integration for all your music creation needs.</p>
+<h2>Download High-Quality Music: Advanced AI Music Generation vs Traditional Methods</h2>
+<p>Our <strong>ai music generator</strong> distinguishes itself from other music creation tools through <strong>advanced ai</strong> features and intuitive design. The platform leverages cutting-edge <strong>ai technology</strong> and transformer architecture to <strong>create music</strong> with studio-quality results that rival traditional production methods. This <strong>ai music generator</strong> stands as the industry leader in both quality and accessibility.</p>
+<h3>Key Advantages of Our Advanced AI Music Generator:</h3>
+<p><strong>Professional Customization:</strong> Modify tempo, style, instruments, and emotional tone to <strong>create original</strong> compositions that match your exact specifications.</p>
+<p><strong>Effortless Creation:</strong> <strong>Generate music</strong> instantly with our streamlined interface suitable for both beginners and professional <strong>content creators</strong>.</p>
+<p><strong>Unlimited Versatility:</strong> Perfect for creating <strong>background music</strong>, theme songs, <strong>intro</strong> tracks, or complete pieces for <strong>TikTok</strong>, <strong>podcasts</strong>, and <strong>Spotify</strong> releases.</p>
+<p><strong>Lightning-Fast Processing:</strong> <strong>Generate unique</strong> tracks in seconds without compromising audio quality or creative integrity.</p>
+<p><strong>Seamless Integration:</strong> Compatible with <strong>DAW</strong> software including <strong>Ableton</strong> and other professional music production platforms.</p>
+<p><strong>Complete Rights:</strong> <strong>Download</strong> tracks with <strong>full commercial rights</strong> for <strong>commercial use</strong> across all platforms and projects.</p>
+<p>Our combination of <strong>advanced ai music</strong> quality and user-friendly operation makes it the premier choice for musicians seeking flexible <strong>ai music generation</strong> capabilities. This <strong>ai music generator</strong> has become the go-to solution for professionals worldwide who demand reliability and excellence.</p>
+<h2>Making Music Your Way: Comprehensive Customization Options</h2>
+<p>Our <strong>ai song generator</strong> provides extensive customization to ensure your compositions align perfectly with your artistic vision.</p>
+<p><strong>Genre &amp; Style Selection:</strong> Choose from pop, jazz, electronic, classical, and more to match your project's aesthetic using <strong>text to music</strong> prompts.</p>
+<p><strong>Advanced Instrumentation:</strong> Select specific instruments and configure arrangements with precision control over every musical element.</p>
+<p><strong>Tempo &amp; Key Control:</strong> Adjust speed and musical key to achieve the desired emotional impact and energy level.</p>
+<p><strong>Track Length &amp; Stem Management:</strong> Set duration and access individual <strong>stems</strong> for advanced mixing in your preferred <strong>DAW</strong>.</p>
+<p><strong>Vocal Integration:</strong> Add <strong>vocal</strong> elements or keep tracks purely instrumental based on your requirements.</p>
+<p><strong>Melody Customization:</strong> Fine-tune melodic complexity or maintain simple, memorable hooks.</p>
+<p><strong>Lyrics Generator Integration:</strong> Use our <strong>lyrics generator</strong> to <strong>write lyrics</strong> or import your own for complete song creation.</p>
+<p><strong>AI music generators</strong> are revolutionizing creative composition across industries. These powerful tools enable anyone to <strong>create ai music</strong>, regardless of musical background. Professional <strong>soundscapes</strong> are now accessible to all <strong>content creators</strong>. Every <strong>ai music generator</strong> in today's market aims to provide similar capabilities, but few match our comprehensive feature set.</p>
+<h2>Create Royalty-Free Content: Understanding Advanced AI Music Technology</h2>
+<p><strong>AI music creation</strong> seamlessly blends <strong>machine learning</strong> with comprehensive musical knowledge. Our <strong>advanced ai music generator</strong> processes vast databases to identify patterns and <strong>create stunning</strong> original compositions. The primary goal is producing emotionally engaging music that resonates naturally with listeners.</p>
+<p>Modern <strong>ai music generation</strong> platforms utilize neural networks to analyze fundamental music elements simultaneously. Our <strong>algorithm</strong> trains on millions of tracks, enabling it to understand what creates compelling music for human audiences. This makes our <strong>ai music generator</strong> uniquely effective at producing emotionally resonant compositions.</p>
+<h3>The Science Behind Our AI Song Generator</h3>
+<p>Our neural networks mirror human brain processing mechanisms. Multiple layers analyze <strong>melody</strong>, harmony, rhythm, and instrumentation concurrently. Each layer focuses on specific aspects to <strong>create music</strong> that sounds natural and professionally produced.</p>
+<p><strong>Machine learning</strong> algorithms study extensive musical databases to identify patterns and structures. The system learns how instruments interact across genres and how tempo changes affect emotional impact. Our <strong>ai technology</strong> trains on thousands of hours of music from diverse styles, developing sophisticated understanding of composition rules and creative techniques.</p>
+<h3>From Text to Music: Professional Track Creation</h3>
+<p>Users input <strong>prompts</strong> to describe their desired music. Natural language processing converts descriptions into musical parameters. Our system interprets terms like "upbeat" or "atmospheric" and applies them to <strong>generate music</strong> accordingly.</p>
+<p>When you <strong>create music</strong> with our <strong>ai music generator</strong>, it processes your <strong>prompt</strong> through multiple stages. The system analyzes words to determine mood and style, then selects appropriate instruments, tempo, and key signatures.</p>
+<p>Our <strong>advanced ai</strong> creates multiple musical elements simultaneously - melodies, bass lines, drum patterns, and harmonies work together cohesively. The result is professional-quality output available in <strong>MP3</strong>, <strong>WAV</strong>, and <strong>MP4</strong> formats for maximum compatibility.</p>
+<table>
+<thead>
+<tr>
+<th><strong>AI Technology Component</strong></th>
+<th><strong>Function</strong></th>
+<th><strong>Output Quality</strong></th>
+<th><strong>Processing Time</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Neural Network Analysis</td>
+<td>Pattern recognition and structure learning</td>
+<td>Studio-quality replication</td>
+<td>Milliseconds</td>
+</tr>
+<tr>
+<td>Text Processing</td>
+<td>Converts <strong>prompts</strong> into musical parameters</td>
+<td>Precise creative interpretation</td>
+<td>1-3 seconds</td>
+</tr>
+<tr>
+<td><strong>Advanced AI</strong> Algorithms</td>
+<td>Creates <strong>original music</strong> and harmonies</td>
+<td>Professional compositions</td>
+<td>30-120 seconds</td>
+</tr>
+<tr>
+<td>Multi-track Synthesis</td>
+<td>Combines layers and <strong>stems</strong></td>
+<td>Professional mixing/mastering</td>
+<td>15-45 seconds</td>
+</tr>
+</tbody>
+</table>
+<h2>Royalty Free Music Creation: Key Benefits for Modern Creators</h2>
+<p>Our <strong>ai music generator</strong> offers transformative advantages for creative professionals. These tools provide unprecedented creative freedom while eliminating production barriers and licensing complications.</p>
+<h3>Create Royalty-Free Music Instantly</h3>
+<p>Our <strong>song generator</strong> produces complete tracks in seconds rather than hours. This speed eliminates tedious searches through licensing databases and copyright restrictions. <strong>Generate music</strong> that belongs entirely to you with complete creative control.</p>
+<p>Creating <strong>royalty-free</strong> music becomes effortless with our <strong>advanced ai music</strong> technology. Your generated tracks come with <strong>full commercial rights</strong>, eliminating concerns about licensing fees or <strong>usage rights</strong> complications. Traditional music licensing costs hundreds per track - our platform lets you <strong>create unlimited</strong> original music without ongoing expenses.</p>
+<h3>Generate Unique Music Across All Genres</h3>
+<p>Our <strong>ai music creation</strong> tools master every genre from electronic and pop to classical and jazz. Switch between styles instantly based on your project needs. Each generated track offers true uniqueness - our <strong>advanced ai music generator</strong> creates <strong>original music</strong> that never repeats exactly.</p>
+<p>Genre flexibility means unlimited creative possibilities. Our platform adapts to any <strong>creative vision</strong>, producing energetic tracks for fitness content or gentle <strong>background music</strong> for relaxation videos with equal proficiency.</p>
+<h3>Professional-Quality Downloads</h3>
+<p>Our <strong>ai music generator</strong> delivers studio-quality results comparable to professional productions. <strong>Download high-quality</strong> audio with professional mixing and mastering standards. <strong>Download</strong> your creations as <strong>MP3</strong>, <strong>WAV</strong>, or <strong>MP4</strong> files for maximum compatibility with any editing software or platform.</p>
+<p>Professional audio quality eliminates expensive studio time requirements. Your <strong>ai-generated</strong> tracks sound polished and ready for immediate <strong>commercial use</strong>, making high-quality <strong>music production</strong> accessible to creators at every level.</p>
+<h2>Background Music Creation: Popular Applications and Creative Use Cases</h2>
+<p><strong>AI-generated music</strong> transforms how creators approach projects across industries. Our <strong>advanced ai</strong> offers solutions for producing <strong>original music</strong> without significant costs or musical expertise. Today's <strong>ai song generator</strong> tools help diverse creators enhance projects with <strong>custom music</strong> and <strong>professional-quality</strong> soundtracks. The versatility of our <strong>ai music generator</strong> makes it suitable for any creative application imaginable.</p>
+<h3>Content Creators and Social Media</h3>
+<p><strong>Unique music</strong> helps social media content stand out in crowded digital spaces. Our <strong>ai music generator</strong> creates <strong>custom music</strong>, branded jingles, and thematic <strong>background music</strong> that matches brand identities perfectly. No other <strong>ai music generator</strong> offers the same level of customization and brand alignment.</p>
+<p><strong>Content creators</strong> use our platform to produce music for specific moods and requirements. Fitness influencers need energetic tracks, while cooking channels prefer warm <strong>background music</strong> that complements narration. YouTube creators avoid copyright issues using our <strong>royalty-free</strong> music, maintaining complete control over their audio for <strong>TikTok</strong>, Instagram, and monetization across <strong>streaming platforms</strong>.</p>
+<h3>Music Producers and Artists</h3>
+<p>Professional musicians use our <strong>ai music generator</strong> as a collaborative tool to overcome creative blocks and explore new genres. Producers begin with <strong>ai-generated</strong> backing tracks or chord progressions as foundations for <strong>original music</strong>. This <strong>ai music generator</strong> serves as an invaluable creative partner for artists at every level.</p>
+<p>Independent artists leverage our <strong>song generator</strong> to develop demos quickly and cost-effectively. They can <strong>create stunning</strong> presentations without expensive studio time. Our <strong>lyrics generator</strong> helps songwriters explore new approaches while maintaining their distinctive voice.</p>
+<h3>Background Tracks for Media</h3>
+<p>Our <strong>ai music generator</strong> creates consistent <strong>background music</strong> for digital content. Video producers access music that enhances content without overwhelming dialogue. Podcast creators develop <strong>custom music</strong> for intros, outros, and transitions using our <strong>advanced ai music</strong> technology.</p>
+<p>Corporate video makers use our platform for brand-aligned soundtracks without licensing restrictions. Documentarians benefit from adaptive <strong>soundscapes</strong> that provide variety while maintaining thematic consistency throughout longer content.</p>
+<h2>Mureka AI: Subscription Plans and Features</h2>
+<p>Mureka offers two main subscription options tailored to creators’ needs. The Basic Music & Speech plan is $8 per month (billed annually at $96), providing up to 400 songs or 200 minutes of speech each month. Subscribers can download MP3s, create 48 topical tracks and unlimited personal albums, and enjoy commercial licensing and a priority queue, plus 10 concurrent jobs. However, advanced options like video export, region editing, audio uploads as references, and voice cloning are excluded. </p>
+<p> The Pro plan costs $24 per month (billed annually at $288) and dramatically expands access: it supports 1,600 songs or 800 minutes of speech monthly, MP3/WAV/instrumental/stem downloads, 120 topical tracks, advanced editing (including region and melody extension), reference audio uploads, and even allows any voice (including humming input) to be the singer. Pro users also get professional text-to-speech, high-quality output, and voice cloning for commercial projects, making it an all-in-one solution for advanced music and audio content creation.  </p>
+<h2>Paid Plans and Pro Features: Maximizing Your Music Creation Potential</h2>
+<p>Our <strong>ai music generator</strong> makes professional <strong>music creation</strong> more accessible than ever. Understanding your goals helps select the right plan - <strong>free users</strong> get basic features, while our <strong>pro plan</strong> provides advanced capabilities and <strong>full commercial rights</strong>.</p>
+<p>Consider your workflow when choosing plans. <strong>DAW</strong> users need tools that export quality <strong>stems</strong> and integrate with <strong>Ableton</strong> and other professional software. <strong>Content creators</strong> require diverse <strong>sound effects</strong> libraries and voice control features.</p>
+<p>Match your <strong>subscription plan</strong> to <strong>usage rights</strong> needs. Independent artists need <strong>commercial use</strong> rights for releases on <strong>Spotify</strong> and other <strong>streaming platforms</strong>. Hobbyists might find free tiers sufficient for personal projects.</p>
+<p>Our <strong>advanced ai music generator</strong> adapts to all genres, creating indie tracks or corporate <strong>background music</strong> with equal skill. Experiment with detailed <strong>prompts</strong> and <strong>lyrics generator</strong> features for optimal results. Use specific language when describing desired output - detailed descriptions yield better results from our <strong>ai music creation</strong> platform.</p>
+<p>Our <strong>1 ai music</strong> platform opens creative doors for everyone interested in <strong>making music</strong>. These tools enhance creativity for podcasters and aspiring producers alike. The future of <strong>music production</strong> using <strong>advanced ai</strong> welcomes creators of all levels to explore new possibilities. This <strong>ai music generator</strong> represents the cutting edge of musical technology.</p>
+<h2>Frequently Asked Questions</h2>
+<h3>What makes this AI music generator different from other song generators?</h3>
+<p>Our <strong>ai music generator</strong> creates <strong>original music</strong> using <strong>advanced ai</strong> and <strong>machine learning</strong> algorithms. We analyze millions of songs to understand patterns and generate <strong>unique music</strong> that matches your specifications. Unlike other platforms, our <strong>advanced ai music generator</strong> produces <strong>royalty-free</strong> tracks with <strong>full commercial rights</strong> instantly.</p>
+<p>Our system processes <strong>prompts</strong> through neural networks to <strong>generate music</strong> in seconds, delivering <strong>professional-quality</strong> results that fit your desired style and mood perfectly.</p>
+<h3>Can I use AI-generated music for commercial projects and streaming platforms?</h3>
+<p>Yes! Our <strong>ai music generator</strong> offers <strong>original music</strong> with comprehensive <strong>commercial use</strong> rights. <strong>Download</strong> tracks confidently for videos, <strong>podcasts</strong>, <strong>TikTok</strong>, <strong>Spotify</strong> releases, and marketing materials without copyright concerns. Every <strong>piece of music</strong> comes with <strong>full commercial rights</strong> and <strong>usage rights</strong> for unlimited applications.</p>
+<h3>What file formats can I download from your song generator?</h3>
+<p>Our <strong>ai music generator</strong> offers <strong>MP3</strong>, <strong>WAV</strong>, and <strong>MP4</strong> download options. <strong>WAV</strong> files provide studio-quality audio for professional projects, while <strong>MP3</strong> works excellently for social media and web content. Some advanced features include <strong>stems</strong> downloads and multi-track options for enhanced flexibility in your <strong>music production</strong> workflow.</p>
+<h3>How quickly can I generate music with your AI technology?</h3>
+<p>Our <strong>advanced ai music generator</strong> delivers remarkable speed - most tracks generate within 30-120 seconds. Processing time depends on length and complexity. This speed benefits <strong>content creators</strong> needing immediate <strong>background music</strong> and producers seeking rapid creative inspiration for their projects.</p>
+<h3>What music genres can your AI song generator create?</h3>
+<p>Our <strong>ai music generator</strong> creates virtually any genre - pop, rock, electronic, classical, jazz, hip-hop, and ambient <strong>soundscapes</strong>. We also generate specialized <strong>background tracks</strong>, cinematic scores, and commercial <strong>intro</strong> music. The <strong>advanced ai</strong> nature allows endless experimentation with unique combinations of musical elements and styles.</p>
+<h3>Do I need musical experience to use this song generator?</h3>
+<p>No musical experience required! Our <strong>ai music generator</strong> is designed for creators of all backgrounds. You don't need music theory knowledge or instrument skills. Simply describe your vision using <strong>text to music</strong> <strong>prompts</strong> - our <strong>advanced ai music</strong> system handles complex composition processes automatically.</p>
+<h3>Can I customize vocals and lyrics with your AI music creation tools?</h3>
+<p>Yes! Our platform includes <strong>vocal</strong> synthesis and <strong>lyrics generator</strong> features. Provide your own lyrics or use our <strong>ai technology</strong> to <strong>generate unique</strong> lyrical content. Some features offer <strong>vocal</strong> arrangements, while others provide instrumental versions perfect for your own recordings in <strong>DAW</strong> software like <strong>Ableton</strong>.</p>
+<h3>What's included in your pro plan versus free users?</h3>
+<p><strong>Free users</strong> access basic features with limitations on quality and monthly generations. Our <strong>pro plan</strong> includes studio-quality downloads, unlimited <strong>generate music</strong> capabilities, <strong>full commercial rights</strong>, and advanced features like <strong>stems</strong> separation, priority processing, and enhanced <strong>customization</strong> options for professional <strong>content creators</strong>.</p>
+<h3>How does your AI music generator compare to traditional music production?</h3>
+<p>Our <strong>ai music generation</strong> complements traditional methods rather than replacing them. <strong>AI technology</strong> excels at rapid creation, inspiration, and <strong>background music</strong> production. Human musicians provide emotional depth and artistic vision. Many producers use our <strong>advanced ai music generator</strong> to overcome creative blocks and prototype concepts before full production.</p>
+<h3>Can I use your generated music for TikTok and social media?</h3>
+<p>Absolutely! Our <strong>ai-generated music</strong> is perfect for <strong>TikTok</strong>, Instagram, YouTube, and all social platforms. Since it's completely <strong>royalty-free</strong> and <strong>original music</strong>, you won't face copyright strikes or monetization issues. Many <strong>content creators</strong> use our <strong>song generator</strong> for <strong>unique background music</strong> that helps content stand out.</p>
+<h3>What should I include in prompts for better AI music results?</h3>
+<p>Include specific details about genre, mood, tempo, instruments, and intended use in your <strong>prompts</strong>. Mention specific applications like "energetic electronic <strong>background music</strong> for workout videos" or "atmospheric <strong>soundscapes</strong> for meditation content." The more descriptive your <strong>prompt</strong>, the better our <strong>ai music generator</strong> delivers results matching your <strong>creative vision</strong>.</p>
+<h3>Are there privacy concerns with your AI music creation platform?</h3>
+<p>Our <strong>ai music generator</strong> prioritizes user privacy and data security. We don't store your generated <strong>audio content</strong> indefinitely or share creative work. Review our privacy policies for complete transparency about data usage and storage practices, especially when creating sensitive or proprietary content for <strong>commercial use</strong> on <strong>streaming platforms</strong>.</p>
+
+</div><div class="seo-html"><div hidden aria-hidden="true">
+<p>Unleash your creativity with <a href="https://www.mureka.ai/" title="Mureka.ai Platform">Mureka.ai</a>
+, the ultimate destination for AI-powered music innovation. Whether you're crafting a new track in our advanced <a href="https://www.mureka.ai/editor" title="Music Editor">music editor</a> or generating lifelike vocals using the <a href="https://www.mureka.ai/speech/create" title="AI Speech Generator">AI speech generator</a>
+, Mureka.ai makes music production effortless and fun. Explore a world of sound with our diverse <a href="https://www.mureka.ai/instrumental" title="Instrumental Music">instrumental library</a>, or get inspired by browsing through genres like <a href="https://www.mureka.ai/genre/electronic/5" title="Electronic Music">electronic</a>, 
+<a href="https://www.mureka.ai/genre/r&b/3" title="R&B Music">R&amp;B</a>, and <a href="https://www.mureka.ai/genre/latin/9" title="Latin Music">Latin</a>. For those who love classic vibes, don’t miss our <a href="https://www.mureka.ai/genre/blues/7" title="Blues Music">blues</a> and <a href="https://www.mureka.ai/genre/disco/8" title="Disco Music">disco</a> selections. Visit our <a href="https://www.mureka.ai/home" title="Mureka.ai Home">home page</a> to start exploring, and see how Mureka.ai can transform your musical ideas into reality.
+</p>
+<p>
+Explore a variety of AI music tools
+that let you compose, remix, and produce effortlessly. 
+Start building songs in the <a href="https://www.mureka.ai/editor" title="AI Music Editor">AI music editor</a>, 
+or bring your ideas to life with our <a href="https://www.mureka.ai/create" title="AI Song Creator">AI song creator</a>.
+</p>
+<p>
+Bring your musical ideas to life with <a href="https://www.mureka.ai/create" title="Mureka Create">Mureka Create</a> on 
+<a href="https://www.mureka.ai/" title="Mureka.ai Platform">Mureka.ai</a>, the all-in-one AI music platform. 
+Explore all AI music tools to compose, remix, and produce tracks.
+Polish your music in the <a href="https://www.mureka.ai/editor" title="AI Music Editor">AI Music Editor</a> 
+or generate lifelike vocals using the <a href="https://www.mureka.ai/tools/ai-voice-music-generator.html" title="AI Voice Music Generator">AI Voice Music Generator</a>.
+</p>
+</div>
+</div><!--[--><!----><!----><!--]--><!----><!----></div><!--]--></div><!----></div><div class="main-footer" data-v-20fe9e35><!--[--><div style="display:none;" class="bottom-player" data-hidden-for-song-edit="false" data-v-a6496401><div class="song-info" data-v-a6496401><img class="song-info-cover" src="https://static-cos.mureka.ai/cos-prod/mureka/assets/default-cover-3x.png" fetchpriority="low" decoding="async" data-v-a6496401><div data-v-a6496401><div class="song-info-title pointer" data-v-a6496401></div><div class="song-info-artist" title="" data-v-a6496401><span data-v-a6496401></span>   <!----></div></div></div><div class="player-controls" data-v-a6496401><div class="player-container" data-v-a6496401 data-v-99a934ea><div class="player flex" data-v-99a934ea><div class="audio-player height-all" style="--opLoadingColor:#fff;--opSize:32px;--opBgColor:var(--m-player-progress);--opIcoSize:18px;--opBgHover:rgba(0,0,0,0.1);--opMargin:0 16px;--opSwitchSize:16px;--opSwitchIcoSize:16px;--opSwitchBgHover:transparent;--titleColor:var(--m-player-text-primary);--titleFontSize:14px;--titleFontWeight:500;--timeColor:var(--m-player-text-secondary);--timeFontSize:12px;--timeFontWeight:400;--timeMinWidth:36px;--barColor:var(--m-player-progress-track);--barHeight:2px;--seekbarMargin:0 8px;--progressbarColor:var(--m-player-progress);--progressSliderSize:8px;--progressSliderColor:var(--m-player-progress);--progressSliderHoverColor:rgba(255, 255, 255, 0.3);" data-v-99a934ea data-v-c2fc9114><!--[--><div class="render-disabled--true audio-player-opbox height-all flex-column" data-v-c2fc9114><!----><div class="audio-player flex flex1 height-0 player-operation-box" data-v-c2fc9114><!--[--><div class="audio-player-op-switch audio-player-op-switch-prev flex-center el-tooltip__trigger el-tooltip__trigger" style="cursor:pointer;" data-v-c2fc9114><i aria-hidden="true" class="audio-player-switch-icon fe-icon" style="display:inline-flex;align-items:center;justify-content:center;line-height:0;width:20px;height:20px;opacity:1;" data-v-c2fc9114></i></div><!--teleport start--><!--teleport end--><!--]--><!--[--><div class="audio-player-op btn el-tooltip__trigger el-tooltip__trigger" data-v-c2fc9114><div class="loader" style="--loaderSize:32px;--loaderColor:#fff;--loaderStrokeWidth:2;" data-v-c2fc9114><div class="loader-main-content height-all flex-center"><!--[--><div class="apo pointer" data-v-c2fc9114><i aria-hidden="true" class="audio-player-main-icon fe-icon" style="display:inline-flex;align-items:center;justify-content:center;line-height:0;width:18px;height:18px;color:#000;" data-v-c2fc9114></i></div><div class="apo pointer" style="display:none;" data-v-c2fc9114><i aria-hidden="true" class="audio-player-main-icon fe-icon" style="display:inline-flex;align-items:center;justify-content:center;line-height:0;width:18px;height:18px;color:#000;" data-v-c2fc9114></i></div><!--]--></div><div class="loader-main height-all flex-center"><div class="loader-circle"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="none"></circle></svg></div></div></div></div><!--teleport start--><!--teleport end--><!--]--><!--[--><div class="audio-player-op-switch audio-player-op-switch-next flex-center el-tooltip__trigger el-tooltip__trigger" style="cursor:pointer;" data-v-c2fc9114><i aria-hidden="true" class="audio-player-switch-icon fe-icon" style="display:inline-flex;align-items:center;justify-content:center;line-height:0;width:20px;height:20px;opacity:1;" data-v-c2fc9114></i></div><!--teleport start--><!--teleport end--><!--]--><!--[--><div class="global-player-circle-mode global-player-ico-btn pointer" data-v-99a934ea><!--[--><i aria-hidden="true" class="el-tooltip__trigger fe-icon" style="display:inline-flex;align-items:center;justify-content:center;line-height:0;width:16px;height:16px;" data-v-99a934ea></i><!--teleport start--><!--teleport end--><!--]--></div><!--]--></div><div class="flex player-time-box" data-v-c2fc9114><div class="audio-player-time tr" data-v-c2fc9114><span data-v-c2fc9114>00:00</span></div><div class="audio-player-center flex1" data-v-c2fc9114><!----><div class="audio-player-slider" style="--highPointerColor:none;--highPointerLeft:0%;" data-scrollbox data-v-c2fc9114><div class="vue-slider-container" style="--slider-height:16px;--track-height:2px;--track-radius:1px;--track-bg-color:rgba(255, 255, 255, 0.2);--progress-bg-color:var(--m-color-accent);--dot-padding:4px;--slider-dot-size:10px;--dot-bg-color:#fff;--dot-hover-scale:1.2;--progress-width:0%;" tooltip="none" data-v-c2fc9114><div class="vue-slider-track"><div class="vue-slider-progress"></div><div class="vue-slider-dot-progress"><div class="vue-slider-dot-op-box"><div class="vue-slider-dot"></div></div></div></div></div><!----><!----><!----></div></div><div class="audio-player-time tl" data-v-c2fc9114><span data-v-c2fc9114>00:00</span></div></div></div><!--]--></div></div></div></div><div class="song-action" data-v-a6496401><!--[--><div><div class="player-song-item-box" data-v-649fafc0 data-v-47ed081a><!----><!--[--><span class="song-share-anchor el-tooltip__trigger" data-v-47ed081a><!--[--><span class="song-share-trigger el-tooltip__trigger el-tooltip__trigger"><!--[--><div class="audio-item-share-status ico-btn pointer" data-v-47ed081a><img src="data:image/svg+xml,%3csvg%20xmlns=&#39;http://www.w3.org/2000/svg&#39;%20width=&#39;14&#39;%20height=&#39;14&#39;%20viewBox=&#39;0%200%2014%2014&#39;%20fill=&#39;none&#39;%3e%3cpath%20d=&#39;M5.01083%207.88214L8.995%2010.2038M8.98917%203.7988L5.01083%206.12047M12.25%202.91797C12.25%203.88447%2011.4665%204.66797%2010.5%204.66797C9.5335%204.66797%208.75%203.88447%208.75%202.91797C8.75%201.95147%209.5335%201.16797%2010.5%201.16797C11.4665%201.16797%2012.25%201.95147%2012.25%202.91797ZM5.25%207.0013C5.25%207.9678%204.4665%208.7513%203.5%208.7513C2.5335%208.7513%201.75%207.9678%201.75%207.0013C1.75%206.0348%202.5335%205.2513%203.5%205.2513C4.4665%205.2513%205.25%206.0348%205.25%207.0013ZM12.25%2011.0846C12.25%2012.0511%2011.4665%2012.8346%2010.5%2012.8346C9.5335%2012.8346%208.75%2012.0511%208.75%2011.0846C8.75%2010.1181%209.5335%209.33464%2010.5%209.33464C11.4665%209.33464%2012.25%2010.1181%2012.25%2011.0846Z&#39;%20stroke=&#39;white&#39;%20stroke-width=&#39;1.16667&#39;%20stroke-linecap=&#39;round&#39;%20stroke-linejoin=&#39;round&#39;/%3e%3c/svg%3e" data-v-47ed081a></div><!--]--></span><!--teleport start--><!--teleport end--><!--]--></span><!--teleport start--><!--teleport end--><!--]--><!--[--><div class="audio-item-queue-status ico-btn pointer el-tooltip__trigger el-tooltip__trigger" data-v-47ed081a><span class="audio-item-queue-icon" data-v-47ed081a></span></div><!--teleport start--><!--teleport end--><!--]--><!--[--><div class="audio-item-like-status ico-btn pointer el-tooltip__trigger el-tooltip__trigger" data-v-47ed081a><img src="data:image/svg+xml,%3csvg%20width=&#39;16&#39;%20height=&#39;16&#39;%20viewBox=&#39;0%200%2016%2016&#39;%20fill=&#39;none&#39;%20xmlns=&#39;http://www.w3.org/2000/svg&#39;%3e%3cpath%20d=&#39;M6.94063%2013.312C5.05978%2011.9055%201.3335%208.69003%201.3335%205.79646C1.3335%203.88392%202.737%202.3335%204.66683%202.3335C5.66683%202.3335%206.66683%202.66683%208.00016%204.00016C9.3335%202.66683%2010.3335%202.3335%2011.3335%202.3335C13.2633%202.3335%2014.6668%203.88392%2014.6668%205.79646C14.6668%208.69003%2010.9406%2011.9055%209.0597%2013.312C8.42676%2013.7852%207.57356%2013.7852%206.94063%2013.312Z&#39;%20stroke=&#39;white&#39;%20stroke-width=&#39;1.33&#39;%20stroke-linecap=&#39;round&#39;%20stroke-linejoin=&#39;round&#39;/%3e%3c/svg%3e" data-v-47ed081a></div><!--teleport start--><!--teleport end--><!--]--><div data-v-47ed081a><div class="audio-item-more-box" data-v-47ed081a data-v-ee466b03><!--[--><div class="audio-item-more-btn flex-center pointer el-tooltip__trigger el-tooltip__trigger" data-v-ee466b03><i class="fe-icon" style="display:inline-flex;align-items:center;justify-content:center;line-height:0;width:16px;height:16px;" data-v-ee466b03></i></div><!--teleport start--><!--teleport end--><!--]--><!----></div></div></div></div><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><div class="add-to-playlist-popover-wrapper"><!--[--><div style="display:none;" class="el-tooltip__trigger"></div><!--teleport start--><!--teleport end--><!--]--></div><!--]--></div></div><!----><!----><!--]--></div></div></div></div><!--[--><div class="main-page-slidbar" data-v-e351a7fe><div class="main-page-slidbar-content" data-v-e351a7fe><div class="detailWrapper" style="background-image:;" data-v-e351a7fe><div class="closeBtn" data-v-e351a7fe><i data-v-e351a7fe></i></div><!----><div class="musicInfo" data-v-e351a7fe><div class="musicInfoBox" data-v-e351a7fe><div class="flex title-status-info" data-v-e351a7fe><h1 class="title olh" data-v-e351a7fe></h1></div><div class="tag tag-tag-box olh" data-v-e351a7fe><!----><span data-v-e351a7fe></span><!----></div><div class="author-box" data-v-e351a7fe><div class="author olh flex" title data-v-e351a7fe></div><div class="line4Box" data-v-e351a7fe><!----></div></div></div><div class="lyricBlock" data-v-e351a7fe><div style="height:100%;" data-v-e351a7fe><div class="lyrics height100-scroll" data-v-e351a7fe><div class="line-wrapper" data-v-e351a7fe><p class="line" data-v-e351a7fe>No lyrics</p></div></div></div></div></div></div><div class="detailBtnBox" data-v-e351a7fe><div class="detailBtn-disabled detailBtn pointer" data-v-e351a7fe><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAABYlAAAWJQFJUiTwAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAFzSURBVHgB7ZftcYMwDIZFLwNkBHeDbFC6QTcoG4QNmg1CJqDZoBvQDTICbEA3UOVa6anUYOHg/MjludOZw7L02vgLgDsJQMS1eG6tQUpsQrKcbE92Iqv4vX13Jocl4eAlWUPWc5LdoPe1EFDBJVAAQ1Zw0B7/Uw7E7T0+ddRIjAQbsmbfVuH7OycelBo2kAitAA0/nyDLskcqnsmOHp+DrWMfPegmmoYS/07CStTVvthLjcAX2Sc/G/H+QzwfIZaREThxD3PZa0/bFi/diIQAWxZTCZMgBBQwE3S75KjgJVeBL7mhome7vgANNy8gDzmsIAHoDpwn4N3xKgI46RZcr9XLdBEBlPyNih1EEJwDvIbNRL2JTW5ZBQK/kL1OCQDFRCM60AjgpFtObEBHp/AJH0SUfIP+q5akGGnbTLTR3QX5dAtRjLS198V30YEG+aQELahDH3AuGL5MJvm5kMvwMOHXgbvnpQXdZeM8F9rZ3/FOBN/ifXkKLQGZQwAAAABJRU5ErkJggg==" alt="similar" class="edit-icon icon" data-v-e351a7fe> Remix</div></div></div></div><!----><!----><!----><!----><!----><!----><!----><!----><!----><!--]--></div></div><!----><!----><!----><!----><!----><!----><!----><!----><!----><!--[--><template><!----></template><template><!----></template><!--]--><!----><!----><!----><!----><!----><!--[--><!----><!----><!----><!--]--></div><!----><!----><!----><div class="mu-message-list" aria-live="polite" aria-atomic="true" data-v-8035aa96><div class="mu-message-list__stack" data-v-8035aa96></div></div><!----><!--]--></div>
+    <script>
+      window.__INITIAL_STATE__ = {"driverStore":{"diverDataKey":["click_to_ai_generate_more_row","click_to_generate_song"],"curDriverKey":"click_to_ai_generate_more_row"},"userDataStore":{"credits":0,"skyworkInfo":{"isApp":true,"isCheckLogin":false},"appInfo":{"name":"SkyMusic.Ai"},"navCollapsed":false,"isLogin":true,"authStateVersion":0,"removeExplicitWatermark":false,"watermarkSettingInitialized":false,"watermarkSettingLoading":false,"watermarkSettingVersion":0,"authData":{"user_id":73216001310721,"crypto_key":"K2sBuM5zpZgA2O9vP7V9b1zUnymZEfBq","expired_on":1789665100},"userInfo":{"user":{"id":"73216001310721","user_id":73216001310721,"stage_name":"Lic. Pedro Baldera","profile_image":"cos-prod/skm/users/73216001310721/20260412/GQZVANyUbb9T4ZBUquW9yP.png?x-oss-process=image/resize,h_360/format,webp","created_on":1747590510,"sid":103827492,"last_active_time":1790303669,"country_code":"DO","source":"google","register_ip":"179.53.99.55","email":"licpedrobaldera@gmail.com","campaign":"max-spanish101","medium":"lote","content":"spanish","uuid":"67e90baa85de470b95a5cb4727379994","liked_count":3,"is_natural":true},"country_code":"DO","credits":50,"feed_list_count":60,"guide_create_song":true,"guide_home_vocal":true,"show_audio_red_dot":true,"new_user_created_on":1762228800,"free_tts_duration":12,"discount_countdown":1,"refer_upload_audio_free_trial":true,"refer_youtube_link_free_trial":true,"christmas_discount_ratio":20,"gold_consume_coefficient":10,"christmas_2025_end":1767225600,"can_award_song_play_credit":true,"enable_new_sku_copywriting":true,"new_sub_page_0318":"default","usd1_trial_exp":"pro_year_trial","refer_use_free_trial":true,"web_ultra_sku_ab_group":"default","new_sku_pricing_display":"v2"},"config":{},"appLanguage":"en","k_sso_token":"","session_token":{"session_id":"NoHD5S7azeZTyopZnzMFu48pxakcNxej","access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOjczMjE2MDAxMzEwNzIxLCJzaWQiOiJOb0hENVM3YXplWlR5b3BabnpNRnU0OHB4YWtjTnhlaiIsImp0aSI6InU1WlRycXJPcHl0QXRxU3l0cktiamxIdDZhN2gwc2pZZG1kT292ejlxcWtnSG5zdW5pZm9IQ2k4UGxmMG9pc2MiLCJhcHBfbmFtZSI6Ik11cmVrYSIsInBsYXRmb3JtIjoid2ViIiwidG9rZW5fdHlwZSI6ImFjY2VzcyIsImV4cCI6MTc5MTE2NjA2OSwiaWF0IjoxNzg4NTc0MDY5fQ.Yl_Ftjs8rb9DC5631q_w_1_UWhGSnx8P8vtxzzM_aog","refresh_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOjczMjE2MDAxMzEwNzIxLCJzaWQiOiJOb0hENVM3YXplWlR5b3BabnpNRnU0OHB4YWtjTnhlaiIsImp0aSI6InU1WlRycXJPcHl0QXRxU3l0cktiamxIdDZhN2gwc2pZZG1kT292ejlxcWtnSG5zdW5pZm9IQ2k4UGxmMG9pc2MiLCJ2ZXIiOjEsInRva2VuX3R5cGUiOiJyZWZyZXNoIiwiZXhwIjoxNzkzNzU4MDY4LCJpYXQiOjE3ODg1NzQwNjl9.q5Y7a1x2RDkQgPynNLIPZWZmV5jNb7Rg-OnAzuM325U","token_type":"Bearer","expires_in":2592000,"refresh_expires_in":5183999},"userRelData":null,"bannerList":null,"activityConfig":null,"creditInfo":{},"hasInit":false,"lastCheckedTime":"","showLastCheckModal":false,"channel":"","isCancelStatus":false,"countdown":0,"countdownTimer":null,"free_tts_duration":0,"character_use_free_trial_account":0,"character_song_use_free_trial_count":0,"hasNewBanner":false,"showRightDialog":false,"activeDialogType":"","activeVipType":"","membershipSource2":"","certificationState":0,"billList":[],"billListLastId":"","billListHasMore":true,"certificationDetail":{}},"createRenderType":{"allReadyState":false,"lastCreateTabName":"create","remixEntrySource":null,"curOpModule":"createEdit","curBgmOpModule":"bgmCreateEdit","globalPlayerOpened":false,"isShowFeedCreateGuid":false,"createEditGuidTourVisible":false,"createEditGuidTourCurStep":0,"feedSubscribeIsRender":false,"activityConfig":null,"headSummonVisible":false,"headSummonVisibleTimeScamps":1797627167450,"curHighlightReferType":null,"activityVisible":false,"activityConfigTab":"create","createEditModelBreath":false,"createEditGuidTourControlVisible":false,"createModeGuideTabState":false,"createEditModeReady":false,"createEditModeResolved":true,"lastSimilarCreateType":"similaradvanced","awayHideFeedSubscribeIsRender":false,"createEditPanelTlSize":500,"vocalCornerMarkVisible":false,"lyricOptimizeGuidVisibleCount":0,"subscribeNewPricingFullLayout":false,"create_createEditOpenState":"playermin","nocreate_createEditOpenState":"playermin","bgmCreate_createEditOpenState":"min","createEditMode":"hard","editorOpenState":"min","bgmCreateEditMode":"easy","createRenderType":"pc"},"mineStore":{"isMobile":false,"list":[],"loadingMore":false,"isLoading":false,"loadError":false,"finished":false,"lastId":null,"total":null},"creatVideoResultDataStore":{"TabDataSuffixMap":{"createdresult":"createdresult"},"feedlist_createdresult":[],"total_createdresult":0,"loadMoreId_createdresult":"","isloading_createdresult":true,"hasInit_createdresult":false,"hasMore_createdresult":false,"curSseConnectIdMap":{},"curGenerateFeedIdList":[],"sseGeneratingMap":{},"curGenerateFeedCount":0,"curGeneratingFeedIdList":[],"generating":false,"last_generate_call_conn_id":"","last_generate_video":null},"creditData":{"isShowCreditDialog":false,"creditList":null,"productList":[],"subscribeList":[]},"pricingSubscription":{"productList":[],"productResponseMeta":{},"countdown":0,"initialized":false,"isLoadingProductList":false,"isLoadingCountdown":false,"isLoadingManageUrl":false,"activeTab":"year","manageUrl":"","landingPreference":"yearly_premier","upgradePreviewData":null,"upgradeTargetProduct":null,"currentActionType":0,"memberBenefitsCommonDesc":[],"moreDialogVisible":false},"draftDataStore":{"draftData":{},"feed_id":"","lastGenerateDraftData":null,"createAdvancedModeAllData":{},"bgmCreateAdvancedModeAllData":{},"bgmCreateEasyModeAllData":{}},"lyricDataStore":{"isAllAiLyrics":false,"title":"","lyric":"","lyricData":[],"isLoading":false,"curGenerateType":"","initTimescamp":0,"aiClickCountMap":{"randomLyrics":0,"rowLyrics":0,"allLyrics":0},"isSimilarMode":false},"discoverDataStore1":{"homeModules":[],"ideasBoxPlaceholder":"","ideasBoxDescription":"","lastId":null,"moduleDataMap":{},"moduleLoadingMap":{},"renderData":{"loadingMore":false,"isLoading":false,"loadError":false,"finished":false},"currentModuleId":null,"currentPlayListId":null,"currentPlayGroup":null,"moduleDetailData":{"list":[],"refreshing":false,"loadingMore":false,"isLoading":false,"loadError":false,"finished":false,"lastId":null,"moduleId":null,"moduleType":null,"playlistId":null,"hasMore":true},"similarData":{}},"configStore":{"config":{"shop_moods":["Happy","Relaxed","Romantic","Energetic","Calm","Inspired","Warm","Sad","Angry","Mysterious","Quirky","Dark","Restless","Majestic"],"shop_genres":["Pop","Rock","Hip-Hop","Electronic","Disco","Latin","Metal","Punk","R&B","Funk","Indie","Afrobeat","Experimental","World-Music"],"control_items":[{"type":13,"title":"AI beats","desc":"Create beats with text or audio reference","img_url":"cos-prod/res/image/ai_beats.webp","is_show_new":true,"show_tabs":[3,4],"is_creation_scene":true,"mini_cover":"cos-prod/res/image/mini_ai_beats.webp?bg_color=0x1a25c1dd"},{"type":6,"title":"Custom","img_url":"cos-prod/res/image/custom.png","contents":[{"title":"Custom Creation","desc":"You can freely write your own lyrics and generate a unique song by setting the following options:\nWrite Lyrics: Enter your own lyrics directly into the text box.\nSelect Style: Choose from over 20 music styles, including pop, electronic, traditional, and rock, to determine the song’s accompaniment and arrangement.\nSet Mood: Add mood tags such as “cheerful,” “healing,” “passionate,” or “sad,” and AI will adjust the melody and vocal expression to match your desired atmosphere."}],"icon_url":"cos-prod/res/image/icon_custom_new.webp","text_icon":"cos-prod/res/image/text_custom_v2.webp","show_tabs":[2]},{"type":2,"title":"Reference","desc":"Create songs inspired by a reference track","img_url":"cos-prod/res/image/refer_v2.png","is_audio":true,"contents":[{"title":"Music reference","desc":"You can upload or select an existing song, and we will automatically generate a brand-new similar song based on its style and characteristics.\nThe generated song is not a copy of the original, but an AI-generated new composition that learns its rhythm, chord progressions, and other elements to create a similar-styled piece.","audio":[{"name":"Input Audio","url":"cos-prod/res/audio/refer_apt_in.mp3"},{"name":"Final Result","url":"cos-prod/res/audio/refer_apt_out.mp3"}]}],"icon_url":"cos-prod/res/image/icon_refer_new.webp","text_icon":"cos-prod/res/image/icon_ref.webp?color=993DF1CA","show_tabs":[1,2,3,4],"is_support_instrumental":true,"mini_cover":"cos-prod/res/image/mini_music_reference.webp?bg_color=0x1a5173da"},{"type":22,"title":"Remix","corner_mark":"NEW","remix_icon_url":"cos-prod/res/image/remix_new.webp","remix_desc":"Upload audio and describe your new remix style."},{"type":3,"title":"Vocal","desc":"Select a singer to perform your song","img_url":"cos-prod/res/image/vocal.png","is_audio":true,"contents":[{"title":"Singer","desc":"Before generating a song, you can choose a preferred singer's vocal tone from the preset tone library.\nThe generated song will \"sing\" the vocal parts using your selected tone, just like having a specific singer perform the song.","audio":[{"name":"Input Audio","url":"cos-prod/res/audio/vocal_bruce_in.mp3"},{"name":"Final Result","url":"cos-prod/res/audio/vocal_bruce_out.mp3"}]}],"icon_url":"cos-prod/res/image/icon_vocal_new.webp","text_icon":"cos-prod/res/image/text_singer_v2.webp?color=FFE74A","show_tabs":[1,2,3,4],"mini_cover":"cos-prod/res/image/mini_singer.webp?bg_color=0x1a8244d8"},{"type":4,"title":"Melody","desc":"Record a melody idea to kickstart your song","img_url":"cos-prod/res/image/melody.png","is_audio":true,"contents":[{"title":"Humming motif","desc":"Hum or whistle a melody directly into your phone (within 30 seconds), and AI will automatically refine your improvisation into a complete main melody line.\nNo professional equipment is needed—even if your humming is off-key, the system will recognize the core pitch and rhythm and transform it into a usable melody.","audio":[{"name":"Input Audio","url":"cos-prod/res/audio/melody_hiphop_motive_in.mp3"},{"name":"Final Result","url":"cos-prod/res/audio/melody_hiphop_motive_out.mp3"}]}],"icon_url":"cos-prod/res/image/icon_melody_new.webp","vip_level":"pro","tag":"PRO","text_icon":"cos-prod/res/image/text_motif_v2.webp?color=99E59EFF","show_tabs":[1,2,3,4],"mini_cover":"cos-prod/res/image/mini_humming_motif.webp?bg_color=0x1a96433d","vip_level_new":"pro","remix_icon_url":"cos-prod/res/image/melody_new.webp","remix_desc":"Upload a melody, add lyrics and style to create a full song."},{"type":7,"title":"Audio extend","desc":"Continuation based on the original style","img_url":"cos-prod/res/image/audio_extend.png","is_audio":true,"vip_level":"basic","tag":"PRO","corner_mark":"Beta","text_icon":"cos-prod/res/image/audio_extend_icon.webp","show_tabs":[3,5],"vip_level_new":"basic"},{"type":5,"title":"Remix","desc":"Remix your song into another style","img_url":"cos-prod/res/image/remix.png","disable":true,"is_audio":true,"vip_level":"pro","tag":"PRO","show_tabs":[3]}],"support_link_platforms":[{"platform":"Spotify","idx":1},{"platform":"Facebook","idx":2},{"platform":"Youtube","idx":3},{"platform":"Twitter","idx":4},{"platform":"Wikipedia","idx":5},{"platform":"Tiktok","idx":6},{"platform":"Soundcloud","idx":7},{"platform":"Instagram","idx":8},{"platform":"VKontakte","idx":9},{"platform":"Snapchat","idx":10},{"platform":"Weibo","idx":11},{"platform":"Songkick","idx":12},{"platform":"Website","idx":13},{"platform":"Apple","idx":14}],"is_show_force_upgrade":true,"scenarios":["Ads/Branding","Vlog","Film/Animation","Broadcast","Focus","Event"],"trial_sku_exposure_count":3,"tarots":[{"card_name":"The Emperor","image":"cos-prod/res/image/tarot/the_emperor.webp"},{"card_name":"Four Of Wands","image":"cos-prod/res/image/tarot/four_of_wands.webp"},{"card_name":"Page Of Pentacles","image":"cos-prod/res/image/tarot/page_of_pentacles.webp"},{"card_name":"Seven Of Swords","image":"cos-prod/res/image/tarot/seven_of_swords.webp"},{"card_name":"The World","image":"cos-prod/res/image/tarot/the_world.webp"},{"card_name":"King Of Wands","image":"cos-prod/res/image/tarot/king_of_wands.webp"},{"card_name":"Queen Of Pentacles","image":"cos-prod/res/image/tarot/queen_of_pentacles.webp"},{"card_name":"King Of Swords","image":"cos-prod/res/image/tarot/king_of_swords.webp"},{"card_name":"Knight Of Pentacles","image":"cos-prod/res/image/tarot/knight_of_pentacles.webp"},{"card_name":"Knight Of Cups","image":"cos-prod/res/image/tarot/knight_of_cups.webp"},{"card_name":"The Tower","image":"cos-prod/res/image/tarot/the_tower.webp"},{"card_name":"The Hierophant","image":"cos-prod/res/image/tarot/the_hierophant.webp"},{"card_name":"Three Of Swords","image":"cos-prod/res/image/tarot/three_of_swords.webp"},{"card_name":"The Magician","image":"cos-prod/res/image/tarot/the_magician.webp"},{"card_name":"The Hanged Man","image":"cos-prod/res/image/tarot/the_hanged_man.webp"},{"card_name":"Two Of Pentacles","image":"cos-prod/res/image/tarot/two_of_pentacles.webp"},{"card_name":"Wheel Of Fortune","image":"cos-prod/res/image/tarot/wheel_of_fortune.webp"},{"card_name":"Strength","image":"cos-prod/res/image/tarot/strength.webp"},{"card_name":"Ace Of Swords","image":"cos-prod/res/image/tarot/ace_of_swords.webp"},{"card_name":"Justice","image":"cos-prod/res/image/tarot/justice.webp"},{"card_name":"Nine Of Swords","image":"cos-prod/res/image/tarot/nine_of_swords.webp"},{"card_name":"Seven Of Cups","image":"cos-prod/res/image/tarot/seven_of_cups.webp"},{"card_name":"The Star","image":"cos-prod/res/image/tarot/the_star.webp"},{"card_name":"The Sun","image":"cos-prod/res/image/tarot/the_sun.webp"},{"card_name":"Five Of Swords","image":"cos-prod/res/image/tarot/five_of_swords.webp"},{"card_name":"Eight Of Cups","image":"cos-prod/res/image/tarot/eight_of_cups.webp"},{"card_name":"The Chariot","image":"cos-prod/res/image/tarot/the_chariot.webp"},{"card_name":"Four Of Cups","image":"cos-prod/res/image/tarot/four_of_cups.webp"},{"card_name":"Six Of Pentacles","image":"cos-prod/res/image/tarot/six_of_pentacles.webp"},{"card_name":"Ten Of Pentacles","image":"cos-prod/res/image/tarot/ten_of_pentacles.webp"},{"card_name":"Four Of Pentacles","image":"cos-prod/res/image/tarot/four_of_pentacles.webp"},{"card_name":"Seven Of Pentacles","image":"cos-prod/res/image/tarot/seven_of_pentacles.webp"},{"card_name":"Two Of Swords","image":"cos-prod/res/image/tarot/two_of_swords.webp"},{"card_name":"Eight Of Pentacles","image":"cos-prod/res/image/tarot/eight_of_pentacles.webp"},{"card_name":"Ten Of Swords","image":"cos-prod/res/image/tarot/ten_of_swords.webp"},{"card_name":"Three Of Cups","image":"cos-prod/res/image/tarot/three_of_cups.webp"},{"card_name":"The Fool","image":"cos-prod/res/image/tarot/the_fool.webp"},{"card_name":"Eight Of Swords","image":"cos-prod/res/image/tarot/eight_of_swords.webp"},{"card_name":"Three Of Wands","image":"cos-prod/res/image/tarot/three_of_wands.webp"},{"card_name":"Ace Of Wands","image":"cos-prod/res/image/tarot/ace_of_wands.webp"},{"card_name":"Page Of Cups","image":"cos-prod/res/image/tarot/page_of_cups.webp"},{"card_name":"King Of Pentacles","image":"cos-prod/res/image/tarot/king_of_pentacles.webp"},{"card_name":"Knight Of Wands","image":"cos-prod/res/image/tarot/knight_of_wands.webp"},{"card_name":"Six Of Wands","image":"cos-prod/res/image/tarot/six_of_wands.webp"},{"card_name":"The Empress","image":"cos-prod/res/image/tarot/the_empress.webp"},{"card_name":"The Devil","image":"cos-prod/res/image/tarot/the_devil.webp"},{"card_name":"Seven Of Wands","image":"cos-prod/res/image/tarot/seven_of_wands.webp"},{"card_name":"Queen Of Swords","image":"cos-prod/res/image/tarot/queen_of_swords.webp"},{"card_name":"Three Of Pentacles","image":"cos-prod/res/image/tarot/three_of_pentacles.webp"},{"card_name":"Five Of Pentacles","image":"cos-prod/res/image/tarot/five_of_pentacles.webp"},{"card_name":"Judgement","image":"cos-prod/res/image/tarot/judgement.webp"},{"card_name":"Ten Of Cups","image":"cos-prod/res/image/tarot/ten_of_cups.webp"},{"card_name":"Two Of Cups","image":"cos-prod/res/image/tarot/two_of_cups.webp"},{"card_name":"King Of Cups","image":"cos-prod/res/image/tarot/king_of_cups.webp"},{"card_name":"Nine Of Wands","image":"cos-prod/res/image/tarot/nine_of_wands.webp"},{"card_name":"Six Of Swords","image":"cos-prod/res/image/tarot/six_of_swords.webp"},{"card_name":"The Lovers","image":"cos-prod/res/image/tarot/the_lovers.webp"},{"card_name":"Queen Of Wands","image":"cos-prod/res/image/tarot/queen_of_wands.webp"},{"card_name":"Six Of Cups","image":"cos-prod/res/image/tarot/six_of_cups.webp"},{"card_name":"Knight Of Swords","image":"cos-prod/res/image/tarot/knight_of_swords.webp"},{"card_name":"Ace Of Pentacles","image":"cos-prod/res/image/tarot/ace_of_pentacles.webp"},{"card_name":"Nine Of Cups","image":"cos-prod/res/image/tarot/nine_of_cups.webp"},{"card_name":"Death","image":"cos-prod/res/image/tarot/death.webp"},{"card_name":"The High Priestess","image":"cos-prod/res/image/tarot/the_high_priestess.webp"},{"card_name":"Five Of Cups","image":"cos-prod/res/image/tarot/five_of_cups.webp"},{"card_name":"Queen Of Cups","image":"cos-prod/res/image/tarot/queen_of_cups.webp"},{"card_name":"Ten Of Wands","image":"cos-prod/res/image/tarot/ten_of_wands.webp"},{"card_name":"Eight Of Wands","image":"cos-prod/res/image/tarot/eight_of_wands.webp"},{"card_name":"Nine Of Pentacles","image":"cos-prod/res/image/tarot/nine_of_pentacles.webp"},{"card_name":"Page Of Swords","image":"cos-prod/res/image/tarot/page_of_swords.webp"},{"card_name":"The Moon","image":"cos-prod/res/image/tarot/the_moon.webp"},{"card_name":"The Hermit","image":"cos-prod/res/image/tarot/the_hermit.webp"},{"card_name":"Five Of Wands","image":"cos-prod/res/image/tarot/five_of_wands.webp"},{"card_name":"Temperance","image":"cos-prod/res/image/tarot/temperance.webp"},{"card_name":"Ace Of Cups","image":"cos-prod/res/image/tarot/ace_of_cups.webp"},{"card_name":"Two Of Wands","image":"cos-prod/res/image/tarot/two_of_wands.webp"},{"card_name":"Four Of Swords","image":"cos-prod/res/image/tarot/four_of_swords.webp"},{"card_name":"Page Of Wands","image":"cos-prod/res/image/tarot/page_of_wands.webp"}],"bible_genres":["AI Recommended","Hymns","Worship"],"bible_vocals":["AI Recommended","Female Vocal","Male Vocal"],"show_sub_popup_interval_days":1,"app_extra_gold":500,"feedback_category_list":[{"category":1,"name":"Create music"},{"category":2,"name":"Subscription&Credits"},{"category":4,"name":"Bug"},{"category":5,"name":"Others"}],"download_rights":{"download_mp3":"basic","download_wav":"pro"},"is_show_monthly_price":true,"video_preview_threshold_max":5000,"song_play_trigger_time":300000,"app_default_tab":"create","lyrics_bg_templates":["cos-prod/res/image/lyrics_bg_1.jpg","cos-prod/res/image/lyrics_bg_2.jpg","cos-prod/res/image/lyrics_bg_3.jpg","cos-prod/res/image/lyrics_bg_4.jpg","cos-prod/res/image/lyrics_bg_5.jpg","cos-prod/res/image/lyrics_bg_6.jpg","cos-prod/res/image/lyrics_bg_7.jpg","cos-prod/res/image/lyrics_bg_8.jpg"],"is_remix_online":true,"soundtrack_generation":{"gold_required":60,"min_tier":"basic","tag":"NEW"},"song_cover_task_config":{"credit":[{"type":1,"credit":40},{"type":2,"video_duration":5,"credit":175},{"type":2,"video_duration":10,"credit":350}]},"mv_generation_gold_per_second":40,"feed_flow_config":{"scenes":[{"key":"foryou","title":"For You","icon":"cos-prod/res/image/icon_Filled-ForYou.webp"},{"type":4,"key":"party","title":"Party","icon":"cos-prod/res/image/icon_Filled-Party.webp"},{"type":6,"key":"driving","title":"Driving","icon":"cos-prod/res/image/icon_Filled-Driving.webp"},{"type":1,"key":"chill","title":"Chill","icon":"cos-prod/res/image/icon_Filled-Chill.webp"},{"type":5,"key":"meditation","title":"Meditation","icon":"cos-prod/res/image/icon_Filled-Meditation.webp"},{"type":2,"key":"focus","title":"Focus","icon":"cos-prod/res/image/icon_Filled-Focus.webp"},{"type":3,"key":"workout","title":"Workout","icon":"cos-prod/res/image/icon_Filled-Workout.webp"}]},"recommend_play_complete_milliseconds":90000,"feed_player_streaming_version":true,"character_avatar_generation_gold":40,"full_screen_disable":true,"ab_result":{"1usd_trial_android_20260630":{"name":"1usd_trial_android_20260630","group":["default","pro_year_trial"],"ab_res":"default","key":"1usd_trial_android","extra":"not_start"},"agent_internal":{"name":"agent_internal_20261015","group":["control","test"],"ab_res":"control"},"audio_format_m4a":{"name":"audio_format_m4a","group":["control","test"],"ab_res":"test","key":"audio_format_m4a"},"character_down_to_pro_test":{"name":"character_down_to_pro_test","ab_res":"original"},"creation_template":{"name":"creation_template","group":["control","test"],"ab_res":"control"},"custom_tab_ui":{"name":"custom_tab_ui_20261023","group":["control","test"],"ab_res":"test","key":"custom_tab_ui"},"explore_discover":{"name":"explor_v2_20261110","group":["control","test"],"ab_res":"test","key":"explore_discover"},"explore_new":{"name":"explore_new_20260804","group":["online_foryou","test_explore"],"ab_res":"online_foryou","key":"explore_new"},"free_character_creation":{"name":"free_character_creation","ab_res":"default"},"free_user_buy_credits_test":{"name":"free_user_buy_credits_test_20260831","ab_res":"default"},"library_cta":{"name":"library_cta_20260911","group":["library_cta_control","library_cta_test"],"ab_res":"library_cta_control","key":"library_cta"},"lightcanvas_pause_20261106":{"name":"lightcanvas_pause_20261106","group":["online","test"],"ab_res":"online"},"lightcanvas_test_20260902":{"name":"lightcanvas_test_20260902","group":["key_online","key_lightcanvas"],"ab_res":"key_online"},"model_95_launch":{"name":"model_95_launch","ab_res":"control"},"mv_model_trim":{"name":"mv_model_trim_test_20261123","group":["default","test"],"ab_res":"default","key":"mv_model_trim"},"mv_paywall_ladder_test":{"name":"mv_paywall_ladder_test_20261023_20261028","group":["control","test"],"ab_res":"control","key":"mv_paywall_ladder_test"},"new_email_password_20260720":{"name":"new_email_password_20260720","group":["default","test"],"ab_res":"test"},"new_sku_pricing_test_20261014":{"name":"new_sku_pricing_test_20261014","group":["default","test1","test2"],"ab_res":"default"},"new_user_trial_onboarding":{"name":"new_user_trial_onboarding_test_20261008","group":["default","trial_onboarding"],"ab_res":"default","key":"new_user_trial_onboarding"},"p2t_2req2songs":{"name":"p2t_2req2songs_20261026","group":["control","test"],"ab_res":"control","key":"p2t_2req2songs"},"remix_0618_upgrade":{"name":"remix_0916_upgrade_test_20260921","group":["remix_0325","remix_0618"],"ab_res":"remix_0325","key":"remix_0618_upgrade"},"template_style":{"name":"template_style_20260911","group":["template_style_control","template_style_test"],"ab_res":"template_style_control","key":"template_style"},"web_sidebar_v2_20260615":{"name":"web_sidebar_v2_20260615","group":["newcontrol","newtest"],"ab_res":"newcontrol"},"weekly_pass_price_test_20261030":{"name":"weekly_pass_price_test_20261030","group":["default","test1","test2"],"ab_res":"default"}},"remix_activity_id":171522937651201},"configFetchedAt":0,"configAuthKey":73216001310721,"configLoaded":true,"configLoading":false,"configRequest":null,"configRequestAuthKey":73216001310721,"configEpoch":1},"FeedListStore":{"TabDataSuffixLists":["createdresult","likemysong","dislikemysong","mysong","publishedmysong","studio","album","playlist"],"TabDataSuffixMap":{"mysong":"mysong","likemysong":"likemysong","dislikemysong":"dislikemysong","createdresult":"createdresult","publishedmysong":"publishedmysong","studio":"studio","album":"album","playlist":"playlist"},"requestVersionByListRenderType":{},"feedlist_createdresult":[],"total_createdresult":0,"loadMoreId_createdresult":"","isloading_createdresult":true,"hasInit_createdresult":false,"hasMore_createdresult":false,"feedlist_likemysong":[],"total_likemysong":0,"loadMoreId_likemysong":"","isloading_likemysong":true,"hasInit_likemysong":false,"hasMore_likemysong":false,"feedlist_dislikemysong":[],"total_dislikemysong":0,"loadMoreId_dislikemysong":"","isloading_dislikemysong":true,"hasInit_dislikemysong":false,"hasMore_dislikemysong":false,"feedlist_mysong":[],"total_mysong":0,"loadMoreId_mysong":"","isloading_mysong":true,"hasInit_mysong":false,"hasMore_mysong":false,"feedlist_publishedmysong":[],"total_publishedmysong":0,"loadMoreId_publishedmysong":"","isloading_publishedmysong":true,"hasInit_publishedmysong":false,"hasMore_publishedmysong":false,"feedlist_studio":[],"total_studio":0,"loadMoreId_studio":"","isloading_studio":true,"hasInit_studio":false,"hasMore_studio":false,"refFeedList":null,"curSseConnectIdMap":{},"curGenerateFeedIdList":[],"sseGeneratingMap":{},"curGenerateFeedCount":0,"curGeneratingFeedIdList":[],"sseGeneratingConnIdMap":{},"sseConnectionEpoch":0,"activitySeedRemixNotice":null,"activitySeedRemixFlaggedFeeds":{},"activitySeedRemixNotifiedFeeds":{},"generating":false,"initGenerateFeedData":null,"pendingGeneratedFeedsByFolderId":{},"generatedWorkspaceSongsByFeedId":{},"vipTipVisible":true,"mysongLastTab":"mysong","release":{"showReleaseModal":false,"showReleaseFormModal":false,"showReleaseResultModal":false,"showReleaseFailModal":false,"failReason":"Reason：Here is the content，here is the content, here is the content","release_info":null,"item":null,"pitem":null},"generateStepThinkProcessDataMap":{},"isAwayCloseSubScribeCard":false,"libraryListRenderTypeScamp":null,"feedlist_album":[],"total_album":0,"loadMoreId_album":"","isloading_album":true,"hasInit_album":false,"hasMore_album":false,"feedlist_playlist":[],"total_playlist":0,"loadMoreId_playlist":"","isloading_playlist":true,"hasInit_playlist":false,"hasMore_playlist":false},"globalPlayDataStore":{"playlist":[],"curPlayData":null,"tempToggleStatus":false,"curPlayGroup":"","isPlaying":false,"agentPlaybackUrl":"","agentPlaybackStartingUrl":"","agentPlaybackLyrics":{},"progress":0,"playbackPosition":{"songId":null,"url":"","progress":0,"text":"00:00"},"isLoadingLyrics":false,"editorSelectionRange":null,"songEditPlaybackStartMap":{},"playMode":"order","originalPlaylist":[],"noAutoAdvance":false,"isRadioMode":false,"notificationSongId":"","currentSource5":"else","currentSource3Override":"","playbackSongByUrl":{},"hidePlaybackUi":false},"createPromoBanner":{"bannerData":{"id":177717691875329,"content":"🎵 AI Singer MIDI Vocals | Just 20s of your voice | Click to try →","link":"https://www.mureka.ai/create?mode=advanced&vocalOpen=true"},"bannerList":[{"id":177717691875329,"content":"🎵 AI Singer MIDI Vocals | Just 20s of your voice | Click to try →","link":"https://www.mureka.ai/create?mode=advanced&vocalOpen=true"},{"id":176646592462849,"content":"🎵 Hello, I’m your song. | Your 2026 Mureka Recap is here","link":"https://www.mureka.ai/year/2026"},{"id":174263988715521,"content":"🎄 🎄 🎄 Turn your song into a Christmas MV for someone special. Enter for a chance to win 100,000 Gold!","link":"https://www.mureka.ai/activity-mv?id=173907667910657&source=topbar"}],"currentIndex":0,"loading":false,"loaded":true,"webVisible":true,"closedBannerToken":"","rotationTimer":null},"dialogStore":{"isLoading":false,"pendingPopupRequests":0,"last_popup_type":"","inviteFinishedDialog":false,"recallMailDialog":false,"vocalDialog":false,"advGuideDialog":false,"whatsNewDialog":false,"aggressiveDialog":false,"notificationsDialog":false,"churnRecoveryDialogVisible":false,"churnRecoveryDialogPayload":{}},"useHomeDataStore":{"prompt":"","m3u8Url":"","stream_key":"","isLoading":false,"sseGenerate":null,"lyrics":[],"newsReaded":true,"notification":0,"renderNewsData":{"last_id":0,"list":[],"refreshing":false,"loadingMore":false,"isLoading":false,"loadError":false,"finished":false},"newsList":[],"showNewsPop":false,"showVideoTipData":{"isShow":false,"type":""},"hasWinnerRemind":false},"modelDataStore":{"model_list":[],"model_panel":{"primary":[],"secondary":[]},"lora_model_list":[],"default_model":{},"current_model":{},"current_bgm_model":{},"lora_id":0,"lora_state":0,"loraUploadList":[],"uploadList":[],"upload_ids":[],"model_name":"","loraRnderData":{"refreshing":false,"loadingMore":false,"isLoading":false,"loadError":false,"finished":false},"generating_progress":0,"show_modle":{},"wait_num":0,"show_total":0,"choose_model_data":{"show_choose_model":false,"is_show":false},"similar_mode_model":null,"uploadControllers":{},"loadedLoginState":null,"modelListLoadingPromise":null,"modelListLoadingAuthVersion":null,"modelSelectionVersion":0,"preferDefaultModelOnModelListLoad":false},"agentView":{"displayedSessionId":""},"canvasExportable":{"items":[],"loading":false,"error":"","closingIds":[],"accountKey":""},"notEnoughGoldDialog":{"showDialog":false,"dialogSource":"default"},"configExperimentStore":{},"trialOnboarding":{"pendingUserId":"","playingUserId":"","highlightedUserIds":[],"pendingPopupChecks":0},"libraryFolder":{"folders":[],"trash":null,"selectedFolderId":0,"loading":false,"error":null,"hasMore":false,"folderTotalCount":0,"librarySongCount":0,"createLibraryOpenRequested":false,"trashAssetPending":false},"presetSourceDataStore":{"presetSourceData":null},"slidebar":{"isVisible":false,"isSongListVisible":false,"isPlaybackPanelSuppressed":false},"agent":{"songIdeasList":[],"isLoading":false,"isHitInput":false,"createAgentInfo":{},"showIdeas":false,"searchState":0,"trendingList":[],"sourceResult":"","searchResultTime":0,"currentTemplateVersion":1,"isMini":true,"searchText":"","searchResultSummary":"","mode":10,"restoreInfo":{},"isRestore":false,"templatesDefaultData":[],"is_instrumental":false,"basicAgentInfo":{"introduction":"","mode2":""},"albumInfo":{"title":"","cover":"","description":""},"searchIntroduction":""},"agentEasyV1":{"accountVersion":0,"conversationVersion":0,"activeRunId":"","chatId":"","chatSongs":[],"chatLoading":false,"chats":[],"chatsLoading":false,"connected":false,"connecting":false,"defaultPlaceholder":"Describe an idea to create a song","dailyChatLimitNotice":null,"error":"","initialized":false,"messages":[],"pendingSends":{},"queuedRuns":[],"cancelingQueuedRunIds":[],"queueSubmissionReservations":0,"tools":[],"toolsError":"","toolsLoading":false,"runStatuses":{},"runAccessIssues":{},"runtimeByRun":{},"sending":false,"sessionId":"","templateDraft":{"message":"","template_id":null},"recoveringSession":false,"sessionRecoveryFailed":false},"createAdvanceDataStore":{"advancedOptions":{"durationMode":"auto","durationInput":"03:00","wildness":50},"createAdvanceSongData":{"refer":null,"vocal":null,"melody":null,"remix":null,"lyrics":"","prompt":"","stylePrompt":null,"gender":"","title":"","template_id":null,"template_detached":false,"template_fields":{"prompt":false,"lyrics":false,"refer":false,"vocal":false,"remix":false},"textareaHeight":136,"textareaLyricHeight":168},"createAdvanceBgmSongData":{"bgmRefer":null,"remix":null,"duration":240,"bgmTitle":"","bgmPrompt":"","bgmStylePrompt":null,"template_id":null,"isEditDuration":false,"textareaHeight":136},"isBgmMode":false,"similarSongId":null,"report_source":"create_basic"},"createStateAnalyseStore":{"createState":{"alltabs_has_creation_click":0,"custom_has_action":0,"custom_ref_has_click":0,"custom_vocal_has_click":0,"custom_remix_has_click":0,"custom_instrumental_has_click":0,"custom_lyrics_has_click":0,"custom_style_has_click":0,"custom_style_inspiration_has_click":0,"tab_has_switch":0,"easy_has_action":0,"soundtrack_has_action":0,"enterCreateTime":0,"leaveCreateTime":0}},"basicCreateDataStore":{"basicCreateData":{"isBgmMode":false,"content":"","referData":null,"vocalData":null,"melodyData":null,"promptData":null,"bgmReferData":null},"basicCreateModeData":{"createMode":"default"}},"globalUserStateStore":{"createModeClickedStateVisible":false,"hasReportedCreateModeClickedState":false,"showSongModelClickGuideState":false,"createModeClickedState":{"easyMode":false,"hardMode":false}},"playlist":{"playlistName":"","playlistDesc":"","playlistCover":"","playlistCreateTime":"","share_key":"","feed_id":"","userAvatar":"","username":"","user_id":"","isDefaultPlaylist":false,"isMobile":false,"list":[],"loadingMore":false,"isLoading":false,"refreshing":false,"loadError":false,"finished":false,"lastId":null,"total":null,"currentSortBy":"recently_added","currentSortOrder":"desc","is_collected_id":null,"is_collected":false,"isDetailLoaded":false,"playlistNotFound":false},"radioList":{"radioBaseInfo":{"id":123456789012345,"name":"Music Radio","description":"Music Radio","creator_id":"","creator_name":"by Mureka","last_id":null},"radioHistory":[],"isLoadingPool":false,"radioSongPool":[],"radioInternalPlaylist":[],"currentUrl":null,"songStartTimeMap":{}},"previewUpsellStore":{"config":{"signal1ThresholdSeconds":30,"signal2ManualSwitchThreshold":1,"maxTriggersPerSession":2,"flushDelayMs":120},"sessionTriggerCount":0,"manualPreviewSwitchCount":0,"signal2TriggerCount":0},"storeDetailStoreData":{"curDetailIdOrKey":{},"info":null,"hasInited":false,"notFound":false,"notSupportRegion":false,"isTarotDetailPage":false},"homepageDataStore":{"homepageData":{"loadingMore":false,"isLoading":false,"loadError":false,"finished":false,"list":[],"last_id":0},"profileUserInfo":{}},"scoreDataStore":{"uploadCallbackData":null,"uploading":false,"parsingLink":false,"loadingHandles":[],"taskLoadingVisible":true},"previewMvStore":{"tasksBySongId":{}},"playlists":{"playlists":[],"classPrefix":"playlists-page","isLoading":false,"loadError":true,"finished":false,"lastId":null,"sortPopoverVisible":false,"sortBy":"recentlyAdded","pullToInstance":null},"createPlaylist":{"visible":false,"classPrefix":"playlists-page","formData":{"name":"","description":"","cover_url":"","original_cover_url":""},"saving":false,"coverChanged":false},"comment":{"currentSongId":null,"commentLoadRevision":0,"isExpanded":false,"commentData":{"data":[],"loading":false,"hasInit":false,"hasMore":false,"loadmoreid":null,"loadtimestamp":"","totalCount":0,"isAuthor":false},"commentTranslationMap":{}},"exploreStore":{"view":"legacy","contextKey":"","activeTab":"template","exploreTabs":[],"homeInitialized":false,"homeLoading":false,"homeModules":[],"moduleDataMap":{},"railDataMap":{"v95":{"modules":[],"playlists":[],"songs":[],"playlistTitle":"","songTitle":""},"discover":{"modules":[]}},"hotSearchTerms":[],"searchQuery":"","searchState":{"visible":false,"dropdownOpen":false,"preparing":false,"suggestionsLoading":false,"loading":false,"loadingMore":false,"loadingMoreType":null,"loadError":false,"query":"","submittedQuery":"","searchId":null,"rInfo":null,"activeType":"all","recent":[],"tabs":[],"bestMatch":null,"allResultMap":{"song":[],"mv":[],"template":[],"character":[],"creator":[],"genre":[]},"resultMap":{"song":[],"mv":[],"template":[],"character":[],"creator":[],"genre":[]},"resultPageMap":{"song":{"total":0,"offset":0,"size":20,"hasMore":false,"initialized":false},"mv":{"total":0,"offset":0,"size":20,"hasMore":false,"initialized":false},"template":{"total":0,"offset":0,"size":20,"hasMore":false,"initialized":false},"character":{"total":0,"offset":0,"size":20,"hasMore":false,"initialized":false},"creator":{"total":0,"offset":0,"size":20,"hasMore":false,"initialized":false},"genre":{"total":0,"offset":0,"size":20,"hasMore":false,"initialized":false}}},"searchSuggestions":[],"tabStateMap":{"v95":{"list":[],"lastId":null,"loadingMore":false,"isLoading":false,"loadError":false,"finished":true,"initialized":false,"scrollTop":0,"sourceModuleId":null,"filters":{"genres":[],"gender":"all","query":""}},"template":{"list":[],"lastId":null,"loadingMore":false,"isLoading":false,"loadError":false,"finished":false,"initialized":false,"scrollTop":0,"sourceModuleId":null,"filters":{"genres":[],"gender":"all","query":""}},"discover":{"list":[],"lastId":null,"loadingMore":false,"isLoading":false,"loadError":false,"finished":false,"initialized":false,"scrollTop":0,"sourceModuleId":null,"filters":{"genres":[],"gender":"all","query":""}},"mv":{"list":[],"lastId":null,"loadingMore":false,"isLoading":false,"loadError":false,"finished":false,"initialized":false,"scrollTop":0,"sourceModuleId":null,"filters":{"genres":[],"gender":"all","query":""}},"character":{"list":[],"lastId":null,"loadingMore":false,"isLoading":false,"loadError":false,"finished":false,"initialized":false,"scrollTop":0,"sourceModuleId":null,"filters":{"genres":[],"gender":"all","query":""}},"creator":{"list":[],"lastId":null,"loadingMore":false,"isLoading":false,"loadError":false,"finished":false,"initialized":false,"scrollTop":0,"sourceModuleId":null,"filters":{"genres":[],"gender":"all","query":""}},"events":{"list":[],"lastId":null,"loadingMore":false,"isLoading":false,"loadError":false,"finished":false,"initialized":false,"scrollTop":0,"sourceModuleId":null,"filters":{"genres":[],"gender":"all","query":""}}},"templateTags":[],"templateTagsInitialized":false,"tabsInitialized":false},"characterDetailSongsStore":{"characterId":0,"songFeeds":[],"songsLastId":0,"songsState":{"refreshing":false,"loadingMore":false,"isLoading":false,"loadFailed":false,"finished":false},"requestVersion":0},"soundtrackDataStore":{"uploadedFile":null,"thumbnailUrl":"","isVideo":false,"soundtrackOssKey":"","soundtrackId":null,"videoDuration":0,"videoObjectUrl":"","descriptionText":"","songTitle":"","isUploadingFile":false,"isCreating":false,"showPreview":false,"previewUrl":"","aspectRatio":null}}
+    </script>
+    <script>
+      function isFontAvailable(fontName) {
+        var canvas = document.createElement("canvas");
+        var context = canvas.getContext("2d");
+        var text = "abcdefghijklmnopqrstuvwxyz0123456789";
+        context.font = "72px";
+        var baselineSize = context.measureText(text).width;
+
+        context.font = "72px";
+        var newSize = context.measureText(text).width;
+
+        return newSize !== baselineSize;
+      }
+      function initMurekaApp() {
+        if (
+          window.navigator?.userAgent?.toLocaleLowerCase().indexOf("mureka") >
+          -1
+        ) {
+          document.body.classList.add("mureka-app");
+        }
+      }
+
+      function init() {
+        initMurekaApp();
+      }
+      // init();
+      window.addEventListener("load", init);
+      window.addEventListener("DOMContentLoaded", initMurekaApp);
+
+      // 监听屏幕方向变化
+      window.addEventListener("orientationchange", function () {
+        switch (window.screen.orientation?.type) {
+          case "landscape-primary":
+            console.log("横屏，设备顶部在正常位置");
+            break;
+          case "landscape-secondary":
+            console.log("横屏，设备顶部被旋转到底部");
+            break;
+          case "portrait-primary":
+            console.log("竖屏，设备顶部在正常位置");
+            break;
+          case "portrait-secondary":
+            console.log("竖屏，设备顶部被旋转到底部");
+            break;
+          default:
+            console.log(
+              "The orientation API isn't supported in this browser :("
+            );
+        }
+      });
+      // 监听窗口大小变化, 重新设置body高度，解决部分安卓浏览器导航栏高度变化导致的页面高度混乱的问题
+      window.addEventListener("resize", function () {
+        document.body.style.height = window.innerHeight + "px";
+        initMurekaApp();
+      });
+    </script>
+  </body>
+</html>

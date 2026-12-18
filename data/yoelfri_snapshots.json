@@ -1,0 +1,61 @@
+{
+  "savedAt": "2026-12-18T21:02:58.923Z",
+  "projects": [
+    {
+      "id": "proj-1797627769203",
+      "title": "FUSION VERIFIED CIAN",
+      "mode": "agent",
+      "genres": [
+        "Bachata Moderna / Urbana",
+        "Pop Internacional",
+        "R&B / Neo-Soul Global"
+      ],
+      "region": "República Dominicana",
+      "bpm": 126,
+      "musicalKey": "E Minor",
+      "targetDurationSec": 26,
+      "vocalType": "Solo Instrumental",
+      "language": "es",
+      "prompt": "Prueba final 3 versiones + 5 stems",
+      "lyrics": "[Intro]\n(Bachata Moderna / Urbana + Pop Internacional + R&B / Neo-Soul Global · República Dominicana · Solo Instrumental)\nConsola encendida a 48kHz... siente el golpe limpio en el pecho.\n\n[Verso 1]\nCuando cae la noche y se enciende la ciudad,\nPrueba final 3 versiones + 5 stems,\nCada acorde cuenta una historia de verdad,\nEl bajo marca el paso con pura claridad.\n\n[Pre-Coro]\nSube el fader un poco más, que ya viene la explosión,\nSe juntan tres culturas en una sola vibración.\n\n[Coro]\n¡Que suene esta fusión desde República Dominicana pal mundo entero!\nCon el sello de calidad que se siente verdadero.\nBachata Moderna / Urbana + Pop Internacional + R&B / Neo-Soul Global prendiendo cada esquina y estación,\n¡Báilalo pegado, que esta noche es de campeón!\n\n[Puente]\nBajan las luces, queda la guitarra y tu voz respirando,\nCoro celestial en armonía mientras seguimos creando.\n\n[Mambo/Solo]\n(Solo Instrumental de Requinto / Piano Montuno y Metales en Fusión)\n\n[Outro]\nYOELFRI MUSIC AI STUDIO FULL · BASA AUDIO VISIÓN INTERNACIONAL.",
+      "tags": [
+        "Bachata Moderna / Urbana",
+        "126 BPM",
+        "E Minor",
+        "-14 LUFS"
+      ],
+      "referenceId": null,
+      "createdAt": "2026-12-18T21:02:49.204Z",
+      "updatedAt": "2026-12-18T21:02:49.204Z"
+    },
+    {
+      "id": "proj-1797627645957",
+      "title": "TEST FUSION CIAN",
+      "mode": "agent",
+      "genres": [
+        "Bachata Moderna / Urbana",
+        "Pop Internacional",
+        "R&B / Neo-Soul Global"
+      ],
+      "region": "República Dominicana",
+      "bpm": 126,
+      "musicalKey": "E Minor",
+      "targetDurationSec": 26,
+      "vocalType": "Solo Instrumental",
+      "language": "es",
+      "prompt": "Prueba 3 versiones y 5 stems",
+      "lyrics": "[Intro]\n(Bachata Moderna / Urbana + Pop Internacional + R&B / Neo-Soul Global · República Dominicana · Solo Instrumental)\nConsola encendida a 48kHz... siente el golpe limpio en el pecho.\n\n[Verso 1]\nCuando cae la noche y se enciende la ciudad,\nPrueba 3 versiones y 5 stems,\nCada acorde cuenta una historia de verdad,\nEl bajo marca el paso con pura claridad.\n\n[Pre-Coro]\nSube el fader un poco más, que ya viene la explosión,\nSe juntan tres culturas en una sola vibración.\n\n[Coro]\n¡Que suene esta fusión desde República Dominicana pal mundo entero!\nCon el sello de calidad que se siente verdadero.\nBachata Moderna / Urbana + Pop Internacional + R&B / Neo-Soul Global prendiendo cada esquina y estación,\n¡Báilalo pegado, que esta noche es de campeón!\n\n[Puente]\nBajan las luces, queda la guitarra y tu voz respirando,\nCoro celestial en armonía mientras seguimos creando.\n\n[Mambo/Solo]\n(Solo Instrumental de Requinto / Piano Montuno y Metales en Fusión)\n\n[Outro]\nYOELFRI MUSIC AI STUDIO FULL · BASA AUDIO VISIÓN INTERNACIONAL.",
+      "tags": [
+        "Bachata Moderna / Urbana",
+        "126 BPM",
+        "E Minor",
+        "-14 LUFS"
+      ],
+      "referenceId": null,
+      "createdAt": "2026-12-18T21:00:45.957Z",
+      "updatedAt": "2026-12-18T21:00:45.957Z"
+    }
+  ],
+  "versionsCount": 6,
+  "referencesCount": 0
+}

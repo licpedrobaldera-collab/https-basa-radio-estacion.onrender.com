@@ -8,6 +8,7 @@ import { fileURLToPath } from 'url';
 import { GoogleGenAI } from '@google/genai';
 import { renderNarratedMp4 } from './utils/ffmpegRenderer';
 import { generateProBackingTrack48k, ProSynthPreset } from './utils/proMusicEngine';
+import { mountYoelfriStudio } from './utils/yoelfriRoutes';
 
 dotenv.config();
 
@@ -2429,7 +2430,7 @@ async function renderProSongMaster48k(params: {
   }
 }
 
-function pruneRuntimeMedia(maxFiles = 4) {
+function pruneRuntimeMedia(maxFiles = 2) {
   try {
     if (!fs.existsSync(RUNTIME_MEDIA_DIR)) return;
     const files = fs
@@ -5483,14 +5484,40 @@ app.get('/api/monitor', (_req: Request, res: Response) => {
 });
 
 async function startServer() {
+  // Security isolation headers for /studio multitrack DAW (COEP require-corp + COOP same-origin)
+  app.use((req, res, next) => {
+    if (req.path === '/studio' || req.path.startsWith('/studio/')) {
+      res.setHeader('Cross-Origin-Embedder-Policy', 'require-corp');
+      res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
+    }
+    next();
+  });
+
+  // Allow cross-origin resource loading under /studio COEP require-corp
+  const corpCrossOrigin = (_req: express.Request, res: express.Response, next: express.NextFunction) => {
+    res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
+    next();
+  };
+
   // Serve runtime generated media first, then bundled static media, plus Permanent Masters Archive outside public/
   fs.mkdirSync(STATIC_MEDIA_DIR, { recursive: true });
   fs.mkdirSync(RUNTIME_MEDIA_DIR, { recursive: true });
   fs.mkdirSync(MASTERS_ARCHIVE_DIR, { recursive: true });
-  app.use('/media', express.static(RUNTIME_MEDIA_DIR, { acceptRanges: true, maxAge: '1h' }));
-  app.use('/media', express.static(STATIC_MEDIA_DIR, { acceptRanges: true, maxAge: '7d' }));
-  app.use('/masters_archive', express.static(MASTERS_ARCHIVE_DIR, { acceptRanges: true, maxAge: '7d' }));
-  app.use('/src/assets/images', express.static(path.join(__dirname, 'src', 'assets', 'images'), { acceptRanges: true, maxAge: '7d' }));
+  app.use('/media', corpCrossOrigin, express.static(RUNTIME_MEDIA_DIR, { acceptRanges: true, maxAge: '1h' }));
+  app.use('/media', corpCrossOrigin, express.static(STATIC_MEDIA_DIR, { acceptRanges: true, maxAge: '7d' }));
+  app.use('/masters_archive', corpCrossOrigin, express.static(MASTERS_ARCHIVE_DIR, { acceptRanges: true, maxAge: '7d' }));
+  app.use('/src/assets/images', corpCrossOrigin, express.static(path.join(__dirname, 'src', 'assets', 'images'), { acceptRanges: true, maxAge: '7d' }));
+
+  // Mount YOELFRI MUSIC AI STUDIO FULL backend routes + SQLite persistence
+  mountYoelfriStudio(app, {
+    dataDir: DATA_DIR,
+    staticImagesDir: path.join(__dirname, 'src', 'assets', 'images'),
+    allGenres: ALL_GENRES as Record<string, { bpm: string; base: string; prompt: string; key: string; preset: ProSynthPreset }>,
+    languageMeta: LANGUAGE_META,
+    generateJsonWithGemini: (prompt: string, timeoutMs = 9000) => generateJsonWithGemini(prompt, timeoutMs),
+    generateTextWithPollinations: (prompt: string, timeoutMs = 9500) => generateTextWithPollinations(prompt, timeoutMs),
+    synthesizeVocal: synthesizeMusicalVocalStem,
+  });
 
   if (process.env.NODE_ENV === 'production') {
     app.use(express.static(path.join(__dirname, 'dist'), { acceptRanges: true }));

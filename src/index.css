@@ -3,11 +3,13 @@
 
 @theme {
   --font-display: "Outfit", sans-serif;
+  --font-grotesk: "Space Grotesk", sans-serif;
   --font-body: "Plus Jakarta Sans", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
   --color-gold: #FFD700;
   --color-gold-dark: #C9A000;
   --color-gold-light: #FFE566;
+  --color-cyan-daw: #48e1eb;
   --color-basa-dark: #0A0A0A;
   --color-basa-card: #141414;
   --color-basa-elevated: #1B1B1B;
@@ -22,6 +24,10 @@ body {
 
 h1, h2, h3, h4, .font-display {
   font-family: var(--font-display);
+}
+
+.font-grotesk {
+  font-family: var(--font-grotesk);
 }
 
 .font-mono, [data-tabular] {

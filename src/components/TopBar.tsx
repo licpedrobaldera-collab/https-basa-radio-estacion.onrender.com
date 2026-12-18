@@ -52,6 +52,7 @@ export const TopBar: React.FC<TopBarProps> = ({
   ];
 
   const studioTools = [
+    { id: 'yoelfri', label: 'Yoelfri Studio DAW', icon: Sliders },
     { id: 'personajes', label: 'Personajes IA', icon: Users },
     {
       id: 'proyectos',
@@ -108,12 +109,19 @@ export const TopBar: React.FC<TopBarProps> = ({
           })}
         </nav>
 
-        {/* Zone 3: PWA Install + Studio Action */}
+        {/* Zone 3: PWA Install + Yoelfri DAW + Studio Action */}
         <div className="flex items-center gap-2 shrink-0">
           <PWAInstallButton />
           <button
+            onClick={() => setActiveTab('yoelfri')}
+            className="px-3 py-1.5 text-xs font-bold bg-[#0d1112] text-[#48e1eb] border border-[#48e1eb]/50 rounded-lg hover:bg-[#48e1eb]/15 transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5"
+          >
+            <Sliders className="w-3.5 h-3.5" />
+            <span>Yoelfri DAW</span>
+          </button>
+          <button
             onClick={() => setActiveTab('suno')}
-            className="px-3.5 py-1.5 text-xs font-bold bg-[#FFD700] text-black rounded-lg hover:bg-[#FFE566] transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5"
+            className="hidden sm:flex px-3.5 py-1.5 text-xs font-bold bg-[#FFD700] text-black rounded-lg hover:bg-[#FFE566] transition-colors whitespace-nowrap shrink-0 items-center gap-1.5"
           >
             <Sparkles className="w-3.5 h-3.5" />
             <span>Estudio IA</span>

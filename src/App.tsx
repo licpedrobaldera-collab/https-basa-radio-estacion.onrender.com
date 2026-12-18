@@ -16,6 +16,7 @@ import { CatalogModule } from './components/modules/CatalogModule';
 import { MonitorModule } from './components/modules/MonitorModule';
 import { DistributionModule } from './components/modules/DistributionModule';
 import { FactoryModule } from './components/modules/FactoryModule';
+import { YoelfriStudioModule } from './components/modules/YoelfriStudioModule';
 import {
   Track,
   MonitorStats,
@@ -45,8 +46,13 @@ const INITIAL_FACTORY_STATE: FactoryState = {
 };
 
 export default function App() {
-  // Default to Netflix-style Public Streaming Channel ('canal') for listeners & viewers
-  const [activeTab, setActiveTab] = useState<string>('canal');
+  // Default to Yoelfri DAW when loaded on isolated /studio path, otherwise Canal TV
+  const [activeTab, setActiveTab] = useState<string>(() => {
+    if (typeof window !== 'undefined' && (window.location.pathname.startsWith('/studio') || window.location.hash === '#yoelfri')) {
+      return 'yoelfri';
+    }
+    return 'canal';
+  });
   const [currentStationId, setCurrentStationId] = useState<string>('dembow');
   const [isPlayingRadio, setIsPlayingRadio] = useState<boolean>(false);
 
@@ -528,6 +534,20 @@ export default function App() {
     { id: 'radio', label: 'Radio', icon: Radio },
     { id: 'proyectos', label: 'Proyectos', icon: FolderKanban },
   ];
+
+  if (activeTab === 'yoelfri') {
+    return (
+      <YoelfriStudioModule
+        onExitToBasa={() => {
+          if (typeof window !== 'undefined' && window.location.pathname.startsWith('/studio')) {
+            window.history.replaceState(null, '', '/');
+          }
+          setActiveTab('canal');
+        }}
+        onSyncWithCatalog={handleAddTrack}
+      />
+    );
+  }
 
   return (
     <div className="min-h-screen bg-[#0A0A0A] text-slate-100 flex flex-col font-body pb-36 md:pb-24">

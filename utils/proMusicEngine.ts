@@ -760,3 +760,253 @@ export function generateProBackingTrack48k(options: {
     bridgeStartSec: 10 * barDur,
   };
 }
+
+export type FusionVariant = 'original' | 'acustica' | 'bailable' | 'remix' | 'extended';
+
+export interface RenderFusionStemsResult {
+  mixWavPath: string;
+  bassWavPath: string;
+  percWavPath: string;
+  harmonyWavPath: string;
+  durationSec: number;
+  verseStartSec: number;
+  chorusStartSec: number;
+  bridgeStartSec: number;
+  waveform: number[];
+}
+
+export function extractWaveformPeaks(left: Float32Array, right: Float32Array, numBars = 64): number[] {
+  const len = left.length;
+  const blockSize = Math.max(1, Math.floor(len / numBars));
+  const peaks: number[] = [];
+  let globalMax = 0.001;
+
+  for (let b = 0; b < numBars; b++) {
+    const start = b * blockSize;
+    const end = Math.min(len, start + blockSize);
+    let maxVal = 0;
+    for (let i = start; i < end; i += 16) {
+      const v = Math.max(Math.abs(left[i]), Math.abs(right[i]));
+      if (v > maxVal) maxVal = v;
+    }
+    if (maxVal > globalMax) globalMax = maxVal;
+    peaks.push(maxVal);
+  }
+  return peaks.map((p) => Number(Math.max(0.08, Math.min(1, p / globalMax)).toFixed(3)));
+}
+
+/**
+ * Multi-genre (up to 3 simultaneous genres) + Multi-Stem (Bass / Percussion / Harmony)
+ * 48kHz Stereo Renderer supporting Original, Acústica, Bailable, Remix, and Extended arrangements.
+ */
+export function generateProFusionStems48k(options: {
+  outMixPath: string;
+  outBassPath: string;
+  outPercPath: string;
+  outHarmonyPath: string;
+  bpm?: number;
+  chords?: string[];
+  presets?: ProSynthPreset[];
+  variant?: FusionVariant;
+  bars?: number;
+  melodyContour?: number[];
+}): RenderFusionStemsResult {
+  const variant = options.variant || 'original';
+  const baseBpm = Math.min(185, Math.max(68, options.bpm || 126));
+  const bpm =
+    variant === 'acustica'
+      ? Math.max(68, Math.round(baseBpm * 0.92))
+      : variant === 'bailable'
+      ? Math.min(185, Math.round(baseBpm * 1.04))
+      : baseBpm;
+
+  const chords = options.chords && options.chords.length > 0 ? options.chords : ['Am', 'F', 'C', 'G'];
+  const presetList: ProSynthPreset[] =
+    options.presets && options.presets.length > 0 ? options.presets.slice(0, 3) : ['bachata'];
+  const g1 = STYLE_GROOVES[presetList[0]] || STYLE_GROOVES.bachata;
+  const g2 = STYLE_GROOVES[presetList[1] || presetList[0]] || g1;
+  const g3 = STYLE_GROOVES[presetList[2] || presetList[1] || presetList[0]] || g2;
+
+  const bars = Math.max(12, Math.min(40, variant === 'extended' ? Math.max(24, options.bars || 24) : options.bars || 16));
+  const beatDur = 60 / bpm;
+  const stepDur = beatDur / 4;
+  const barDur = stepDur * 16;
+  const durationSec = bars * barDur + 1.2;
+  const totalSamples = Math.ceil(durationSec * SAMPLE_RATE);
+
+  const bassL = new Float32Array(totalSamples);
+  const bassR = new Float32Array(totalSamples);
+  const percL = new Float32Array(totalSamples);
+  const percR = new Float32Array(totalSamples);
+  const harmL = new Float32Array(totalSamples);
+  const harmR = new Float32Array(totalSamples);
+  const mixL = new Float32Array(totalSamples);
+  const mixR = new Float32Array(totalSamples);
+
+  const totalSteps = bars * 16;
+  const contour = Array.isArray(options.melodyContour) && options.melodyContour.length > 0 ? options.melodyContour : null;
+
+  for (let step = 0; step < totalSteps; step++) {
+    const s = step % 16;
+    const barIdx = Math.floor(step / 16);
+    const swingMix = (g1.swing + g2.swing) * 0.5;
+    const swingOff = s % 2 === 1 ? stepDur * swingMix : 0;
+    const t = step * stepDur + swingOff;
+    const startIdx = Math.floor(t * SAMPLE_RATE);
+    const ch = parseChord(chords[barIdx % chords.length]);
+
+    const isIntro = barIdx < 2;
+    const isChorus = (barIdx >= 6 && barIdx <= 9) || barIdx >= 14;
+    const isBridge = barIdx >= 10 && barIdx <= 13;
+
+    // Accent crash at Verse & Chorus entry (softened in Acústica)
+    if (s === 0 && (barIdx === 2 || barIdx === 6 || barIdx === 14)) {
+      synthMetallicPerc(percL, percR, startIdx, 1.35, variant === 'acustica' ? 0.11 : 0.22, -0.22, true);
+    }
+
+    // 1. Kick (fused genre 1 + genre 3 push in Bailable/Remix)
+    const kickHit = g1.kick[s] || (variant === 'bailable' && g3.kick[s]);
+    if (!isIntro && kickHit) {
+      const kickAmp = variant === 'acustica' ? 0.36 : variant === 'bailable' ? 0.68 : isChorus ? 0.6 : 0.5;
+      synthKickOr808(
+        percL,
+        percR,
+        startIdx,
+        midiToFreq(ch.rootBassMidi),
+        presetList[0] === 'trap_drill' ? 0.34 : 0.23,
+        kickAmp,
+        variant !== 'acustica' && (presetList[0] === 'dembow' || presetList[0] === 'trap_drill' || variant === 'bailable')
+      );
+    }
+
+    // 2. Bassline (Genre 1 primary pocket, upright/electric on Acústica)
+    const bassCode = g1.bass[s] || (barIdx % 2 === 1 ? g2.bass[s] : 0);
+    if (!isIntro && bassCode > 0) {
+      const m = bassCode === 1 ? ch.rootBassMidi : bassCode === 2 ? ch.fifthBassMidi : ch.rootBassMidi + 12;
+      const resolvedBassStyle = variant === 'acustica' ? 'upright' : variant === 'bailable' ? 'sub808' : g1.bassStyle;
+      synthBassNote(
+        bassL,
+        bassR,
+        startIdx,
+        midiToFreq(m),
+        stepDur * (variant === 'acustica' ? 2.2 : 1.75),
+        isChorus ? 0.45 : 0.37,
+        resolvedBassStyle
+      );
+    }
+
+    // 3. Hats / Güira / Shakers (blend G1 + G2)
+    if ((g1.hat[s] || (variant === 'bailable' && g2.hat[s])) && (!isIntro || s % 4 === 0)) {
+      const hatAmp = variant === 'acustica' ? 0.065 : variant === 'bailable' ? 0.16 : s % 4 === 0 ? 0.14 : 0.08;
+      synthMetallicPerc(percL, percR, startIdx, 0.055, hatAmp, s % 2 === 0 ? -0.22 : 0.22, false);
+    }
+
+    // 4. Snare / Rimshot (G1 + G2 turnaround syncopation)
+    const isTurnaroundFill = (barIdx === 5 || barIdx === 13) && s >= 12;
+    const snareHit = g1.snare[s] || (presetList.length > 1 && g2.snare[s] && s % 8 === 4);
+    if ((!isIntro && snareHit) || isTurnaroundFill) {
+      synthSnareOrRim(
+        percL,
+        percR,
+        startIdx,
+        isTurnaroundFill ? 0.34 : variant === 'acustica' ? 0.18 : isChorus ? 0.36 : 0.28,
+        presetList[0] === 'trap_drill' || presetList[0] === 'pop_rock'
+      );
+    }
+
+    // 5. Latin Bongó / Tambora / Clave (fused G2 + G3)
+    if (g1.perc[s] || g3.perc[s]) {
+      synthLatinPerc(
+        percL,
+        percR,
+        startIdx,
+        s % 4 === 1 || s % 4 === 3,
+        isIntro ? 0.17 : variant === 'bailable' ? 0.3 : 0.24,
+        presetList.includes('salsa')
+      );
+    }
+
+    // 6. Harmonic Chords (G2 chords blended with Acústica fingerpicked guitars or Bailable stabs)
+    const chordCode = variant === 'acustica' ? (s % 2 === 0 ? 2 : 0) : g2.chord[s] || g1.chord[s];
+    if (chordCode > 0) {
+      const isArp = chordCode === 2 || variant === 'acustica';
+      const chordMidis = isArp ? [ch.voicingMidis[s % ch.voicingMidis.length]] : ch.voicingMidis;
+      const amp = isChorus ? 0.14 : 0.11;
+      const chosenInst = variant === 'acustica' ? 'guitar' : g2.chordInst;
+
+      chordMidis.forEach((m, idx) => {
+        const freq = midiToFreq(m);
+        const pan = idx % 2 === 0 ? -0.38 : 0.38;
+        const dur = isArp ? stepDur * 2.4 : stepDur * 3.3;
+
+        if (chosenInst === 'guitar') {
+          synthKarplusGuitar(harmL, harmR, startIdx, freq, dur, amp * 1.38, pan, 0.46);
+        } else if (chosenInst === 'piano') {
+          synthFMPiano(harmL, harmR, startIdx, freq, dur, amp * 0.96, pan, 1.85);
+        } else {
+          synthReedOrBrass(harmL, harmR, startIdx, freq, dur, amp * 0.72, pan, chosenInst === 'brass');
+        }
+      });
+    }
+
+    // 7. Melodic Lead / Tarareo Contour Guided Motif (uses G3 lead instrument in Chorus & Bridge!)
+    const melIdx = g3.lead[s];
+    if (melIdx !== undefined && melIdx >= 0 && (isIntro || isChorus || isBridge || s % 4 === 0)) {
+      let noteSlot = (melIdx + barIdx) % ch.melodyMidis.length;
+      if (contour) {
+        const cVal = contour[step % contour.length];
+        noteSlot = Math.max(0, Math.min(ch.melodyMidis.length - 1, Math.round(cVal * (ch.melodyMidis.length - 1))));
+      }
+      const melMidi = ch.melodyMidis[noteSlot];
+      const freq = midiToFreq(melMidi);
+      const melAmp = isChorus ? 0.16 : isBridge ? 0.17 : 0.12;
+      const melDur = stepDur * (variant === 'acustica' ? 2.4 : 1.7);
+      const leadInst = variant === 'acustica' ? 'guitar' : variant === 'bailable' && isChorus ? 'brass' : g3.leadInst;
+
+      if (leadInst === 'guitar') {
+        synthKarplusGuitar(harmL, harmR, startIdx, freq, melDur, melAmp * 1.42, 0.14, 0.52);
+      } else if (leadInst === 'piano') {
+        synthFMPiano(harmL, harmR, startIdx, freq, melDur, melAmp, 0.14, 2.35);
+      } else {
+        synthReedOrBrass(harmL, harmR, startIdx, freq, melDur, melAmp * 0.8, 0.14, leadInst === 'brass');
+      }
+    }
+  }
+
+  // Smooth ending fade & combine clean stereo stems into full backing mix
+  const fadeSamples = Math.floor(1.2 * SAMPLE_RATE);
+  for (let i = 0; i < totalSamples; i++) {
+    const f = i > totalSamples - fadeSamples ? (totalSamples - i) / fadeSamples : 1;
+    bassL[i] *= f;
+    bassR[i] *= f;
+    percL[i] *= f;
+    percR[i] *= f;
+    harmL[i] *= f;
+    harmR[i] *= f;
+    mixL[i] = bassL[i] + percL[i] + harmL[i];
+    mixR[i] = bassR[i] + percR[i] + harmR[i];
+  }
+
+  applyRoomReverbAndMaster(bassL, bassR);
+  applyRoomReverbAndMaster(percL, percR);
+  applyRoomReverbAndMaster(harmL, harmR);
+  applyRoomReverbAndMaster(mixL, mixR);
+
+  writeStereoWav48k(options.outBassPath, bassL, bassR);
+  writeStereoWav48k(options.outPercPath, percL, percR);
+  writeStereoWav48k(options.outHarmonyPath, harmL, harmR);
+  writeStereoWav48k(options.outMixPath, mixL, mixR);
+
+  return {
+    mixWavPath: options.outMixPath,
+    bassWavPath: options.outBassPath,
+    percWavPath: options.outPercPath,
+    harmonyWavPath: options.outHarmonyPath,
+    durationSec,
+    verseStartSec: 2 * barDur,
+    chorusStartSec: 6 * barDur,
+    bridgeStartSec: 10 * barDur,
+    waveform: extractWaveformPeaks(mixL, mixR, 64),
+  };
+}
+
