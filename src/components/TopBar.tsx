@@ -13,6 +13,7 @@ import {
   Wand2,
   Users,
   FolderKanban,
+  Cpu,
 } from 'lucide-react';
 import { PWAInstallButton } from './PWAInstallButton';
 
@@ -52,6 +53,7 @@ export const TopBar: React.FC<TopBarProps> = ({
   ];
 
   const studioTools = [
+    { id: 'orquestador', label: 'Espejo Multi-IA', icon: Cpu },
     { id: 'studio8k', label: 'Studio B 8K (Cine/Dual)', icon: Film },
     { id: 'yoelfri', label: 'Yoelfri Studio DAW', icon: Sliders },
     { id: 'personajes', label: 'Personajes IA', icon: Users },
@@ -130,6 +132,17 @@ export const TopBar: React.FC<TopBarProps> = ({
           >
             <Sliders className="w-3.5 h-3.5" />
             <span>Yoelfri DAW</span>
+          </button>
+          <button
+            onClick={() => setActiveTab('orquestador')}
+            className={`hidden sm:flex px-3 py-1.5 text-xs font-bold border rounded-lg transition-colors whitespace-nowrap shrink-0 items-center gap-1.5 ${
+              activeTab === 'orquestador'
+                ? 'bg-[#48e1eb] text-black border-[#48e1eb]'
+                : 'bg-[#090b0e] text-[#48e1eb] border-[#48e1eb]/50 hover:bg-[#48e1eb]/15'
+            }`}
+          >
+            <Cpu className="w-3.5 h-3.5" />
+            <span>Espejo IA</span>
           </button>
           <button
             onClick={() => setActiveTab('suno')}

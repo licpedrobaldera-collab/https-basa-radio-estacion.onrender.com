@@ -10,6 +10,7 @@ import { renderNarratedMp4 } from './utils/ffmpegRenderer';
 import { generateProBackingTrack48k, ProSynthPreset } from './utils/proMusicEngine';
 import { mountYoelfriStudio } from './utils/yoelfriRoutes';
 import { mountCinema8kStudio } from './utils/cinema8kRoutes';
+import { mountMultiAiOrchestrator } from './utils/multiAiRoutes';
 import type { DualBroadcastController } from './utils/dualBroadcastEngine';
 
 dotenv.config();
@@ -5544,6 +5545,18 @@ async function startServer() {
     synthesizeVocal: synthesizeMusicalVocalStem,
   });
   dualBroadcastRef = cinema8kHandles.dualBroadcast;
+
+  // Mount Multi-AI Mirror Orchestrator (all free/configured AI engines + full multi-section vocals + 8K export)
+  mountMultiAiOrchestrator(app, {
+    rootDir: __dirname,
+    dataDir: DATA_DIR,
+    allGenres: ALL_GENRES as Record<string, { bpm: string; base: string; prompt: string; key: string; preset: ProSynthPreset }>,
+    languageMeta: LANGUAGE_META,
+    dualBroadcast: cinema8kHandles.dualBroadcast,
+    generateJsonWithGemini: (prompt: string, timeoutMs = 9500) => generateJsonWithGemini(prompt, timeoutMs),
+    generateTextWithPollinations: (prompt: string, timeoutMs = 9500) => generateTextWithPollinations(prompt, timeoutMs),
+    synthesizeVocal: synthesizeMusicalVocalStem,
+  });
 
   if (process.env.NODE_ENV === 'production') {
     app.use(express.static(path.join(__dirname, 'dist'), { acceptRanges: true }));

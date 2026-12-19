@@ -1,0 +1,274 @@
+{
+  "engines": [
+    {
+      "id": "basa_dsp_48k",
+      "name": "BASA 48kHz Real Multi-Instrument Engine",
+      "category": "musica",
+      "priority": 1,
+      "status": "ONLINE",
+      "latencyMs": 2,
+      "isFree": true,
+      "mirrorRole": "Motor Primario + Espejo Infallible (35 Géneros RD & Mundiales)",
+      "endpointHint": "Local 48kHz Stereo · Karplus-Strong + FM + Brass + 808 + Human Swing",
+      "lastCheckedAt": "2026-12-19T02:39:24.762Z",
+      "detail": "Sub-bass seco + fills cada 4 compases + -14 LUFS EBU R128"
+    },
+    {
+      "id": "external_music_gpu",
+      "name": "ACE-Step / MusicGen / DiffRhythm / Suno-API Adapter",
+      "category": "musica",
+      "priority": 2,
+      "status": "CONFIGURABLE",
+      "latencyMs": null,
+      "isFree": true,
+      "mirrorRole": "Espejo GPU Externo Opcional",
+      "endpointHint": "Variable .env: MUSIC_ENGINE_API_URL",
+      "lastCheckedAt": "2026-12-19T02:39:24.762Z",
+      "detail": "Listo para enlazar sin claves en pantalla"
+    },
+    {
+      "id": "lyria_4_paid",
+      "name": "Lyria 4 / 3.5 Interactions API",
+      "category": "musica",
+      "priority": 3,
+      "status": "CONFIGURABLE",
+      "latencyMs": null,
+      "isFree": false,
+      "mirrorRole": "Extensión Premium Opcional (si hay clave de pago)",
+      "endpointHint": "v1beta Interactions API",
+      "lastCheckedAt": "2026-12-19T02:39:24.762Z",
+      "detail": "Desactivado en modo 100% gratis (fallback automático a BASA 48kHz)"
+    },
+    {
+      "id": "google_tts_free",
+      "name": "Google Multilingual Free Voice Mirror",
+      "category": "voz_libre",
+      "priority": 1,
+      "status": "ONLINE",
+      "latencyMs": 73,
+      "isFree": true,
+      "mirrorRole": "Voz Libre Multi-Sección Ilimitada (ES/EN/FR/PT/IT/DE/JA/KO)",
+      "endpointHint": "https://translate.google.com/translate_tts",
+      "lastCheckedAt": "2026-12-19T02:39:24.762Z",
+      "detail": "Responde HTTP 200 en 73ms · Multi-sección + Double-Track"
+    },
+    {
+      "id": "gemini_tts",
+      "name": "Gemini 3.8 Flash TTS Vocal Performer",
+      "category": "voz_libre",
+      "priority": 2,
+      "status": "ONLINE",
+      "latencyMs": 12,
+      "isFree": false,
+      "mirrorRole": "Primario Expresivo (con fallback instantáneo a Voz Libre)",
+      "endpointHint": "Server-side GEMINI_API_KEY",
+      "lastCheckedAt": "2026-12-19T02:39:24.762Z",
+      "detail": "Clave de servidor presente"
+    },
+    {
+      "id": "pollinations_text",
+      "name": "Pollinations Free LLM Mirror",
+      "category": "guion_ia",
+      "priority": 1,
+      "status": "ONLINE",
+      "latencyMs": 249,
+      "isFree": true,
+      "mirrorRole": "Espejo Libre de Letras & Guiones sin API Key",
+      "endpointHint": "https://text.pollinations.ai",
+      "lastCheckedAt": "2026-12-19T02:39:24.762Z",
+      "detail": "Responde HTTP 200 en 249ms"
+    },
+    {
+      "id": "gemini_llm",
+      "name": "Gemini Showrunner & Compositor",
+      "category": "guion_ia",
+      "priority": 2,
+      "status": "ONLINE",
+      "latencyMs": 10,
+      "isFree": false,
+      "mirrorRole": "Compositor de Letras & Biblia Dramática JSON",
+      "endpointHint": "Server-side GEMINI_API_KEY",
+      "lastCheckedAt": "2026-12-19T02:39:24.762Z",
+      "detail": "Activo en servidor"
+    },
+    {
+      "id": "pollinations_image",
+      "name": "Pollinations Free Image / Flux Mirror",
+      "category": "imagen_ia",
+      "priority": 1,
+      "status": "ONLINE",
+      "latencyMs": 315,
+      "isFree": true,
+      "mirrorRole": "Portadas, Posters & Storyboards Cinemáticos Gratis",
+      "endpointHint": "https://image.pollinations.ai",
+      "lastCheckedAt": "2026-12-19T02:39:24.762Z",
+      "detail": "Responde HTTP 200 en 315ms"
+    },
+    {
+      "id": "ffmpeg_8k_lanczos",
+      "name": "FFmpeg Cine Motion + 8K UHD Lanczos Master",
+      "category": "video_8k",
+      "priority": 1,
+      "status": "ONLINE",
+      "latencyMs": 124,
+      "isFree": true,
+      "mirrorRole": "Render Video MP4 HD / 4K / 8K UHD (7680×4320) + Audio -14 LUFS",
+      "endpointHint": "Local FFmpeg Engine (stream temp → 0 bloating)",
+      "lastCheckedAt": "2026-12-19T02:39:24.762Z",
+      "detail": "Operacional · Exportación bajo demanda 8K UHD"
+    },
+    {
+      "id": "external_video_cluster",
+      "name": "Veo 3.1 / Kling / Runway / ComfyUI Cluster",
+      "category": "video_8k",
+      "priority": 2,
+      "status": "CONFIGURABLE",
+      "latencyMs": null,
+      "isFree": false,
+      "mirrorRole": "Espejo Generativo de Video Externo",
+      "endpointHint": ".env: VEO/KLING/RUNWAY/COMFYUI URLs",
+      "lastCheckedAt": "2026-12-19T02:39:24.762Z",
+      "detail": "Modo abierto activo; usa FFmpeg 8K Lanczos"
+    }
+  ],
+  "lastProbeAt": "2026-12-19T02:39:25.202Z",
+  "totalCompleted": 2,
+  "jobs": [
+    {
+      "id": "mir_mxtt6n9a_lfa",
+      "title": "DESDE SANTO DOMINGO (DEMBOW DOMINICANO)",
+      "topic": "Desde Santo Domingo conquistando el mundo con música real",
+      "genre": "Dembow Dominicano",
+      "language": "es",
+      "voiceStyle": "Urbana RD / Flow Callejero",
+      "format": "suite_completa",
+      "aspectRatio": "16:9",
+      "studioLine": "B",
+      "bpm": 120,
+      "musicalKey": "F# Minor",
+      "durationSec": 27,
+      "lufsIntegrated": -14,
+      "hasFullVocals": true,
+      "vocalSectionsCount": 6,
+      "lyrics": "[Intro]\n(Dembow Dominicano · Urbana RD / Flow Callejero · Máster 48kHz Real)\n¡Sube la señal que arrancó el espejo musical de BASA!\n\n[Verso 1]\nDesde el estudio encendimos cada pista de verdad,\nDesde Santo Domingo conquistando el mundo con música real,\nEl bajo golpea seco con fuerza y claridad,\nY la percusión en vivo retumba la ciudad.\n\n[Pre-Coro]\nSiente cómo sube el ritmo, cómo entra el corazón,\nCada acorde afinado en plena vibración.\n\n[Coro]\n¡Que suene fuerte que este tema es real!\nDe Quisqueya pal planeta con calidad mundial.\nDESDE SANTO DOMINGO brillando sin bajar el nivel,\n¡Con la voz en vivo y el sonido a flor de piel!\n\n[Puente]\nBaja un segundo el bombo, deja la guitarra hablar,\nQue el coro entero vuelve listo para coronar.\n\n[Outro]\nLic. Pedro Baldera · El Forense de la Música · BASA Audio Visión Internacional.",
+      "scriptText": "GUIÓN AUDIOVISUAL ESPEJO MULTI-IA (SUITE_COMPLETA)\nTítulo: DESDE SANTO DOMINGO (DEMBOW DOMINICANO)\nGénero: Dembow Dominicano | Idioma: ES | Voz: Urbana RD / Flow Callejero\nPremisa: Desde Santo Domingo conquistando el mundo con música real\n\n[ESCENA 1 - APERTURA 8K IMAX]\nPlano drone aéreo dorado sobre el estudio de grabación. Entra el ritmo Dembow Dominicano.\n[ESCENA 2 - INTERPRETACIÓN VOCAL]\nPrimer plano con lente 50mm anamórfico mientras la voz (Urbana RD / Flow Callejero) canta el verso principal.\n[ESCENA 3 - CLÍMAX CORO Y SERIE]\nTravelling dinámico iluminado en Teal & Gold con pantalla dual en vivo.\n",
+      "mp3Url": "/orchestrator_media/mir_mxtt6n9a_lfa_master.mp3",
+      "instUrl": "/orchestrator_media/mir_mxtt6n9a_lfa_inst.mp3",
+      "videoUrl": "/orchestrator_media/mir_mxtt6n9a_lfa_video.mp4",
+      "posterUrl": "/orchestrator_media/mir_mxtt6n9a_lfa_poster.jpg",
+      "export8kUrl": "/api/orchestrator/export/mir_mxtt6n9a_lfa?format=mp4_8k",
+      "exportZipUrl": "/api/orchestrator/export/mir_mxtt6n9a_lfa?format=zip",
+      "enginesTrace": [
+        {
+          "stage": "Letras & Guion",
+          "engineUsed": "BASA Director Determinístico Local",
+          "fallbackUsed": true,
+          "status": "fallback",
+          "detail": "Cero errores: letra y guion rítmico construidos localmente",
+          "elapsedMs": 8757
+        },
+        {
+          "stage": "Música Real 48kHz",
+          "engineUsed": "BASA 48kHz Real Multi-Instrument Engine",
+          "fallbackUsed": false,
+          "status": "ok",
+          "detail": "27s · 120 BPM · F# Minor · Sub-bass seco + Swing humano",
+          "elapsedMs": 4126
+        },
+        {
+          "stage": "Voz Libre Full",
+          "engineUsed": "Multi-Section Free Voice Mirror + Double-Track",
+          "fallbackUsed": false,
+          "status": "ok",
+          "detail": "6 secciones vocales sincronizadas con sidechain -14 LUFS",
+          "elapsedMs": 37798
+        },
+        {
+          "stage": "Arte / Poster IA",
+          "engineUsed": "BASA Studio Local Poster Engine",
+          "fallbackUsed": true,
+          "status": "fallback",
+          "detail": "Poster HD teal & gold generado localmente sin error",
+          "elapsedMs": 6804
+        },
+        {
+          "stage": "Video / Cine 8K Ready",
+          "engineUsed": "FFmpeg Motion + 8K UHD Lanczos On-Demand",
+          "fallbackUsed": false,
+          "status": "ok",
+          "detail": "MP4 768x432 listo en vivo + exportable a 7680×4320 8K UHD",
+          "elapsedMs": 3017
+        }
+      ],
+      "createdAt": "2026-12-19T02:40:25.748Z"
+    },
+    {
+      "id": "mir_mxtt48vd_fsl",
+      "title": "CONQUISTA MUSICAL CARIBE (BACHATA MODERNA)",
+      "topic": "La conquista musical del Caribe al mundo con sonido real",
+      "genre": "Bachata Moderna / Urbana",
+      "language": "es",
+      "voiceStyle": "Masculina Juvenil",
+      "format": "suite_completa",
+      "aspectRatio": "16:9",
+      "studioLine": "A",
+      "bpm": 128,
+      "musicalKey": "B Minor",
+      "durationSec": 27,
+      "lufsIntegrated": -14,
+      "hasFullVocals": false,
+      "vocalSectionsCount": 0,
+      "lyrics": "[Intro]\n(Bachata Moderna / Urbana · Masculina Juvenil · Máster 48kHz Real)\n¡Sube la señal que arrancó el espejo musical de BASA!\n\n[Verso 1]\nDesde el estudio encendimos cada pista de verdad,\nLa conquista musical del Caribe al mundo con sonido real,\nEl bajo golpea seco con fuerza y claridad,\nY la percusión en vivo retumba la ciudad.\n\n[Pre-Coro]\nSiente cómo sube el ritmo, cómo entra el corazón,\nCada acorde afinado en plena vibración.\n\n[Coro]\n¡Que suene fuerte que este tema es real!\nDe Quisqueya pal planeta con calidad mundial.\nCONQUISTA MUSICAL CARIBE brillando sin bajar el nivel,\n¡Con la voz en vivo y el sonido a flor de piel!\n\n[Puente]\nBaja un segundo el bombo, deja la guitarra hablar,\nQue el coro entero vuelve listo para coronar.\n\n[Outro]\nLic. Pedro Baldera · El Forense de la Música · BASA Audio Visión Internacional.",
+      "scriptText": "GUIÓN AUDIOVISUAL ESPEJO MULTI-IA (SUITE_COMPLETA)\nTítulo: CONQUISTA MUSICAL CARIBE (BACHATA MODERNA)\nGénero: Bachata Moderna / Urbana | Idioma: ES | Voz: Masculina Juvenil\nPremisa: La conquista musical del Caribe al mundo con sonido real\n\n[ESCENA 1 - APERTURA 8K IMAX]\nPlano drone aéreo dorado sobre el estudio de grabación. Entra el ritmo Bachata Moderna / Urbana.\n[ESCENA 2 - INTERPRETACIÓN VOCAL]\nPrimer plano con lente 50mm anamórfico mientras la voz (Masculina Juvenil) canta el verso principal.\n[ESCENA 3 - CLÍMAX CORO Y SERIE]\nTravelling dinámico iluminado en Teal & Gold con pantalla dual en vivo.\n",
+      "mp3Url": "/orchestrator_media/mir_mxtt48vd_fsl_master.mp3",
+      "instUrl": "/orchestrator_media/mir_mxtt48vd_fsl_inst.mp3",
+      "videoUrl": "/orchestrator_media/mir_mxtt48vd_fsl_video.mp4",
+      "posterUrl": "/orchestrator_media/mir_mxtt48vd_fsl_poster.jpg",
+      "export8kUrl": "/api/orchestrator/export/mir_mxtt48vd_fsl?format=mp4_8k",
+      "exportZipUrl": "/api/orchestrator/export/mir_mxtt48vd_fsl?format=zip",
+      "enginesTrace": [
+        {
+          "stage": "Letras & Guion",
+          "engineUsed": "BASA Director Determinístico Local",
+          "fallbackUsed": true,
+          "status": "fallback",
+          "detail": "Cero errores: letra y guion rítmico construidos localmente",
+          "elapsedMs": 13070
+        },
+        {
+          "stage": "Música Real 48kHz",
+          "engineUsed": "BASA 48kHz Real Multi-Instrument Engine",
+          "fallbackUsed": false,
+          "status": "ok",
+          "detail": "27s · 128 BPM · B Minor · Sub-bass seco + Swing humano",
+          "elapsedMs": 4080
+        },
+        {
+          "stage": "Voz Libre Full",
+          "engineUsed": "Fallback Instrumental Limpio",
+          "fallbackUsed": true,
+          "status": "fallback",
+          "detail": "Audio master 48kHz listo sin corte ni error",
+          "elapsedMs": 28665
+        },
+        {
+          "stage": "Arte / Poster IA",
+          "engineUsed": "Pollinations Free Image Mirror",
+          "fallbackUsed": false,
+          "status": "ok",
+          "detail": "Portada cinematográfica generada gratis en vivo",
+          "elapsedMs": 4527
+        },
+        {
+          "stage": "Video / Cine 8K Ready",
+          "engineUsed": "FFmpeg Motion + 8K UHD Lanczos On-Demand",
+          "fallbackUsed": false,
+          "status": "ok",
+          "detail": "MP4 768x432 listo en vivo + exportable a 7680×4320 8K UHD",
+          "elapsedMs": 2801
+        }
+      ],
+      "createdAt": "2026-12-19T02:38:26.434Z"
+    }
+  ]
+}

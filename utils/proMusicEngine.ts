@@ -343,29 +343,38 @@ function synthLatinPerc(
   }
 }
 
-// Stereo Algorithmic Room Reverb + Warm Master Soft Limiter
-function applyRoomReverbAndMaster(left: Float32Array, right: Float32Array) {
+// Stereo Algorithmic Room Reverb + Warm Master Soft Limiter (skip reverb on sub-bass for tight club punch)
+function applyRoomReverbAndMaster(
+  left: Float32Array,
+  right: Float32Array,
+  options?: { applyReverb?: boolean; targetPeak?: number; wetMix?: number }
+) {
+  const applyReverb = options?.applyReverb ?? true;
+  const targetPeak = options?.targetPeak ?? 0.94;
+  const wetMix = options?.wetMix ?? 1.0;
   const tap1 = Math.floor(0.029 * SAMPLE_RATE);
   const tap2 = Math.floor(0.053 * SAMPLE_RATE);
   const tap3 = Math.floor(0.089 * SAMPLE_RATE);
   const len = left.length;
 
-  for (let i = tap3; i < len; i++) {
-    const revL = left[i - tap1] * 0.11 + right[i - tap2] * 0.08 + left[i - tap3] * 0.05;
-    const revR = right[i - tap1] * 0.11 + left[i - tap2] * 0.08 + right[i - tap3] * 0.05;
-    left[i] += revL;
-    right[i] += revR;
+  if (applyReverb) {
+    for (let i = tap3; i < len; i++) {
+      const revL = (left[i - tap1] * 0.11 + right[i - tap2] * 0.08 + left[i - tap3] * 0.05) * wetMix;
+      const revR = (right[i - tap1] * 0.11 + left[i - tap2] * 0.08 + right[i - tap3] * 0.05) * wetMix;
+      left[i] += revL;
+      right[i] += revR;
+    }
   }
 
-  // Soft-knee limiter + peak normalize to -0.5 dBFS
+  // Soft-knee analog-style saturation + peak normalize cleanly
   let peak = 0.001;
   for (let i = 0; i < len; i++) {
-    left[i] = Math.tanh(left[i] * 0.92);
-    right[i] = Math.tanh(right[i] * 0.92);
+    left[i] = Math.tanh(left[i] * 0.95);
+    right[i] = Math.tanh(right[i] * 0.95);
     const p = Math.max(Math.abs(left[i]), Math.abs(right[i]));
     if (p > peak) peak = p;
   }
-  const norm = Math.min(1.15, 0.94 / peak);
+  const norm = Math.min(1.25, targetPeak / peak);
   for (let i = 0; i < len; i++) {
     left[i] *= norm;
     right[i] *= norm;
@@ -851,35 +860,40 @@ export function generateProFusionStems48k(options: {
     const barIdx = Math.floor(step / 16);
     const swingMix = (g1.swing + g2.swing) * 0.5;
     const swingOff = s % 2 === 1 ? stepDur * swingMix : 0;
-    const t = step * stepDur + swingOff;
+    // Subtle human drummer/musician micro-timing feel (±6ms) and velocity accentuation
+    const humanJitterSec = (Math.random() - 0.5) * 0.011;
+    const velScale = s % 4 === 0 ? 1.07 : s % 2 === 0 ? 0.98 : 0.86 + Math.random() * 0.12;
+    const t = Math.max(0, step * stepDur + swingOff + humanJitterSec);
     const startIdx = Math.floor(t * SAMPLE_RATE);
     const ch = parseChord(chords[barIdx % chords.length]);
 
     const isIntro = barIdx < 2;
-    const isChorus = (barIdx >= 6 && barIdx <= 9) || barIdx >= 14;
+    const isChorus = (barIdx >= 6 && barIdx <= 9) || (barIdx >= 14 && barIdx < bars - 2);
     const isBridge = barIdx >= 10 && barIdx <= 13;
+    const isOutro = barIdx >= bars - 2;
+    const isPhraseFill = (barIdx % 4 === 3 && s >= 12) || (barIdx === 5 && s >= 10);
 
-    // Accent crash at Verse & Chorus entry (softened in Acústica)
-    if (s === 0 && (barIdx === 2 || barIdx === 6 || barIdx === 14)) {
-      synthMetallicPerc(percL, percR, startIdx, 1.35, variant === 'acustica' ? 0.11 : 0.22, -0.22, true);
+    // Accent crash at Verse, Chorus, Bridge & Final drop entry
+    if (s === 0 && (barIdx === 2 || barIdx === 6 || barIdx === 10 || barIdx === 14)) {
+      synthMetallicPerc(percL, percR, startIdx, 1.45, variant === 'acustica' ? 0.12 : 0.24, -0.24, true);
     }
 
     // 1. Kick (fused genre 1 + genre 3 push in Bailable/Remix)
     const kickHit = g1.kick[s] || (variant === 'bailable' && g3.kick[s]);
-    if (!isIntro && kickHit) {
-      const kickAmp = variant === 'acustica' ? 0.36 : variant === 'bailable' ? 0.68 : isChorus ? 0.6 : 0.5;
+    if (!isIntro && !isOutro && kickHit) {
+      const kickAmp = (variant === 'acustica' ? 0.36 : variant === 'bailable' ? 0.72 : isChorus ? 0.64 : 0.54) * velScale;
       synthKickOr808(
         percL,
         percR,
         startIdx,
         midiToFreq(ch.rootBassMidi),
-        presetList[0] === 'trap_drill' ? 0.34 : 0.23,
+        presetList[0] === 'trap_drill' ? 0.34 : 0.24,
         kickAmp,
         variant !== 'acustica' && (presetList[0] === 'dembow' || presetList[0] === 'trap_drill' || variant === 'bailable')
       );
     }
 
-    // 2. Bassline (Genre 1 primary pocket, upright/electric on Acústica)
+    // 2. Bassline (tight dry sub-bass, upright/electric on Acústica)
     const bassCode = g1.bass[s] || (barIdx % 2 === 1 ? g2.bass[s] : 0);
     if (!isIntro && bassCode > 0) {
       const m = bassCode === 1 ? ch.rootBassMidi : bassCode === 2 ? ch.fifthBassMidi : ch.rootBassMidi + 12;
@@ -889,63 +903,81 @@ export function generateProFusionStems48k(options: {
         bassR,
         startIdx,
         midiToFreq(m),
-        stepDur * (variant === 'acustica' ? 2.2 : 1.75),
-        isChorus ? 0.45 : 0.37,
+        stepDur * (variant === 'acustica' ? 2.25 : 1.8),
+        (isChorus ? 0.52 : isOutro ? 0.32 : 0.42) * velScale,
         resolvedBassStyle
       );
     }
 
-    // 3. Hats / Güira / Shakers (blend G1 + G2)
+    // 3. Hats / Güira / Shakers (dynamic open-closed shimmer)
     if ((g1.hat[s] || (variant === 'bailable' && g2.hat[s])) && (!isIntro || s % 4 === 0)) {
-      const hatAmp = variant === 'acustica' ? 0.065 : variant === 'bailable' ? 0.16 : s % 4 === 0 ? 0.14 : 0.08;
-      synthMetallicPerc(percL, percR, startIdx, 0.055, hatAmp, s % 2 === 0 ? -0.22 : 0.22, false);
+      const isOpenAccent = s === 14 || (isChorus && s % 8 === 6);
+      const hatAmp = (variant === 'acustica' ? 0.065 : variant === 'bailable' ? 0.17 : s % 4 === 0 ? 0.15 : 0.085) * velScale;
+      synthMetallicPerc(percL, percR, startIdx, isOpenAccent ? 0.14 : 0.055, hatAmp, s % 2 === 0 ? -0.28 : 0.28, isOpenAccent);
     }
 
-    // 4. Snare / Rimshot (G1 + G2 turnaround syncopation)
-    const isTurnaroundFill = (barIdx === 5 || barIdx === 13) && s >= 12;
+    // 4. Snare / Rimshot + Authentic 4-bar Turnaround Rolls
     const snareHit = g1.snare[s] || (presetList.length > 1 && g2.snare[s] && s % 8 === 4);
-    if ((!isIntro && snareHit) || isTurnaroundFill) {
+    if ((!isIntro && !isOutro && snareHit) || isPhraseFill) {
+      const fillScale = isPhraseFill ? 0.55 + ((s - 10) / 6) * 0.45 : 1.0;
       synthSnareOrRim(
         percL,
         percR,
         startIdx,
-        isTurnaroundFill ? 0.34 : variant === 'acustica' ? 0.18 : isChorus ? 0.36 : 0.28,
+        (isPhraseFill ? 0.34 : variant === 'acustica' ? 0.18 : isChorus ? 0.38 : 0.29) * velScale * fillScale,
         presetList[0] === 'trap_drill' || presetList[0] === 'pop_rock'
       );
     }
 
-    // 5. Latin Bongó / Tambora / Clave (fused G2 + G3)
-    if (g1.perc[s] || g3.perc[s]) {
+    // 5. Latin Bongó / Tambora / Clave (fused G2 + G3 with real panning)
+    if (g1.perc[s] || g3.perc[s] || (isPhraseFill && s % 2 === 1)) {
       synthLatinPerc(
         percL,
         percR,
         startIdx,
         s % 4 === 1 || s % 4 === 3,
-        isIntro ? 0.17 : variant === 'bailable' ? 0.3 : 0.24,
+        (isIntro ? 0.17 : variant === 'bailable' ? 0.32 : 0.25) * velScale,
         presetList.includes('salsa')
       );
     }
 
-    // 6. Harmonic Chords (G2 chords blended with Acústica fingerpicked guitars or Bailable stabs)
+    // 6. Harmonic Chords (strummed offset between voices for natural guitar/keys realism!)
     const chordCode = variant === 'acustica' ? (s % 2 === 0 ? 2 : 0) : g2.chord[s] || g1.chord[s];
     if (chordCode > 0) {
       const isArp = chordCode === 2 || variant === 'acustica';
       const chordMidis = isArp ? [ch.voicingMidis[s % ch.voicingMidis.length]] : ch.voicingMidis;
-      const amp = isChorus ? 0.14 : 0.11;
+      const amp = (isChorus ? 0.155 : isOutro ? 0.09 : 0.115) * velScale;
       const chosenInst = variant === 'acustica' ? 'guitar' : g2.chordInst;
 
       chordMidis.forEach((m, idx) => {
         const freq = midiToFreq(m);
-        const pan = idx % 2 === 0 ? -0.38 : 0.38;
-        const dur = isArp ? stepDur * 2.4 : stepDur * 3.3;
+        const pan = idx % 2 === 0 ? -0.44 : 0.44;
+        const strumOffset = Math.floor(idx * 0.009 * SAMPLE_RATE); // subtle human strum
+        const dur = isArp ? stepDur * 2.5 : stepDur * 3.4;
 
         if (chosenInst === 'guitar') {
-          synthKarplusGuitar(harmL, harmR, startIdx, freq, dur, amp * 1.38, pan, 0.46);
+          synthKarplusGuitar(harmL, harmR, startIdx + strumOffset, freq, dur, amp * 1.42, pan, 0.47);
         } else if (chosenInst === 'piano') {
-          synthFMPiano(harmL, harmR, startIdx, freq, dur, amp * 0.96, pan, 1.85);
+          synthFMPiano(harmL, harmR, startIdx + strumOffset, freq, dur, amp * 1.0, pan, 1.9);
         } else {
-          synthReedOrBrass(harmL, harmR, startIdx, freq, dur, amp * 0.72, pan, chosenInst === 'brass');
+          synthReedOrBrass(harmL, harmR, startIdx + strumOffset, freq, dur, amp * 0.76, pan, chosenInst === 'brass');
         }
+      });
+    }
+
+    // 6b. Chorus Stereo Brass / Warm String Lift on Bar Downbeat
+    if (isChorus && s === 0 && variant !== 'acustica') {
+      ch.voicingMidis.slice(0, 3).forEach((m, idx) => {
+        synthReedOrBrass(
+          harmL,
+          harmR,
+          startIdx,
+          midiToFreq(m + 12),
+          barDur * 0.88,
+          0.075,
+          idx === 0 ? -0.48 : idx === 1 ? 0 : 0.48,
+          true
+        );
       });
     }
 
@@ -959,22 +991,22 @@ export function generateProFusionStems48k(options: {
       }
       const melMidi = ch.melodyMidis[noteSlot];
       const freq = midiToFreq(melMidi);
-      const melAmp = isChorus ? 0.16 : isBridge ? 0.17 : 0.12;
-      const melDur = stepDur * (variant === 'acustica' ? 2.4 : 1.7);
+      const melAmp = (isChorus ? 0.165 : isBridge ? 0.175 : 0.12) * velScale;
+      const melDur = stepDur * (variant === 'acustica' ? 2.5 : 1.75);
       const leadInst = variant === 'acustica' ? 'guitar' : variant === 'bailable' && isChorus ? 'brass' : g3.leadInst;
 
       if (leadInst === 'guitar') {
-        synthKarplusGuitar(harmL, harmR, startIdx, freq, melDur, melAmp * 1.42, 0.14, 0.52);
+        synthKarplusGuitar(harmL, harmR, startIdx, freq, melDur, melAmp * 1.45, 0.18, 0.54);
       } else if (leadInst === 'piano') {
-        synthFMPiano(harmL, harmR, startIdx, freq, melDur, melAmp, 0.14, 2.35);
+        synthFMPiano(harmL, harmR, startIdx, freq, melDur, melAmp, 0.16, 2.4);
       } else {
-        synthReedOrBrass(harmL, harmR, startIdx, freq, melDur, melAmp * 0.8, 0.14, leadInst === 'brass');
+        synthReedOrBrass(harmL, harmR, startIdx, freq, melDur, melAmp * 0.84, 0.16, leadInst === 'brass');
       }
     }
   }
 
   // Smooth ending fade & combine clean stereo stems into full backing mix
-  const fadeSamples = Math.floor(1.2 * SAMPLE_RATE);
+  const fadeSamples = Math.floor(1.4 * SAMPLE_RATE);
   for (let i = 0; i < totalSamples; i++) {
     const f = i > totalSamples - fadeSamples ? (totalSamples - i) / fadeSamples : 1;
     bassL[i] *= f;
@@ -983,14 +1015,15 @@ export function generateProFusionStems48k(options: {
     percR[i] *= f;
     harmL[i] *= f;
     harmR[i] *= f;
-    mixL[i] = bassL[i] + percL[i] + harmL[i];
-    mixR[i] = bassR[i] + percR[i] + harmR[i];
+    mixL[i] = bassL[i] * 0.92 + percL[i] * 0.96 + harmL[i] * 0.88;
+    mixR[i] = bassR[i] * 0.92 + percR[i] * 0.96 + harmR[i] * 0.88;
   }
 
-  applyRoomReverbAndMaster(bassL, bassR);
-  applyRoomReverbAndMaster(percL, percR);
-  applyRoomReverbAndMaster(harmL, harmR);
-  applyRoomReverbAndMaster(mixL, mixR);
+  // Bass stays punchy & dry (no reverb mud); percussion gets subtle tight room; harmony gets lush studio room
+  applyRoomReverbAndMaster(bassL, bassR, { applyReverb: false, targetPeak: 0.88 });
+  applyRoomReverbAndMaster(percL, percR, { applyReverb: true, wetMix: 0.45, targetPeak: 0.92 });
+  applyRoomReverbAndMaster(harmL, harmR, { applyReverb: true, wetMix: 1.0, targetPeak: 0.88 });
+  applyRoomReverbAndMaster(mixL, mixR, { applyReverb: true, wetMix: 0.35, targetPeak: 0.95 });
 
   writeStereoWav48k(options.outBassPath, bassL, bassR);
   writeStereoWav48k(options.outPercPath, percL, percR);

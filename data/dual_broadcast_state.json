@@ -11,15 +11,15 @@
     "isRecording": true,
     "isPlaying": true,
     "autonomousMode": true,
-    "currentTitle": "CHRISTIAN NODAL: RETUMBA EN LA CIUDAD",
-    "currentFormat": "Urbano latino · 48kHz Master",
-    "currentMediaUrl": "/media/christian_nodal_retumba_en_48k_1797630563356_0bpj.mp3",
+    "currentTitle": "CAMBIO USCIS: TEMPORADA NOCTURNA · EDICIÓN 693",
+    "currentFormat": "Navidad: Pop · 48kHz Master",
+    "currentMediaUrl": "/media/cambio_uscis_temporada_noc_48k_1797648008554_0obn.mp3",
     "currentMediaType": "audio",
     "posterUrl": "/src/assets/images/cover_dembow_navidad_album_1796523356111.jpg",
     "queueCount": 110,
-    "cyclesCompleted": 7,
-    "uptimeSec": 350,
-    "lastHeartbeatAt": "2026-12-18T21:49:40.800Z"
+    "cyclesCompleted": 18,
+    "uptimeSec": 625,
+    "lastHeartbeatAt": "2026-12-19T02:40:22.514Z"
   },
   "lineB": {
     "lineId": "B",
@@ -30,17 +30,113 @@
     "isRecording": true,
     "isPlaying": true,
     "autonomousMode": true,
-    "currentTitle": "EL FORENSE: CÓDIGO EN 8K — Cap 1 · Establecimiento Aéreo #1",
-    "currentFormat": "Muñequitos 2D/3D/Anime · Hollywood Teal & Gold",
-    "currentMediaUrl": "/cinema8k_media/clip_1_9_1797630425215.mp4",
+    "currentTitle": "DESDE SANTO DOMINGO (DEMBOW DOMINICANO)",
+    "currentFormat": "Dembow Dominicano · Voz Libre 6 sec.",
+    "currentMediaUrl": "/orchestrator_media/mir_mxtt6n9a_lfa_video.mp4",
     "currentMediaType": "video",
-    "posterUrl": "/cinema8k_media/sb_1_9_1797630424990.jpg",
+    "posterUrl": "/orchestrator_media/mir_mxtt6n9a_lfa_poster.jpg",
     "queueCount": 2,
-    "cyclesCompleted": 3,
-    "uptimeSec": 350,
-    "lastHeartbeatAt": "2026-12-18T21:49:29.346Z"
+    "cyclesCompleted": 4,
+    "uptimeSec": 625,
+    "lastHeartbeatAt": "2026-12-19T02:40:25.749Z"
   },
   "events": [
+    {
+      "id": "evt-1797648025749-fv6c",
+      "timestamp": "2026-12-19T02:40:25.749Z",
+      "type": "live_record_air",
+      "sourceLine": "B",
+      "targetLine": "B",
+      "message": "Estudio B transmitiendo al aire mientras graba: \"DESDE SANTO DOMINGO (DEMBOW DOMINICANO)\"."
+    },
+    {
+      "id": "evt-1797648022494-r9jn",
+      "timestamp": "2026-12-19T02:40:22.494Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"CAMBIO USCIS: TEMPORADA NOCTURNA · EDICIÓN 693\"."
+    },
+    {
+      "id": "evt-1797647992113-wxzh",
+      "timestamp": "2026-12-19T02:39:52.113Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"JUSTIN TIMBERLAKE: TIERRA & ASFALTO\"."
+    },
+    {
+      "id": "evt-1797647927909-ynrd",
+      "timestamp": "2026-12-19T02:38:47.909Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"POBLACIÓN CRECIÓ: RETUMBA EN LA CIUDAD\"."
+    },
+    {
+      "id": "evt-1797647912419-uau5",
+      "timestamp": "2026-12-19T02:38:32.419Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"ESTÁ PLANIFICANDO: RETUMBA EN LA CIUDAD\"."
+    },
+    {
+      "id": "evt-1797647906435-qtl5",
+      "timestamp": "2026-12-19T02:38:26.435Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"CONQUISTA MUSICAL CARIBE (BACHATA MODERNA)\"."
+    },
+    {
+      "id": "evt-1797647864760-lpbq",
+      "timestamp": "2026-12-19T02:37:44.760Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"CAMBIO USCIS: TEMPORADA NOCTURNA · EDICIÓN 653\"."
+    },
+    {
+      "id": "evt-1797647836937-inv2",
+      "timestamp": "2026-12-19T02:37:16.937Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"JUSTIN TIMBERLAKE: LA HISTORIA DETRÁS\"."
+    },
+    {
+      "id": "evt-1797647795466-mscv",
+      "timestamp": "2026-12-19T02:36:35.466Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"MARÍA JOSÉ: EL LÁPIZ TRIUNFA\"."
+    },
+    {
+      "id": "evt-1797647778662-vd7w",
+      "timestamp": "2026-12-19T02:36:18.662Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"ESTÁ PLANIFICANDO: SIN GUION EN VIVO\"."
+    },
+    {
+      "id": "evt-1797647742753-80mc",
+      "timestamp": "2026-12-19T02:35:42.753Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"CAMBIO USCIS: EL LÁPIZ TRIUNFA\"."
+    },
+    {
+      "id": "evt-1797647727128-9ybl",
+      "timestamp": "2026-12-19T02:35:27.128Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"AVENGERS DOOMSDAY: LUCES DORADAS\"."
+    },
     {
       "id": "evt-1797630580800-ll0z",
       "timestamp": "2026-12-18T21:49:40.800Z",

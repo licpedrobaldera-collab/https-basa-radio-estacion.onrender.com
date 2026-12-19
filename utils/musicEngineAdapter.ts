@@ -3,6 +3,7 @@ import path from 'node:path';
 import os from 'node:os';
 import { spawn } from 'node:child_process';
 import { FusionVariant, generateProFusionStems48k, ProSynthPreset } from './proMusicEngine';
+import { synthesizeFullStructuredVocals } from './multiAiOrchestrator';
 
 function runFfmpegAsync(args: string[]): Promise<boolean> {
   return new Promise((resolve) => {
@@ -275,66 +276,24 @@ export async function renderVariantPackage(params: {
     const choirStemWav = path.join(tmpDir, 'choir_full.wav');
 
     if (!vocalCfg.isInstrumental && params.lyrics.trim()) {
-      const cleanLines = params.lyrics
-        .replace(/\[[^\]]+\]/g, ' ')
-        .replace(/\s+/g, ' ')
-        .trim();
-      const mid = Math.min(200, Math.floor(cleanLines.length / 2));
-      const verseText = cleanLines.slice(0, mid || 160).trim() || params.title;
-      const chorusText = cleanLines.slice(mid, mid + 200).trim() || verseText;
+      const multi = await synthesizeFullStructuredVocals({
+        lyrics: params.lyrics,
+        title: params.title,
+        genre: params.genres.join(' + ') || 'Bachata Moderna',
+        vocalType: params.vocalType,
+        language: params.language,
+        ttsLang: params.ttsLang,
+        durationSec: dsp.durationSec,
+        verseStartSec: dsp.verseStartSec,
+        chorusStartSec: dsp.chorusStartSec,
+        bridgeStartSec: dsp.bridgeStartSec,
+        tmpDir,
+        synthesizeVocal: params.synthesizeVocal,
+      });
 
-      const v1Path = path.join(tmpDir, 'v1.wav');
-      const v2Path = path.join(tmpDir, 'v2.wav');
-      const styleDesc = `Rhythmic musical singing (${params.genres.join(' + ')}) with ${params.vocalType} delivery in ${params.language}`;
-
-      const [ok1, ok2] = await Promise.all([
-        params.synthesizeVocal(verseText, v1Path, styleDesc, params.ttsLang, params.language, vocalCfg.voice),
-        params.synthesizeVocal(chorusText, v2Path, `${styleDesc}, powerful chorus`, params.ttsLang, params.language, vocalCfg.voice),
-      ]);
-
-      const activeParts: { file: string; delayMs: number }[] = [];
-      if (ok1) activeParts.push({ file: v1Path, delayMs: Math.round(dsp.verseStartSec * 1000) });
-      if (ok2) activeParts.push({ file: v2Path, delayMs: Math.round(dsp.chorusStartSec * 1000) });
-
-      if (activeParts.length > 0) {
+      if (multi.leadWavPath && fs.existsSync(multi.leadWavPath)) {
+        fs.copyFileSync(multi.leadWavPath, leadStemWav);
         hasLeadVocals = true;
-        const ffArgs: string[] = ['-y', '-f', 'lavfi', '-i', `anullsrc=r=48000:cl=stereo`];
-        activeParts.forEach((p) => ffArgs.push('-i', p.file));
-
-        const pitchFilter =
-          Math.abs(vocalCfg.pitchShiftRatio - 1) > 0.01
-            ? `asetrate=48000*${vocalCfg.pitchShiftRatio.toFixed(2)},aresample=48000,atempo=${(1 / vocalCfg.pitchShiftRatio).toFixed(3)},`
-            : '';
-
-        const chains = activeParts
-          .map(
-            (p, idx) =>
-              `[${idx + 1}:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,` +
-              `${pitchFilter}highpass=f=90,equalizer=f=3000:t=q:w=1.4:g=2.5,` +
-              `acompressor=threshold=-16dB:ratio=3:attack=8:release=140,adelay=${p.delayMs}|${p.delayMs}[vp${idx}]`
-          )
-          .join(';');
-
-        const inputs = `[0:a]atrim=duration=${dsp.durationSec.toFixed(2)}[sil];${activeParts
-          .map((_, i) => `[vp${i}]`)
-          .join('')}`;
-        const okLead = await runFfmpegAsync([
-          ...ffArgs,
-          '-filter_complex',
-          `${chains};${inputs}[sil]amix=inputs=${activeParts.length + 1}:duration=last:normalize=0[leadout]`,
-          '-map',
-          '[leadout]',
-          '-t',
-          dsp.durationSec.toFixed(2),
-          '-c:a',
-          'pcm_s16le',
-          '-ar',
-          '48000',
-          leadStemWav,
-        ]);
-        if (!okLead || !fs.existsSync(leadStemWav)) {
-          hasLeadVocals = false;
-        }
       }
     }
 
