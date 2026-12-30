@@ -5652,7 +5652,9 @@ async function startServer() {
         posterUrl: job.posterUrl,
         backdropUrl: job.posterUrl,
         videoUrl: job.videoUrl || undefined,
+        videoDataUrl: job.videoUrl || undefined,
         audioUrl: job.mp3Url,
+        audioDataUrl: job.mp3Url,
         protagonista: OFFICIAL_AUTHOR,
         authorCredit: OFFICIAL_AUTHOR,
         studioBrand: OFFICIAL_STUDIO,
@@ -5767,12 +5769,18 @@ async function startServer() {
         synopsis: series.synopsis,
         genre: `${series.genre} / BASA Studio 8K`,
         year: new Date().getFullYear(),
-        duration: isMovie ? 'Película 8K · Master 48kHz' : `${series.episodes.length} Episodios · X${series.improvementMultiplier}`,
+        duration: series.actualVideoDurationSec
+          ? `${series.actualVideoDurationSec}s REAL · ${series.scenesRenderedCount || 1} escenas`
+          : isMovie
+          ? `${series.targetDurationSec || 30}s · Master 48kHz`
+          : `${series.episodes.length} Episodios · X${series.improvementMultiplier}`,
         rating: series.rating,
         posterUrl: series.posterUrl,
         backdropUrl: series.backdropUrl,
         videoUrl: series.trailerVideoUrl || undefined,
+        videoDataUrl: series.trailerVideoUrl || undefined,
         audioUrl: series.masterAudioUrl || undefined,
+        audioDataUrl: series.masterAudioUrl || undefined,
         protagonista: OFFICIAL_AUTHOR,
         authorCredit: OFFICIAL_AUTHOR,
         studioBrand: OFFICIAL_STUDIO,

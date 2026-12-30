@@ -12,6 +12,7 @@ import {
   buildCinemaMasterAssets,
   renderOnDemand8kImageJpg,
   renderOnDemand8kTrailerMp4,
+  SceneBriefInput,
 } from './sonyNetflix8kBuilder';
 import type { VocalSynthFn } from './multiAiOrchestrator';
 
@@ -57,7 +58,9 @@ export function mountNetflixRadar(app: Express, deps: NetflixRadarRoutesDeps) {
     trendId?: string;
     customPremise?: string;
     formatKind?: 'serie' | 'pelicula';
+    targetDurationSec?: number;
   }): Promise<BasaNetflixSeriesRecord> => {
+    const requestedDuration = Math.max(12, Math.min(180, Math.round(Number(opts?.targetDurationSec) || 30)));
     const draft = await manager.reinventSeries10x({
       trendId: opts?.trendId,
       customPremise: opts?.customPremise,
@@ -67,6 +70,20 @@ export function mountNetflixRadar(app: Express, deps: NetflixRadarRoutesDeps) {
     });
 
     try {
+      const scenesBrief: SceneBriefInput[] = [];
+      for (const ep of draft.episodes || []) {
+        for (const sc of ep.scenes || []) {
+          const line = sc.dialogue?.map((d) => `${d.speaker}: ${d.line}`).join('. ') || ep.synopsis || draft.logline;
+          scenesBrief.push({
+            title: `${draft.formatKind === 'pelicula' ? 'Acto' : 'Ep'} ${ep.episodeNumber} · ${sc.title}`,
+            location: sc.location || 'Locación Cinematográfica 8K',
+            cameraHint: sc.cameraAndLight || 'ARRI Alexa 65 · Luz natural anamórfica',
+            narration: `${sc.action ? `${sc.action}. ` : ''}${line}`.slice(0, 260),
+            visualPrompt: `Ultra photorealistic cinema still, 35mm anamorphic lens, ${draft.genre}, ${sc.location}, ${sc.title}, ${sc.action || draft.logline}, dramatic motivated lighting, color graded, no text, no watermark, 8k film frame`,
+          });
+        }
+      }
+
       const sampleLine =
         draft.episodes[0]?.scenes[0]?.dialogue[0]?.line ||
         draft.logline;
@@ -79,6 +96,8 @@ export function mountNetflixRadar(app: Express, deps: NetflixRadarRoutesDeps) {
         genre: draft.genre,
         logline: draft.logline,
         dialogueSample: sampleLine,
+        targetDurationSec: requestedDuration,
+        scenesBrief,
         posterSourceHint: draft.posterUrl,
         synthesizeVocal: deps.synthesizeVocal,
       });
@@ -167,7 +186,8 @@ export function mountNetflixRadar(app: Express, deps: NetflixRadarRoutesDeps) {
       const trendId = req.body?.trendId ? String(req.body.trendId) : undefined;
       const customPremise = req.body?.customPremise ? String(req.body.customPremise).trim() : undefined;
       const formatKind: 'serie' | 'pelicula' = req.body?.formatKind === 'pelicula' ? 'pelicula' : 'serie';
-      const series = await produceFullWith8kAudio({ trendId, customPremise, formatKind });
+      const targetDurationSec = Math.max(12, Math.min(180, Math.round(Number(req.body?.targetDurationSec) || 30)));
+      const series = await produceFullWith8kAudio({ trendId, customPremise, formatKind, targetDurationSec });
       if (manager.getState().config.autoPublishToChannel) {
         pushPublished(series);
       }

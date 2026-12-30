@@ -9,7 +9,7 @@
   "lastScanAt": "2026-12-30T02:04:11.643Z",
   "lastAutoUpdateDay": "2026-12-30",
   "totalScans": 3,
-  "totalSeriesCreated": 3,
+  "totalSeriesCreated": 4,
   "totalUpgrades": 1,
   "netflixTrends": [
     {
@@ -634,6 +634,238 @@
     }
   ],
   "basaSeries": [
+    {
+      "id": "basa-nf10x-1798637500529-307",
+      "title": "CÓDIGO AURORA EN SANTO DOMINGO · BASA 10X",
+      "inspiredByTitle": "Berlín y la dama del armiño",
+      "inspiredByPlatform": "Netflix",
+      "genre": "Action / Crime / Thriller",
+      "seal": "BASA STUDIO ORIGINAL 10X",
+      "logline": "Una versión original, profundamente humana y 10x más real que eleva la premisa de Berlín y la dama del armiño con ciencia verificable e inteligencia artificial de última generación.",
+      "synopsis": "Bajo el sello BASA Studio (Lic. Pedro Baldera), esta serie original reinventa el suspenso de Action / Crime / Thriller con diálogos naturales de calle y laboratorio, física y ciencia real (Sinematografi Partisipatif dalam Two Worlds, One Voice: Pengalaman Anak yang Bekerja di Jalanan dan Komunitas Anak Teran), e innovaciones IA detectadas hoy (DEYES: Denoise Everything You Ever Saw: Pretrained Visual Priors for Spatiotemporal Monte Carlo Denoising).",
+      "rating": "10/10 · BASA STUDIO 10X",
+      "editionVersion": 1,
+      "improvementMultiplier": 10,
+      "posterUrl": "/netflix_radar_media/basa-nf10x-1798637500529-307_poster.jpg",
+      "backdropUrl": "https://static.tvmaze.com/uploads/images/original_untouched/624/1562149.jpg",
+      "director": "Lic. Pedro Baldera · BASA Studio",
+      "engineUsed": "BASA Studio 10X Showrunner + Live TVmaze/HF/OpenAlex/NASA",
+      "upgradeMatrix": {
+        "originalRefTitle": "Berlín y la dama del armiño (Netflix)",
+        "realismUpgrade": "Conflictos humanos con consecuencias reales, psicología creíble y datos verificables (sin clichés).",
+        "naturalDialogueUpgrade": "Subtexto, pausas, tono conversacional natural en español e inglés y emoción contenida.",
+        "cinematographyUpgrade": "Óptica ARRI Alexa 65 / 35mm anamórfico virtual, luz práctica motivada y masterizado 8K UHD.",
+        "aiTechUpgrade": "Integra capacidades IA detectadas hoy: Video & Cine 8K + Audio / Voz / Música IA + Video & Cine 8K.",
+        "scienceEduUpgrade": "Respaldado por fuentes reales: OpenAlex Ciencia & Edu + OpenAlex Ciencia & Edu + OpenAlex Ciencia & Edu.",
+        "soundUpgrade": "Diseño sonoro 48kHz, música original por escena y masterización -14 LUFS sin ruido sintético."
+      },
+      "aiFeaturesApplied": [
+        {
+          "id": "hfp-2612.41484",
+          "source": "HuggingFace Daily Papers",
+          "capability": "Video & Cine 8K",
+          "title": "DEYES: Denoise Everything You Ever Saw: Pretrained Visual Priors for Spatiotemporal Monte Carlo Denoising",
+          "summary": "Physically based rendering produces much of the synthetic data that vision models train on, and Monte Carlo sampling sets its cost. A denoiser must reconstruct unbounded linear HDR radiance corrupted by heavy-tailed noise, a probl",
+          "metricLabel": "1 disc. · Nuevo hoy",
+          "externalUrl": "https://huggingface.co/papers/2612.41484",
+          "detectedAt": "2026-12-30T02:04:10.496Z"
+        },
+        {
+          "id": "hfp-2612.45073",
+          "source": "HuggingFace Daily Papers",
+          "capability": "Audio / Voz / Música IA",
+          "title": "Should Chinese Open-Weight Language Models Be Trusted in Production? A Controlled Comparison of Five Chinese and Five US",
+          "summary": "US agencies and companies are restricting Chinese open-weight language models, citing risks that include data leaving for China, hidden backdoors, weaker code for some users, and state narratives. I test these claims on five Chine",
+          "metricLabel": "1 disc. · Nuevo hoy",
+          "externalUrl": "https://huggingface.co/papers/2612.45073",
+          "detectedAt": "2026-12-30T02:04:10.496Z"
+        },
+        {
+          "id": "hfp-2612.21216",
+          "source": "HuggingFace Daily Papers",
+          "capability": "Video & Cine 8K",
+          "title": "Covert Attenuation and Trainable Persistence of Antagonistic Behavior in LLMs",
+          "summary": "A large language model (LLM) can comply with a behavioral instruction in form while substantially altering its substance. We identify covert behavioral attenuation, a phenomenon in which models systematically soften requested soci",
+          "metricLabel": "2 disc. · Nuevo hoy",
+          "externalUrl": "https://huggingface.co/papers/2612.21216",
+          "detectedAt": "2026-12-30T02:04:10.496Z"
+        }
+      ],
+      "sciEduRefsApplied": [
+        {
+          "id": "oa-W7252987455",
+          "source": "OpenAlex Ciencia & Edu",
+          "topic": "Educación IA",
+          "title": "Sinematografi Partisipatif dalam Two Worlds, One Voice: Pengalaman Anak yang Bekerja di Jalanan dan Komunitas Anak Teran",
+          "summary": "Publicación científica verificada (2027) en educación, IA y ciencia aplicada para rigor narrativo.",
+          "dateHint": "2027-01-10",
+          "externalUrl": "https://doi.org/10.63447/jimik.v8i1.2347",
+          "detectedAt": "2026-12-30T02:04:10.497Z"
+        },
+        {
+          "id": "oa-W7224091523",
+          "source": "OpenAlex Ciencia & Edu",
+          "topic": "Educación IA",
+          "title": "A Brick in the Creative Wall: The Cultural and Creative Production System Facing the Challenge of Generative Artificial ",
+          "summary": "Publicación científica verificada (2027) en educación, IA y ciencia aplicada para rigor narrativo.",
+          "dateHint": "2027-01-03",
+          "externalUrl": "https://doi.org/10.3917/e.jie.pr2.0219",
+          "detectedAt": "2026-12-30T02:04:10.497Z"
+        },
+        {
+          "id": "oa-W7239354730",
+          "source": "OpenAlex Ciencia & Edu",
+          "topic": "Educación IA",
+          "title": "Speaking challenges and strategies of tertiary-level group discussions",
+          "summary": "Publicación científica verificada (2027) en educación, IA y ciencia aplicada para rigor narrativo.",
+          "dateHint": "2027-01-01",
+          "externalUrl": "https://doi.org/10.58256/6x683v17",
+          "detectedAt": "2026-12-30T02:04:10.497Z"
+        }
+      ],
+      "episodes": [
+        {
+          "episodeNumber": 1,
+          "title": "Episodio 1 · Lo Que Nadie Quiso Ver",
+          "duration": "48 min",
+          "synopsis": "Una investigación real en Santo Domingo e instalaciones internacionales revela un patrón que supera toda ficción de Netflix.",
+          "realisticHook": "Basado en un dilema real documentado en OpenAlex Ciencia & Edu.",
+          "aiFeatureUsed": "DEYES: Denoise Everything You Ever Saw: Pretrained Visual Priors for Spatiotemporal Monte Carlo Denoising",
+          "scenes": [
+            {
+              "sceneNumber": 1,
+              "title": "La Prueba en Silencio",
+              "location": "Sala de Datos & Laboratorio BASA (Noche, Lluvia)",
+              "cameraAndLight": "ARRI Alexa 65 · 35mm Anamórfico · Luz práctica fría/dorada sin filtro artificial",
+              "action": "Cámara en mano sigue la respiración de Elena mientras descubre un error real en los datos del monitor.",
+              "dialogue": [
+                {
+                  "speaker": "Dra. Elena Vidal",
+                  "emotion": "contenida, natural",
+                  "line": "Mira el registro de las tres y doce. Esto no es un fallo del modelo… alguien borró la mitad de la evidencia."
+                },
+                {
+                  "speaker": "Lic. Pedro Baldera",
+                  "emotion": "firme, sereno",
+                  "line": "Entonces no corramos. Guardemos copia en tres líneas y que hable la prueba frente al mundo."
+                }
+              ],
+              "scienceEduCallout": "Referencia educativa real: Sinematografi Partisipatif dalam Two Worlds, One Voice: Pengalaman Anak yang Bekerja di Jalanan dan Komunitas Anak Teran."
+            },
+            {
+              "sceneNumber": 2,
+              "title": "La Decisión Humana",
+              "location": "Azotea sobre la ciudad al amanecer",
+              "cameraAndLight": "50mm Cine Prime · Hora azul natural · Profundidad de campo orgánica",
+              "action": "Sin música exagerada: solo el viento urbano y un silencio tenso antes de tomar la decisión final.",
+              "dialogue": [
+                {
+                  "speaker": "Mateo Cruz",
+                  "emotion": "honesto, cansado",
+                  "line": "Si publicamos esto hoy, nos cierran las puertas. Si callamos, se repite la historia."
+                },
+                {
+                  "speaker": "Dra. Elena Vidal",
+                  "emotion": "decidida",
+                  "line": "La verdad siempre incomoda primero… pero es lo único que sobrevive diez años."
+                }
+              ],
+              "scienceEduCallout": "IA detectada integrada hoy: Video & Cine 8K."
+            }
+          ]
+        },
+        {
+          "episodeNumber": 2,
+          "title": "Episodio 2 · Código de Carne y Hueso",
+          "duration": "52 min",
+          "synopsis": "El equipo demuestra en vivo cómo la tecnología más reciente sirve para educar y proteger la verdad sin perder la humanidad.",
+          "realisticHook": "Giro basado en hallazgos de OpenAlex Ciencia & Edu.",
+          "aiFeatureUsed": "Should Chinese Open-Weight Language Models Be Trusted in Production? A Controlled Comparison of Five Chinese and Five US",
+          "scenes": [
+            {
+              "sceneNumber": 1,
+              "title": "La Demostración",
+              "location": "Auditorio Científico & Centro de Transmisión Dual",
+              "cameraAndLight": "Travelling lento 24mm IMAX · Reflejos reales de pantalla sobre rostros",
+              "action": "Las pantallas sincronizan audio real, papers científicos y telemetría en vivo sin trucos.",
+              "dialogue": [
+                {
+                  "speaker": "Lic. Pedro Baldera",
+                  "emotion": "inspirador, cercano",
+                  "line": "La diferencia no es tener la máquina más grande. Es hacer una historia que se sienta tan real que te cambie la mirada."
+                }
+              ],
+              "scienceEduCallout": "Integración real: A Brick in the Creative Wall: The Cultural and Creative Production System Facing the Challenge of Generative Artificial ."
+            }
+          ]
+        },
+        {
+          "episodeNumber": 3,
+          "title": "Episodio 3 · Señal Abierta al Mundo",
+          "duration": "55 min",
+          "synopsis": "Final de temporada cinematográfico: transmisión simultánea en Línea A y Línea B que consolida un nuevo estándar audiovisual.",
+          "realisticHook": "Conclusión emocional honesta, memorable y con puerta abierta a Temporada 2.",
+          "aiFeatureUsed": "Covert Attenuation and Trainable Persistence of Antagonistic Behavior in LLMs",
+          "scenes": [
+            {
+              "sceneNumber": 1,
+              "title": "La Emisión Imparable",
+              "location": "Estudio Maestro BASA Internacional",
+              "cameraAndLight": "Plano secuencia anamórfico · Contraluz dorado editorial",
+              "action": "El conteo llega a cero y la audiencia global conecta en vivo con el estreno.",
+              "dialogue": [
+                {
+                  "speaker": "Dra. Elena Vidal",
+                  "emotion": "aliviada, sonrisa real",
+                  "line": "No imitamos una serie famosa… la superamos haciendo algo nuestro y verdadero."
+                }
+              ],
+              "scienceEduCallout": "Rigor técnico: 2 disc. · Nuevo hoy."
+            }
+          ]
+        }
+      ],
+      "cast": [
+        {
+          "name": "Lic. Pedro Baldera",
+          "role": "Showrunner / Director Forense",
+          "profile": "Rigor investigativo, humanidad y visión tecnológica."
+        },
+        {
+          "name": "Dra. Elena Vidal",
+          "role": "Protagonista / Científica IA",
+          "profile": "Natural, brillante, escéptica ante el humo tecnológico."
+        },
+        {
+          "name": "Mateo Cruz",
+          "role": "Productor de Campo & Estratega",
+          "profile": "Conecta la calle real con la narrativa internacional."
+        }
+      ],
+      "publishedToChannel": true,
+      "channelProdId": "basa-nf10x-1798637500529-307",
+      "studioLine": "B",
+      "formatKind": "pelicula",
+      "poster8kUrl": "/api/netflix-radar/export/basa-nf10x-1798637500529-307?format=image_8k",
+      "export8kVideoUrl": "/api/netflix-radar/export/basa-nf10x-1798637500529-307?format=mp4_8k",
+      "createdAt": "2026-12-30T13:31:40.529Z",
+      "updatedAt": "2026-12-30T13:32:46.669Z",
+      "masterAudioUrl": "/netflix_radar_media/basa-nf10x-1798637500529-307_audio.mp3",
+      "trailerVideoUrl": "/netflix_radar_media/basa-nf10x-1798637500529-307_trailer.mp4",
+      "hasNarrationVoice": true,
+      "audioDurationSec": 45,
+      "actualVideoDurationSec": 45,
+      "targetDurationSec": 45,
+      "scenesRenderedCount": 4,
+      "audioPreset": "orchestral",
+      "agentsUsed": [
+        "Agente Compositor 48kHz (orchestral · 108 BPM · 45s exactos)",
+        "Agente Fotografía 8K (1/4 escenas Pollinations Flux)",
+        "Agente Doblaje & Locución IA (4/4 escenas con voz)",
+        "Masterización EBU R128 (-14 LUFS / 48kHz / 45s)",
+        "Agente Editor Multi-Escena (4 escenas · 45s verificados)"
+      ]
+    },
     {
       "id": "basa-nf10x-1798636731095-605",
       "title": "EL ÚLTIMO CÓDIGO DE LUZ EN SANTO DOMINGO · BASA 10X",
@@ -1337,6 +1569,13 @@
     }
   ],
   "updateLogs": [
+    {
+      "id": "log-1798637500529-623",
+      "time": "2026-12-30T13:31:40.529Z",
+      "event": "Película Original 10X Creada (BASA Studio)",
+      "detail": "\"CÓDIGO AURORA EN SANTO DOMINGO · BASA 10X\" superando tendencia \"Berlín y la dama del armiño\" (Netflix).",
+      "counts": "v1 · x10 · 3 actos"
+    },
     {
       "id": "log-1798636731095-464",
       "time": "2026-12-30T13:18:51.095Z",

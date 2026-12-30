@@ -11,15 +11,15 @@
     "isRecording": true,
     "isPlaying": true,
     "autonomousMode": true,
-    "currentTitle": "\"COLINA DE ARENA\"",
-    "currentFormat": "Música latina · 48kHz Master",
-    "currentMediaUrl": "/media/colina_de_arena_48k_1798636739595_2vd7.mp3",
+    "currentTitle": "NOMBRAR EL TÍTULO DEL ÁLBUM... · EDICIÓN 993",
+    "currentFormat": "Merengue Clásico · 48kHz Master",
+    "currentMediaUrl": "/media/nombrar_el_t_tulo_del_lbum_48k_1798637519355_u2k4.mp3",
     "currentMediaType": "audio",
     "posterUrl": "/src/assets/images/cover_dembow_navidad_album_1796523356111.jpg",
     "queueCount": 110,
-    "cyclesCompleted": 41,
-    "uptimeSec": 1485,
-    "lastHeartbeatAt": "2026-12-30T13:19:13.957Z"
+    "cyclesCompleted": 44,
+    "uptimeSec": 1675,
+    "lastHeartbeatAt": "2026-12-30T13:32:42.989Z"
   },
   "lineB": {
     "lineId": "B",
@@ -30,17 +30,49 @@
     "isRecording": true,
     "isPlaying": true,
     "autonomousMode": true,
-    "currentTitle": "EL ÚLTIMO CÓDIGO DE LUZ EN SANTO DOMINGO · BASA 10X (Película BASA x10)",
-    "currentFormat": "Original BASA Studio 8K · vs Berlín",
-    "currentMediaUrl": "/netflix_radar_media/basa-nf10x-1798636731095-605_trailer.mp4",
+    "currentTitle": "CÓDIGO AURORA EN SANTO DOMINGO · BASA 10X (Película BASA x10)",
+    "currentFormat": "Original BASA Studio 8K · vs Berlín y la dama del armiño",
+    "currentMediaUrl": "/netflix_radar_media/basa-nf10x-1798637500529-307_trailer.mp4",
     "currentMediaType": "video",
-    "posterUrl": "/netflix_radar_media/basa-nf10x-1798636731095-605_poster.jpg",
+    "posterUrl": "/netflix_radar_media/basa-nf10x-1798637500529-307_poster.jpg",
     "queueCount": 2,
-    "cyclesCompleted": 14,
-    "uptimeSec": 1485,
-    "lastHeartbeatAt": "2026-12-30T13:19:13.990Z"
+    "cyclesCompleted": 15,
+    "uptimeSec": 1675,
+    "lastHeartbeatAt": "2026-12-30T13:32:46.687Z"
   },
   "events": [
+    {
+      "id": "evt-1798637566687-6ivm",
+      "timestamp": "2026-12-30T13:32:46.687Z",
+      "type": "live_record_air",
+      "sourceLine": "B",
+      "targetLine": "B",
+      "message": "Estudio B transmitiendo al aire mientras graba: \"CÓDIGO AURORA EN SANTO DOMINGO · BASA 10X (Película BASA x10)\"."
+    },
+    {
+      "id": "evt-1798637532961-4ci7",
+      "timestamp": "2026-12-30T13:32:12.961Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"NOMBRAR EL TÍTULO DEL ÁLBUM... · EDICIÓN 993\"."
+    },
+    {
+      "id": "evt-1798637453673-liso",
+      "timestamp": "2026-12-30T13:30:53.673Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"ALLÁ MIAMI: TEMPORADA NOCTURNA\"."
+    },
+    {
+      "id": "evt-1798637403932-5vfn",
+      "timestamp": "2026-12-30T13:30:03.932Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"NOCTURNO DE VOCES SUSURRADAS\"."
+    },
     {
       "id": "evt-1798636753990-y4b5",
       "timestamp": "2026-12-30T13:19:13.990Z",
@@ -328,38 +360,6 @@
       "sourceLine": "A",
       "targetLine": "A",
       "message": "Estudio A transmitiendo al aire mientras graba: \"JUSTIN TIMBERLAKE: TIERRA & ASFALTO\"."
-    },
-    {
-      "id": "evt-1797647927909-ynrd",
-      "timestamp": "2026-12-19T02:38:47.909Z",
-      "type": "live_record_air",
-      "sourceLine": "A",
-      "targetLine": "A",
-      "message": "Estudio A transmitiendo al aire mientras graba: \"POBLACIÓN CRECIÓ: RETUMBA EN LA CIUDAD\"."
-    },
-    {
-      "id": "evt-1797647912419-uau5",
-      "timestamp": "2026-12-19T02:38:32.419Z",
-      "type": "live_record_air",
-      "sourceLine": "A",
-      "targetLine": "A",
-      "message": "Estudio A transmitiendo al aire mientras graba: \"ESTÁ PLANIFICANDO: RETUMBA EN LA CIUDAD\"."
-    },
-    {
-      "id": "evt-1797647906435-qtl5",
-      "timestamp": "2026-12-19T02:38:26.435Z",
-      "type": "live_record_air",
-      "sourceLine": "A",
-      "targetLine": "A",
-      "message": "Estudio A transmitiendo al aire mientras graba: \"CONQUISTA MUSICAL CARIBE (BACHATA MODERNA)\"."
-    },
-    {
-      "id": "evt-1797647864760-lpbq",
-      "timestamp": "2026-12-19T02:37:44.760Z",
-      "type": "live_record_air",
-      "sourceLine": "A",
-      "targetLine": "A",
-      "message": "Estudio A transmitiendo al aire mientras graba: \"CAMBIO USCIS: TEMPORADA NOCTURNA · EDICIÓN 653\"."
     }
   ]
 }

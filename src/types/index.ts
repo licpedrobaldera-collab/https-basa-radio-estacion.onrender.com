@@ -122,6 +122,8 @@ export interface ChannelProduction {
   geminiMusicPrompt?: string;
   audioDataUrl?: string;
   videoDataUrl?: string;
+  audioUrl?: string;
+  videoUrl?: string;
   verticalVideoUrl?: string;
   narrationAudioUrl?: string;
   scriptText?: string;

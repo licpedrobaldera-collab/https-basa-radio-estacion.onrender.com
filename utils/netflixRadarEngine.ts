@@ -106,6 +106,10 @@ export interface BasaNetflixSeriesRecord {
   poster8kUrl?: string;
   export8kVideoUrl?: string;
   hasNarrationVoice?: boolean;
+  audioDurationSec?: number;
+  actualVideoDurationSec?: number;
+  targetDurationSec?: number;
+  scenesRenderedCount?: number;
   audioPreset?: string;
   agentsUsed?: string[];
   createdAt: string;
@@ -834,6 +838,10 @@ Devuelve SOLO JSON válido:
       export8kVideoUrl?: string;
       posterDiskPath?: string;
       hasNarrationVoice?: boolean;
+      audioDurationSec?: number;
+      actualVideoDurationSec?: number;
+      targetDurationSec?: number;
+      scenesRenderedCount?: number;
       audioPreset?: string;
       agentsUsed?: string[];
     }
@@ -849,6 +857,10 @@ Devuelve SOLO JSON válido:
       export8kVideoUrl: assets.export8kVideoUrl || cur.export8kVideoUrl,
       posterUrl: assets.posterDiskPath || cur.posterUrl,
       hasNarrationVoice: assets.hasNarrationVoice ?? cur.hasNarrationVoice,
+      audioDurationSec: assets.audioDurationSec ?? cur.audioDurationSec,
+      actualVideoDurationSec: assets.actualVideoDurationSec ?? cur.actualVideoDurationSec,
+      targetDurationSec: assets.targetDurationSec ?? cur.targetDurationSec,
+      scenesRenderedCount: assets.scenesRenderedCount ?? cur.scenesRenderedCount,
       audioPreset: assets.audioPreset || cur.audioPreset,
       agentsUsed: assets.agentsUsed || cur.agentsUsed,
       updatedAt: new Date().toISOString(),

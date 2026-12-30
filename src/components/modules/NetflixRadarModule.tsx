@@ -109,6 +109,10 @@ interface BasaNetflixSeriesRecord {
   poster8kUrl?: string;
   export8kVideoUrl?: string;
   hasNarrationVoice?: boolean;
+  audioDurationSec?: number;
+  actualVideoDurationSec?: number;
+  targetDurationSec?: number;
+  scenesRenderedCount?: number;
   audioPreset?: string;
   agentsUsed?: string[];
   createdAt: string;
@@ -157,6 +161,7 @@ export const NetflixRadarModule: React.FC<{
   const [selectedSeriesId, setSelectedSeriesId] = useState('');
   const [customPremise, setCustomPremise] = useState('');
   const [formatKind, setFormatKind] = useState<'serie' | 'pelicula'>('serie');
+  const [targetDurationSec, setTargetDurationSec] = useState<number>(30);
   const [busyScan, setBusyScan] = useState(false);
   const [busyReinventId, setBusyReinventId] = useState<string | null>(null);
   const [busyUpgradeId, setBusyUpgradeId] = useState<string | null>(null);
@@ -220,6 +225,7 @@ export const NetflixRadarModule: React.FC<{
         body: JSON.stringify({
           trendId,
           formatKind,
+          targetDurationSec,
           customPremise: trendId ? '' : customPremise,
         }),
       });
@@ -230,7 +236,10 @@ export const NetflixRadarModule: React.FC<{
         setInnerTab('series');
         setCustomPremise('');
         onSeriesPublished?.();
-        onNotify?.(`★ Serie BASA 10X publicada: "${data.series.title}"${label ? ` (superando ${label})` : ''}`);
+        const durLabel = data.series.actualVideoDurationSec
+          ? ` (${data.series.actualVideoDurationSec}s reales · ${data.series.scenesRenderedCount || 1} escenas)`
+          : '';
+        onNotify?.(`★ Obra BASA 10X publicada: "${data.series.title}"${durLabel}${label ? ` (superando ${label})` : ''}`);
       } else {
         onNotify?.(data.error || 'No se pudo generar la serie 10X');
       }
@@ -372,10 +381,24 @@ export const NetflixRadarModule: React.FC<{
             <option value="serie">Serie 8K</option>
             <option value="pelicula">Película 8K</option>
           </select>
+          <select
+            value={targetDurationSec}
+            onChange={(e) => setTargetDurationSec(Number(e.target.value))}
+            title="Duración exacta verificada con ffprobe"
+            className="bg-black/70 border border-[#48e1eb]/45 rounded-lg px-3 py-2 text-xs font-bold text-[#48e1eb] outline-none"
+          >
+            <option value={15}>15s (2 escenas)</option>
+            <option value={30}>30s (3 escenas)</option>
+            <option value={45}>45s (4 escenas)</option>
+            <option value={60}>60s (4 escenas)</option>
+            <option value={90}>90s (5 escenas)</option>
+            <option value={120}>120s (5 escenas)</option>
+            <option value={180}>180s (5 escenas)</option>
+          </select>
           <input
             value={customPremise}
             onChange={(e) => setCustomPremise(e.target.value)}
-            placeholder="O escribe tu premisa original para superarla 10X con audio 48kHz, imagen 8K e IA diaria..."
+            placeholder="O escribe tu premisa original para superarla 10X con escenas reales, voz y audio 48kHz..."
             className="flex-1 bg-black/60 border border-white/15 rounded-lg px-3.5 py-2 text-xs text-white placeholder-zinc-500 focus:border-[#FFD700] outline-none"
           />
           <button
@@ -383,7 +406,7 @@ export const NetflixRadarModule: React.FC<{
             disabled={Boolean(busyReinventId)}
             className="px-4 py-2 rounded-lg text-xs font-bold bg-[#E50914] text-white hover:bg-[#ff1c28] whitespace-nowrap disabled:opacity-60"
           >
-            Producir {formatKind === 'pelicula' ? 'Película' : 'Serie'} 8K + Audio
+            Producir {formatKind === 'pelicula' ? 'Película' : 'Serie'} ({targetDurationSec}s REAL)
           </button>
         </div>
       </section>
@@ -651,8 +674,16 @@ export const NetflixRadarModule: React.FC<{
                   {(activeSeries.trailerVideoUrl || activeSeries.masterAudioUrl) && (
                     <div className="rounded-xl bg-black/65 border border-[#48e1eb]/30 p-3.5 space-y-3">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <div className="text-xs font-black text-[#48e1eb] uppercase tracking-wider">
-                          Tráiler 8K Ready & Banda Sonora Master 48kHz (-14 LUFS)
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="text-xs font-black text-[#48e1eb] uppercase tracking-wider">
+                            Video Real Multi-Escena & Audio Master 48kHz (-14 LUFS)
+                          </span>
+                          {(activeSeries.actualVideoDurationSec || activeSeries.targetDurationSec) && (
+                            <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-mono font-bold">
+                              ✓ {activeSeries.actualVideoDurationSec ?? activeSeries.targetDurationSec}s reales
+                              {activeSeries.scenesRenderedCount ? ` · ${activeSeries.scenesRenderedCount} escenas` : ''}
+                            </span>
+                          )}
                         </div>
                         <div className="flex flex-wrap gap-1.5">
                           {activeSeries.masterAudioUrl && (

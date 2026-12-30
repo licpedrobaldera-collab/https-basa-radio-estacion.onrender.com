@@ -83,15 +83,18 @@ export const NetflixChannelModule: React.FC<NetflixChannelModuleProps> = ({
     setActiveEpisodeIdx(0);
     setActiveSceneIdx(0);
 
-    const directVideo = useVertical ? prod.verticalVideoUrl || null : prod.videoDataUrl || null;
+    const directVideo = useVertical
+      ? prod.verticalVideoUrl || null
+      : prod.videoUrl || prod.videoDataUrl || null;
     setExportedVideoUrl(directVideo);
     setIsTheaterPlaying(true);
     onInteract(prod.id, { view: true });
 
     // Only prepare fallback synthesized soundtrack if this production has no native MP4 video
     if (!directVideo) {
-      if (prod.audioDataUrl) {
-        setAudioUrl(prod.audioDataUrl);
+      const directAudio = prod.audioUrl || prod.audioDataUrl;
+      if (directAudio) {
+        setAudioUrl(directAudio);
       } else {
         try {
           const bpmNum = parseInt(String(prod.bpm || '128').replace(/[^0-9]/g, ''), 10) || 128;
@@ -116,8 +119,8 @@ export const NetflixChannelModule: React.FC<NetflixChannelModuleProps> = ({
     setActiveAspect(aspect);
     if (aspect === '9:16' && selectedProd.verticalVideoUrl) {
       setExportedVideoUrl(selectedProd.verticalVideoUrl);
-    } else if (selectedProd.videoDataUrl) {
-      setExportedVideoUrl(selectedProd.videoDataUrl);
+    } else if (selectedProd.videoUrl || selectedProd.videoDataUrl) {
+      setExportedVideoUrl(selectedProd.videoUrl || selectedProd.videoDataUrl || null);
     }
   };
 
@@ -306,9 +309,9 @@ export const NetflixChannelModule: React.FC<NetflixChannelModuleProps> = ({
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/35 to-transparent" />
 
-        {item.videoDataUrl && (
+        {(item.videoUrl || item.videoDataUrl) && (
           <div className="absolute top-2.5 left-2.5 bg-black/80 border border-[#FFD700]/60 text-[#FFD700] px-2 py-0.5 rounded text-[10px] font-mono font-bold">
-            MP4 HD
+            MP4 REAL
           </div>
         )}
 
@@ -323,8 +326,8 @@ export const NetflixChannelModule: React.FC<NetflixChannelModuleProps> = ({
             {item.type === 'series'
               ? 'Serie Original'
               : item.type === 'movie'
-              ? item.videoDataUrl
-                ? 'Documental Narrado'
+              ? item.videoUrl || item.videoDataUrl
+                ? 'Película / MP4 Real'
                 : 'Película HD'
               : 'Videoclip & Audio'}
           </div>
@@ -559,8 +562,8 @@ export const NetflixChannelModule: React.FC<NetflixChannelModuleProps> = ({
                 <div className="text-[11px] font-mono text-[#FFD700] uppercase">
                   {selectedProd.type === 'series'
                     ? `Serie · ${currentEpisode?.title || 'Temporada 1'}`
-                    : selectedProd.videoDataUrl
-                    ? `Documental Narrado · ${activeAspect === '9:16' ? 'Formato Móvil Reels 9:16' : 'Formato TV / YouTube 16:9'}`
+                    : selectedProd.videoUrl || selectedProd.videoDataUrl
+                    ? `Estreno MP4 Real · ${activeAspect === '9:16' ? 'Formato Móvil Reels 9:16' : 'Formato TV / YouTube 16:9'}`
                     : selectedProd.type === 'movie'
                     ? 'Cine Original BASA'
                     : 'Videoclip & Audio Master'}
@@ -571,7 +574,7 @@ export const NetflixChannelModule: React.FC<NetflixChannelModuleProps> = ({
               </div>
 
               <div className="flex items-center gap-2 shrink-0">
-                {selectedProd.verticalVideoUrl && selectedProd.videoDataUrl && (
+                {selectedProd.verticalVideoUrl && (selectedProd.videoUrl || selectedProd.videoDataUrl) && (
                   <div className="hidden sm:flex items-center gap-1 p-1 bg-zinc-900 border border-zinc-800 rounded-lg">
                     <button
                       onClick={() => handleSwitchAspect('16:9')}
@@ -605,7 +608,7 @@ export const NetflixChannelModule: React.FC<NetflixChannelModuleProps> = ({
             </div>
 
             {/* Mobile Aspect Switcher if verticalVideoUrl exists */}
-            {selectedProd.verticalVideoUrl && selectedProd.videoDataUrl && (
+            {selectedProd.verticalVideoUrl && (selectedProd.videoUrl || selectedProd.videoDataUrl) && (
               <div className="sm:hidden flex items-center justify-center gap-2 px-4 py-2 bg-[#0D0D0D] border-b border-zinc-800">
                 <button
                   onClick={() => handleSwitchAspect('16:9')}
@@ -720,9 +723,9 @@ export const NetflixChannelModule: React.FC<NetflixChannelModuleProps> = ({
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
-                {selectedProd.videoDataUrl && (
+                {(selectedProd.videoUrl || selectedProd.videoDataUrl) && (
                   <a
-                    href={selectedProd.videoDataUrl}
+                    href={selectedProd.videoUrl || selectedProd.videoDataUrl}
                     download={`${selectedProd.title.replace(/\s+/g, '_')}_16x9.mp4`}
                     className="min-h-[40px] px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5"
                   >
@@ -742,18 +745,18 @@ export const NetflixChannelModule: React.FC<NetflixChannelModuleProps> = ({
                   </a>
                 )}
 
-                {audioUrl && !selectedProd.videoDataUrl && (
+                {(audioUrl || selectedProd.audioUrl) && !(selectedProd.videoUrl || selectedProd.videoDataUrl) && (
                   <a
-                    href={audioUrl}
-                    download={`${selectedProd.title.replace(/\s+/g, '_')}.wav`}
+                    href={audioUrl || selectedProd.audioUrl}
+                    download={`${selectedProd.title.replace(/\s+/g, '_')}.${selectedProd.audioUrl ? 'mp3' : 'wav'}`}
                     className="min-h-[40px] px-3 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-bold flex items-center gap-1.5"
                   >
                     <Download className="w-3.5 h-3.5 text-emerald-400" />
-                    <span>Descargar Audio (.WAV)</span>
+                    <span>Descargar Audio</span>
                   </a>
                 )}
 
-                {!selectedProd.videoDataUrl && (
+                {!(selectedProd.videoUrl || selectedProd.videoDataUrl) && (
                   <>
                     <button
                       onClick={handleExportVideo}
@@ -900,7 +903,7 @@ export const NetflixChannelModule: React.FC<NetflixChannelModuleProps> = ({
                 </div>
               )}
 
-              {currentScenes.length > 1 && !selectedProd.videoDataUrl && (
+              {currentScenes.length > 1 && !(selectedProd.videoUrl || selectedProd.videoDataUrl) && (
                 <div className="space-y-2">
                   <h4 className="text-xs font-mono font-bold text-zinc-400 uppercase">
                     Escenas Interactivas
