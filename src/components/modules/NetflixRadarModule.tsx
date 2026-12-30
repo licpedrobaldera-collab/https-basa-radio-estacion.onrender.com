@@ -113,6 +113,22 @@ interface BasaNetflixSeriesRecord {
   actualVideoDurationSec?: number;
   targetDurationSec?: number;
   scenesRenderedCount?: number;
+  uniqueRealImagesCount?: number;
+  dialogueLinesSpoken?: number;
+  orchestraMoodsUsed?: string[];
+  scenesTimeline?: {
+    index: number;
+    title: string;
+    location: string;
+    startSec: number;
+    endSec: number;
+    durationSec: number;
+    mood: string;
+    moodLabel: string;
+    imageSource: string;
+    dialogueLinesCount: number;
+    speakers: string[];
+  }[];
   audioPreset?: string;
   agentsUsed?: string[];
   createdAt: string;
@@ -161,7 +177,7 @@ export const NetflixRadarModule: React.FC<{
   const [selectedSeriesId, setSelectedSeriesId] = useState('');
   const [customPremise, setCustomPremise] = useState('');
   const [formatKind, setFormatKind] = useState<'serie' | 'pelicula'>('serie');
-  const [targetDurationSec, setTargetDurationSec] = useState<number>(30);
+  const [targetDurationSec, setTargetDurationSec] = useState<number>(45);
   const [busyScan, setBusyScan] = useState(false);
   const [busyReinventId, setBusyReinventId] = useState<string | null>(null);
   const [busyUpgradeId, setBusyUpgradeId] = useState<string | null>(null);
@@ -390,10 +406,12 @@ export const NetflixRadarModule: React.FC<{
             <option value={15}>15s (2 escenas)</option>
             <option value={30}>30s (3 escenas)</option>
             <option value={45}>45s (4 escenas)</option>
-            <option value={60}>60s (4 escenas)</option>
-            <option value={90}>90s (5 escenas)</option>
-            <option value={120}>120s (5 escenas)</option>
-            <option value={180}>180s (5 escenas)</option>
+            <option value={60}>60s · 1 min (4 escenas)</option>
+            <option value={90}>90s · 1.5 min (5 escenas)</option>
+            <option value={120}>120s · 2 min (6 escenas)</option>
+            <option value={180}>180s · 3 min (7 escenas)</option>
+            <option value={240}>240s · 4 min (8 escenas)</option>
+            <option value={300}>300s · 5 min Full (8 escenas)</option>
           </select>
           <input
             value={customPremise}
@@ -676,12 +694,22 @@ export const NetflixRadarModule: React.FC<{
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex flex-wrap items-center gap-2">
                           <span className="text-xs font-black text-[#48e1eb] uppercase tracking-wider">
-                            Video Real Multi-Escena & Audio Master 48kHz (-14 LUFS)
+                            Película / Episodio Real HD 1280×720 · Orquesta Épica 48kHz
                           </span>
                           {(activeSeries.actualVideoDurationSec || activeSeries.targetDurationSec) && (
                             <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-mono font-bold">
                               ✓ {activeSeries.actualVideoDurationSec ?? activeSeries.targetDurationSec}s reales
                               {activeSeries.scenesRenderedCount ? ` · ${activeSeries.scenesRenderedCount} escenas` : ''}
+                            </span>
+                          )}
+                          {typeof activeSeries.uniqueRealImagesCount === 'number' && (
+                            <span className="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/40 text-[10px] font-mono font-bold">
+                              {activeSeries.uniqueRealImagesCount}/{activeSeries.scenesRenderedCount || activeSeries.uniqueRealImagesCount} fotos reales
+                            </span>
+                          )}
+                          {typeof activeSeries.dialogueLinesSpoken === 'number' && activeSeries.dialogueLinesSpoken > 0 && (
+                            <span className="px-2 py-0.5 rounded bg-[#FFD700]/20 text-[#FFD700] border border-[#FFD700]/40 text-[10px] font-mono font-bold">
+                              {activeSeries.dialogueLinesSpoken} diálogos con voces
                             </span>
                           )}
                         </div>
@@ -699,7 +727,7 @@ export const NetflixRadarModule: React.FC<{
                               href={`/api/netflix-radar/export/${encodeURIComponent(activeSeries.id)}?format=mp4`}
                               className="px-2.5 py-1 rounded bg-zinc-800 text-white text-[10px] font-bold"
                             >
-                              Tráiler .MP4
+                              Video .MP4 HD
                             </a>
                           )}
                           <a
@@ -723,7 +751,7 @@ export const NetflixRadarModule: React.FC<{
                           src={activeSeries.trailerVideoUrl}
                           poster={activeSeries.posterUrl}
                           controls
-                          className="w-full rounded-lg bg-black max-h-64 object-contain border border-white/10"
+                          className="w-full rounded-lg bg-black max-h-80 object-contain border border-white/10"
                         />
                       )}
 
@@ -734,6 +762,36 @@ export const NetflixRadarModule: React.FC<{
                           controls
                           className="w-full h-9"
                         />
+                      )}
+
+                      {Array.isArray(activeSeries.scenesTimeline) && activeSeries.scenesTimeline.length > 0 && (
+                        <div className="space-y-1.5 pt-1">
+                          <div className="text-[10px] font-black text-[#FFD700] uppercase tracking-wider">
+                            Línea de Tiempo Real por Escena (Imágenes · Orquesta · Elenco Vocal)
+                          </div>
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                            {activeSeries.scenesTimeline.map((st) => (
+                              <div key={st.index} className="rounded-lg bg-black/60 border border-white/10 p-2.5 text-[10px] space-y-1">
+                                <div className="flex items-center justify-between gap-2">
+                                  <span className="font-black text-white truncate">
+                                    Escena {st.index}: {st.title}
+                                  </span>
+                                  <span className="font-mono text-[#48e1eb] shrink-0">
+                                    {st.startSec}s–{st.endSec}s
+                                  </span>
+                                </div>
+                                <div className="text-zinc-300 truncate">{st.location}</div>
+                                <div className="text-emerald-300 font-mono truncate">♪ {st.moodLabel}</div>
+                                <div className="flex flex-wrap items-center justify-between gap-1 text-zinc-400">
+                                  <span className="truncate">📷 {st.imageSource}</span>
+                                  <span className="text-[#FFD700] font-bold shrink-0">
+                                    {st.dialogueLinesCount} líneas{st.speakers.length > 0 ? ` (${st.speakers.slice(0, 2).join(', ')})` : ''}
+                                  </span>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
                       )}
 
                       {Array.isArray(activeSeries.agentsUsed) && activeSeries.agentsUsed.length > 0 && (

@@ -7,11 +7,99 @@
     "autoUpgrade10x": true,
     "studioLine": "B"
   },
-  "cycleCount": 5,
-  "totalPublished": 5,
-  "lastHarvestAt": "2026-12-30T01:43:07.121Z",
-  "lastSeriesAt": "2026-12-30T01:41:23.113Z",
+  "cycleCount": 7,
+  "totalPublished": 7,
+  "lastHarvestAt": "2026-12-30T14:54:38.054Z",
+  "lastSeriesAt": "2026-12-30T14:54:57.833Z",
   "evidenceVault": [
+    {
+      "id": "nasa-PIA17148",
+      "source": "NASA Images",
+      "category": "Mitos y Leyendas",
+      "title": "Splitting the F Ring",
+      "summary": "Saturn F ring often appears to do things other rings dont. In this image from NASA Cassini spacecraft, a strand of ring appears to separate from the core of the ring as if pulled apart by mysterious forces.",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA17148/PIA17148~small.jpg",
+      "externalUrl": "https://images.nasa.gov/details/PIA17148",
+      "dateHint": "2014-02-10",
+      "collectedAt": "2026-12-30T14:54:37.594Z"
+    },
+    {
+      "id": "nasa-PIA05382",
+      "source": "NASA Images",
+      "category": "Mitos y Leyendas",
+      "title": "Clumps in the F Ring",
+      "summary": "Scientists have only a rough idea of the lifetime of clumps in Saturn's rings - a mystery that Cassini may help answer. The latest images taken by the Cassini-Huygens spacecraft show clumps seemingly embedded within Saturn's narrow, outermost F ring. The narro",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA05382/PIA05382~thumb.jpg",
+      "externalUrl": "https://images.nasa.gov/details/PIA05382",
+      "dateHint": "2004-03-12",
+      "collectedAt": "2026-12-30T14:54:37.594Z"
+    },
+    {
+      "id": "nasa-PIA21619",
+      "source": "NASA Images",
+      "category": "Mitos y Leyendas",
+      "title": "More Textures in the C Ring",
+      "summary": "Recent images of features in Saturn's C ring called \"plateaus\" have deepened the mystery surrounding them. It turns out that these bright bands have a streaky texture that is very different from the textures of the regions around them. The central feature in t",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA21619/PIA21619~small.jpg",
+      "externalUrl": "https://images.nasa.gov/details/PIA21619",
+      "dateHint": "2017-07-24",
+      "collectedAt": "2026-12-30T14:54:37.594Z"
+    },
+    {
+      "id": "nasa-KSC-20200402-PH-JPL01_0001",
+      "source": "NASA Images",
+      "category": "NASA & Cosmos",
+      "title": "Mars 2020 Perseverance Rover Wheels",
+      "summary": "Wheels are installed on NASA’s Mars Perseverance rover inside Kennedy Space Center’s Payload Hazardous Servicing Facility on March 30, 2020. Perseverance will liftoff aboard a United Launch Alliance Atlas V 541 rocket from Cape Canaveral Air Force Station in J",
+      "imageUrl": "https://images-assets.nasa.gov/image/KSC-20200402-PH-JPL01_0001/KSC-20200402-PH-JPL01_0001~medium.jpg",
+      "externalUrl": "https://images.nasa.gov/details/KSC-20200402-PH-JPL01_0001",
+      "dateHint": "2020-04-02",
+      "collectedAt": "2026-12-30T14:51:37.618Z"
+    },
+    {
+      "id": "nasa-KSC-20200402-PH-JPL01_0003",
+      "source": "NASA Images",
+      "category": "NASA & Cosmos",
+      "title": "Mars 2020 Perseverance Rover Wheels",
+      "summary": "Wheels are installed on NASA’s Mars Perseverance rover inside Kennedy Space Center’s Payload Hazardous Servicing Facility on March 30, 2020. Perseverance will liftoff aboard a United Launch Alliance Atlas V 541 rocket from Cape Canaveral Air Force Station in J",
+      "imageUrl": "https://images-assets.nasa.gov/image/KSC-20200402-PH-JPL01_0003/KSC-20200402-PH-JPL01_0003~medium.jpg",
+      "externalUrl": "https://images.nasa.gov/details/KSC-20200402-PH-JPL01_0003",
+      "dateHint": "2020-04-02",
+      "collectedAt": "2026-12-30T14:51:37.618Z"
+    },
+    {
+      "id": "nasa-KSC-20200402-PH-JPL01_0002",
+      "source": "NASA Images",
+      "category": "NASA & Cosmos",
+      "title": "Mars 2020 Perseverance Rover Wheels",
+      "summary": "Wheels are installed on NASA’s Mars Perseverance rover inside Kennedy Space Center’s Payload Hazardous Servicing Facility on March 30, 2020. Perseverance will liftoff aboard a United Launch Alliance Atlas V 541 rocket from Cape Canaveral Air Force Station in J",
+      "imageUrl": "https://images-assets.nasa.gov/image/KSC-20200402-PH-JPL01_0002/KSC-20200402-PH-JPL01_0002~medium.jpg",
+      "externalUrl": "https://images.nasa.gov/details/KSC-20200402-PH-JPL01_0002",
+      "dateHint": "2020-04-02",
+      "collectedAt": "2026-12-30T14:51:37.618Z"
+    },
+    {
+      "id": "sfn-41627",
+      "source": "Spaceflight News",
+      "category": "NASA & Cosmos",
+      "title": "UK Government Offers No Assurances That Its Access to Starshield Won’t Be Restricted",
+      "summary": "The UK government has offered no specific assurances that the country’s access to SpaceX’s Starshield satellite communications service will not be restricted. Responding to a 21 December parliamentary question regarding contractual safeguards protecting the co",
+      "imageUrl": "https://europeanspaceflight.com/wp-content/uploads/2026/12/UK-Government-Offers-No-Assurances-That-Its-Access-to-Starshield-Wont-Be-Restricted.webp",
+      "externalUrl": "https://europeanspaceflight.com/uk-government-offers-no-assurances-that-its-access-to-starshield-wont-be-restricted/",
+      "dateHint": "2026-12-30",
+      "collectedAt": "2026-12-30T14:51:37.618Z"
+    },
+    {
+      "id": "sfn-41626",
+      "source": "Spaceflight News",
+      "category": "NASA & Cosmos",
+      "title": "APOD: 2026 December 30 – Geminids Above the Road to a New Year",
+      "summary": "APOD Science APOD APOD: 2026 December 30 –… Today’s APOD Archive Submissions Search APOD Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is feature",
+      "imageUrl": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/geminids_puer.jpg",
+      "externalUrl": "https://science.nasa.gov/image-article/apod-2026-december-30-geminids-above-the-road-to-a-new-year/",
+      "dateHint": "2026-12-30",
+      "collectedAt": "2026-12-30T14:51:37.618Z"
+    },
     {
       "id": "nasa-iss045e013851",
       "source": "NASA Images",
@@ -393,6 +481,510 @@
     }
   ],
   "seriesHistory": [
+    {
+      "title": "MITOS CÓSMICOS: LA BRECHA DE SATURNO",
+      "subtitle": "Serie Autónoma 10X · Mitos y Leyendas + Evidencia NASA + Mitos & Leyendas",
+      "category": "Mitos y Leyendas",
+      "logline": "Mitos taínos del cielo caribeño revelados bajo mapas reales del telescopio James Webb se entrelaza con evidencia real de Splitting the F Ring y tendencias globales.",
+      "synopsis": "Siglos de leyendas confluyen con la exploración espacial moderna cuando un equipo de la NASA descubre que las extrañas anomalías en los anillos de Saturno no son fallos técnicos, sino las huellas de una antigua deidad celeste intentando escapar de su prisión orbital.**",
+      "mythLegendCore": "Mitos taínos del cielo caribeño revelados bajo mapas reales del telescopio James Webb",
+      "nasaMissionHook": "Evidencia real NASA Images: \"Splitting the F Ring\" — Saturn F ring often appears to do things other rings dont. In this image from NASA Cassini spacecraft, a strand of ring appears to separate ",
+      "techInnovationNote": "Pulso tecnológico en vivo: \"Unauthorized exfiltration from a testing environment\"",
+      "improvementMultiplier": 10,
+      "editionVersion": 1,
+      "posterUrl": "https://images-assets.nasa.gov/image/PIA17148/PIA17148~small.jpg",
+      "backdropUrl": "https://images-assets.nasa.gov/image/PIA17148/PIA17148~small.jpg",
+      "rating": "10/10 · NASA OMNI 10X",
+      "year": 2026,
+      "cast": [
+        {
+          "id": "omni-cast-1-7",
+          "name": "Lic. Pedro Baldera",
+          "role": "Director Científico / El Forense",
+          "photoUrl": "/src/assets/images/basa_studio_console_1794460217001.jpg",
+          "traits": "Investigador implacable que conecta evidencia NASA con mitos y arte universal."
+        },
+        {
+          "id": "omni-cast-2-7",
+          "name": "Dra. Elena Nova",
+          "role": "Astrofísica & Estratega IA",
+          "photoUrl": "https://images-assets.nasa.gov/image/PIA17148/PIA17148~small.jpg",
+          "traits": "Especialista en telescopios espaciales, datos reales y sistemas autónomos."
+        },
+        {
+          "id": "omni-cast-3-7",
+          "name": "Mateo Vega",
+          "role": "Cronista de Leyendas",
+          "photoUrl": "/src/assets/images/cover_los_frailes_cine_1796523364222.jpg",
+          "traits": "Guardián de la disciplina ancestral, la cultura y la fuerza humana."
+        }
+      ],
+      "episodes": [
+        {
+          "episodeNumber": 1,
+          "title": "Episodio 1 · La Evidencia Imposible",
+          "duration": "09:15",
+          "synopsis": "Un hallazgo real en Mitos y Leyendas despierta una investigación sin precedentes respaldada por datos de NASA Images.",
+          "nasaEvidenceHook": "Evidencia real NASA Images: \"Splitting the F Ring\" — Saturn F ring often appears to do things other rings dont. In this image from NASA Cassini spacecraft, a strand of ring appears to separate ",
+          "mythLegendElement": "Mitos taínos del cielo caribeño revelados bajo mapas reales del telescopio James Webb",
+          "scenes": [
+            {
+              "sceneNumber": 1,
+              "title": "Apertura Cósmica Ep. 1",
+              "location": "Centro de Control BASA · Señal NASA",
+              "visualPrompt": "8K IMAX cinematic opening inspired by Splitting the F Ring, volumetric teal and gold lighting, ultra realistic",
+              "cameraAngle": "Drone Orbital 8K -> Dolly In",
+              "moodColor": "#48e1eb",
+              "narration": "Evidencia verificada: Evidencia real NASA Images: \"Splitting the F Ring\" — Saturn F ring often appears to do things other rings dont. In this image from NASA Cassini spacecraft, a strand of ring appears to separate . Hoy unimos la ciencia real con Mitos taínos del cielo caribeño revelados bajo mapas reales del telescopio James Webb.",
+              "dialogue": [
+                {
+                  "speaker": "Dra. Elena Nova",
+                  "line": "La señal acaba de confirmar los datos de Splitting the F Ring."
+                },
+                {
+                  "speaker": "Lic. Pedro Baldera",
+                  "line": "Si la ciencia y la leyenda coinciden, estamos frente a una serie histórica."
+                }
+              ],
+              "durationSec": 12
+            },
+            {
+              "sceneNumber": 2,
+              "title": "Clímax Mitos y Leyendas · Revelación",
+              "location": "Galería / Laboratorio de Evidencia",
+              "visualPrompt": "Dramatic Mitos y Leyendas sequence blending ancient myth symbolism and futuristic technology, Hollywood lighting, 8K film frame",
+              "cameraAngle": "35mm Anamórfico · Travelling Circular",
+              "moodColor": "#FFD700",
+              "narration": "Referencia histórica/cultural (Wikipedia ES): República Dominicana — arahuacas/ taínas se usan en la conversación diaria y para muchos alimentos autóctonos.​ Las manifestaciones artísticas en la Repú. Pulso tecnológico en vivo: \"Unauthorized exfiltration from a testing environment\".",
+              "dialogue": [
+                {
+                  "speaker": "Mateo Vega",
+                  "line": "Cada símbolo antiguo tenía una verdad esperando ser descifrada con inteligencia moderna."
+                }
+              ],
+              "durationSec": 14
+            }
+          ]
+        },
+        {
+          "episodeNumber": 2,
+          "title": "Episodio 2 · Mitos, Código y Disciplina",
+          "duration": "09:15",
+          "synopsis": "El equipo cruza República Dominicana con inteligencia artificial avanzada para descifrar el origen del mito.",
+          "nasaEvidenceHook": "Evidencia real NASA Images: \"Splitting the F Ring\" — Saturn F ring often appears to do things other rings dont. In this image from NASA Cassini spacecraft, a strand of ring appears to separate ",
+          "mythLegendElement": "Mitos taínos del cielo caribeño revelados bajo mapas reales del telescopio James Webb",
+          "scenes": [
+            {
+              "sceneNumber": 1,
+              "title": "Apertura Cósmica Ep. 2",
+              "location": "Centro de Control BASA · Señal NASA",
+              "visualPrompt": "8K IMAX cinematic opening inspired by Splitting the F Ring, volumetric teal and gold lighting, ultra realistic",
+              "cameraAngle": "Drone Orbital 8K -> Dolly In",
+              "moodColor": "#48e1eb",
+              "narration": "Evidencia verificada: Evidencia real NASA Images: \"Splitting the F Ring\" — Saturn F ring often appears to do things other rings dont. In this image from NASA Cassini spacecraft, a strand of ring appears to separate . Hoy unimos la ciencia real con Mitos taínos del cielo caribeño revelados bajo mapas reales del telescopio James Webb.",
+              "dialogue": [
+                {
+                  "speaker": "Dra. Elena Nova",
+                  "line": "La señal acaba de confirmar los datos de Splitting the F Ring."
+                },
+                {
+                  "speaker": "Lic. Pedro Baldera",
+                  "line": "Si la ciencia y la leyenda coinciden, estamos frente a una serie histórica."
+                }
+              ],
+              "durationSec": 12
+            },
+            {
+              "sceneNumber": 2,
+              "title": "Clímax Mitos y Leyendas · Revelación",
+              "location": "Galería / Laboratorio de Evidencia",
+              "visualPrompt": "Dramatic Mitos y Leyendas sequence blending ancient myth symbolism and futuristic technology, Hollywood lighting, 8K film frame",
+              "cameraAngle": "35mm Anamórfico · Travelling Circular",
+              "moodColor": "#FFD700",
+              "narration": "Referencia histórica/cultural (Wikipedia ES): República Dominicana — arahuacas/ taínas se usan en la conversación diaria y para muchos alimentos autóctonos.​ Las manifestaciones artísticas en la Repú. Pulso tecnológico en vivo: \"Unauthorized exfiltration from a testing environment\".",
+              "dialogue": [
+                {
+                  "speaker": "Mateo Vega",
+                  "line": "Cada símbolo antiguo tenía una verdad esperando ser descifrada con inteligencia moderna."
+                }
+              ],
+              "durationSec": 14
+            }
+          ]
+        },
+        {
+          "episodeNumber": 3,
+          "title": "Episodio 3 · Transmisión Mundial 10X",
+          "duration": "12:40",
+          "synopsis": "El enfrentamiento final revela cómo la ciencia, el arte y la tecnología reescriben el destino en vivo por Canal BASA TV.",
+          "nasaEvidenceHook": "Evidencia real NASA Images: \"Splitting the F Ring\" — Saturn F ring often appears to do things other rings dont. In this image from NASA Cassini spacecraft, a strand of ring appears to separate ",
+          "mythLegendElement": "Mitos taínos del cielo caribeño revelados bajo mapas reales del telescopio James Webb",
+          "scenes": [
+            {
+              "sceneNumber": 1,
+              "title": "Apertura Cósmica Ep. 3",
+              "location": "Centro de Control BASA · Señal NASA",
+              "visualPrompt": "8K IMAX cinematic opening inspired by Splitting the F Ring, volumetric teal and gold lighting, ultra realistic",
+              "cameraAngle": "Drone Orbital 8K -> Dolly In",
+              "moodColor": "#48e1eb",
+              "narration": "Evidencia verificada: Evidencia real NASA Images: \"Splitting the F Ring\" — Saturn F ring often appears to do things other rings dont. In this image from NASA Cassini spacecraft, a strand of ring appears to separate . Hoy unimos la ciencia real con Mitos taínos del cielo caribeño revelados bajo mapas reales del telescopio James Webb.",
+              "dialogue": [
+                {
+                  "speaker": "Dra. Elena Nova",
+                  "line": "La señal acaba de confirmar los datos de Splitting the F Ring."
+                },
+                {
+                  "speaker": "Lic. Pedro Baldera",
+                  "line": "Si la ciencia y la leyenda coinciden, estamos frente a una serie histórica."
+                }
+              ],
+              "durationSec": 12
+            },
+            {
+              "sceneNumber": 2,
+              "title": "Clímax Mitos y Leyendas · Revelación",
+              "location": "Galería / Laboratorio de Evidencia",
+              "visualPrompt": "Dramatic Mitos y Leyendas sequence blending ancient myth symbolism and futuristic technology, Hollywood lighting, 8K film frame",
+              "cameraAngle": "35mm Anamórfico · Travelling Circular",
+              "moodColor": "#FFD700",
+              "narration": "Referencia histórica/cultural (Wikipedia ES): República Dominicana — arahuacas/ taínas se usan en la conversación diaria y para muchos alimentos autóctonos.​ Las manifestaciones artísticas en la Repú. Pulso tecnológico en vivo: \"Unauthorized exfiltration from a testing environment\".",
+              "dialogue": [
+                {
+                  "speaker": "Mateo Vega",
+                  "line": "Cada símbolo antiguo tenía una verdad esperando ser descifrada con inteligencia moderna."
+                }
+              ],
+              "durationSec": 14
+            }
+          ]
+        }
+      ],
+      "evidenceRefs": [
+        {
+          "id": "nasa-PIA17148",
+          "source": "NASA Images",
+          "category": "Mitos y Leyendas",
+          "title": "Splitting the F Ring",
+          "summary": "Saturn F ring often appears to do things other rings dont. In this image from NASA Cassini spacecraft, a strand of ring appears to separate from the core of the ring as if pulled apart by mysterious forces.",
+          "imageUrl": "https://images-assets.nasa.gov/image/PIA17148/PIA17148~small.jpg",
+          "externalUrl": "https://images.nasa.gov/details/PIA17148",
+          "dateHint": "2014-02-10",
+          "collectedAt": "2026-12-30T14:54:37.594Z"
+        },
+        {
+          "id": "nasa-PIA05382",
+          "source": "NASA Images",
+          "category": "Mitos y Leyendas",
+          "title": "Clumps in the F Ring",
+          "summary": "Scientists have only a rough idea of the lifetime of clumps in Saturn's rings - a mystery that Cassini may help answer. The latest images taken by the Cassini-Huygens spacecraft show clumps seemingly embedded within Saturn's narrow, outermost F ring. The narro",
+          "imageUrl": "https://images-assets.nasa.gov/image/PIA05382/PIA05382~thumb.jpg",
+          "externalUrl": "https://images.nasa.gov/details/PIA05382",
+          "dateHint": "2004-03-12",
+          "collectedAt": "2026-12-30T14:54:37.594Z"
+        },
+        {
+          "id": "nasa-PIA21619",
+          "source": "NASA Images",
+          "category": "Mitos y Leyendas",
+          "title": "More Textures in the C Ring",
+          "summary": "Recent images of features in Saturn's C ring called \"plateaus\" have deepened the mystery surrounding them. It turns out that these bright bands have a streaky texture that is very different from the textures of the regions around them. The central feature in t",
+          "imageUrl": "https://images-assets.nasa.gov/image/PIA21619/PIA21619~small.jpg",
+          "externalUrl": "https://images.nasa.gov/details/PIA21619",
+          "dateHint": "2017-07-24",
+          "collectedAt": "2026-12-30T14:54:37.594Z"
+        },
+        {
+          "id": "sfn-41627",
+          "source": "Spaceflight News",
+          "category": "NASA & Cosmos",
+          "title": "UK Government Offers No Assurances That Its Access to Starshield Won’t Be Restricted",
+          "summary": "The UK government has offered no specific assurances that the country’s access to SpaceX’s Starshield satellite communications service will not be restricted. Responding to a 21 December parliamentary question regarding contractual safeguards protecting the co",
+          "imageUrl": "https://europeanspaceflight.com/wp-content/uploads/2026/12/UK-Government-Offers-No-Assurances-That-Its-Access-to-Starshield-Wont-Be-Restricted.webp",
+          "externalUrl": "https://europeanspaceflight.com/uk-government-offers-no-assurances-that-its-access-to-starshield-wont-be-restricted/",
+          "dateHint": "2026-12-30",
+          "collectedAt": "2026-12-30T14:54:37.594Z"
+        },
+        {
+          "id": "sfn-41626",
+          "source": "Spaceflight News",
+          "category": "NASA & Cosmos",
+          "title": "APOD: 2026 December 30 – Geminids Above the Road to a New Year",
+          "summary": "APOD Science APOD APOD: 2026 December 30 –… Today’s APOD Archive Submissions Search APOD Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is feature",
+          "imageUrl": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/geminids_puer.jpg",
+          "externalUrl": "https://science.nasa.gov/image-article/apod-2026-december-30-geminids-above-the-road-to-a-new-year/",
+          "dateHint": "2026-12-30",
+          "collectedAt": "2026-12-30T14:54:37.594Z"
+        },
+        {
+          "id": "wiki-8005",
+          "source": "Wikipedia ES",
+          "category": "Mitos y Leyendas",
+          "title": "República Dominicana",
+          "summary": "arahuacas/ taínas se usan en la conversación diaria y para muchos alimentos autóctonos.​ Las manifestaciones artísticas en la República Dominicana se remontan",
+          "externalUrl": "https://es.wikipedia.org/wiki/Rep%C3%BAblica_Dominicana",
+          "collectedAt": "2026-12-30T14:54:37.594Z"
+        }
+      ],
+      "engineUsed": "Pollinations Free LLM + Live NASA/Wikipedia/Tech APIs",
+      "studioLine": "B",
+      "id": "omni-series-1798642497833-512",
+      "publishedToChannel": true,
+      "channelProdId": "omni-series-1798642497833-512",
+      "createdAt": "2026-12-30T14:54:57.833Z",
+      "updatedAt": "2026-12-30T14:54:57.833Z"
+    },
+    {
+      "title": "MISIÓN QUISQUEYA: HORIZONTE WEBB · T6",
+      "subtitle": "Serie Autónoma 10X · NASA & Cosmos + Evidencia NASA + Mitos & Leyendas",
+      "category": "NASA & Cosmos",
+      "logline": "Las crónicas ancestrales de las estrellas conectadas con telemetría real de la NASA se entrelaza con evidencia real de Mars 2020 Perseverance Rover Wheels y tendencias globales.",
+      "synopsis": "Superproducción de NASA & Cosmos creada autónomamente por BASA AUDIO VISIÓN INTERNACIONAL. Evidencia real NASA Images: \"Mars 2020 Perseverance Rover Wheels\" — Wheels are installed on NASA’s Mars Perseverance rover inside Kennedy Space Center’s Payload Hazardous Servicing Facility on March 30, 2020. Referencia histórica/cultural (Wikipedia ES): Telescopio espacial James Webb — El telescopio espacial James Webb (en inglés, James Webb Space Telescope (JWST)) es un observatorio espacial desarrollado a través Pulso tecnológico en vivo: \"Unauthorized exfiltration from a testing environment\"",
+      "mythLegendCore": "Las crónicas ancestrales de las estrellas conectadas con telemetría real de la NASA",
+      "nasaMissionHook": "Evidencia real NASA Images: \"Mars 2020 Perseverance Rover Wheels\" — Wheels are installed on NASA’s Mars Perseverance rover inside Kennedy Space Center’s Payload Hazardous Servicing Facility on March 30, 2020.",
+      "techInnovationNote": "Pulso tecnológico en vivo: \"Unauthorized exfiltration from a testing environment\"",
+      "improvementMultiplier": 10,
+      "editionVersion": 1,
+      "posterUrl": "https://images-assets.nasa.gov/image/KSC-20200402-PH-JPL01_0001/KSC-20200402-PH-JPL01_0001~medium.jpg",
+      "backdropUrl": "https://images-assets.nasa.gov/image/KSC-20200402-PH-JPL01_0001/KSC-20200402-PH-JPL01_0001~medium.jpg",
+      "rating": "10/10 · NASA OMNI 10X",
+      "year": 2026,
+      "cast": [
+        {
+          "id": "omni-cast-1-6",
+          "name": "Lic. Pedro Baldera",
+          "role": "Director Científico / El Forense",
+          "photoUrl": "/src/assets/images/basa_studio_console_1794460217001.jpg",
+          "traits": "Investigador implacable que conecta evidencia NASA con mitos y arte universal."
+        },
+        {
+          "id": "omni-cast-2-6",
+          "name": "Dra. Elena Nova",
+          "role": "Astrofísica & Estratega IA",
+          "photoUrl": "https://images-assets.nasa.gov/image/KSC-20200402-PH-JPL01_0001/KSC-20200402-PH-JPL01_0001~medium.jpg",
+          "traits": "Especialista en telescopios espaciales, datos reales y sistemas autónomos."
+        },
+        {
+          "id": "omni-cast-3-6",
+          "name": "Mateo Vega",
+          "role": "Cronista de Leyendas",
+          "photoUrl": "/src/assets/images/cover_los_frailes_cine_1796523364222.jpg",
+          "traits": "Guardián de la disciplina ancestral, la cultura y la fuerza humana."
+        }
+      ],
+      "episodes": [
+        {
+          "episodeNumber": 1,
+          "title": "Episodio 1 · La Evidencia Imposible",
+          "duration": "09:15",
+          "synopsis": "Un hallazgo real en NASA & Cosmos despierta una investigación sin precedentes respaldada por datos de NASA Images.",
+          "nasaEvidenceHook": "Evidencia real NASA Images: \"Mars 2020 Perseverance Rover Wheels\" — Wheels are installed on NASA’s Mars Perseverance rover inside Kennedy Space Center’s Payload Hazardous Servicing Facility on March 30, 2020.",
+          "mythLegendElement": "Las crónicas ancestrales de las estrellas conectadas con telemetría real de la NASA",
+          "scenes": [
+            {
+              "sceneNumber": 1,
+              "title": "Apertura Cósmica Ep. 1",
+              "location": "Centro de Control BASA · Señal NASA",
+              "visualPrompt": "8K IMAX cinematic opening inspired by Mars 2020 Perseverance Rover Wheels, volumetric teal and gold lighting, ultra realistic",
+              "cameraAngle": "Drone Orbital 8K -> Dolly In",
+              "moodColor": "#48e1eb",
+              "narration": "Evidencia verificada: Evidencia real NASA Images: \"Mars 2020 Perseverance Rover Wheels\" — Wheels are installed on NASA’s Mars Perseverance rover inside Kennedy Space Center’s Payload Hazardous Servicing Facility on March 30, 2020.. Hoy unimos la ciencia real con Las crónicas ancestrales de las estrellas conectadas con telemetría real de la NASA.",
+              "dialogue": [
+                {
+                  "speaker": "Dra. Elena Nova",
+                  "line": "La señal acaba de confirmar los datos de Mars 2020 Perseverance Rover Wheels."
+                },
+                {
+                  "speaker": "Lic. Pedro Baldera",
+                  "line": "Si la ciencia y la leyenda coinciden, estamos frente a una serie histórica."
+                }
+              ],
+              "durationSec": 12
+            },
+            {
+              "sceneNumber": 2,
+              "title": "Clímax NASA & Cosmos · Revelación",
+              "location": "Galería / Laboratorio de Evidencia",
+              "visualPrompt": "Dramatic NASA & Cosmos sequence blending ancient myth symbolism and futuristic technology, Hollywood lighting, 8K film frame",
+              "cameraAngle": "35mm Anamórfico · Travelling Circular",
+              "moodColor": "#FFD700",
+              "narration": "Referencia histórica/cultural (Wikipedia ES): Telescopio espacial James Webb — El telescopio espacial James Webb (en inglés, James Webb Space Telescope (JWST)) es un observatorio espacial desarrollado a través. Pulso tecnológico en vivo: \"Unauthorized exfiltration from a testing environment\".",
+              "dialogue": [
+                {
+                  "speaker": "Mateo Vega",
+                  "line": "Cada símbolo antiguo tenía una verdad esperando ser descifrada con inteligencia moderna."
+                }
+              ],
+              "durationSec": 14
+            }
+          ]
+        },
+        {
+          "episodeNumber": 2,
+          "title": "Episodio 2 · Mitos, Código y Disciplina",
+          "duration": "09:15",
+          "synopsis": "El equipo cruza Telescopio espacial James Webb con inteligencia artificial avanzada para descifrar el origen del mito.",
+          "nasaEvidenceHook": "Evidencia real NASA Images: \"Mars 2020 Perseverance Rover Wheels\" — Wheels are installed on NASA’s Mars Perseverance rover inside Kennedy Space Center’s Payload Hazardous Servicing Facility on March 30, 2020.",
+          "mythLegendElement": "Las crónicas ancestrales de las estrellas conectadas con telemetría real de la NASA",
+          "scenes": [
+            {
+              "sceneNumber": 1,
+              "title": "Apertura Cósmica Ep. 2",
+              "location": "Centro de Control BASA · Señal NASA",
+              "visualPrompt": "8K IMAX cinematic opening inspired by Mars 2020 Perseverance Rover Wheels, volumetric teal and gold lighting, ultra realistic",
+              "cameraAngle": "Drone Orbital 8K -> Dolly In",
+              "moodColor": "#48e1eb",
+              "narration": "Evidencia verificada: Evidencia real NASA Images: \"Mars 2020 Perseverance Rover Wheels\" — Wheels are installed on NASA’s Mars Perseverance rover inside Kennedy Space Center’s Payload Hazardous Servicing Facility on March 30, 2020.. Hoy unimos la ciencia real con Las crónicas ancestrales de las estrellas conectadas con telemetría real de la NASA.",
+              "dialogue": [
+                {
+                  "speaker": "Dra. Elena Nova",
+                  "line": "La señal acaba de confirmar los datos de Mars 2020 Perseverance Rover Wheels."
+                },
+                {
+                  "speaker": "Lic. Pedro Baldera",
+                  "line": "Si la ciencia y la leyenda coinciden, estamos frente a una serie histórica."
+                }
+              ],
+              "durationSec": 12
+            },
+            {
+              "sceneNumber": 2,
+              "title": "Clímax NASA & Cosmos · Revelación",
+              "location": "Galería / Laboratorio de Evidencia",
+              "visualPrompt": "Dramatic NASA & Cosmos sequence blending ancient myth symbolism and futuristic technology, Hollywood lighting, 8K film frame",
+              "cameraAngle": "35mm Anamórfico · Travelling Circular",
+              "moodColor": "#FFD700",
+              "narration": "Referencia histórica/cultural (Wikipedia ES): Telescopio espacial James Webb — El telescopio espacial James Webb (en inglés, James Webb Space Telescope (JWST)) es un observatorio espacial desarrollado a través. Pulso tecnológico en vivo: \"Unauthorized exfiltration from a testing environment\".",
+              "dialogue": [
+                {
+                  "speaker": "Mateo Vega",
+                  "line": "Cada símbolo antiguo tenía una verdad esperando ser descifrada con inteligencia moderna."
+                }
+              ],
+              "durationSec": 14
+            }
+          ]
+        },
+        {
+          "episodeNumber": 3,
+          "title": "Episodio 3 · Transmisión Mundial 10X",
+          "duration": "12:40",
+          "synopsis": "El enfrentamiento final revela cómo la ciencia, el arte y la tecnología reescriben el destino en vivo por Canal BASA TV.",
+          "nasaEvidenceHook": "Evidencia real NASA Images: \"Mars 2020 Perseverance Rover Wheels\" — Wheels are installed on NASA’s Mars Perseverance rover inside Kennedy Space Center’s Payload Hazardous Servicing Facility on March 30, 2020.",
+          "mythLegendElement": "Las crónicas ancestrales de las estrellas conectadas con telemetría real de la NASA",
+          "scenes": [
+            {
+              "sceneNumber": 1,
+              "title": "Apertura Cósmica Ep. 3",
+              "location": "Centro de Control BASA · Señal NASA",
+              "visualPrompt": "8K IMAX cinematic opening inspired by Mars 2020 Perseverance Rover Wheels, volumetric teal and gold lighting, ultra realistic",
+              "cameraAngle": "Drone Orbital 8K -> Dolly In",
+              "moodColor": "#48e1eb",
+              "narration": "Evidencia verificada: Evidencia real NASA Images: \"Mars 2020 Perseverance Rover Wheels\" — Wheels are installed on NASA’s Mars Perseverance rover inside Kennedy Space Center’s Payload Hazardous Servicing Facility on March 30, 2020.. Hoy unimos la ciencia real con Las crónicas ancestrales de las estrellas conectadas con telemetría real de la NASA.",
+              "dialogue": [
+                {
+                  "speaker": "Dra. Elena Nova",
+                  "line": "La señal acaba de confirmar los datos de Mars 2020 Perseverance Rover Wheels."
+                },
+                {
+                  "speaker": "Lic. Pedro Baldera",
+                  "line": "Si la ciencia y la leyenda coinciden, estamos frente a una serie histórica."
+                }
+              ],
+              "durationSec": 12
+            },
+            {
+              "sceneNumber": 2,
+              "title": "Clímax NASA & Cosmos · Revelación",
+              "location": "Galería / Laboratorio de Evidencia",
+              "visualPrompt": "Dramatic NASA & Cosmos sequence blending ancient myth symbolism and futuristic technology, Hollywood lighting, 8K film frame",
+              "cameraAngle": "35mm Anamórfico · Travelling Circular",
+              "moodColor": "#FFD700",
+              "narration": "Referencia histórica/cultural (Wikipedia ES): Telescopio espacial James Webb — El telescopio espacial James Webb (en inglés, James Webb Space Telescope (JWST)) es un observatorio espacial desarrollado a través. Pulso tecnológico en vivo: \"Unauthorized exfiltration from a testing environment\".",
+              "dialogue": [
+                {
+                  "speaker": "Mateo Vega",
+                  "line": "Cada símbolo antiguo tenía una verdad esperando ser descifrada con inteligencia moderna."
+                }
+              ],
+              "durationSec": 14
+            }
+          ]
+        }
+      ],
+      "evidenceRefs": [
+        {
+          "id": "nasa-KSC-20200402-PH-JPL01_0001",
+          "source": "NASA Images",
+          "category": "NASA & Cosmos",
+          "title": "Mars 2020 Perseverance Rover Wheels",
+          "summary": "Wheels are installed on NASA’s Mars Perseverance rover inside Kennedy Space Center’s Payload Hazardous Servicing Facility on March 30, 2020. Perseverance will liftoff aboard a United Launch Alliance Atlas V 541 rocket from Cape Canaveral Air Force Station in J",
+          "imageUrl": "https://images-assets.nasa.gov/image/KSC-20200402-PH-JPL01_0001/KSC-20200402-PH-JPL01_0001~medium.jpg",
+          "externalUrl": "https://images.nasa.gov/details/KSC-20200402-PH-JPL01_0001",
+          "dateHint": "2020-04-02",
+          "collectedAt": "2026-12-30T14:51:37.618Z"
+        },
+        {
+          "id": "nasa-KSC-20200402-PH-JPL01_0003",
+          "source": "NASA Images",
+          "category": "NASA & Cosmos",
+          "title": "Mars 2020 Perseverance Rover Wheels",
+          "summary": "Wheels are installed on NASA’s Mars Perseverance rover inside Kennedy Space Center’s Payload Hazardous Servicing Facility on March 30, 2020. Perseverance will liftoff aboard a United Launch Alliance Atlas V 541 rocket from Cape Canaveral Air Force Station in J",
+          "imageUrl": "https://images-assets.nasa.gov/image/KSC-20200402-PH-JPL01_0003/KSC-20200402-PH-JPL01_0003~medium.jpg",
+          "externalUrl": "https://images.nasa.gov/details/KSC-20200402-PH-JPL01_0003",
+          "dateHint": "2020-04-02",
+          "collectedAt": "2026-12-30T14:51:37.618Z"
+        },
+        {
+          "id": "nasa-KSC-20200402-PH-JPL01_0002",
+          "source": "NASA Images",
+          "category": "NASA & Cosmos",
+          "title": "Mars 2020 Perseverance Rover Wheels",
+          "summary": "Wheels are installed on NASA’s Mars Perseverance rover inside Kennedy Space Center’s Payload Hazardous Servicing Facility on March 30, 2020. Perseverance will liftoff aboard a United Launch Alliance Atlas V 541 rocket from Cape Canaveral Air Force Station in J",
+          "imageUrl": "https://images-assets.nasa.gov/image/KSC-20200402-PH-JPL01_0002/KSC-20200402-PH-JPL01_0002~medium.jpg",
+          "externalUrl": "https://images.nasa.gov/details/KSC-20200402-PH-JPL01_0002",
+          "dateHint": "2020-04-02",
+          "collectedAt": "2026-12-30T14:51:37.618Z"
+        },
+        {
+          "id": "sfn-41627",
+          "source": "Spaceflight News",
+          "category": "NASA & Cosmos",
+          "title": "UK Government Offers No Assurances That Its Access to Starshield Won’t Be Restricted",
+          "summary": "The UK government has offered no specific assurances that the country’s access to SpaceX’s Starshield satellite communications service will not be restricted. Responding to a 21 December parliamentary question regarding contractual safeguards protecting the co",
+          "imageUrl": "https://europeanspaceflight.com/wp-content/uploads/2026/12/UK-Government-Offers-No-Assurances-That-Its-Access-to-Starshield-Wont-Be-Restricted.webp",
+          "externalUrl": "https://europeanspaceflight.com/uk-government-offers-no-assurances-that-its-access-to-starshield-wont-be-restricted/",
+          "dateHint": "2026-12-30",
+          "collectedAt": "2026-12-30T14:51:37.618Z"
+        },
+        {
+          "id": "sfn-41626",
+          "source": "Spaceflight News",
+          "category": "NASA & Cosmos",
+          "title": "APOD: 2026 December 30 – Geminids Above the Road to a New Year",
+          "summary": "APOD Science APOD APOD: 2026 December 30 –… Today’s APOD Archive Submissions Search APOD Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is feature",
+          "imageUrl": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/geminids_puer.jpg",
+          "externalUrl": "https://science.nasa.gov/image-article/apod-2026-december-30-geminids-above-the-road-to-a-new-year/",
+          "dateHint": "2026-12-30",
+          "collectedAt": "2026-12-30T14:51:37.618Z"
+        },
+        {
+          "id": "wiki-311787",
+          "source": "Wikipedia ES",
+          "category": "NASA & Cosmos",
+          "title": "Telescopio espacial James Webb",
+          "summary": "El telescopio espacial James Webb (en inglés, James Webb Space Telescope (JWST)) es un observatorio espacial desarrollado a través de la colaboración",
+          "externalUrl": "https://es.wikipedia.org/wiki/Telescopio_espacial_James_Webb",
+          "collectedAt": "2026-12-30T14:51:37.618Z"
+        }
+      ],
+      "engineUsed": "BASA Omni 10X Showrunner + Live NASA/Wikipedia/Tech APIs",
+      "studioLine": "B",
+      "id": "omni-series-1798642317793-149",
+      "publishedToChannel": true,
+      "channelProdId": "omni-series-1798642317793-149",
+      "createdAt": "2026-12-30T14:51:57.793Z",
+      "updatedAt": "2026-12-30T14:51:57.793Z"
+    },
     {
       "title": "TITULO",
       "subtitle": "Serie Autónoma 10X · Ciencia y Tecnología + Evidencia NASA + Mitos & Leyendas",

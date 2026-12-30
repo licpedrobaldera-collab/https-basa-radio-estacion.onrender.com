@@ -110,6 +110,22 @@ export interface BasaNetflixSeriesRecord {
   actualVideoDurationSec?: number;
   targetDurationSec?: number;
   scenesRenderedCount?: number;
+  uniqueRealImagesCount?: number;
+  dialogueLinesSpoken?: number;
+  orchestraMoodsUsed?: string[];
+  scenesTimeline?: {
+    index: number;
+    title: string;
+    location: string;
+    startSec: number;
+    endSec: number;
+    durationSec: number;
+    mood: string;
+    moodLabel: string;
+    imageSource: string;
+    dialogueLinesCount: number;
+    speakers: string[];
+  }[];
   audioPreset?: string;
   agentsUsed?: string[];
   createdAt: string;
@@ -842,6 +858,10 @@ Devuelve SOLO JSON válido:
       actualVideoDurationSec?: number;
       targetDurationSec?: number;
       scenesRenderedCount?: number;
+      uniqueRealImagesCount?: number;
+      dialogueLinesSpoken?: number;
+      orchestraMoodsUsed?: string[];
+      scenesTimeline?: BasaNetflixSeriesRecord['scenesTimeline'];
       audioPreset?: string;
       agentsUsed?: string[];
     }
@@ -861,6 +881,10 @@ Devuelve SOLO JSON válido:
       actualVideoDurationSec: assets.actualVideoDurationSec ?? cur.actualVideoDurationSec,
       targetDurationSec: assets.targetDurationSec ?? cur.targetDurationSec,
       scenesRenderedCount: assets.scenesRenderedCount ?? cur.scenesRenderedCount,
+      uniqueRealImagesCount: assets.uniqueRealImagesCount ?? cur.uniqueRealImagesCount,
+      dialogueLinesSpoken: assets.dialogueLinesSpoken ?? cur.dialogueLinesSpoken,
+      orchestraMoodsUsed: assets.orchestraMoodsUsed ?? cur.orchestraMoodsUsed,
+      scenesTimeline: assets.scenesTimeline ?? cur.scenesTimeline,
       audioPreset: assets.audioPreset || cur.audioPreset,
       agentsUsed: assets.agentsUsed || cur.agentsUsed,
       updatedAt: new Date().toISOString(),

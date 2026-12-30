@@ -10,7 +10,7 @@
       "isFree": true,
       "mirrorRole": "Motor Primario + Espejo Infallible (35 Géneros RD & Mundiales)",
       "endpointHint": "Local 48kHz Stereo · Karplus-Strong + FM + Brass + 808 + Human Swing",
-      "lastCheckedAt": "2026-12-30T12:47:54.444Z",
+      "lastCheckedAt": "2026-12-30T14:52:34.836Z",
       "detail": "Sub-bass seco + fills cada 4 compases + -14 LUFS EBU R128"
     },
     {
@@ -23,7 +23,7 @@
       "isFree": true,
       "mirrorRole": "Espejo GPU Externo Opcional",
       "endpointHint": "Variable .env: MUSIC_ENGINE_API_URL",
-      "lastCheckedAt": "2026-12-30T12:47:54.444Z",
+      "lastCheckedAt": "2026-12-30T14:52:34.836Z",
       "detail": "Listo para enlazar sin claves en pantalla"
     },
     {
@@ -36,7 +36,7 @@
       "isFree": false,
       "mirrorRole": "Extensión Premium Opcional (si hay clave de pago)",
       "endpointHint": "v1beta Interactions API",
-      "lastCheckedAt": "2026-12-30T12:47:54.444Z",
+      "lastCheckedAt": "2026-12-30T14:52:34.836Z",
       "detail": "Desactivado en modo 100% gratis (fallback automático a BASA 48kHz)"
     },
     {
@@ -45,12 +45,12 @@
       "category": "voz_libre",
       "priority": 1,
       "status": "ONLINE",
-      "latencyMs": 86,
+      "latencyMs": 157,
       "isFree": true,
       "mirrorRole": "Voz Libre Multi-Sección Ilimitada (ES/EN/FR/PT/IT/DE/JA/KO)",
       "endpointHint": "https://translate.google.com/translate_tts",
-      "lastCheckedAt": "2026-12-30T12:47:54.444Z",
-      "detail": "Responde HTTP 200 en 86ms · Multi-sección + Double-Track"
+      "lastCheckedAt": "2026-12-30T14:52:34.836Z",
+      "detail": "Responde HTTP 200 en 157ms · Multi-sección + Double-Track"
     },
     {
       "id": "gemini_tts",
@@ -62,7 +62,7 @@
       "isFree": false,
       "mirrorRole": "Primario Expresivo (con fallback instantáneo a Voz Libre)",
       "endpointHint": "Server-side GEMINI_API_KEY",
-      "lastCheckedAt": "2026-12-30T12:47:54.444Z",
+      "lastCheckedAt": "2026-12-30T14:52:34.836Z",
       "detail": "Clave de servidor presente"
     },
     {
@@ -71,25 +71,25 @@
       "category": "guion_ia",
       "priority": 1,
       "status": "ONLINE",
-      "latencyMs": 239,
+      "latencyMs": 346,
       "isFree": true,
       "mirrorRole": "Espejo Libre de Letras & Guiones sin API Key",
       "endpointHint": "https://text.pollinations.ai",
-      "lastCheckedAt": "2026-12-30T12:47:54.444Z",
-      "detail": "Responde HTTP 200 en 239ms"
+      "lastCheckedAt": "2026-12-30T14:52:34.836Z",
+      "detail": "Responde HTTP 200 en 346ms"
     },
     {
       "id": "gemini_llm",
       "name": "Gemini Interactions API (3.5 Flash Lite / Helium)",
       "category": "guion_ia",
       "priority": 1,
-      "status": "ONLINE",
-      "latencyMs": 3472,
+      "status": "STANDBY",
+      "latencyMs": 4507,
       "isFree": true,
       "mirrorRole": "Primario Activo Ultra-Rápido + Cascada Helium / 4 Hydrogen",
       "endpointHint": "ai.interactions.create · store: false",
-      "lastCheckedAt": "2026-12-30T12:47:54.444Z",
-      "detail": "Interactions API activa · gemini-3.5-flash-lite respondió en 3472ms (cascada: Helium → 4 Hydrogen)"
+      "lastCheckedAt": "2026-12-30T14:52:34.836Z",
+      "detail": "En espera (timeout); espejo automático Pollinations + BASA local"
     },
     {
       "id": "pollinations_image",
@@ -97,12 +97,12 @@
       "category": "imagen_ia",
       "priority": 1,
       "status": "ONLINE",
-      "latencyMs": 248,
+      "latencyMs": 326,
       "isFree": true,
       "mirrorRole": "Portadas, Posters & Storyboards Cinemáticos Gratis",
       "endpointHint": "https://image.pollinations.ai",
-      "lastCheckedAt": "2026-12-30T12:47:54.444Z",
-      "detail": "Responde HTTP 200 en 248ms"
+      "lastCheckedAt": "2026-12-30T14:52:34.836Z",
+      "detail": "Responde HTTP 200 en 326ms"
     },
     {
       "id": "ffmpeg_8k_lanczos",
@@ -110,11 +110,11 @@
       "category": "video_8k",
       "priority": 1,
       "status": "ONLINE",
-      "latencyMs": 117,
+      "latencyMs": 143,
       "isFree": true,
       "mirrorRole": "Render Video MP4 HD / 4K / 8K UHD (7680×4320) + Audio -14 LUFS",
       "endpointHint": "Local FFmpeg Engine (stream temp → 0 bloating)",
-      "lastCheckedAt": "2026-12-30T12:47:54.444Z",
+      "lastCheckedAt": "2026-12-30T14:52:34.836Z",
       "detail": "Operacional · Exportación bajo demanda 8K UHD"
     },
     {
@@ -127,7 +127,7 @@
       "isFree": false,
       "mirrorRole": "Espejo Generativo de Video Externo",
       "endpointHint": ".env: VEO/KLING/RUNWAY/COMFYUI URLs",
-      "lastCheckedAt": "2026-12-30T12:47:54.444Z",
+      "lastCheckedAt": "2026-12-30T14:52:34.836Z",
       "detail": "Modo abierto activo; usa FFmpeg 8K Lanczos"
     },
     {
@@ -136,12 +136,12 @@
       "category": "inteligencia_radar",
       "priority": 1,
       "status": "ONLINE",
-      "latencyMs": 325,
+      "latencyMs": 301,
       "isFree": true,
       "mirrorRole": "Capta éxitos musicales mundiales gratis y los adopta al estudio",
       "endpointHint": "https://api.deezer.com/chart/0/tracks",
-      "lastCheckedAt": "2026-12-30T12:47:54.444Z",
-      "detail": "HTTP 200 en 325ms · Tendencias en vivo"
+      "lastCheckedAt": "2026-12-30T14:52:34.836Z",
+      "detail": "HTTP 200 en 301ms · Tendencias en vivo"
     },
     {
       "id": "itunes_music_radar",
@@ -149,12 +149,12 @@
       "category": "inteligencia_radar",
       "priority": 2,
       "status": "ONLINE",
-      "latencyMs": 26,
+      "latencyMs": 142,
       "isFree": true,
       "mirrorRole": "Radar multi-género gratis (Bachata, Urbano, Pop, Electrónica)",
       "endpointHint": "https://itunes.apple.com/search",
-      "lastCheckedAt": "2026-12-30T12:47:54.444Z",
-      "detail": "HTTP 200 en 26ms · Multi-género"
+      "lastCheckedAt": "2026-12-30T14:52:34.836Z",
+      "detail": "HTTP 200 en 142ms · Multi-género"
     },
     {
       "id": "github_ai_scout",
@@ -162,12 +162,12 @@
       "category": "inteligencia_radar",
       "priority": 1,
       "status": "ONLINE",
-      "latencyMs": 63,
+      "latencyMs": 146,
       "isFree": true,
       "mirrorRole": "Detecta y adopta repositorios IA nuevos (música, cine, video) cada día",
       "endpointHint": "https://api.github.com/search/repositories",
-      "lastCheckedAt": "2026-12-30T12:47:54.444Z",
-      "detail": "HTTP 200 en 63ms · Repos diarios"
+      "lastCheckedAt": "2026-12-30T14:52:34.836Z",
+      "detail": "HTTP 200 en 146ms · Repos diarios"
     },
     {
       "id": "archive_cinema_scout",
@@ -175,18 +175,18 @@
       "category": "inteligencia_radar",
       "priority": 1,
       "status": "ONLINE",
-      "latencyMs": 137,
+      "latencyMs": 1281,
       "isFree": true,
       "mirrorRole": "Referencia de cine clásico libre para películas y series BASA",
       "endpointHint": "https://archive.org/advancedsearch.php",
-      "lastCheckedAt": "2026-12-30T12:47:54.444Z",
-      "detail": "HTTP 200 en 137ms · Cine libre"
+      "lastCheckedAt": "2026-12-30T14:52:34.836Z",
+      "detail": "HTTP 200 en 1281ms · Cine libre"
     }
   ],
-  "lastProbeAt": "2026-12-30T12:47:58.033Z",
-  "lastAdoptScanAt": "2026-12-30T12:47:58.291Z",
+  "lastProbeAt": "2026-12-30T14:52:39.486Z",
+  "lastAdoptScanAt": "2026-12-30T14:52:35.010Z",
   "totalCompleted": 3,
-  "totalAdopted": 24,
+  "totalAdopted": 36,
   "autoConfig": {
     "autoAdoptEnabled": true,
     "autoProduceEnabled": true,
@@ -202,7 +202,7 @@
       "summary": "Tendencia musical global en Deezer Chart adoptada como referencia de energía y gancho comercial.",
       "suggestedFormat": "cancion_48k",
       "externalUrl": "https://www.deezer.com/track/3818963601",
-      "adoptedAt": "2026-12-30T12:47:58.291Z"
+      "adoptedAt": "2026-12-30T14:52:35.010Z"
     },
     {
       "id": "dz-3895241341",
@@ -212,7 +212,7 @@
       "summary": "Tendencia musical global en Deezer Chart adoptada como referencia de energía y gancho comercial.",
       "suggestedFormat": "cancion_48k",
       "externalUrl": "https://www.deezer.com/track/3895241341",
-      "adoptedAt": "2026-12-30T12:47:58.291Z"
+      "adoptedAt": "2026-12-30T14:52:35.010Z"
     },
     {
       "id": "dz-3602074142",
@@ -222,7 +222,7 @@
       "summary": "Tendencia musical global en Deezer Chart adoptada como referencia de energía y gancho comercial.",
       "suggestedFormat": "cancion_48k",
       "externalUrl": "https://www.deezer.com/track/3602074142",
-      "adoptedAt": "2026-12-30T12:47:58.291Z"
+      "adoptedAt": "2026-12-30T14:52:35.010Z"
     },
     {
       "id": "it-1269286798",
@@ -232,7 +232,7 @@
       "summary": "Artista: Ozuna · Referencia rítmica para fusión 48kHz.",
       "suggestedFormat": "videoclip_hd_8k",
       "externalUrl": "https://music.apple.com/us/album/se-prepar%C3%B3/1269285897?i=1269286798&uo=4",
-      "adoptedAt": "2026-12-30T12:47:58.291Z"
+      "adoptedAt": "2026-12-30T14:52:35.010Z"
     },
     {
       "id": "it-1269286851",
@@ -242,7 +242,47 @@
       "summary": "Artista: Ozuna · Referencia rítmica para fusión 48kHz.",
       "suggestedFormat": "videoclip_hd_8k",
       "externalUrl": "https://music.apple.com/us/album/dile-que-t%C3%BA-me-quieres/1269285897?i=1269286851&uo=4",
-      "adoptedAt": "2026-12-30T12:47:58.291Z"
+      "adoptedAt": "2026-12-30T14:52:35.010Z"
+    },
+    {
+      "id": "hfa-2612.46239",
+      "source": "HuggingFace Daily AI",
+      "kind": "ia_herramienta",
+      "title": "Cast: Locality-Aware Co-location for Efficient Multi-Agent LLM Serving",
+      "summary": "Avance diario de IA adoptado automáticamente en el flujo de producción creativa.",
+      "suggestedFormat": "serie_8k",
+      "externalUrl": "https://huggingface.co/papers/2612.46239",
+      "adoptedAt": "2026-12-30T14:52:35.010Z"
+    },
+    {
+      "id": "hfa-2612.41409",
+      "source": "HuggingFace Daily AI",
+      "kind": "ia_herramienta",
+      "title": "DaCapo: Unified Real-Time Character Replacement for Minute-Scale Videos",
+      "summary": "Avance diario de IA adoptado automáticamente en el flujo de producción creativa.",
+      "suggestedFormat": "serie_8k",
+      "externalUrl": "https://huggingface.co/papers/2612.41409",
+      "adoptedAt": "2026-12-30T14:52:35.010Z"
+    },
+    {
+      "id": "ia-36-china-town-2006-dv-drip-x-264-aac-3-wansxz",
+      "source": "Internet Archive Cine",
+      "kind": "video_cine",
+      "title": "36 China Town 2006 Dv Drip X 264 AAC 3 Wansxz",
+      "summary": "Clásico de dominio público adoptado como inspiración estructural cinematográfica 8K.",
+      "suggestedFormat": "pelicula_8k",
+      "externalUrl": "https://archive.org/details/36-china-town-2006-dv-drip-x-264-aac-3-wansxz",
+      "adoptedAt": "2026-12-30T14:52:35.010Z"
+    },
+    {
+      "id": "ia-ansh-2002-dv-drip-x-264-aac-3-xenzks",
+      "source": "Internet Archive Cine",
+      "kind": "video_cine",
+      "title": "Ansh 2002 Dv Drip X 264 AAC 3 Xenzks",
+      "summary": "Clásico de dominio público adoptado como inspiración estructural cinematográfica 8K.",
+      "suggestedFormat": "pelicula_8k",
+      "externalUrl": "https://archive.org/details/ansh-2002-dv-drip-x-264-aac-3-xenzks",
+      "adoptedAt": "2026-12-30T14:52:35.010Z"
     },
     {
       "id": "gh-1518079319",
@@ -272,46 +312,6 @@
       "summary": "A Django-based marketing platform for creating customized business posters and promotional banners. Features include customizable brand kits with logos and contact details, dynamic",
       "suggestedFormat": "suite_completa",
       "externalUrl": "https://github.com/nishalpandit/sanghi_industries",
-      "adoptedAt": "2026-12-30T12:47:58.291Z"
-    },
-    {
-      "id": "hfa-2612.46239",
-      "source": "HuggingFace Daily AI",
-      "kind": "ia_herramienta",
-      "title": "Cast: Locality-Aware Co-location for Efficient Multi-Agent LLM Serving",
-      "summary": "Avance diario de IA adoptado automáticamente en el flujo de producción creativa.",
-      "suggestedFormat": "serie_8k",
-      "externalUrl": "https://huggingface.co/papers/2612.46239",
-      "adoptedAt": "2026-12-30T12:47:58.291Z"
-    },
-    {
-      "id": "hfa-2612.41409",
-      "source": "HuggingFace Daily AI",
-      "kind": "ia_herramienta",
-      "title": "DaCapo: Unified Real-Time Character Replacement for Minute-Scale Videos",
-      "summary": "Avance diario de IA adoptado automáticamente en el flujo de producción creativa.",
-      "suggestedFormat": "serie_8k",
-      "externalUrl": "https://huggingface.co/papers/2612.41409",
-      "adoptedAt": "2026-12-30T12:47:58.291Z"
-    },
-    {
-      "id": "ia-36-china-town-2006-dv-drip-x-264-aac-3-wansxz",
-      "source": "Internet Archive Cine",
-      "kind": "video_cine",
-      "title": "36 China Town 2006 Dv Drip X 264 AAC 3 Wansxz",
-      "summary": "Clásico de dominio público adoptado como inspiración estructural cinematográfica 8K.",
-      "suggestedFormat": "pelicula_8k",
-      "externalUrl": "https://archive.org/details/36-china-town-2006-dv-drip-x-264-aac-3-wansxz",
-      "adoptedAt": "2026-12-30T12:47:58.291Z"
-    },
-    {
-      "id": "ia-ansh-2002-dv-drip-x-264-aac-3-xenzks",
-      "source": "Internet Archive Cine",
-      "kind": "video_cine",
-      "title": "Ansh 2002 Dv Drip X 264 AAC 3 Xenzks",
-      "summary": "Clásico de dominio público adoptado como inspiración estructural cinematográfica 8K.",
-      "suggestedFormat": "pelicula_8k",
-      "externalUrl": "https://archive.org/details/ansh-2002-dv-drip-x-264-aac-3-xenzks",
       "adoptedAt": "2026-12-30T12:47:58.291Z"
     }
   ],

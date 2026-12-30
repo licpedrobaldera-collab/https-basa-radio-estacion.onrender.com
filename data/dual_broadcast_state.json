@@ -11,15 +11,15 @@
     "isRecording": true,
     "isPlaying": true,
     "autonomousMode": true,
-    "currentTitle": "NOMBRAR EL TÍTULO DEL ÁLBUM... · EDICIÓN 993",
-    "currentFormat": "Merengue Clásico · 48kHz Master",
-    "currentMediaUrl": "/media/nombrar_el_t_tulo_del_lbum_48k_1798637519355_u2k4.mp3",
+    "currentTitle": "LÁGRIMAS DE ACERO Y ECOS DEL NARCOTRÁFICO",
+    "currentFormat": "Christian · 48kHz Master",
+    "currentMediaUrl": "/media/l_grimas_de_acero_y_ecos_d_48k_1798642500650_twf7.mp3",
     "currentMediaType": "audio",
     "posterUrl": "/src/assets/images/cover_dembow_navidad_album_1796523356111.jpg",
     "queueCount": 110,
-    "cyclesCompleted": 44,
-    "uptimeSec": 1675,
-    "lastHeartbeatAt": "2026-12-30T13:32:42.989Z"
+    "cyclesCompleted": 51,
+    "uptimeSec": 1985,
+    "lastHeartbeatAt": "2026-12-30T14:55:30.918Z"
   },
   "lineB": {
     "lineId": "B",
@@ -30,17 +30,97 @@
     "isRecording": true,
     "isPlaying": true,
     "autonomousMode": true,
-    "currentTitle": "CÓDIGO AURORA EN SANTO DOMINGO · BASA 10X (Película BASA x10)",
-    "currentFormat": "Original BASA Studio 8K · vs Berlín y la dama del armiño",
-    "currentMediaUrl": "/netflix_radar_media/basa-nf10x-1798637500529-307_trailer.mp4",
+    "currentTitle": "LA ÚLTIMA SEÑAL SOBRE EL MALECÓN DE SANTO DOMING · BASA 10X (Película BASA x10)",
+    "currentFormat": "Original BASA Studio 8K · vs Squid Game: The Challenge",
+    "currentMediaUrl": "/netflix_radar_media/basa-nf10x-1798642382112-109_trailer.mp4",
     "currentMediaType": "video",
-    "posterUrl": "/netflix_radar_media/basa-nf10x-1798637500529-307_poster.jpg",
+    "posterUrl": "/netflix_radar_media/basa-nf10x-1798642382112-109_poster.jpg",
     "queueCount": 2,
-    "cyclesCompleted": 15,
-    "uptimeSec": 1675,
-    "lastHeartbeatAt": "2026-12-30T13:32:46.687Z"
+    "cyclesCompleted": 18,
+    "uptimeSec": 1985,
+    "lastHeartbeatAt": "2026-12-30T14:55:34.451Z"
   },
   "events": [
+    {
+      "id": "evt-1798642534451-a8bp",
+      "timestamp": "2026-12-30T14:55:34.451Z",
+      "type": "live_record_air",
+      "sourceLine": "B",
+      "targetLine": "B",
+      "message": "Estudio B transmitiendo al aire mientras graba: \"LA ÚLTIMA SEÑAL SOBRE EL MALECÓN DE SANTO DOMING · BASA 10X (Película BASA x10)\"."
+    },
+    {
+      "id": "evt-1798642515900-eg3n",
+      "timestamp": "2026-12-30T14:55:15.900Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"LÁGRIMAS DE ACERO Y ECOS DEL NARCOTRÁFICO\"."
+    },
+    {
+      "id": "evt-1798642497854-xtd9",
+      "timestamp": "2026-12-30T14:54:57.854Z",
+      "type": "live_record_air",
+      "sourceLine": "B",
+      "targetLine": "B",
+      "message": "Estudio B transmitiendo al aire mientras graba: \"MITOS CÓSMICOS: LA BRECHA DE SATURNO (Mitos y Leyendas)\"."
+    },
+    {
+      "id": "evt-1798642467775-q50x",
+      "timestamp": "2026-12-30T14:54:27.775Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"\"TORMENTA DIABLO EN EL TÁMESIS\" · EDICIÓN 1053\"."
+    },
+    {
+      "id": "evt-1798642420496-36tk",
+      "timestamp": "2026-12-30T14:53:40.496Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"ALLÁ MIAMI: LA HISTORIA DETRÁS\"."
+    },
+    {
+      "id": "evt-1798642342594-dag3",
+      "timestamp": "2026-12-30T14:52:22.594Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"JOYCE CAROL: CHALLENGE 24/7\"."
+    },
+    {
+      "id": "evt-1798642317813-mrcf",
+      "timestamp": "2026-12-30T14:51:57.813Z",
+      "type": "live_record_air",
+      "sourceLine": "B",
+      "targetLine": "B",
+      "message": "Estudio B transmitiendo al aire mientras graba: \"MISIÓN QUISQUEYA: HORIZONTE WEBB · T6 (NASA & Cosmos)\"."
+    },
+    {
+      "id": "evt-1798642289477-alew",
+      "timestamp": "2026-12-30T14:51:29.477Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"\"TORMENTA DIABLO EN EL TÁMESIS\"\"."
+    },
+    {
+      "id": "evt-1798642249596-ygix",
+      "timestamp": "2026-12-30T14:50:49.596Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"ALLÁ MIAMI: TEMPORADA NOCTURNA · EDICIÓN 1013\"."
+    },
+    {
+      "id": "evt-1798642233089-yhoo",
+      "timestamp": "2026-12-30T14:50:33.089Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"JOYCE CAROL: A MILLÓN EN LA ESQUINA\"."
+    },
     {
       "id": "evt-1798637566687-6ivm",
       "timestamp": "2026-12-30T13:32:46.687Z",
@@ -280,86 +360,6 @@
       "sourceLine": "A",
       "targetLine": "A",
       "message": "Estudio A transmitiendo al aire mientras graba: \"EEUU ATACA CUBA, EN UNA ESCALADA QUE DERIVA EN UNA RUPTURA DIPLOMÁTICA · EDICIÓN 753\"."
-    },
-    {
-      "id": "evt-1798594569813-02jv",
-      "timestamp": "2026-12-30T01:36:09.813Z",
-      "type": "live_record_air",
-      "sourceLine": "A",
-      "targetLine": "A",
-      "message": "Estudio A transmitiendo al aire mientras graba: \"EL DESPERTAR DEL CÓNDOR\"."
-    },
-    {
-      "id": "evt-1798594548673-7jbp",
-      "timestamp": "2026-12-30T01:35:48.673Z",
-      "type": "live_record_air",
-      "sourceLine": "A",
-      "targetLine": "A",
-      "message": "Estudio A transmitiendo al aire mientras graba: \"MOMENTOS DE PLATA\"."
-    },
-    {
-      "id": "evt-1798565334461-7nyn",
-      "timestamp": "2026-12-29T17:28:54.461Z",
-      "type": "live_record_air",
-      "sourceLine": "B",
-      "targetLine": "B",
-      "message": "Estudio B transmitiendo al aire mientras graba: \"EL PERGAMINO DE OKINAWA Y LA NEBULOSA CARINA (KARATE) (Karate)\"."
-    },
-    {
-      "id": "evt-1798565326861-ik59",
-      "timestamp": "2026-12-29T17:28:46.861Z",
-      "type": "live_record_air",
-      "sourceLine": "B",
-      "targetLine": "B",
-      "message": "Estudio B transmitiendo al aire mientras graba: \"EXPEDICIÓN ARTEMISA: EVIDENCIA REAL · T1 (NASA & Cosmos)\"."
-    },
-    {
-      "id": "evt-1798565301471-ka9i",
-      "timestamp": "2026-12-29T17:28:21.471Z",
-      "type": "live_record_air",
-      "sourceLine": "A",
-      "targetLine": "A",
-      "message": "Estudio A transmitiendo al aire mientras graba: \"EEUU ATACA CUBA, EN UNA ESCALADA QUE DERIVA EN UNA RUPTURA DIPLOMÁTICA\"."
-    },
-    {
-      "id": "evt-1798565260109-l067",
-      "timestamp": "2026-12-29T17:27:40.109Z",
-      "type": "live_record_air",
-      "sourceLine": "A",
-      "targetLine": "A",
-      "message": "Estudio A transmitiendo al aire mientras graba: \"GALAXIA DE CUEROS\"."
-    },
-    {
-      "id": "evt-1798565244041-m296",
-      "timestamp": "2026-12-29T17:27:24.041Z",
-      "type": "live_record_air",
-      "sourceLine": "A",
-      "targetLine": "A",
-      "message": "Estudio A transmitiendo al aire mientras graba: \"LASOMBRADEAZKABAN\"."
-    },
-    {
-      "id": "evt-1797648025749-fv6c",
-      "timestamp": "2026-12-19T02:40:25.749Z",
-      "type": "live_record_air",
-      "sourceLine": "B",
-      "targetLine": "B",
-      "message": "Estudio B transmitiendo al aire mientras graba: \"DESDE SANTO DOMINGO (DEMBOW DOMINICANO)\"."
-    },
-    {
-      "id": "evt-1797648022494-r9jn",
-      "timestamp": "2026-12-19T02:40:22.494Z",
-      "type": "live_record_air",
-      "sourceLine": "A",
-      "targetLine": "A",
-      "message": "Estudio A transmitiendo al aire mientras graba: \"CAMBIO USCIS: TEMPORADA NOCTURNA · EDICIÓN 693\"."
-    },
-    {
-      "id": "evt-1797647992113-wxzh",
-      "timestamp": "2026-12-19T02:39:52.113Z",
-      "type": "live_record_air",
-      "sourceLine": "A",
-      "targetLine": "A",
-      "message": "Estudio A transmitiendo al aire mientras graba: \"JUSTIN TIMBERLAKE: TIERRA & ASFALTO\"."
     }
   ]
 }
