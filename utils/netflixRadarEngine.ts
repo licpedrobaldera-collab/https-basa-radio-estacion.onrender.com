@@ -100,6 +100,14 @@ export interface BasaNetflixSeriesRecord {
   publishedToChannel: boolean;
   channelProdId: string;
   studioLine: 'A' | 'B';
+  formatKind?: 'serie' | 'pelicula';
+  masterAudioUrl?: string;
+  trailerVideoUrl?: string;
+  poster8kUrl?: string;
+  export8kVideoUrl?: string;
+  hasNarrationVoice?: boolean;
+  audioPreset?: string;
+  agentsUsed?: string[];
   createdAt: string;
   updatedAt: string;
 }
@@ -571,6 +579,7 @@ export class NetflixRadarManager {
   public async reinventSeries10x(params: {
     trendId?: string;
     customPremise?: string;
+    formatKind?: 'serie' | 'pelicula';
     generateJsonWithGemini: (prompt: string, timeoutMs?: number) => Promise<any | null>;
     generateTextWithPollinations: (prompt: string, timeoutMs?: number) => Promise<string | null>;
   }): Promise<BasaNetflixSeriesRecord> {
@@ -798,6 +807,9 @@ Devuelve SOLO JSON válido:
       publishedToChannel: this.state.config.autoPublishToChannel,
       channelProdId: id,
       studioLine: this.state.config.studioLine,
+      formatKind: params.formatKind === 'pelicula' ? 'pelicula' : 'serie',
+      poster8kUrl: `/api/netflix-radar/export/${encodeURIComponent(id)}?format=image_8k`,
+      export8kVideoUrl: `/api/netflix-radar/export/${encodeURIComponent(id)}?format=mp4_8k`,
       createdAt: now,
       updatedAt: now,
     };
@@ -805,12 +817,45 @@ Devuelve SOLO JSON válido:
     this.state.basaSeries.unshift(record);
     this.state.totalSeriesCreated += 1;
     this.logUpdate(
-      'Serie Original 10X Creada (BASA Studio)',
+      `${record.formatKind === 'pelicula' ? 'Película' : 'Serie'} Original 10X Creada (BASA Studio)`,
       `"${record.title}" superando tendencia "${refTrend.title}" (${refTrend.platform}).`,
-      `v1 · x10 · ${record.episodes.length} episodios`
+      `v1 · x10 · ${record.episodes.length} ${record.formatKind === 'pelicula' ? 'actos' : 'episodios'}`
     );
     this.save();
     return record;
+  }
+
+  public attachMediaAssets(
+    id: string,
+    assets: {
+      masterAudioUrl?: string;
+      trailerVideoUrl?: string;
+      poster8kUrl?: string;
+      export8kVideoUrl?: string;
+      posterDiskPath?: string;
+      hasNarrationVoice?: boolean;
+      audioPreset?: string;
+      agentsUsed?: string[];
+    }
+  ): BasaNetflixSeriesRecord | null {
+    const idx = this.state.basaSeries.findIndex((s) => s.id === id);
+    if (idx < 0) return null;
+    const cur = this.state.basaSeries[idx];
+    const updated: BasaNetflixSeriesRecord = {
+      ...cur,
+      masterAudioUrl: assets.masterAudioUrl || cur.masterAudioUrl,
+      trailerVideoUrl: assets.trailerVideoUrl || cur.trailerVideoUrl,
+      poster8kUrl: assets.poster8kUrl || cur.poster8kUrl,
+      export8kVideoUrl: assets.export8kVideoUrl || cur.export8kVideoUrl,
+      posterUrl: assets.posterDiskPath || cur.posterUrl,
+      hasNarrationVoice: assets.hasNarrationVoice ?? cur.hasNarrationVoice,
+      audioPreset: assets.audioPreset || cur.audioPreset,
+      agentsUsed: assets.agentsUsed || cur.agentsUsed,
+      updatedAt: new Date().toISOString(),
+    };
+    this.state.basaSeries[idx] = updated;
+    this.save();
+    return updated;
   }
 
   public async upgradeExistingSeries10x(id: string): Promise<BasaNetflixSeriesRecord | null> {

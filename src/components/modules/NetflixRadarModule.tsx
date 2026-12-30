@@ -103,6 +103,14 @@ interface BasaNetflixSeriesRecord {
   cast: { name: string; role: string; profile: string }[];
   publishedToChannel: boolean;
   studioLine: 'A' | 'B';
+  formatKind?: 'serie' | 'pelicula';
+  masterAudioUrl?: string;
+  trailerVideoUrl?: string;
+  poster8kUrl?: string;
+  export8kVideoUrl?: string;
+  hasNarrationVoice?: boolean;
+  audioPreset?: string;
+  agentsUsed?: string[];
   createdAt: string;
   updatedAt: string;
 }
@@ -148,6 +156,7 @@ export const NetflixRadarModule: React.FC<{
 
   const [selectedSeriesId, setSelectedSeriesId] = useState('');
   const [customPremise, setCustomPremise] = useState('');
+  const [formatKind, setFormatKind] = useState<'serie' | 'pelicula'>('serie');
   const [busyScan, setBusyScan] = useState(false);
   const [busyReinventId, setBusyReinventId] = useState<string | null>(null);
   const [busyUpgradeId, setBusyUpgradeId] = useState<string | null>(null);
@@ -210,6 +219,7 @@ export const NetflixRadarModule: React.FC<{
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           trendId,
+          formatKind,
           customPremise: trendId ? '' : customPremise,
         }),
       });
@@ -354,10 +364,18 @@ export const NetflixRadarModule: React.FC<{
 
         {/* Custom Premise Creator */}
         <div className="mt-4 flex flex-col sm:flex-row gap-2">
+          <select
+            value={formatKind}
+            onChange={(e) => setFormatKind(e.target.value as 'serie' | 'pelicula')}
+            className="bg-black/70 border border-[#FFD700]/40 rounded-lg px-3 py-2 text-xs font-bold text-[#FFD700] outline-none"
+          >
+            <option value="serie">Serie 8K</option>
+            <option value="pelicula">Película 8K</option>
+          </select>
           <input
             value={customPremise}
             onChange={(e) => setCustomPremise(e.target.value)}
-            placeholder="O escribe tu premisa original para superarla 10X con ciencia, IA diaria y diálogos naturales..."
+            placeholder="O escribe tu premisa original para superarla 10X con audio 48kHz, imagen 8K e IA diaria..."
             className="flex-1 bg-black/60 border border-white/15 rounded-lg px-3.5 py-2 text-xs text-white placeholder-zinc-500 focus:border-[#FFD700] outline-none"
           />
           <button
@@ -365,7 +383,7 @@ export const NetflixRadarModule: React.FC<{
             disabled={Boolean(busyReinventId)}
             className="px-4 py-2 rounded-lg text-xs font-bold bg-[#E50914] text-white hover:bg-[#ff1c28] whitespace-nowrap disabled:opacity-60"
           >
-            Producir Original BASA Studio
+            Producir {formatKind === 'pelicula' ? 'Película' : 'Serie'} 8K + Audio
           </button>
         </div>
       </section>
@@ -628,8 +646,80 @@ export const NetflixRadarModule: React.FC<{
                   </div>
                 </div>
 
-                {/* 10X Upgrade Matrix */}
+                {/* 10X Upgrade Matrix + Live 8K Trailer & 48kHz Master Audio */}
                 <div className="p-5 space-y-4">
+                  {(activeSeries.trailerVideoUrl || activeSeries.masterAudioUrl) && (
+                    <div className="rounded-xl bg-black/65 border border-[#48e1eb]/30 p-3.5 space-y-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="text-xs font-black text-[#48e1eb] uppercase tracking-wider">
+                          Tráiler 8K Ready & Banda Sonora Master 48kHz (-14 LUFS)
+                        </div>
+                        <div className="flex flex-wrap gap-1.5">
+                          {activeSeries.masterAudioUrl && (
+                            <a
+                              href={`/api/netflix-radar/export/${encodeURIComponent(activeSeries.id)}?format=audio`}
+                              className="px-2.5 py-1 rounded bg-[#48e1eb] text-black text-[10px] font-black"
+                            >
+                              Audio .MP3 48kHz
+                            </a>
+                          )}
+                          {activeSeries.trailerVideoUrl && (
+                            <a
+                              href={`/api/netflix-radar/export/${encodeURIComponent(activeSeries.id)}?format=mp4`}
+                              className="px-2.5 py-1 rounded bg-zinc-800 text-white text-[10px] font-bold"
+                            >
+                              Tráiler .MP4
+                            </a>
+                          )}
+                          <a
+                            href={activeSeries.poster8kUrl || `/api/netflix-radar/export/${encodeURIComponent(activeSeries.id)}?format=image_8k`}
+                            className="px-2.5 py-1 rounded bg-[#FFD700]/20 text-[#FFD700] border border-[#FFD700]/40 text-[10px] font-bold"
+                          >
+                            Imagen 8K UHD
+                          </a>
+                          <a
+                            href={activeSeries.export8kVideoUrl || `/api/netflix-radar/export/${encodeURIComponent(activeSeries.id)}?format=mp4_8k`}
+                            className="px-2.5 py-1 rounded bg-[#FFD700] text-black text-[10px] font-black"
+                          >
+                            Video 8K (7680×4320)
+                          </a>
+                        </div>
+                      </div>
+
+                      {activeSeries.trailerVideoUrl && (
+                        <video
+                          key={activeSeries.trailerVideoUrl}
+                          src={activeSeries.trailerVideoUrl}
+                          poster={activeSeries.posterUrl}
+                          controls
+                          className="w-full rounded-lg bg-black max-h-64 object-contain border border-white/10"
+                        />
+                      )}
+
+                      {activeSeries.masterAudioUrl && (
+                        <audio
+                          key={activeSeries.masterAudioUrl}
+                          src={activeSeries.masterAudioUrl}
+                          controls
+                          className="w-full h-9"
+                        />
+                      )}
+
+                      {Array.isArray(activeSeries.agentsUsed) && activeSeries.agentsUsed.length > 0 && (
+                        <div className="flex flex-wrap gap-1.5 pt-1">
+                          {activeSeries.agentsUsed.map((ag, i) => (
+                            <span
+                              key={i}
+                              className="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[10px] font-mono"
+                            >
+                              ✓ {ag}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  )}
+
                   <div>
                     <h3 className="text-xs font-black text-[#FFD700] uppercase tracking-wider mb-2">
                       Matriz de Superación 10X vs {activeSeries.inspiredByTitle}

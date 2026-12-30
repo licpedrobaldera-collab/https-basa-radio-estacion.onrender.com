@@ -11,15 +11,15 @@
     "isRecording": true,
     "isPlaying": true,
     "autonomousMode": true,
-    "currentTitle": "ALLÁ MIAMI: LA HISTORIA DETRÁS",
-    "currentFormat": "Jazz / Lo-Fi Chill · 48kHz Master",
-    "currentMediaUrl": "/media/all_miami_la_historia_detr_48k_1798634904754_ux33.mp3",
+    "currentTitle": "\"COLINA DE ARENA\"",
+    "currentFormat": "Música latina · 48kHz Master",
+    "currentMediaUrl": "/media/colina_de_arena_48k_1798636739595_2vd7.mp3",
     "currentMediaType": "audio",
     "posterUrl": "/src/assets/images/cover_dembow_navidad_album_1796523356111.jpg",
     "queueCount": 110,
-    "cyclesCompleted": 39,
-    "uptimeSec": 1380,
-    "lastHeartbeatAt": "2026-12-30T12:48:58.886Z"
+    "cyclesCompleted": 41,
+    "uptimeSec": 1485,
+    "lastHeartbeatAt": "2026-12-30T13:19:13.957Z"
   },
   "lineB": {
     "lineId": "B",
@@ -30,17 +30,41 @@
     "isRecording": true,
     "isPlaying": true,
     "autonomousMode": true,
-    "currentTitle": "CHOOSIN TEXAS ELLA (PERICO RIPIAO)",
-    "currentFormat": "Auto-Adoptado (Deezer Chart Live) · suite completa",
-    "currentMediaUrl": "/orchestrator_media/mir_mya4rmdx_j7o_video.mp4",
+    "currentTitle": "EL ÚLTIMO CÓDIGO DE LUZ EN SANTO DOMINGO · BASA 10X (Película BASA x10)",
+    "currentFormat": "Original BASA Studio 8K · vs Berlín",
+    "currentMediaUrl": "/netflix_radar_media/basa-nf10x-1798636731095-605_trailer.mp4",
     "currentMediaType": "video",
-    "posterUrl": "/orchestrator_media/mir_mya4rmdx_j7o_poster.jpg",
+    "posterUrl": "/netflix_radar_media/basa-nf10x-1798636731095-605_poster.jpg",
     "queueCount": 2,
-    "cyclesCompleted": 13,
-    "uptimeSec": 1380,
-    "lastHeartbeatAt": "2026-12-30T12:49:03.624Z"
+    "cyclesCompleted": 14,
+    "uptimeSec": 1485,
+    "lastHeartbeatAt": "2026-12-30T13:19:13.990Z"
   },
   "events": [
+    {
+      "id": "evt-1798636753990-y4b5",
+      "timestamp": "2026-12-30T13:19:13.990Z",
+      "type": "live_record_air",
+      "sourceLine": "B",
+      "targetLine": "B",
+      "message": "Estudio B transmitiendo al aire mientras graba: \"EL ÚLTIMO CÓDIGO DE LUZ EN SANTO DOMINGO · BASA 10X (Película BASA x10)\"."
+    },
+    {
+      "id": "evt-1798636753935-ffo0",
+      "timestamp": "2026-12-30T13:19:13.935Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"\"COLINA DE ARENA\"\"."
+    },
+    {
+      "id": "evt-1798636669444-y1ue",
+      "timestamp": "2026-12-30T13:17:49.444Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"NOMBRAR EL TÍTULO DEL ÁLBUM...\"."
+    },
     {
       "id": "evt-1798634943624-lj3c",
       "timestamp": "2026-12-30T12:49:03.624Z",
@@ -336,30 +360,6 @@
       "sourceLine": "A",
       "targetLine": "A",
       "message": "Estudio A transmitiendo al aire mientras graba: \"CAMBIO USCIS: TEMPORADA NOCTURNA · EDICIÓN 653\"."
-    },
-    {
-      "id": "evt-1797647836937-inv2",
-      "timestamp": "2026-12-19T02:37:16.937Z",
-      "type": "live_record_air",
-      "sourceLine": "A",
-      "targetLine": "A",
-      "message": "Estudio A transmitiendo al aire mientras graba: \"JUSTIN TIMBERLAKE: LA HISTORIA DETRÁS\"."
-    },
-    {
-      "id": "evt-1797647795466-mscv",
-      "timestamp": "2026-12-19T02:36:35.466Z",
-      "type": "live_record_air",
-      "sourceLine": "A",
-      "targetLine": "A",
-      "message": "Estudio A transmitiendo al aire mientras graba: \"MARÍA JOSÉ: EL LÁPIZ TRIUNFA\"."
-    },
-    {
-      "id": "evt-1797647778662-vd7w",
-      "timestamp": "2026-12-19T02:36:18.662Z",
-      "type": "live_record_air",
-      "sourceLine": "A",
-      "targetLine": "A",
-      "message": "Estudio A transmitiendo al aire mientras graba: \"ESTÁ PLANIFICANDO: SIN GUION EN VIVO\"."
     }
   ]
 }

@@ -5747,27 +5747,32 @@ async function startServer() {
     },
   });
 
-  // Mount Netflix 10X Radar + Daily AI Feature Detector + Science & Education Auto-Updating Studio
+  // Mount Netflix 10X Radar + Daily AI Feature Detector + Science & Education Auto-Updating Studio (Real 48kHz Audio + 8K UHD Trailer)
   mountNetflixRadar(app, {
+    rootDir: __dirname,
     dataDir: DATA_DIR,
     dualBroadcast: cinema8kHandles.dualBroadcast,
     generateJsonWithGemini: (prompt: string, timeoutMs = 8500) => generateJsonWithGemini(prompt, timeoutMs),
     generateTextWithPollinations: (prompt: string, timeoutMs = 7000) => generateTextWithPollinations(prompt, timeoutMs),
+    synthesizeVocal: synthesizeMusicalVocalStem,
     publishToChannel: (series) => {
       const today = new Date().toISOString().split('T')[0];
       const existingIdx = db.channel.findIndex((c: any) => c.id === series.channelProdId);
+      const isMovie = series.formatKind === 'pelicula';
       const prodObj = {
         id: series.channelProdId,
-        type: 'series',
+        type: isMovie ? 'movie' : 'series',
         title: series.title,
-        subtitle: `${series.seal} · Supera tendencia ${series.inspiredByTitle}`,
+        subtitle: `${series.seal} · ${isMovie ? 'Película' : 'Serie'} 8K vs ${series.inspiredByTitle}`,
         synopsis: series.synopsis,
-        genre: `${series.genre} / BASA Studio 10X`,
+        genre: `${series.genre} / BASA Studio 8K`,
         year: new Date().getFullYear(),
-        duration: `${series.episodes.length} Episodios · X${series.improvementMultiplier}`,
+        duration: isMovie ? 'Película 8K · Master 48kHz' : `${series.episodes.length} Episodios · X${series.improvementMultiplier}`,
         rating: series.rating,
         posterUrl: series.posterUrl,
         backdropUrl: series.backdropUrl,
+        videoUrl: series.trailerVideoUrl || undefined,
+        audioUrl: series.masterAudioUrl || undefined,
         protagonista: OFFICIAL_AUTHOR,
         authorCredit: OFFICIAL_AUTHOR,
         studioBrand: OFFICIAL_STUDIO,
