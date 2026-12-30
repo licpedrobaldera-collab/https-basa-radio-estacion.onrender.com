@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import { spawn, spawnSync } from 'node:child_process';
+import { GoogleGenAI } from '@google/genai';
 import { generateProFusionStems48k, ProSynthPreset } from './proMusicEngine';
 import { LUT_COLOR_FILTERS } from './cinema8kRenderer';
 
@@ -129,10 +130,50 @@ export async function probeAllMirrorEngines(): Promise<MirrorEngineInfo[]> {
   const ffOk = spawnSync('ffmpeg', ['-version'], { stdio: 'ignore' }).status === 0;
   const ffLatency = Date.now() - ffStart;
 
-  const [polTextProbe, polImgProbe, gTtsProbe] = await Promise.all([
+  const gemProbePromise: Promise<{ ok: boolean; latencyMs: number | null; detail: string }> = hasGemini
+    ? (async () => {
+        const t0 = Date.now();
+        try {
+          const probeAi = new GoogleGenAI({
+            apiKey: process.env.GEMINI_API_KEY!,
+            httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
+          });
+          const ix = await Promise.race([
+            probeAi.interactions.create({
+              model: 'gemini-3.5-flash-lite',
+              input: 'OK',
+              generation_config: { thinking_level: 'minimal' },
+              store: false,
+            }),
+            new Promise<never>((_, rej) => setTimeout(() => rej(new Error('timeout')), 4500)),
+          ]);
+          const lat = Date.now() - t0;
+          return {
+            ok: Boolean(ix?.output_text),
+            latencyMs: lat,
+            detail: `Interactions API activa · gemini-3.5-flash-lite respondió en ${lat}ms (cascada: Helium → 4 Hydrogen)`,
+          };
+        } catch (err) {
+          const lat = Date.now() - t0;
+          const msg = err instanceof Error ? err.message.slice(0, 60) : 'timeout';
+          return {
+            ok: false,
+            latencyMs: lat,
+            detail: `En espera (${msg}); espejo automático Pollinations + BASA local`,
+          };
+        }
+      })()
+    : Promise.resolve({
+        ok: false,
+        latencyMs: null,
+        detail: 'Sin clave activa; usa Pollinations + Director Local',
+      });
+
+  const [polTextProbe, polImgProbe, gTtsProbe, gemProbe] = await Promise.all([
     timedHttpProbe('https://text.pollinations.ai/ping', 4200),
     timedHttpProbe('https://image.pollinations.ai/prompt/studio?width=64&height=64', 4200),
     timedHttpProbe('https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=es&q=hola', 4200),
+    gemProbePromise,
   ]);
 
   return [
@@ -220,16 +261,16 @@ export async function probeAllMirrorEngines(): Promise<MirrorEngineInfo[]> {
     },
     {
       id: 'gemini_llm',
-      name: 'Gemini Showrunner & Compositor',
+      name: 'Gemini Interactions API (3.5 Flash Lite / Helium)',
       category: 'guion_ia',
-      priority: 2,
-      status: hasGemini ? 'ONLINE' : 'CONFIGURABLE',
-      latencyMs: hasGemini ? 10 : null,
-      isFree: false,
-      mirrorRole: 'Compositor de Letras & Biblia Dramática JSON',
-      endpointHint: 'Server-side GEMINI_API_KEY',
+      priority: 1,
+      status: hasGemini ? (gemProbe.ok ? 'ONLINE' : 'STANDBY') : 'CONFIGURABLE',
+      latencyMs: gemProbe.latencyMs,
+      isFree: true,
+      mirrorRole: 'Primario Activo Ultra-Rápido + Cascada Helium / 4 Hydrogen',
+      endpointHint: 'ai.interactions.create · store: false',
       lastCheckedAt: now,
-      detail: hasGemini ? 'Activo en servidor' : 'Usa Pollinations + Director Local',
+      detail: gemProbe.detail,
     },
     {
       id: 'pollinations_image',
@@ -718,10 +759,10 @@ Devuelve SOLO JSON:
         scriptText = String(gemRes.script || scriptText).trim();
         trace.push({
           stage: 'Letras & Guion',
-          engineUsed: 'Gemini Showrunner (Server)',
+          engineUsed: 'Gemini Interactions API (3.5 Flash Lite / Helium)',
           fallbackUsed: false,
           status: 'ok',
-          detail: 'Estructura completa con [Intro]/[Verso]/[Coro]/[Puente]/[Outro]',
+          detail: 'Estructura JSON real con [Intro]/[Verso]/[Coro]/[Puente]/[Outro]',
           elapsedMs: Date.now() - s1Start,
         });
       } else {

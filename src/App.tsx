@@ -19,6 +19,7 @@ import { FactoryModule } from './components/modules/FactoryModule';
 import { YoelfriStudioModule } from './components/modules/YoelfriStudioModule';
 import { Hollywood8kStudioModule } from './components/modules/Hollywood8kStudioModule';
 import { MultiAiMirrorModule } from './components/modules/MultiAiMirrorModule';
+import { NasaOmniSeriesModule } from './components/modules/NasaOmniSeriesModule';
 import {
   Track,
   MonitorStats,
@@ -624,6 +625,13 @@ export default function App() {
         {activeTab === 'studio8k' && <Hollywood8kStudioModule onNotify={showToast} />}
 
         {activeTab === 'orquestador' && <MultiAiMirrorModule onNotify={showToast} />}
+
+        {activeTab === 'omni' && (
+          <NasaOmniSeriesModule
+            onNotify={showToast}
+            onSeriesPublished={loadServerData}
+          />
+        )}
 
         {activeTab === 'imagen' && (
           <ImageStudioModule

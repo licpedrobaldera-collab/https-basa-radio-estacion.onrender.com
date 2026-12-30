@@ -20,10 +20,20 @@ def build_showrunner_bible(
                 f"Director Hollywood 8K. Crea JSON con synopsis, characters y scenes ({chapters}x{shots_per_chapter}) "
                 f"para '{title}', formato {format_type}, estilo {visual_style}, premisa: {idea}."
             )
-            res = client.models.generate_content(model="gemini-4-hydrogen", contents=prompt)
-            data = json.loads(res.text)
-            if isinstance(data, dict) and data.get("scenes"):
-                return data
+            for model_id in ("gemini-3.5-flash-lite", "gemini-helium", "gemini-4-hydrogen"):
+                try:
+                    ix = client.interactions.create(
+                        model=model_id,
+                        input=prompt,
+                        generation_config={"thinking_level": "minimal" if model_id == "gemini-3.5-flash-lite" else "low"},
+                        response_format={"type": "text", "mime_type": "application/json"},
+                        store=False,
+                    )
+                    data = json.loads(ix.output_text or "{}")
+                    if isinstance(data, dict) and data.get("scenes"):
+                        return data
+                except Exception:
+                    continue
         except Exception:
             pass
 

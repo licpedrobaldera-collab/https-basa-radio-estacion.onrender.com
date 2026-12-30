@@ -14,6 +14,7 @@ import {
   Users,
   FolderKanban,
   Cpu,
+  Rocket,
 } from 'lucide-react';
 import { PWAInstallButton } from './PWAInstallButton';
 
@@ -53,6 +54,7 @@ export const TopBar: React.FC<TopBarProps> = ({
   ];
 
   const studioTools = [
+    { id: 'omni', label: 'NASA & Series IA 10X', icon: Rocket },
     { id: 'orquestador', label: 'Espejo Multi-IA', icon: Cpu },
     { id: 'studio8k', label: 'Studio B 8K (Cine/Dual)', icon: Film },
     { id: 'yoelfri', label: 'Yoelfri Studio DAW', icon: Sliders },

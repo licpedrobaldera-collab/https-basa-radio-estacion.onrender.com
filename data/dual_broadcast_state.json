@@ -11,15 +11,15 @@
     "isRecording": true,
     "isPlaying": true,
     "autonomousMode": true,
-    "currentTitle": "CAMBIO USCIS: TEMPORADA NOCTURNA · EDICIÓN 693",
-    "currentFormat": "Navidad: Pop · 48kHz Master",
-    "currentMediaUrl": "/media/cambio_uscis_temporada_noc_48k_1797648008554_0obn.mp3",
+    "currentTitle": "LÁGRIMAS DE ACERO Y ECOS DEL NARCOTRÁFICO",
+    "currentFormat": "Cine Orquestal / Épico · 48kHz Master",
+    "currentMediaUrl": "/media/l_grimas_de_acero_y_ecos_d_48k_1798594848608_uvmo.mp3",
     "currentMediaType": "audio",
     "posterUrl": "/src/assets/images/cover_dembow_navidad_album_1796523356111.jpg",
     "queueCount": 110,
-    "cyclesCompleted": 18,
-    "uptimeSec": 625,
-    "lastHeartbeatAt": "2026-12-19T02:40:22.514Z"
+    "cyclesCompleted": 33,
+    "uptimeSec": 1065,
+    "lastHeartbeatAt": "2026-12-30T01:40:54.066Z"
   },
   "lineB": {
     "lineId": "B",
@@ -30,17 +30,169 @@
     "isRecording": true,
     "isPlaying": true,
     "autonomousMode": true,
-    "currentTitle": "DESDE SANTO DOMINGO (DEMBOW DOMINICANO)",
-    "currentFormat": "Dembow Dominicano · Voz Libre 6 sec.",
-    "currentMediaUrl": "/orchestrator_media/mir_mxtt6n9a_lfa_video.mp4",
+    "currentTitle": "PINTORES DE GALAXIAS: OBRA 10X · T4 (Arte)",
+    "currentFormat": "Serie Autónoma NASA Omni x10",
+    "currentMediaUrl": "/media/el_lapiz_pesa_mas_que_el_pico_16x9.mp4",
     "currentMediaType": "video",
-    "posterUrl": "/orchestrator_media/mir_mxtt6n9a_lfa_poster.jpg",
+    "posterUrl": "https://images-assets.nasa.gov/image/carina_nebula/carina_nebula~medium.jpg",
     "queueCount": 2,
-    "cyclesCompleted": 4,
-    "uptimeSec": 625,
-    "lastHeartbeatAt": "2026-12-19T02:40:25.749Z"
+    "cyclesCompleted": 8,
+    "uptimeSec": 1065,
+    "lastHeartbeatAt": "2026-12-30T01:40:48.693Z"
   },
   "events": [
+    {
+      "id": "evt-1798594854066-vozr",
+      "timestamp": "2026-12-30T01:40:54.066Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"LÁGRIMAS DE ACERO Y ECOS DEL NARCOTRÁFICO\"."
+    },
+    {
+      "id": "evt-1798594843678-z4gx",
+      "timestamp": "2026-12-30T01:40:43.678Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"EEUU ATACA CUBA, EN UNA ESCALADA QUE DERIVA EN UNA RUPTURA DIPLOMÁTICA\"."
+    },
+    {
+      "id": "evt-1798594797542-0nf6",
+      "timestamp": "2026-12-30T01:39:57.542Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"EL DESPERTAR DEL CÓNDOR · EDICIÓN 823\"."
+    },
+    {
+      "id": "evt-1798594760728-6pt1",
+      "timestamp": "2026-12-30T01:39:20.728Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"CLAUDIA SHEINBAUM: LA HISTORIA DETRÁS\"."
+    },
+    {
+      "id": "evt-1798594755753-jqx3",
+      "timestamp": "2026-12-30T01:39:15.753Z",
+      "type": "live_record_air",
+      "sourceLine": "B",
+      "targetLine": "B",
+      "message": "Estudio B transmitiendo al aire mientras graba: \"PINTORES DE GALAXIAS: OBRA 10X · T4 (Arte)\"."
+    },
+    {
+      "id": "evt-1798594726677-f0p4",
+      "timestamp": "2026-12-30T01:38:46.677Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"EEUU ATACA CUBA, EN UNA ESCALADA QUE DERIVA EN UNA RUPTURA DIPLOMÁTICA · EDICIÓN 803\"."
+    },
+    {
+      "id": "evt-1798594710870-bazy",
+      "timestamp": "2026-12-30T01:38:30.870Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"NUNCA DEJES QUE LA KARMA TE PIERDA\"."
+    },
+    {
+      "id": "evt-1798594683779-x37z",
+      "timestamp": "2026-12-30T01:38:03.779Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"\"FILMS OF SILENCE\"\"."
+    },
+    {
+      "id": "evt-1798594665074-epey",
+      "timestamp": "2026-12-30T01:37:45.074Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"EL DESPERTAR DEL CÓNDOR · EDICIÓN 773\"."
+    },
+    {
+      "id": "evt-1798594645863-isgl",
+      "timestamp": "2026-12-30T01:37:25.863Z",
+      "type": "live_record_air",
+      "sourceLine": "B",
+      "targetLine": "B",
+      "message": "Estudio B transmitiendo al aire mientras graba: \"EL SÉPTIMO KATA DEL COSMOS · T3 (Karate)\"."
+    },
+    {
+      "id": "evt-1798594628069-74u8",
+      "timestamp": "2026-12-30T01:37:08.069Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"MOMENTOS DE PLATA · EDICIÓN 763\"."
+    },
+    {
+      "id": "evt-1798594612315-4p2r",
+      "timestamp": "2026-12-30T01:36:52.315Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"EEUU ATACA CUBA, EN UNA ESCALADA QUE DERIVA EN UNA RUPTURA DIPLOMÁTICA · EDICIÓN 753\"."
+    },
+    {
+      "id": "evt-1798594569813-02jv",
+      "timestamp": "2026-12-30T01:36:09.813Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"EL DESPERTAR DEL CÓNDOR\"."
+    },
+    {
+      "id": "evt-1798594548673-7jbp",
+      "timestamp": "2026-12-30T01:35:48.673Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"MOMENTOS DE PLATA\"."
+    },
+    {
+      "id": "evt-1798565334461-7nyn",
+      "timestamp": "2026-12-29T17:28:54.461Z",
+      "type": "live_record_air",
+      "sourceLine": "B",
+      "targetLine": "B",
+      "message": "Estudio B transmitiendo al aire mientras graba: \"EL PERGAMINO DE OKINAWA Y LA NEBULOSA CARINA (KARATE) (Karate)\"."
+    },
+    {
+      "id": "evt-1798565326861-ik59",
+      "timestamp": "2026-12-29T17:28:46.861Z",
+      "type": "live_record_air",
+      "sourceLine": "B",
+      "targetLine": "B",
+      "message": "Estudio B transmitiendo al aire mientras graba: \"EXPEDICIÓN ARTEMISA: EVIDENCIA REAL · T1 (NASA & Cosmos)\"."
+    },
+    {
+      "id": "evt-1798565301471-ka9i",
+      "timestamp": "2026-12-29T17:28:21.471Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"EEUU ATACA CUBA, EN UNA ESCALADA QUE DERIVA EN UNA RUPTURA DIPLOMÁTICA\"."
+    },
+    {
+      "id": "evt-1798565260109-l067",
+      "timestamp": "2026-12-29T17:27:40.109Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"GALAXIA DE CUEROS\"."
+    },
+    {
+      "id": "evt-1798565244041-m296",
+      "timestamp": "2026-12-29T17:27:24.041Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"LASOMBRADEAZKABAN\"."
+    },
     {
       "id": "evt-1797648025749-fv6c",
       "timestamp": "2026-12-19T02:40:25.749Z",
@@ -208,22 +360,6 @@
       "sourceLine": "A",
       "targetLine": "B",
       "message": "¡Caída detectada en Estudio A! Respaldo autónomo conmutó emisión 100% hacia Estudio B sin corte al aire."
-    },
-    {
-      "id": "evt-1797630329762-zb8v",
-      "timestamp": "2026-12-18T21:45:29.762Z",
-      "type": "live_record_air",
-      "sourceLine": "B",
-      "targetLine": "B",
-      "message": "Estudio B transmitiendo al aire mientras graba: \"EL FORENSE: CÓDIGO EN 8K — Cap 1 · Establecimiento Aéreo #1\"."
-    },
-    {
-      "id": "evt-1797630298877",
-      "timestamp": "2026-12-18T21:44:58.876Z",
-      "type": "mode_change",
-      "sourceLine": "SYSTEM",
-      "targetLine": "BOTH",
-      "message": "Estudio A y Estudio B iniciados en producción simultánea 24/7 con respaldo autónomo activo."
     }
   ]
 }

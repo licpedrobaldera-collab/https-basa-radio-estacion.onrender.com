@@ -1,0 +1,1656 @@
+{
+  "config": {
+    "autoEnabled": true,
+    "intervalSec": 120,
+    "focusCategory": "AUTO",
+    "autoPublishToChannel": true,
+    "autoUpgrade10x": true,
+    "studioLine": "B"
+  },
+  "cycleCount": 5,
+  "totalPublished": 5,
+  "lastHarvestAt": "2026-12-30T01:43:07.121Z",
+  "lastSeriesAt": "2026-12-30T01:41:23.113Z",
+  "evidenceVault": [
+    {
+      "id": "nasa-iss045e013851",
+      "source": "NASA Images",
+      "category": "NASA & Cosmos",
+      "title": "Earth Observation from the International Space Station",
+      "summary": "Night Earth Observation from the International Space Station",
+      "imageUrl": "https://images-assets.nasa.gov/image/iss045e013851/iss045e013851~medium.jpg",
+      "externalUrl": "https://images.nasa.gov/details/iss045e013851",
+      "dateHint": "2015-09-17",
+      "collectedAt": "2026-12-30T01:43:04.636Z"
+    },
+    {
+      "id": "nasa-GSFC_20171208_Archive_e001532",
+      "source": "NASA Images",
+      "category": "NASA & Cosmos",
+      "title": "New Earth-Observing Instrument Installed on the International Space Station",
+      "summary": "In January 2013, a new Earth-observing instrument was installed on the International Space Station (ISS). ISERV Pathfinder consists of a commercial camera, a telescope, and a pointing system, all positioned to look through the Earth-facing window of ISS’s Dest",
+      "imageUrl": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001532/GSFC_20171208_Archive_e001532~medium.jpg",
+      "externalUrl": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001532",
+      "dateHint": "2017-12-08",
+      "collectedAt": "2026-12-30T01:43:04.636Z"
+    },
+    {
+      "id": "nasa-iss071e364425",
+      "source": "NASA Images",
+      "category": "NASA & Cosmos",
+      "title": "Noctilucent clouds illuminated when the sun is below Earth's horizon",
+      "summary": "iss071e364425 (July 16, 2024) --- Noctilucent clouds, high-altutude clouds visible during the summer months and illuminated when the sun is below Earth's horizon, are pictured from the International Space Station as it orbited 259 miles above the Pacific Ocean",
+      "imageUrl": "https://images-assets.nasa.gov/image/iss071e364425/iss071e364425~medium.jpg",
+      "externalUrl": "https://images.nasa.gov/details/iss071e364425",
+      "dateHint": "2024-07-16",
+      "collectedAt": "2026-12-30T01:43:04.636Z"
+    },
+    {
+      "id": "sfn-41624",
+      "source": "Spaceflight News",
+      "category": "NASA & Cosmos",
+      "title": "ISS Cooling Loop B Back in Operation",
+      "summary": "After a third spacewalk today, external Cooling Loop B is fully back in operation at the International Space Station. NASA’s Anil Menon and the Canadian Space Agency’s Joshua Kutryk completed […]",
+      "imageUrl": "https://spacepolicyonline.com/wp-content/uploads/2026/12/eva-4-300x168.jpg",
+      "externalUrl": "https://spacepolicyonline.com/news/iss-cooling-loop-b-back-in-operation/",
+      "dateHint": "2026-12-29",
+      "collectedAt": "2026-12-30T01:43:04.636Z"
+    },
+    {
+      "id": "sfn-41623",
+      "source": "Spaceflight News",
+      "category": "NASA & Cosmos",
+      "title": "SpaceX unveils 605-satellite Lunarlink network for Moon and cislunar space",
+      "summary": "SpaceX has unveiled Lunarlink, a constellation of up to 605 satellites designed to bring high-speed… The post SpaceX unveils 605-satellite Lunarlink network for Moon and cislunar space appeared first on NASASpaceFlight.com.",
+      "imageUrl": "https://www.nasaspaceflight.com/wp-content/uploads/2026/12/NSF-2026-12-29-22-30-32-365.jpg",
+      "externalUrl": "https://www.nasaspaceflight.com/2026/12/spacex-605-satellite-lunarlink-network-moon-space/",
+      "dateHint": "2026-12-29",
+      "collectedAt": "2026-12-30T01:43:04.636Z"
+    },
+    {
+      "id": "nasa-PIA22806",
+      "source": "NASA Images",
+      "category": "Ciencia y Tecnología",
+      "title": "InSight Robotic Arm Test Lift of Wind and Thermal Shield",
+      "summary": "NASA's InSight mission tests an engineering version of the spacecraft's robotic arm in a Mars-like environment at NASA's Jet Propulsion Laboratory. The five-fingered grapple on the end of the robotic arm is lifting up the Wind and Thermal Shield, a protective ",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA22806/PIA22806~medium.jpg",
+      "externalUrl": "https://images.nasa.gov/details/PIA22806",
+      "dateHint": "2018-10-11",
+      "collectedAt": "2026-12-30T01:41:18.089Z"
+    },
+    {
+      "id": "nasa-PIA23619",
+      "source": "NASA Images",
+      "category": "Ciencia y Tecnología",
+      "title": "Robotic Arm Pushes on a Model of the Mole",
+      "summary": "This test using an engineering model of the InSight lander here on Earth shows how the spacecraft on Mars will use its robotic arm to press on a digging device, called the \"mole.\" https://photojournal.jpl.nasa.gov/catalog/PIA23619",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA23619/PIA23619~medium.jpg",
+      "externalUrl": "https://images.nasa.gov/details/PIA23619",
+      "dateHint": "2020-02-21",
+      "collectedAt": "2026-12-30T01:41:18.089Z"
+    },
+    {
+      "id": "nasa-iss059e021364",
+      "source": "NASA Images",
+      "category": "Ciencia y Tecnología",
+      "title": "iss059e021364",
+      "summary": "iss059e021364 (Aprill 16, 2019) --- Expedition 59 Flight Engineer Anne McClain of NASA uses the robotics workstation inside the U.S. Destiny laboratory module to practice Canadarm2 robotics maneuvers and Cygnus spacecraft capture techniques.",
+      "imageUrl": "https://images-assets.nasa.gov/image/iss059e021364/iss059e021364~medium.jpg",
+      "externalUrl": "https://images.nasa.gov/details/iss059e021364",
+      "dateHint": "2019-04-16",
+      "collectedAt": "2026-12-30T01:41:18.089Z"
+    },
+    {
+      "id": "wiki-1503",
+      "source": "Wikipedia ES",
+      "category": "Ciencia y Tecnología",
+      "title": "Inteligencia artificial",
+      "summary": "La inteligencia artificial , abreviada como IA o AI (por su nombre en inglés: artificial intelligence), en el contexto de las ciencias de la computación",
+      "externalUrl": "https://es.wikipedia.org/wiki/Inteligencia_artificial",
+      "collectedAt": "2026-12-30T01:41:18.089Z"
+    },
+    {
+      "id": "wiki-3445898",
+      "source": "Wikipedia ES",
+      "category": "Ciencia y Tecnología",
+      "title": "Inteligencia artificial general",
+      "summary": "La inteligencia artificial general (IAG, en inglés AGI), también llamada inteligencia general artificial e inteligencia artificial fuerte,​ es un tipo",
+      "externalUrl": "https://es.wikipedia.org/wiki/Inteligencia_artificial_general",
+      "collectedAt": "2026-12-30T01:41:18.089Z"
+    },
+    {
+      "id": "wiki-10355780",
+      "source": "Wikipedia ES",
+      "category": "Ciencia y Tecnología",
+      "title": "Alineación de la inteligencia artificial",
+      "summary": "En el campo de la inteligencia artificial , la investigación sobre la alineación o el alineamiento (en inglés, AI alignment) se ocupa de buscar formas",
+      "externalUrl": "https://es.wikipedia.org/wiki/Alineaci%C3%B3n_de_la_inteligencia_artificial",
+      "collectedAt": "2026-12-30T01:41:18.089Z"
+    },
+    {
+      "id": "wiki-316637",
+      "source": "Wikipedia ES",
+      "category": "Arte",
+      "title": "Arquitectura del Antiguo Egipto",
+      "summary": "La arquitectura del Antiguo Egipto se caracteriza por crear un sistema constructivo en sus edificios monumentales , con el empleo de sillares tallados en",
+      "externalUrl": "https://es.wikipedia.org/wiki/Arquitectura_del_Antiguo_Egipto",
+      "collectedAt": "2026-12-30T01:39:10.892Z"
+    },
+    {
+      "id": "wiki-71910",
+      "source": "Wikipedia ES",
+      "category": "Arte",
+      "title": "Arquitectura en la Antigua Grecia",
+      "summary": "edificio del Ayuntamiento (buleuterio), la tumba monumental (Mausoleo) y el estadio. La arquitectura griega antigua se distingue por sus características altamente",
+      "externalUrl": "https://es.wikipedia.org/wiki/Arquitectura_en_la_Antigua_Grecia",
+      "collectedAt": "2026-12-30T01:39:10.892Z"
+    },
+    {
+      "id": "wiki-188575",
+      "source": "Wikipedia ES",
+      "category": "Arte",
+      "title": "Arquitectura de la antigua Roma",
+      "summary": "sentido práctico y utilitario. Su arquitectura adoptó aspectos del lenguaje externo de la arquitectura griega antigua —tanto directa como indirectamente",
+      "externalUrl": "https://es.wikipedia.org/wiki/Arquitectura_de_la_antigua_Roma",
+      "collectedAt": "2026-12-30T01:39:10.892Z"
+    },
+    {
+      "id": "hn-51104011",
+      "source": "Tech Trends Live",
+      "category": "Ciencia y Tecnología",
+      "title": "Unauthorized exfiltration from a testing environment",
+      "summary": "Tendencia tecnológica en vivo (1524 pts · 758 comentarios) para inspiración narrativa en tiempo real.",
+      "externalUrl": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+      "collectedAt": "2026-12-30T01:37:08.341Z"
+    },
+    {
+      "id": "hn-51109070",
+      "source": "Tech Trends Live",
+      "category": "Ciencia y Tecnología",
+      "title": "A 26-year-old glibc bug that gives you root without a password",
+      "summary": "Tendencia tecnológica en vivo (712 pts · 271 comentarios) para inspiración narrativa en tiempo real.",
+      "externalUrl": "https://wakefield.co/research/glibc-local-privilege-escalation",
+      "collectedAt": "2026-12-30T01:37:08.341Z"
+    },
+    {
+      "id": "wiki-4654001",
+      "source": "Wikipedia ES",
+      "category": "Karate",
+      "title": "Artes marciales de Japón",
+      "summary": "utilizan indistintamente con la frase \" artes marciales japonesas\": \"Budō\", que literalmente significa \"camino marcial \", \"bujutsu\" (武術), que no tiene traducción",
+      "externalUrl": "https://es.wikipedia.org/wiki/Artes_marciales_de_Jap%C3%B3n",
+      "collectedAt": "2026-12-29T17:28:54.478Z"
+    },
+    {
+      "id": "wiki-262",
+      "source": "Wikipedia ES",
+      "category": "Karate",
+      "title": "Arte marcial",
+      "summary": "con las artes marciales tradicionales modernas, surgidas tras la restauración Meiji (1868) o \"gendai budo\", y en China, las artes marciales han derivado",
+      "externalUrl": "https://es.wikipedia.org/wiki/Arte_marcial",
+      "collectedAt": "2026-12-29T17:28:54.478Z"
+    },
+    {
+      "id": "wiki-99835",
+      "source": "Wikipedia ES",
+      "category": "Karate",
+      "title": "Artes marciales de Europa",
+      "summary": "defensa personal en cada país del continente. Esto basado en la filosofía de las artes marciales chinas y japonesas principalmente. Dado que la historia europea",
+      "externalUrl": "https://es.wikipedia.org/wiki/Artes_marciales_de_Europa",
+      "collectedAt": "2026-12-29T17:28:54.478Z"
+    },
+    {
+      "id": "wiki-1607",
+      "source": "Wikipedia ES",
+      "category": "Karate",
+      "title": "Karate",
+      "summary": "El karate o kárate ( del japonés 空手, literalmente, Mano Vacía) o, por su nombre completo, karatedo (空手道), es un arte marcial tradicional moderna (budo)​",
+      "externalUrl": "https://es.wikipedia.org/wiki/Karate",
+      "collectedAt": "2026-12-29T17:28:48.566Z"
+    },
+    {
+      "id": "wiki-635158",
+      "source": "Wikipedia ES",
+      "category": "Karate",
+      "title": "Isla de Okinawa",
+      "summary": "La isla de Okinawa (沖縄本島 Okinawa -hontō) es la mayor de las islas Ryūkyū de Japón, con una superficie de 1201.03 km², donde se sitúa la ciudad de Naha",
+      "externalUrl": "https://es.wikipedia.org/wiki/Isla_de_Okinawa",
+      "collectedAt": "2026-12-29T17:28:48.566Z"
+    },
+    {
+      "id": "wiki-1333305",
+      "source": "Wikipedia ES",
+      "category": "Karate",
+      "title": "Prefectura de Okinawa",
+      "summary": "La prefectura de Okinawa (沖縄県, Okinawa -ken?, okinawense: ウチナーチン Uchinā-chin) es una prefectura japonesa, que comprende una serie de 160 pequeñas islas",
+      "externalUrl": "https://es.wikipedia.org/wiki/Prefectura_de_Okinawa",
+      "collectedAt": "2026-12-29T17:28:48.566Z"
+    },
+    {
+      "id": "nasa-AFRC2017-0233-009",
+      "source": "NASA Images",
+      "category": "Mitos y Leyendas",
+      "title": "2017 Total Solar Eclipse",
+      "summary": "The diamond-ring effect occurred at the beginning and end of totality during a total solar eclipse. As the last bits of sunlight pass through the valleys on the moon's limb, and the faint corona around the sun is just becoming visible, it looks like a ring wit",
+      "imageUrl": "https://images-assets.nasa.gov/image/AFRC2017-0233-009/AFRC2017-0233-009~medium.jpg",
+      "externalUrl": "https://images.nasa.gov/details/AFRC2017-0233-009",
+      "dateHint": "2017-08-21",
+      "collectedAt": "2026-12-29T17:28:36.169Z"
+    },
+    {
+      "id": "nasa-AFRC2017-0233-005",
+      "source": "NASA Images",
+      "category": "Mitos y Leyendas",
+      "title": "2017 Total Solar Eclipse",
+      "summary": "During the total solar eclipse, the Sun’s corona, only visible during the total eclipse, is shown as a crown of white flares from the surface. The red spots called Bailey's beads occurs where the moon grazes by the Sun and the rugged lunar limb topography allo",
+      "imageUrl": "https://images-assets.nasa.gov/image/AFRC2017-0233-005/AFRC2017-0233-005~medium.jpg",
+      "externalUrl": "https://images.nasa.gov/details/AFRC2017-0233-005",
+      "dateHint": "2017-08-21",
+      "collectedAt": "2026-12-29T17:28:36.169Z"
+    },
+    {
+      "id": "nasa-AFRC2017-0233-007",
+      "source": "NASA Images",
+      "category": "Mitos y Leyendas",
+      "title": "2017 Total Solar Eclipse",
+      "summary": "During the total solar eclipse, the Sun’s corona, only visible during the total eclipse, is shown as a crown of white flares from the surface. The red spots called Bailey's beads occurs where the moon grazes by the Sun and the rugged lunar limb topography allo",
+      "imageUrl": "https://images-assets.nasa.gov/image/AFRC2017-0233-007/AFRC2017-0233-007~medium.jpg",
+      "externalUrl": "https://images.nasa.gov/details/AFRC2017-0233-007",
+      "dateHint": "2017-08-21",
+      "collectedAt": "2026-12-29T17:28:36.169Z"
+    },
+    {
+      "id": "wiki-8005",
+      "source": "Wikipedia ES",
+      "category": "Mitos y Leyendas",
+      "title": "República Dominicana",
+      "summary": "arahuacas/ taínas se usan en la conversación diaria y para muchos alimentos autóctonos.​ Las manifestaciones artísticas en la República Dominicana se remontan",
+      "externalUrl": "https://es.wikipedia.org/wiki/Rep%C3%BAblica_Dominicana",
+      "collectedAt": "2026-12-29T17:28:36.169Z"
+    },
+    {
+      "id": "wiki-1113226",
+      "source": "Wikipedia ES",
+      "category": "Mitos y Leyendas",
+      "title": "Taíno",
+      "summary": "lengua taína debido a la gran cantidad de mujeres taínas cautivas entre ellos.​ Hernán Cortés llegó en 1504 a la isla de La Española (actual República Dominicana",
+      "externalUrl": "https://es.wikipedia.org/wiki/Ta%C3%ADno",
+      "collectedAt": "2026-12-29T17:28:36.169Z"
+    },
+    {
+      "id": "wiki-129493",
+      "source": "Wikipedia ES",
+      "category": "Mitos y Leyendas",
+      "title": "Literatura de la República Dominicana",
+      "summary": "puede hablarse con rigor de literatura dominicana en relación con las obras escritas tras la Independencia Dominicana , se acostumbra incluir la producción",
+      "externalUrl": "https://es.wikipedia.org/wiki/Literatura_de_la_Rep%C3%BAblica_Dominicana",
+      "collectedAt": "2026-12-29T17:28:36.169Z"
+    },
+    {
+      "id": "wiki-8926322",
+      "source": "Wikipedia ES",
+      "category": "NASA & Cosmos",
+      "title": "Programa Artemis",
+      "summary": "El programa Artemis o Artemisa ​ es un programa de exploración lunar dirigido por la Administración Nacional de Aeronáutica y el Espacio ( NASA ), junto con",
+      "externalUrl": "https://es.wikipedia.org/wiki/Programa_Artemis",
+      "collectedAt": "2026-12-29T17:28:35.068Z"
+    },
+    {
+      "id": "wiki-10697",
+      "source": "Wikipedia ES",
+      "category": "NASA & Cosmos",
+      "title": "NASA",
+      "summary": "​ El programa Artemis o Artemisa ​ es un programa de exploración lunar dirigido por la Administración Nacional de Aeronáutica y el Espacio ( NASA ), junto",
+      "externalUrl": "https://es.wikipedia.org/wiki/NASA",
+      "collectedAt": "2026-12-29T17:28:35.068Z"
+    },
+    {
+      "id": "wiki-9728885",
+      "source": "Wikipedia ES",
+      "category": "NASA & Cosmos",
+      "title": "Acuerdos Artemisa",
+      "summary": "considera la aceptación de los Acuerdos Artemisa un requisito previo para la participación en el programa Artemis de la NASA .​ \"El Tratado sobre el Espacio Ultraterreste",
+      "externalUrl": "https://es.wikipedia.org/wiki/Acuerdos_Artemisa",
+      "collectedAt": "2026-12-29T17:28:35.068Z"
+    },
+    {
+      "id": "nasa-carina_nebula",
+      "source": "NASA Images",
+      "category": "NASA & Cosmos",
+      "title": "James Webb Space Telescope NIRCam Image of the “Cosmic Cliffs” in Carina Nebula",
+      "summary": "What looks much like craggy mountains on a moonlit evening is actually the edge of a nearby, young, star-forming region NGC 3324 in the Carina Nebula. Captured in infrared light by the Near-Infrared Camera (NIRCam) on NASA’s James Webb Space Telescope, this im",
+      "imageUrl": "https://images-assets.nasa.gov/image/carina_nebula/carina_nebula~medium.jpg",
+      "externalUrl": "https://images.nasa.gov/details/carina_nebula",
+      "dateHint": "2022-07-12",
+      "collectedAt": "2026-12-29T17:28:32.281Z"
+    },
+    {
+      "id": "nasa-NHQ202207120012",
+      "source": "NASA Images",
+      "category": "NASA & Cosmos",
+      "title": "JWST’s First Full-Color Images",
+      "summary": "One of the images captured by NASA’s James Webb Space Telescope of the planetary nebula cataloged as NGC 3132, and known informally as the Southern Ring Nebula, is seen on a screen as members of the media and guests watch the broadcast releasing the first full",
+      "imageUrl": "https://images-assets.nasa.gov/image/NHQ202207120012/NHQ202207120012~medium.jpg",
+      "externalUrl": "https://images.nasa.gov/details/NHQ202207120012",
+      "dateHint": "2022-07-12",
+      "collectedAt": "2026-12-29T17:28:32.281Z"
+    },
+    {
+      "id": "nasa-NHQ202207120010",
+      "source": "NASA Images",
+      "category": "NASA & Cosmos",
+      "title": "JWST’s First Full-Color Images",
+      "summary": "The image captured by NASA’s James Webb Space Telescope of the star-forming region called NGC 3324 in the Carina Nebula is seen on a screen as members of the media and guests watch the broadcast releasing the first full-color images from NASA’s James Webb Spac",
+      "imageUrl": "https://images-assets.nasa.gov/image/NHQ202207120010/NHQ202207120010~medium.jpg",
+      "externalUrl": "https://images.nasa.gov/details/NHQ202207120010",
+      "dateHint": "2022-07-12",
+      "collectedAt": "2026-12-29T17:28:32.281Z"
+    },
+    {
+      "id": "wiki-311787",
+      "source": "Wikipedia ES",
+      "category": "NASA & Cosmos",
+      "title": "Telescopio espacial James Webb",
+      "summary": "El telescopio espacial James Webb (en inglés, James Webb Space Telescope (JWST)) es un observatorio espacial desarrollado a través de la colaboración",
+      "externalUrl": "https://es.wikipedia.org/wiki/Telescopio_espacial_James_Webb",
+      "collectedAt": "2026-12-29T17:28:32.281Z"
+    },
+    {
+      "id": "wiki-10485543",
+      "source": "Wikipedia ES",
+      "category": "NASA & Cosmos",
+      "title": "Parasol del Telescopio Espacial James Webb",
+      "summary": "Telescopio Espacial James Webb (JWST) es un sistema de control térmico que es desplegado después de su lanzamiento para proteger al mismo telescopio y",
+      "externalUrl": "https://es.wikipedia.org/wiki/Parasol_del_Telescopio_Espacial_James_Webb",
+      "collectedAt": "2026-12-29T17:28:32.281Z"
+    },
+    {
+      "id": "wiki-10635820",
+      "source": "Wikipedia ES",
+      "category": "NASA & Cosmos",
+      "title": "Telescopio espacial Ariel",
+      "summary": "química y estructuras térmicas de los mundos. Comparado con el Telescopio Espacial James Webb , ARIEL tendrá períodos más extensos de observación para la caracterización",
+      "externalUrl": "https://es.wikipedia.org/wiki/Telescopio_espacial_Ariel",
+      "collectedAt": "2026-12-29T17:28:32.281Z"
+    },
+    {
+      "id": "hn-51093837",
+      "source": "Tech Trends Live",
+      "category": "Ciencia y Tecnología",
+      "title": "Time to DeClaude",
+      "summary": "Tendencia tecnológica en vivo (1985 pts · 490 comentarios) para inspiración narrativa en tiempo real.",
+      "externalUrl": "https://de-claude.net/",
+      "collectedAt": "2026-12-29T17:28:32.281Z"
+    },
+    {
+      "id": "hn-51097445",
+      "source": "Tech Trends Live",
+      "category": "Ciencia y Tecnología",
+      "title": "Removing a fraud prevention test from Claude",
+      "summary": "Tendencia tecnológica en vivo (1014 pts · 709 comentarios) para inspiración narrativa en tiempo real.",
+      "externalUrl": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+      "collectedAt": "2026-12-29T17:28:32.281Z"
+    }
+  ],
+  "seriesHistory": [
+    {
+      "title": "TITULO",
+      "subtitle": "Serie Autónoma 10X · Ciencia y Tecnología + Evidencia NASA + Mitos & Leyendas",
+      "category": "Ciencia y Tecnología",
+      "logline": "La profecía de Prometeo reinterpretada como la chispa ética de la IA cuántica se entrelaza con evidencia real de InSight Robotic Arm Test Lift of Wind and Thermal Shield y tendencias globales.",
+      "synopsis": "SINOPSIS**\n\n**GÉMINIS CÓSMICO  **\n\nEn la frontera entre la ingeniería de precisión y la sabiduría ancestral, la nave *Insight* prepara su brazo robótico para un desafío que definirá el futuro de la exploración. Mientras los científicos calibran sensores para percibir el susurro del viento marciano, una antigua profecía emerge de los archivos perdidos: los guardianes del planeta",
+      "mythLegendCore": "La profecía de Prometeo reinterpretada como la chispa ética de la IA cuántica",
+      "nasaMissionHook": "Evidencia real NASA Images: \"InSight Robotic Arm Test Lift of Wind and Thermal Shield\" — NASA's InSight mission tests an engineering version of the spacecraft's robotic arm in a Mars-like environment at NASA's Jet Propulsion Labo",
+      "techInnovationNote": "Pulso tecnológico en vivo: \"Unauthorized exfiltration from a testing environment\"",
+      "improvementMultiplier": 10,
+      "editionVersion": 1,
+      "posterUrl": "https://images-assets.nasa.gov/image/PIA22806/PIA22806~medium.jpg",
+      "backdropUrl": "https://images-assets.nasa.gov/image/PIA22806/PIA22806~medium.jpg",
+      "rating": "10/10 · NASA OMNI 10X",
+      "year": 2026,
+      "cast": [
+        {
+          "id": "omni-cast-1-5",
+          "name": "Lic. Pedro Baldera",
+          "role": "Director Científico / El Forense",
+          "photoUrl": "/src/assets/images/basa_studio_console_1794460217001.jpg",
+          "traits": "Investigador implacable que conecta evidencia NASA con mitos y arte universal."
+        },
+        {
+          "id": "omni-cast-2-5",
+          "name": "Dra. Elena Nova",
+          "role": "Astrofísica & Estratega IA",
+          "photoUrl": "https://images-assets.nasa.gov/image/PIA22806/PIA22806~medium.jpg",
+          "traits": "Especialista en telescopios espaciales, datos reales y sistemas autónomos."
+        },
+        {
+          "id": "omni-cast-3-5",
+          "name": "Mateo Vega",
+          "role": "Cronista de Leyendas",
+          "photoUrl": "/src/assets/images/cover_los_frailes_cine_1796523364222.jpg",
+          "traits": "Guardián de la disciplina ancestral, la cultura y la fuerza humana."
+        }
+      ],
+      "episodes": [
+        {
+          "episodeNumber": 1,
+          "title": "Episodio 1 · La Evidencia Imposible",
+          "duration": "09:15",
+          "synopsis": "Un hallazgo real en Ciencia y Tecnología despierta una investigación sin precedentes respaldada por datos de NASA Images.",
+          "nasaEvidenceHook": "Evidencia real NASA Images: \"InSight Robotic Arm Test Lift of Wind and Thermal Shield\" — NASA's InSight mission tests an engineering version of the spacecraft's robotic arm in a Mars-like environment at NASA's Jet Propulsion Labo",
+          "mythLegendElement": "La profecía de Prometeo reinterpretada como la chispa ética de la IA cuántica",
+          "scenes": [
+            {
+              "sceneNumber": 1,
+              "title": "Apertura Cósmica Ep. 1",
+              "location": "Centro de Control BASA · Señal NASA",
+              "visualPrompt": "8K IMAX cinematic opening inspired by InSight Robotic Arm Test Lift of Wind and Thermal Shield, volumetric teal and gold lighting, ultra realistic",
+              "cameraAngle": "Drone Orbital 8K -> Dolly In",
+              "moodColor": "#48e1eb",
+              "narration": "Evidencia verificada: Evidencia real NASA Images: \"InSight Robotic Arm Test Lift of Wind and Thermal Shield\" — NASA's InSight mission tests an engineering version of the spacecraft's robotic arm in a Mars-like environment at NASA's Jet Propulsion Labo. Hoy unimos la ciencia real con La profecía de Prometeo reinterpretada como la chispa ética de la IA cuántica.",
+              "dialogue": [
+                {
+                  "speaker": "Dra. Elena Nova",
+                  "line": "La señal acaba de confirmar los datos de InSight Robotic Arm Test Lift of Wind and Thermal Shield."
+                },
+                {
+                  "speaker": "Lic. Pedro Baldera",
+                  "line": "Si la ciencia y la leyenda coinciden, estamos frente a una serie histórica."
+                }
+              ],
+              "durationSec": 12
+            },
+            {
+              "sceneNumber": 2,
+              "title": "Clímax Ciencia y Tecnología · Revelación",
+              "location": "Galería / Laboratorio de Evidencia",
+              "visualPrompt": "Dramatic Ciencia y Tecnología sequence blending ancient myth symbolism and futuristic technology, Hollywood lighting, 8K film frame",
+              "cameraAngle": "35mm Anamórfico · Travelling Circular",
+              "moodColor": "#FFD700",
+              "narration": "Referencia histórica/cultural (Wikipedia ES): Inteligencia artificial — La inteligencia artificial , abreviada como IA o AI (por su nombre en inglés: artificial intelligence), en el contexto de las cien. Pulso tecnológico en vivo: \"Unauthorized exfiltration from a testing environment\".",
+              "dialogue": [
+                {
+                  "speaker": "Mateo Vega",
+                  "line": "Cada símbolo antiguo tenía una verdad esperando ser descifrada con inteligencia moderna."
+                }
+              ],
+              "durationSec": 14
+            }
+          ]
+        },
+        {
+          "episodeNumber": 2,
+          "title": "Episodio 2 · Mitos, Código y Disciplina",
+          "duration": "09:15",
+          "synopsis": "El equipo cruza Inteligencia artificial con inteligencia artificial avanzada para descifrar el origen del mito.",
+          "nasaEvidenceHook": "Evidencia real NASA Images: \"InSight Robotic Arm Test Lift of Wind and Thermal Shield\" — NASA's InSight mission tests an engineering version of the spacecraft's robotic arm in a Mars-like environment at NASA's Jet Propulsion Labo",
+          "mythLegendElement": "La profecía de Prometeo reinterpretada como la chispa ética de la IA cuántica",
+          "scenes": [
+            {
+              "sceneNumber": 1,
+              "title": "Apertura Cósmica Ep. 2",
+              "location": "Centro de Control BASA · Señal NASA",
+              "visualPrompt": "8K IMAX cinematic opening inspired by InSight Robotic Arm Test Lift of Wind and Thermal Shield, volumetric teal and gold lighting, ultra realistic",
+              "cameraAngle": "Drone Orbital 8K -> Dolly In",
+              "moodColor": "#48e1eb",
+              "narration": "Evidencia verificada: Evidencia real NASA Images: \"InSight Robotic Arm Test Lift of Wind and Thermal Shield\" — NASA's InSight mission tests an engineering version of the spacecraft's robotic arm in a Mars-like environment at NASA's Jet Propulsion Labo. Hoy unimos la ciencia real con La profecía de Prometeo reinterpretada como la chispa ética de la IA cuántica.",
+              "dialogue": [
+                {
+                  "speaker": "Dra. Elena Nova",
+                  "line": "La señal acaba de confirmar los datos de InSight Robotic Arm Test Lift of Wind and Thermal Shield."
+                },
+                {
+                  "speaker": "Lic. Pedro Baldera",
+                  "line": "Si la ciencia y la leyenda coinciden, estamos frente a una serie histórica."
+                }
+              ],
+              "durationSec": 12
+            },
+            {
+              "sceneNumber": 2,
+              "title": "Clímax Ciencia y Tecnología · Revelación",
+              "location": "Galería / Laboratorio de Evidencia",
+              "visualPrompt": "Dramatic Ciencia y Tecnología sequence blending ancient myth symbolism and futuristic technology, Hollywood lighting, 8K film frame",
+              "cameraAngle": "35mm Anamórfico · Travelling Circular",
+              "moodColor": "#FFD700",
+              "narration": "Referencia histórica/cultural (Wikipedia ES): Inteligencia artificial — La inteligencia artificial , abreviada como IA o AI (por su nombre en inglés: artificial intelligence), en el contexto de las cien. Pulso tecnológico en vivo: \"Unauthorized exfiltration from a testing environment\".",
+              "dialogue": [
+                {
+                  "speaker": "Mateo Vega",
+                  "line": "Cada símbolo antiguo tenía una verdad esperando ser descifrada con inteligencia moderna."
+                }
+              ],
+              "durationSec": 14
+            }
+          ]
+        },
+        {
+          "episodeNumber": 3,
+          "title": "Episodio 3 · Transmisión Mundial 10X",
+          "duration": "12:40",
+          "synopsis": "El enfrentamiento final revela cómo la ciencia, el arte y la tecnología reescriben el destino en vivo por Canal BASA TV.",
+          "nasaEvidenceHook": "Evidencia real NASA Images: \"InSight Robotic Arm Test Lift of Wind and Thermal Shield\" — NASA's InSight mission tests an engineering version of the spacecraft's robotic arm in a Mars-like environment at NASA's Jet Propulsion Labo",
+          "mythLegendElement": "La profecía de Prometeo reinterpretada como la chispa ética de la IA cuántica",
+          "scenes": [
+            {
+              "sceneNumber": 1,
+              "title": "Apertura Cósmica Ep. 3",
+              "location": "Centro de Control BASA · Señal NASA",
+              "visualPrompt": "8K IMAX cinematic opening inspired by InSight Robotic Arm Test Lift of Wind and Thermal Shield, volumetric teal and gold lighting, ultra realistic",
+              "cameraAngle": "Drone Orbital 8K -> Dolly In",
+              "moodColor": "#48e1eb",
+              "narration": "Evidencia verificada: Evidencia real NASA Images: \"InSight Robotic Arm Test Lift of Wind and Thermal Shield\" — NASA's InSight mission tests an engineering version of the spacecraft's robotic arm in a Mars-like environment at NASA's Jet Propulsion Labo. Hoy unimos la ciencia real con La profecía de Prometeo reinterpretada como la chispa ética de la IA cuántica.",
+              "dialogue": [
+                {
+                  "speaker": "Dra. Elena Nova",
+                  "line": "La señal acaba de confirmar los datos de InSight Robotic Arm Test Lift of Wind and Thermal Shield."
+                },
+                {
+                  "speaker": "Lic. Pedro Baldera",
+                  "line": "Si la ciencia y la leyenda coinciden, estamos frente a una serie histórica."
+                }
+              ],
+              "durationSec": 12
+            },
+            {
+              "sceneNumber": 2,
+              "title": "Clímax Ciencia y Tecnología · Revelación",
+              "location": "Galería / Laboratorio de Evidencia",
+              "visualPrompt": "Dramatic Ciencia y Tecnología sequence blending ancient myth symbolism and futuristic technology, Hollywood lighting, 8K film frame",
+              "cameraAngle": "35mm Anamórfico · Travelling Circular",
+              "moodColor": "#FFD700",
+              "narration": "Referencia histórica/cultural (Wikipedia ES): Inteligencia artificial — La inteligencia artificial , abreviada como IA o AI (por su nombre en inglés: artificial intelligence), en el contexto de las cien. Pulso tecnológico en vivo: \"Unauthorized exfiltration from a testing environment\".",
+              "dialogue": [
+                {
+                  "speaker": "Mateo Vega",
+                  "line": "Cada símbolo antiguo tenía una verdad esperando ser descifrada con inteligencia moderna."
+                }
+              ],
+              "durationSec": 14
+            }
+          ]
+        }
+      ],
+      "evidenceRefs": [
+        {
+          "id": "nasa-PIA22806",
+          "source": "NASA Images",
+          "category": "Ciencia y Tecnología",
+          "title": "InSight Robotic Arm Test Lift of Wind and Thermal Shield",
+          "summary": "NASA's InSight mission tests an engineering version of the spacecraft's robotic arm in a Mars-like environment at NASA's Jet Propulsion Laboratory. The five-fingered grapple on the end of the robotic arm is lifting up the Wind and Thermal Shield, a protective ",
+          "imageUrl": "https://images-assets.nasa.gov/image/PIA22806/PIA22806~medium.jpg",
+          "externalUrl": "https://images.nasa.gov/details/PIA22806",
+          "dateHint": "2018-10-11",
+          "collectedAt": "2026-12-30T01:41:18.089Z"
+        },
+        {
+          "id": "nasa-PIA23619",
+          "source": "NASA Images",
+          "category": "Ciencia y Tecnología",
+          "title": "Robotic Arm Pushes on a Model of the Mole",
+          "summary": "This test using an engineering model of the InSight lander here on Earth shows how the spacecraft on Mars will use its robotic arm to press on a digging device, called the \"mole.\" https://photojournal.jpl.nasa.gov/catalog/PIA23619",
+          "imageUrl": "https://images-assets.nasa.gov/image/PIA23619/PIA23619~medium.jpg",
+          "externalUrl": "https://images.nasa.gov/details/PIA23619",
+          "dateHint": "2020-02-21",
+          "collectedAt": "2026-12-30T01:41:18.089Z"
+        },
+        {
+          "id": "nasa-iss059e021364",
+          "source": "NASA Images",
+          "category": "Ciencia y Tecnología",
+          "title": "iss059e021364",
+          "summary": "iss059e021364 (Aprill 16, 2019) --- Expedition 59 Flight Engineer Anne McClain of NASA uses the robotics workstation inside the U.S. Destiny laboratory module to practice Canadarm2 robotics maneuvers and Cygnus spacecraft capture techniques.",
+          "imageUrl": "https://images-assets.nasa.gov/image/iss059e021364/iss059e021364~medium.jpg",
+          "externalUrl": "https://images.nasa.gov/details/iss059e021364",
+          "dateHint": "2019-04-16",
+          "collectedAt": "2026-12-30T01:41:18.089Z"
+        },
+        {
+          "id": "wiki-1503",
+          "source": "Wikipedia ES",
+          "category": "Ciencia y Tecnología",
+          "title": "Inteligencia artificial",
+          "summary": "La inteligencia artificial , abreviada como IA o AI (por su nombre en inglés: artificial intelligence), en el contexto de las ciencias de la computación",
+          "externalUrl": "https://es.wikipedia.org/wiki/Inteligencia_artificial",
+          "collectedAt": "2026-12-30T01:41:18.089Z"
+        },
+        {
+          "id": "wiki-3445898",
+          "source": "Wikipedia ES",
+          "category": "Ciencia y Tecnología",
+          "title": "Inteligencia artificial general",
+          "summary": "La inteligencia artificial general (IAG, en inglés AGI), también llamada inteligencia general artificial e inteligencia artificial fuerte,​ es un tipo",
+          "externalUrl": "https://es.wikipedia.org/wiki/Inteligencia_artificial_general",
+          "collectedAt": "2026-12-30T01:41:18.089Z"
+        },
+        {
+          "id": "wiki-10355780",
+          "source": "Wikipedia ES",
+          "category": "Ciencia y Tecnología",
+          "title": "Alineación de la inteligencia artificial",
+          "summary": "En el campo de la inteligencia artificial , la investigación sobre la alineación o el alineamiento (en inglés, AI alignment) se ocupa de buscar formas",
+          "externalUrl": "https://es.wikipedia.org/wiki/Alineaci%C3%B3n_de_la_inteligencia_artificial",
+          "collectedAt": "2026-12-30T01:41:18.089Z"
+        }
+      ],
+      "engineUsed": "Pollinations Free LLM + Live NASA/Wikipedia/Tech APIs",
+      "studioLine": "B",
+      "id": "omni-series-1798594883113-494",
+      "publishedToChannel": true,
+      "channelProdId": "omni-series-1798594883113-494",
+      "createdAt": "2026-12-30T01:41:23.113Z",
+      "updatedAt": "2026-12-30T01:41:23.113Z"
+    },
+    {
+      "title": "PINTORES DE GALAXIAS: OBRA 10X · T4",
+      "subtitle": "Serie Autónoma 10X · Arte + Evidencia NASA + Mitos & Leyendas",
+      "category": "Arte",
+      "logline": "La leyenda del Pincel Cósmico que pintó las constelaciones sobre la memoria humana se entrelaza con evidencia real de James Webb Space Telescope NIRCam Image of the “Cosmic Cliffs” in Carina Nebula y tendencias globales.",
+      "synopsis": "Superproducción de Arte creada autónomamente por BASA AUDIO VISIÓN INTERNACIONAL. Evidencia real NASA Images: \"James Webb Space Telescope NIRCam Image of the “Cosmic Cliffs” in Carina Nebula\" — What looks much like craggy mountains on a moonlit evening is actually the edge of a nearby, young, star-forming region NGC 3324 in the Cari Referencia histórica/cultural (Wikipedia ES): Arquitectura del Antiguo Egipto — La arquitectura del Antiguo Egipto se caracteriza por crear un sistema constructivo en sus edificios monumentales , con el empleo  Pulso tecnológico en vivo: \"Unauthorized exfiltration from a testing environment\"",
+      "mythLegendCore": "La leyenda del Pincel Cósmico que pintó las constelaciones sobre la memoria humana",
+      "nasaMissionHook": "Evidencia real NASA Images: \"James Webb Space Telescope NIRCam Image of the “Cosmic Cliffs” in Carina Nebula\" — What looks much like craggy mountains on a moonlit evening is actually the edge of a nearby, young, star-forming region NGC 3324 in the Cari",
+      "techInnovationNote": "Pulso tecnológico en vivo: \"Unauthorized exfiltration from a testing environment\"",
+      "improvementMultiplier": 10,
+      "editionVersion": 1,
+      "posterUrl": "https://images-assets.nasa.gov/image/carina_nebula/carina_nebula~medium.jpg",
+      "backdropUrl": "https://images-assets.nasa.gov/image/carina_nebula/carina_nebula~medium.jpg",
+      "rating": "10/10 · NASA OMNI 10X",
+      "year": 2026,
+      "cast": [
+        {
+          "id": "omni-cast-1-4",
+          "name": "Lic. Pedro Baldera",
+          "role": "Director Científico / El Forense",
+          "photoUrl": "/src/assets/images/basa_studio_console_1794460217001.jpg",
+          "traits": "Investigador implacable que conecta evidencia NASA con mitos y arte universal."
+        },
+        {
+          "id": "omni-cast-2-4",
+          "name": "Dra. Elena Nova",
+          "role": "Astrofísica & Estratega IA",
+          "photoUrl": "https://images-assets.nasa.gov/image/carina_nebula/carina_nebula~medium.jpg",
+          "traits": "Especialista en telescopios espaciales, datos reales y sistemas autónomos."
+        },
+        {
+          "id": "omni-cast-3-4",
+          "name": "Mateo Vega",
+          "role": "Cronista de Leyendas",
+          "photoUrl": "/src/assets/images/cover_los_frailes_cine_1796523364222.jpg",
+          "traits": "Guardián de la disciplina ancestral, la cultura y la fuerza humana."
+        }
+      ],
+      "episodes": [
+        {
+          "episodeNumber": 1,
+          "title": "Episodio 1 · La Evidencia Imposible",
+          "duration": "09:15",
+          "synopsis": "Un hallazgo real en Arte despierta una investigación sin precedentes respaldada por datos de NASA Images.",
+          "nasaEvidenceHook": "Evidencia real NASA Images: \"James Webb Space Telescope NIRCam Image of the “Cosmic Cliffs” in Carina Nebula\" — What looks much like craggy mountains on a moonlit evening is actually the edge of a nearby, young, star-forming region NGC 3324 in the Cari",
+          "mythLegendElement": "La leyenda del Pincel Cósmico que pintó las constelaciones sobre la memoria humana",
+          "scenes": [
+            {
+              "sceneNumber": 1,
+              "title": "Apertura Cósmica Ep. 1",
+              "location": "Centro de Control BASA · Señal NASA",
+              "visualPrompt": "8K IMAX cinematic opening inspired by James Webb Space Telescope NIRCam Image of the “Cosmic Cliffs” in Carina Nebula, volumetric teal and gold lighting, ultra realistic",
+              "cameraAngle": "Drone Orbital 8K -> Dolly In",
+              "moodColor": "#48e1eb",
+              "narration": "Evidencia verificada: Evidencia real NASA Images: \"James Webb Space Telescope NIRCam Image of the “Cosmic Cliffs” in Carina Nebula\" — What looks much like craggy mountains on a moonlit evening is actually the edge of a nearby, young, star-forming region NGC 3324 in the Cari. Hoy unimos la ciencia real con La leyenda del Pincel Cósmico que pintó las constelaciones sobre la memoria humana.",
+              "dialogue": [
+                {
+                  "speaker": "Dra. Elena Nova",
+                  "line": "La señal acaba de confirmar los datos de James Webb Space Telescope NIRCam Image of the “Cosmic Cliffs” in Carina Nebula."
+                },
+                {
+                  "speaker": "Lic. Pedro Baldera",
+                  "line": "Si la ciencia y la leyenda coinciden, estamos frente a una serie histórica."
+                }
+              ],
+              "durationSec": 12
+            },
+            {
+              "sceneNumber": 2,
+              "title": "Clímax Arte · Revelación",
+              "location": "Galería / Laboratorio de Evidencia",
+              "visualPrompt": "Dramatic Arte sequence blending ancient myth symbolism and futuristic technology, Hollywood lighting, 8K film frame",
+              "cameraAngle": "35mm Anamórfico · Travelling Circular",
+              "moodColor": "#FFD700",
+              "narration": "Referencia histórica/cultural (Wikipedia ES): Arquitectura del Antiguo Egipto — La arquitectura del Antiguo Egipto se caracteriza por crear un sistema constructivo en sus edificios monumentales , con el empleo . Pulso tecnológico en vivo: \"Unauthorized exfiltration from a testing environment\".",
+              "dialogue": [
+                {
+                  "speaker": "Mateo Vega",
+                  "line": "Cada símbolo antiguo tenía una verdad esperando ser descifrada con inteligencia moderna."
+                }
+              ],
+              "durationSec": 14
+            }
+          ]
+        },
+        {
+          "episodeNumber": 2,
+          "title": "Episodio 2 · Mitos, Código y Disciplina",
+          "duration": "09:15",
+          "synopsis": "El equipo cruza Arquitectura del Antiguo Egipto con inteligencia artificial avanzada para descifrar el origen del mito.",
+          "nasaEvidenceHook": "Evidencia real NASA Images: \"James Webb Space Telescope NIRCam Image of the “Cosmic Cliffs” in Carina Nebula\" — What looks much like craggy mountains on a moonlit evening is actually the edge of a nearby, young, star-forming region NGC 3324 in the Cari",
+          "mythLegendElement": "La leyenda del Pincel Cósmico que pintó las constelaciones sobre la memoria humana",
+          "scenes": [
+            {
+              "sceneNumber": 1,
+              "title": "Apertura Cósmica Ep. 2",
+              "location": "Centro de Control BASA · Señal NASA",
+              "visualPrompt": "8K IMAX cinematic opening inspired by James Webb Space Telescope NIRCam Image of the “Cosmic Cliffs” in Carina Nebula, volumetric teal and gold lighting, ultra realistic",
+              "cameraAngle": "Drone Orbital 8K -> Dolly In",
+              "moodColor": "#48e1eb",
+              "narration": "Evidencia verificada: Evidencia real NASA Images: \"James Webb Space Telescope NIRCam Image of the “Cosmic Cliffs” in Carina Nebula\" — What looks much like craggy mountains on a moonlit evening is actually the edge of a nearby, young, star-forming region NGC 3324 in the Cari. Hoy unimos la ciencia real con La leyenda del Pincel Cósmico que pintó las constelaciones sobre la memoria humana.",
+              "dialogue": [
+                {
+                  "speaker": "Dra. Elena Nova",
+                  "line": "La señal acaba de confirmar los datos de James Webb Space Telescope NIRCam Image of the “Cosmic Cliffs” in Carina Nebula."
+                },
+                {
+                  "speaker": "Lic. Pedro Baldera",
+                  "line": "Si la ciencia y la leyenda coinciden, estamos frente a una serie histórica."
+                }
+              ],
+              "durationSec": 12
+            },
+            {
+              "sceneNumber": 2,
+              "title": "Clímax Arte · Revelación",
+              "location": "Galería / Laboratorio de Evidencia",
+              "visualPrompt": "Dramatic Arte sequence blending ancient myth symbolism and futuristic technology, Hollywood lighting, 8K film frame",
+              "cameraAngle": "35mm Anamórfico · Travelling Circular",
+              "moodColor": "#FFD700",
+              "narration": "Referencia histórica/cultural (Wikipedia ES): Arquitectura del Antiguo Egipto — La arquitectura del Antiguo Egipto se caracteriza por crear un sistema constructivo en sus edificios monumentales , con el empleo . Pulso tecnológico en vivo: \"Unauthorized exfiltration from a testing environment\".",
+              "dialogue": [
+                {
+                  "speaker": "Mateo Vega",
+                  "line": "Cada símbolo antiguo tenía una verdad esperando ser descifrada con inteligencia moderna."
+                }
+              ],
+              "durationSec": 14
+            }
+          ]
+        },
+        {
+          "episodeNumber": 3,
+          "title": "Episodio 3 · Transmisión Mundial 10X",
+          "duration": "12:40",
+          "synopsis": "El enfrentamiento final revela cómo la ciencia, el arte y la tecnología reescriben el destino en vivo por Canal BASA TV.",
+          "nasaEvidenceHook": "Evidencia real NASA Images: \"James Webb Space Telescope NIRCam Image of the “Cosmic Cliffs” in Carina Nebula\" — What looks much like craggy mountains on a moonlit evening is actually the edge of a nearby, young, star-forming region NGC 3324 in the Cari",
+          "mythLegendElement": "La leyenda del Pincel Cósmico que pintó las constelaciones sobre la memoria humana",
+          "scenes": [
+            {
+              "sceneNumber": 1,
+              "title": "Apertura Cósmica Ep. 3",
+              "location": "Centro de Control BASA · Señal NASA",
+              "visualPrompt": "8K IMAX cinematic opening inspired by James Webb Space Telescope NIRCam Image of the “Cosmic Cliffs” in Carina Nebula, volumetric teal and gold lighting, ultra realistic",
+              "cameraAngle": "Drone Orbital 8K -> Dolly In",
+              "moodColor": "#48e1eb",
+              "narration": "Evidencia verificada: Evidencia real NASA Images: \"James Webb Space Telescope NIRCam Image of the “Cosmic Cliffs” in Carina Nebula\" — What looks much like craggy mountains on a moonlit evening is actually the edge of a nearby, young, star-forming region NGC 3324 in the Cari. Hoy unimos la ciencia real con La leyenda del Pincel Cósmico que pintó las constelaciones sobre la memoria humana.",
+              "dialogue": [
+                {
+                  "speaker": "Dra. Elena Nova",
+                  "line": "La señal acaba de confirmar los datos de James Webb Space Telescope NIRCam Image of the “Cosmic Cliffs” in Carina Nebula."
+                },
+                {
+                  "speaker": "Lic. Pedro Baldera",
+                  "line": "Si la ciencia y la leyenda coinciden, estamos frente a una serie histórica."
+                }
+              ],
+              "durationSec": 12
+            },
+            {
+              "sceneNumber": 2,
+              "title": "Clímax Arte · Revelación",
+              "location": "Galería / Laboratorio de Evidencia",
+              "visualPrompt": "Dramatic Arte sequence blending ancient myth symbolism and futuristic technology, Hollywood lighting, 8K film frame",
+              "cameraAngle": "35mm Anamórfico · Travelling Circular",
+              "moodColor": "#FFD700",
+              "narration": "Referencia histórica/cultural (Wikipedia ES): Arquitectura del Antiguo Egipto — La arquitectura del Antiguo Egipto se caracteriza por crear un sistema constructivo en sus edificios monumentales , con el empleo . Pulso tecnológico en vivo: \"Unauthorized exfiltration from a testing environment\".",
+              "dialogue": [
+                {
+                  "speaker": "Mateo Vega",
+                  "line": "Cada símbolo antiguo tenía una verdad esperando ser descifrada con inteligencia moderna."
+                }
+              ],
+              "durationSec": 14
+            }
+          ]
+        }
+      ],
+      "evidenceRefs": [
+        {
+          "id": "nasa-carina_nebula",
+          "source": "NASA Images",
+          "category": "Arte",
+          "title": "James Webb Space Telescope NIRCam Image of the “Cosmic Cliffs” in Carina Nebula",
+          "summary": "What looks much like craggy mountains on a moonlit evening is actually the edge of a nearby, young, star-forming region NGC 3324 in the Carina Nebula. Captured in infrared light by the Near-Infrared Camera (NIRCam) on NASA’s James Webb Space Telescope, this im",
+          "imageUrl": "https://images-assets.nasa.gov/image/carina_nebula/carina_nebula~medium.jpg",
+          "externalUrl": "https://images.nasa.gov/details/carina_nebula",
+          "dateHint": "2022-07-12",
+          "collectedAt": "2026-12-30T01:39:10.892Z"
+        },
+        {
+          "id": "wiki-316637",
+          "source": "Wikipedia ES",
+          "category": "Arte",
+          "title": "Arquitectura del Antiguo Egipto",
+          "summary": "La arquitectura del Antiguo Egipto se caracteriza por crear un sistema constructivo en sus edificios monumentales , con el empleo de sillares tallados en",
+          "externalUrl": "https://es.wikipedia.org/wiki/Arquitectura_del_Antiguo_Egipto",
+          "collectedAt": "2026-12-30T01:39:10.892Z"
+        },
+        {
+          "id": "wiki-71910",
+          "source": "Wikipedia ES",
+          "category": "Arte",
+          "title": "Arquitectura en la Antigua Grecia",
+          "summary": "edificio del Ayuntamiento (buleuterio), la tumba monumental (Mausoleo) y el estadio. La arquitectura griega antigua se distingue por sus características altamente",
+          "externalUrl": "https://es.wikipedia.org/wiki/Arquitectura_en_la_Antigua_Grecia",
+          "collectedAt": "2026-12-30T01:39:10.892Z"
+        },
+        {
+          "id": "wiki-188575",
+          "source": "Wikipedia ES",
+          "category": "Arte",
+          "title": "Arquitectura de la antigua Roma",
+          "summary": "sentido práctico y utilitario. Su arquitectura adoptó aspectos del lenguaje externo de la arquitectura griega antigua —tanto directa como indirectamente",
+          "externalUrl": "https://es.wikipedia.org/wiki/Arquitectura_de_la_antigua_Roma",
+          "collectedAt": "2026-12-30T01:39:10.892Z"
+        },
+        {
+          "id": "hn-51104011",
+          "source": "Tech Trends Live",
+          "category": "Ciencia y Tecnología",
+          "title": "Unauthorized exfiltration from a testing environment",
+          "summary": "Tendencia tecnológica en vivo (1524 pts · 758 comentarios) para inspiración narrativa en tiempo real.",
+          "externalUrl": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+          "collectedAt": "2026-12-30T01:39:10.892Z"
+        },
+        {
+          "id": "hn-51109070",
+          "source": "Tech Trends Live",
+          "category": "Ciencia y Tecnología",
+          "title": "A 26-year-old glibc bug that gives you root without a password",
+          "summary": "Tendencia tecnológica en vivo (712 pts · 271 comentarios) para inspiración narrativa en tiempo real.",
+          "externalUrl": "https://wakefield.co/research/glibc-local-privilege-escalation",
+          "collectedAt": "2026-12-30T01:39:10.892Z"
+        }
+      ],
+      "engineUsed": "BASA Omni 10X Showrunner + Live NASA/Wikipedia/Tech APIs",
+      "studioLine": "B",
+      "id": "omni-series-1798594755738-938",
+      "publishedToChannel": true,
+      "channelProdId": "omni-series-1798594755738-938",
+      "createdAt": "2026-12-30T01:39:15.738Z",
+      "updatedAt": "2026-12-30T01:39:15.738Z"
+    },
+    {
+      "title": "EL SÉPTIMO KATA DEL COSMOS · T3",
+      "subtitle": "Serie Autónoma 10X · Karate + Evidencia NASA + Mitos & Leyendas",
+      "category": "Karate",
+      "logline": "El pergamino perdido de los Siete Vientos de Okinawa fusionado con biomecánica espacial se entrelaza con evidencia real de la exploración espacial y tendencias globales.",
+      "synopsis": "Superproducción de Karate creada autónomamente por BASA AUDIO VISIÓN INTERNACIONAL. Datos orbitales y observación astronómica de alta precisión integrados en la narrativa. Referencia histórica/cultural (Wikipedia ES): Karate — El karate o kárate ( del japonés 空手, literalmente, Mano Vacía) o, por su nombre completo, karatedo (空手道), es un arte marcial tradi Pulso tecnológico en vivo: \"Unauthorized exfiltration from a testing environment\"",
+      "mythLegendCore": "El pergamino perdido de los Siete Vientos de Okinawa fusionado con biomecánica espacial",
+      "nasaMissionHook": "Datos orbitales y observación astronómica de alta precisión integrados en la narrativa.",
+      "techInnovationNote": "Pulso tecnológico en vivo: \"Unauthorized exfiltration from a testing environment\"",
+      "improvementMultiplier": 10,
+      "editionVersion": 1,
+      "posterUrl": "/src/assets/images/poster_el_forense_film_1796523355870.jpg",
+      "backdropUrl": "/src/assets/images/basa_studio_console_1794460217001.jpg",
+      "rating": "10/10 · NASA OMNI 10X",
+      "year": 2026,
+      "cast": [
+        {
+          "id": "omni-cast-1-3",
+          "name": "Lic. Pedro Baldera",
+          "role": "Director Científico / El Forense",
+          "photoUrl": "/src/assets/images/basa_studio_console_1794460217001.jpg",
+          "traits": "Investigador implacable que conecta evidencia NASA con mitos y arte universal."
+        },
+        {
+          "id": "omni-cast-2-3",
+          "name": "Dra. Elena Nova",
+          "role": "Astrofísica & Estratega IA",
+          "photoUrl": "/src/assets/images/poster_el_forense_film_1796523355870.jpg",
+          "traits": "Especialista en telescopios espaciales, datos reales y sistemas autónomos."
+        },
+        {
+          "id": "omni-cast-3-3",
+          "name": "Sensei Kenji Morales",
+          "role": "Maestro de Kata & Acción",
+          "photoUrl": "/src/assets/images/cover_los_frailes_cine_1796523364222.jpg",
+          "traits": "Guardián de la disciplina ancestral, la cultura y la fuerza humana."
+        }
+      ],
+      "episodes": [
+        {
+          "episodeNumber": 1,
+          "title": "Episodio 1 · La Evidencia Imposible",
+          "duration": "09:15",
+          "synopsis": "Un hallazgo real en Karate despierta una investigación sin precedentes respaldada por datos de NASA.",
+          "nasaEvidenceHook": "Datos orbitales y observación astronómica de alta precisión integrados en la narrativa.",
+          "mythLegendElement": "El pergamino perdido de los Siete Vientos de Okinawa fusionado con biomecánica espacial",
+          "scenes": [
+            {
+              "sceneNumber": 1,
+              "title": "Apertura Cósmica Ep. 1",
+              "location": "Centro de Control BASA · Señal NASA",
+              "visualPrompt": "8K IMAX cinematic opening inspired by Karate, volumetric teal and gold lighting, ultra realistic",
+              "cameraAngle": "Drone Orbital 8K -> Dolly In",
+              "moodColor": "#48e1eb",
+              "narration": "Evidencia verificada: Datos orbitales y observación astronómica de alta precisión integrados en la narrativa.. Hoy unimos la ciencia real con El pergamino perdido de los Siete Vientos de Okinawa fusionado con biomecánica espacial.",
+              "dialogue": [
+                {
+                  "speaker": "Dra. Elena Nova",
+                  "line": "La señal acaba de confirmar los datos de la misión."
+                },
+                {
+                  "speaker": "Lic. Pedro Baldera",
+                  "line": "Si la ciencia y la leyenda coinciden, estamos frente a una serie histórica."
+                }
+              ],
+              "durationSec": 12
+            },
+            {
+              "sceneNumber": 2,
+              "title": "Clímax Karate · Revelación",
+              "location": "Dojo Nocturno Bajo Nebulosa",
+              "visualPrompt": "Dramatic Karate sequence blending ancient myth symbolism and futuristic technology, Hollywood lighting, 8K film frame",
+              "cameraAngle": "35mm Anamórfico · Travelling Circular",
+              "moodColor": "#FFD700",
+              "narration": "Referencia histórica/cultural (Wikipedia ES): Karate — El karate o kárate ( del japonés 空手, literalmente, Mano Vacía) o, por su nombre completo, karatedo (空手道), es un arte marcial tradi. Pulso tecnológico en vivo: \"Unauthorized exfiltration from a testing environment\".",
+              "dialogue": [
+                {
+                  "speaker": "Sensei Kenji Morales",
+                  "line": "Cada símbolo antiguo tenía una verdad esperando ser descifrada con inteligencia moderna."
+                }
+              ],
+              "durationSec": 14
+            }
+          ]
+        },
+        {
+          "episodeNumber": 2,
+          "title": "Episodio 2 · Mitos, Código y Disciplina",
+          "duration": "09:15",
+          "synopsis": "El equipo cruza Karate con inteligencia artificial avanzada para descifrar el origen del mito.",
+          "nasaEvidenceHook": "Datos orbitales y observación astronómica de alta precisión integrados en la narrativa.",
+          "mythLegendElement": "El pergamino perdido de los Siete Vientos de Okinawa fusionado con biomecánica espacial",
+          "scenes": [
+            {
+              "sceneNumber": 1,
+              "title": "Apertura Cósmica Ep. 2",
+              "location": "Centro de Control BASA · Señal NASA",
+              "visualPrompt": "8K IMAX cinematic opening inspired by Karate, volumetric teal and gold lighting, ultra realistic",
+              "cameraAngle": "Drone Orbital 8K -> Dolly In",
+              "moodColor": "#48e1eb",
+              "narration": "Evidencia verificada: Datos orbitales y observación astronómica de alta precisión integrados en la narrativa.. Hoy unimos la ciencia real con El pergamino perdido de los Siete Vientos de Okinawa fusionado con biomecánica espacial.",
+              "dialogue": [
+                {
+                  "speaker": "Dra. Elena Nova",
+                  "line": "La señal acaba de confirmar los datos de la misión."
+                },
+                {
+                  "speaker": "Lic. Pedro Baldera",
+                  "line": "Si la ciencia y la leyenda coinciden, estamos frente a una serie histórica."
+                }
+              ],
+              "durationSec": 12
+            },
+            {
+              "sceneNumber": 2,
+              "title": "Clímax Karate · Revelación",
+              "location": "Dojo Nocturno Bajo Nebulosa",
+              "visualPrompt": "Dramatic Karate sequence blending ancient myth symbolism and futuristic technology, Hollywood lighting, 8K film frame",
+              "cameraAngle": "35mm Anamórfico · Travelling Circular",
+              "moodColor": "#FFD700",
+              "narration": "Referencia histórica/cultural (Wikipedia ES): Karate — El karate o kárate ( del japonés 空手, literalmente, Mano Vacía) o, por su nombre completo, karatedo (空手道), es un arte marcial tradi. Pulso tecnológico en vivo: \"Unauthorized exfiltration from a testing environment\".",
+              "dialogue": [
+                {
+                  "speaker": "Sensei Kenji Morales",
+                  "line": "Cada símbolo antiguo tenía una verdad esperando ser descifrada con inteligencia moderna."
+                }
+              ],
+              "durationSec": 14
+            }
+          ]
+        },
+        {
+          "episodeNumber": 3,
+          "title": "Episodio 3 · Transmisión Mundial 10X",
+          "duration": "12:40",
+          "synopsis": "El enfrentamiento final revela cómo la ciencia, el arte y la tecnología reescriben el destino en vivo por Canal BASA TV.",
+          "nasaEvidenceHook": "Datos orbitales y observación astronómica de alta precisión integrados en la narrativa.",
+          "mythLegendElement": "El pergamino perdido de los Siete Vientos de Okinawa fusionado con biomecánica espacial",
+          "scenes": [
+            {
+              "sceneNumber": 1,
+              "title": "Apertura Cósmica Ep. 3",
+              "location": "Centro de Control BASA · Señal NASA",
+              "visualPrompt": "8K IMAX cinematic opening inspired by Karate, volumetric teal and gold lighting, ultra realistic",
+              "cameraAngle": "Drone Orbital 8K -> Dolly In",
+              "moodColor": "#48e1eb",
+              "narration": "Evidencia verificada: Datos orbitales y observación astronómica de alta precisión integrados en la narrativa.. Hoy unimos la ciencia real con El pergamino perdido de los Siete Vientos de Okinawa fusionado con biomecánica espacial.",
+              "dialogue": [
+                {
+                  "speaker": "Dra. Elena Nova",
+                  "line": "La señal acaba de confirmar los datos de la misión."
+                },
+                {
+                  "speaker": "Lic. Pedro Baldera",
+                  "line": "Si la ciencia y la leyenda coinciden, estamos frente a una serie histórica."
+                }
+              ],
+              "durationSec": 12
+            },
+            {
+              "sceneNumber": 2,
+              "title": "Clímax Karate · Revelación",
+              "location": "Dojo Nocturno Bajo Nebulosa",
+              "visualPrompt": "Dramatic Karate sequence blending ancient myth symbolism and futuristic technology, Hollywood lighting, 8K film frame",
+              "cameraAngle": "35mm Anamórfico · Travelling Circular",
+              "moodColor": "#FFD700",
+              "narration": "Referencia histórica/cultural (Wikipedia ES): Karate — El karate o kárate ( del japonés 空手, literalmente, Mano Vacía) o, por su nombre completo, karatedo (空手道), es un arte marcial tradi. Pulso tecnológico en vivo: \"Unauthorized exfiltration from a testing environment\".",
+              "dialogue": [
+                {
+                  "speaker": "Sensei Kenji Morales",
+                  "line": "Cada símbolo antiguo tenía una verdad esperando ser descifrada con inteligencia moderna."
+                }
+              ],
+              "durationSec": 14
+            }
+          ]
+        }
+      ],
+      "evidenceRefs": [
+        {
+          "id": "wiki-1607",
+          "source": "Wikipedia ES",
+          "category": "Karate",
+          "title": "Karate",
+          "summary": "El karate o kárate ( del japonés 空手, literalmente, Mano Vacía) o, por su nombre completo, karatedo (空手道), es un arte marcial tradicional moderna (budo)​",
+          "externalUrl": "https://es.wikipedia.org/wiki/Karate",
+          "collectedAt": "2026-12-30T01:37:08.341Z"
+        },
+        {
+          "id": "wiki-635158",
+          "source": "Wikipedia ES",
+          "category": "Karate",
+          "title": "Isla de Okinawa",
+          "summary": "La isla de Okinawa (沖縄本島 Okinawa -hontō) es la mayor de las islas Ryūkyū de Japón, con una superficie de 1201.03 km², donde se sitúa la ciudad de Naha",
+          "externalUrl": "https://es.wikipedia.org/wiki/Isla_de_Okinawa",
+          "collectedAt": "2026-12-30T01:37:08.341Z"
+        },
+        {
+          "id": "wiki-1333305",
+          "source": "Wikipedia ES",
+          "category": "Karate",
+          "title": "Prefectura de Okinawa",
+          "summary": "La prefectura de Okinawa (沖縄県, Okinawa -ken?, okinawense: ウチナーチン Uchinā-chin) es una prefectura japonesa, que comprende una serie de 160 pequeñas islas",
+          "externalUrl": "https://es.wikipedia.org/wiki/Prefectura_de_Okinawa",
+          "collectedAt": "2026-12-30T01:37:08.341Z"
+        },
+        {
+          "id": "hn-51104011",
+          "source": "Tech Trends Live",
+          "category": "Ciencia y Tecnología",
+          "title": "Unauthorized exfiltration from a testing environment",
+          "summary": "Tendencia tecnológica en vivo (1524 pts · 758 comentarios) para inspiración narrativa en tiempo real.",
+          "externalUrl": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+          "collectedAt": "2026-12-30T01:37:08.341Z"
+        },
+        {
+          "id": "hn-51109070",
+          "source": "Tech Trends Live",
+          "category": "Ciencia y Tecnología",
+          "title": "A 26-year-old glibc bug that gives you root without a password",
+          "summary": "Tendencia tecnológica en vivo (712 pts · 271 comentarios) para inspiración narrativa en tiempo real.",
+          "externalUrl": "https://wakefield.co/research/glibc-local-privilege-escalation",
+          "collectedAt": "2026-12-30T01:37:08.341Z"
+        }
+      ],
+      "engineUsed": "BASA Omni 10X Showrunner + Live NASA/Wikipedia/Tech APIs",
+      "studioLine": "B",
+      "id": "omni-series-1798594645850-573",
+      "publishedToChannel": true,
+      "channelProdId": "omni-series-1798594645850-573",
+      "createdAt": "2026-12-30T01:37:25.850Z",
+      "updatedAt": "2026-12-30T01:37:25.850Z"
+    },
+    {
+      "title": "EL PERGAMINO DE OKINAWA Y LA NEBULOSA CARINA (KARATE)",
+      "subtitle": "Serie Autónoma 10X · Karate + Evidencia NASA + Mitos & Leyendas",
+      "category": "Karate",
+      "logline": "El pergamino perdido de los Siete Vientos de Okinawa fusionado con biomecánica espacial se entrelaza con evidencia real de la exploración espacial y tendencias globales.",
+      "synopsis": "Superproducción de Karate creada autónomamente por BASA AUDIO VISIÓN INTERNACIONAL. Datos orbitales y observación astronómica de alta precisión integrados en la narrativa. Referencia histórica/cultural (Wikipedia ES): Karate — El karate o kárate ( del japonés 空手, literalmente, Mano Vacía) o, por su nombre completo, karatedo (空手道), es un arte marcial tradi Pulso tecnológico en vivo: \"Time to DeClaude\"",
+      "mythLegendCore": "El pergamino perdido de los Siete Vientos de Okinawa fusionado con biomecánica espacial",
+      "nasaMissionHook": "Datos orbitales y observación astronómica de alta precisión integrados en la narrativa.",
+      "techInnovationNote": "Pulso tecnológico en vivo: \"Time to DeClaude\"",
+      "improvementMultiplier": 20,
+      "editionVersion": 2,
+      "posterUrl": "/src/assets/images/poster_el_forense_film_1796523355870.jpg",
+      "backdropUrl": "/src/assets/images/basa_studio_console_1794460217001.jpg",
+      "rating": "10/10 · OMNI X20",
+      "year": 2026,
+      "cast": [
+        {
+          "id": "omni-cast-1-2",
+          "name": "Lic. Pedro Baldera",
+          "role": "Director Científico / El Forense",
+          "photoUrl": "/src/assets/images/basa_studio_console_1794460217001.jpg",
+          "traits": "Investigador implacable que conecta evidencia NASA con mitos y arte universal."
+        },
+        {
+          "id": "omni-cast-2-2",
+          "name": "Dra. Elena Nova",
+          "role": "Astrofísica & Estratega IA",
+          "photoUrl": "/src/assets/images/poster_el_forense_film_1796523355870.jpg",
+          "traits": "Especialista en telescopios espaciales, datos reales y sistemas autónomos."
+        },
+        {
+          "id": "omni-cast-3-2",
+          "name": "Sensei Kenji Morales",
+          "role": "Maestro de Kata & Acción",
+          "photoUrl": "/src/assets/images/cover_los_frailes_cine_1796523364222.jpg",
+          "traits": "Guardián de la disciplina ancestral, la cultura y la fuerza humana."
+        }
+      ],
+      "episodes": [
+        {
+          "episodeNumber": 1,
+          "title": "Episodio 1 · La Evidencia Imposible",
+          "duration": "09:15",
+          "synopsis": "Un hallazgo real en Karate despierta una investigación sin precedentes respaldada por datos de NASA.",
+          "nasaEvidenceHook": "Datos orbitales y observación astronómica de alta precisión integrados en la narrativa.",
+          "mythLegendElement": "El pergamino perdido de los Siete Vientos de Okinawa fusionado con biomecánica espacial",
+          "scenes": [
+            {
+              "sceneNumber": 1,
+              "title": "Apertura Cósmica Ep. 1",
+              "location": "Centro de Control BASA · Señal NASA",
+              "visualPrompt": "8K IMAX cinematic opening inspired by Karate, volumetric teal and gold lighting, ultra realistic",
+              "cameraAngle": "Drone Orbital 8K -> Dolly In",
+              "moodColor": "#48e1eb",
+              "narration": "Evidencia verificada: Datos orbitales y observación astronómica de alta precisión integrados en la narrativa.. Hoy unimos la ciencia real con El pergamino perdido de los Siete Vientos de Okinawa fusionado con biomecánica espacial.",
+              "dialogue": [
+                {
+                  "speaker": "Dra. Elena Nova",
+                  "line": "La señal acaba de confirmar los datos de la misión."
+                },
+                {
+                  "speaker": "Lic. Pedro Baldera",
+                  "line": "Si la ciencia y la leyenda coinciden, estamos frente a una serie histórica."
+                }
+              ],
+              "durationSec": 12
+            },
+            {
+              "sceneNumber": 2,
+              "title": "Clímax Karate · Revelación",
+              "location": "Dojo Nocturno Bajo Nebulosa",
+              "visualPrompt": "Dramatic Karate sequence blending ancient myth symbolism and futuristic technology, Hollywood lighting, 8K film frame",
+              "cameraAngle": "35mm Anamórfico · Travelling Circular",
+              "moodColor": "#FFD700",
+              "narration": "Referencia histórica/cultural (Wikipedia ES): Karate — El karate o kárate ( del japonés 空手, literalmente, Mano Vacía) o, por su nombre completo, karatedo (空手道), es un arte marcial tradi. Pulso tecnológico en vivo: \"Time to DeClaude\".",
+              "dialogue": [
+                {
+                  "speaker": "Sensei Kenji Morales",
+                  "line": "Cada símbolo antiguo tenía una verdad esperando ser descifrada con inteligencia moderna."
+                }
+              ],
+              "durationSec": 14
+            }
+          ]
+        },
+        {
+          "episodeNumber": 2,
+          "title": "Episodio 2 · Mitos, Código y Disciplina",
+          "duration": "09:15",
+          "synopsis": "El equipo cruza Karate con inteligencia artificial avanzada para descifrar el origen del mito.",
+          "nasaEvidenceHook": "Datos orbitales y observación astronómica de alta precisión integrados en la narrativa.",
+          "mythLegendElement": "El pergamino perdido de los Siete Vientos de Okinawa fusionado con biomecánica espacial",
+          "scenes": [
+            {
+              "sceneNumber": 1,
+              "title": "Apertura Cósmica Ep. 2",
+              "location": "Centro de Control BASA · Señal NASA",
+              "visualPrompt": "8K IMAX cinematic opening inspired by Karate, volumetric teal and gold lighting, ultra realistic",
+              "cameraAngle": "Drone Orbital 8K -> Dolly In",
+              "moodColor": "#48e1eb",
+              "narration": "Evidencia verificada: Datos orbitales y observación astronómica de alta precisión integrados en la narrativa.. Hoy unimos la ciencia real con El pergamino perdido de los Siete Vientos de Okinawa fusionado con biomecánica espacial.",
+              "dialogue": [
+                {
+                  "speaker": "Dra. Elena Nova",
+                  "line": "La señal acaba de confirmar los datos de la misión."
+                },
+                {
+                  "speaker": "Lic. Pedro Baldera",
+                  "line": "Si la ciencia y la leyenda coinciden, estamos frente a una serie histórica."
+                }
+              ],
+              "durationSec": 12
+            },
+            {
+              "sceneNumber": 2,
+              "title": "Clímax Karate · Revelación",
+              "location": "Dojo Nocturno Bajo Nebulosa",
+              "visualPrompt": "Dramatic Karate sequence blending ancient myth symbolism and futuristic technology, Hollywood lighting, 8K film frame",
+              "cameraAngle": "35mm Anamórfico · Travelling Circular",
+              "moodColor": "#FFD700",
+              "narration": "Referencia histórica/cultural (Wikipedia ES): Karate — El karate o kárate ( del japonés 空手, literalmente, Mano Vacía) o, por su nombre completo, karatedo (空手道), es un arte marcial tradi. Pulso tecnológico en vivo: \"Time to DeClaude\".",
+              "dialogue": [
+                {
+                  "speaker": "Sensei Kenji Morales",
+                  "line": "Cada símbolo antiguo tenía una verdad esperando ser descifrada con inteligencia moderna."
+                }
+              ],
+              "durationSec": 14
+            }
+          ]
+        },
+        {
+          "episodeNumber": 3,
+          "title": "Episodio 3 · Transmisión Mundial 10X",
+          "duration": "12:40",
+          "synopsis": "El enfrentamiento final revela cómo la ciencia, el arte y la tecnología reescriben el destino en vivo por Canal BASA TV.",
+          "nasaEvidenceHook": "Datos orbitales y observación astronómica de alta precisión integrados en la narrativa.",
+          "mythLegendElement": "El pergamino perdido de los Siete Vientos de Okinawa fusionado con biomecánica espacial",
+          "scenes": [
+            {
+              "sceneNumber": 1,
+              "title": "Apertura Cósmica Ep. 3",
+              "location": "Centro de Control BASA · Señal NASA",
+              "visualPrompt": "8K IMAX cinematic opening inspired by Karate, volumetric teal and gold lighting, ultra realistic",
+              "cameraAngle": "Drone Orbital 8K -> Dolly In",
+              "moodColor": "#48e1eb",
+              "narration": "Evidencia verificada: Datos orbitales y observación astronómica de alta precisión integrados en la narrativa.. Hoy unimos la ciencia real con El pergamino perdido de los Siete Vientos de Okinawa fusionado con biomecánica espacial.",
+              "dialogue": [
+                {
+                  "speaker": "Dra. Elena Nova",
+                  "line": "La señal acaba de confirmar los datos de la misión."
+                },
+                {
+                  "speaker": "Lic. Pedro Baldera",
+                  "line": "Si la ciencia y la leyenda coinciden, estamos frente a una serie histórica."
+                }
+              ],
+              "durationSec": 12
+            },
+            {
+              "sceneNumber": 2,
+              "title": "Clímax Karate · Revelación",
+              "location": "Dojo Nocturno Bajo Nebulosa",
+              "visualPrompt": "Dramatic Karate sequence blending ancient myth symbolism and futuristic technology, Hollywood lighting, 8K film frame",
+              "cameraAngle": "35mm Anamórfico · Travelling Circular",
+              "moodColor": "#FFD700",
+              "narration": "Referencia histórica/cultural (Wikipedia ES): Karate — El karate o kárate ( del japonés 空手, literalmente, Mano Vacía) o, por su nombre completo, karatedo (空手道), es un arte marcial tradi. Pulso tecnológico en vivo: \"Time to DeClaude\".",
+              "dialogue": [
+                {
+                  "speaker": "Sensei Kenji Morales",
+                  "line": "Cada símbolo antiguo tenía una verdad esperando ser descifrada con inteligencia moderna."
+                }
+              ],
+              "durationSec": 14
+            }
+          ]
+        },
+        {
+          "episodeNumber": 4,
+          "title": "Episodio 4 · Edición Especial 10X (Wikipedia ES)",
+          "duration": "14:20",
+          "synopsis": "Ampliación x10 integrando nueva evidencia recolectada: \"Artes marciales de Japón\".",
+          "nasaEvidenceHook": "Wikipedia ES: Artes marciales de Japón — utilizan indistintamente con la frase \" artes marciales japonesas\": \"Budō\", que literalmente significa \"camino marcial \"",
+          "mythLegendElement": "El pergamino perdido de los Siete Vientos de Okinawa fusionado con biomecánica espacial",
+          "scenes": [
+            {
+              "sceneNumber": 1,
+              "title": "Revelación Expandida 10X",
+              "location": "Observatorio Estelar BASA 8K",
+              "visualPrompt": "Enhanced 10x 8K IMAX cinematic climax inspired by Artes marciales de Japón, teal gold glow",
+              "cameraAngle": "IMAX 70mm Gran Angular",
+              "moodColor": "#FFD700",
+              "narration": "Actualización en vivo x20: nueva evidencia verificada añade un giro decisivo.",
+              "dialogue": [
+                {
+                  "speaker": "Lic. Pedro Baldera",
+                  "line": "Cada vez que descubrimos nueva evidencia, la serie sube diez niveles más."
+                }
+              ],
+              "durationSec": 16
+            }
+          ]
+        }
+      ],
+      "evidenceRefs": [
+        {
+          "id": "wiki-4654001",
+          "source": "Wikipedia ES",
+          "category": "Karate",
+          "title": "Artes marciales de Japón",
+          "summary": "utilizan indistintamente con la frase \" artes marciales japonesas\": \"Budō\", que literalmente significa \"camino marcial \", \"bujutsu\" (武術), que no tiene traducción",
+          "externalUrl": "https://es.wikipedia.org/wiki/Artes_marciales_de_Jap%C3%B3n",
+          "collectedAt": "2026-12-29T17:28:54.478Z"
+        },
+        {
+          "id": "wiki-262",
+          "source": "Wikipedia ES",
+          "category": "Karate",
+          "title": "Arte marcial",
+          "summary": "con las artes marciales tradicionales modernas, surgidas tras la restauración Meiji (1868) o \"gendai budo\", y en China, las artes marciales han derivado",
+          "externalUrl": "https://es.wikipedia.org/wiki/Arte_marcial",
+          "collectedAt": "2026-12-29T17:28:54.478Z"
+        },
+        {
+          "id": "wiki-99835",
+          "source": "Wikipedia ES",
+          "category": "Karate",
+          "title": "Artes marciales de Europa",
+          "summary": "defensa personal en cada país del continente. Esto basado en la filosofía de las artes marciales chinas y japonesas principalmente. Dado que la historia europea",
+          "externalUrl": "https://es.wikipedia.org/wiki/Artes_marciales_de_Europa",
+          "collectedAt": "2026-12-29T17:28:54.478Z"
+        },
+        {
+          "id": "wiki-1607",
+          "source": "Wikipedia ES",
+          "category": "Karate",
+          "title": "Karate",
+          "summary": "El karate o kárate ( del japonés 空手, literalmente, Mano Vacía) o, por su nombre completo, karatedo (空手道), es un arte marcial tradicional moderna (budo)​",
+          "externalUrl": "https://es.wikipedia.org/wiki/Karate",
+          "collectedAt": "2026-12-29T17:28:48.566Z"
+        },
+        {
+          "id": "wiki-635158",
+          "source": "Wikipedia ES",
+          "category": "Karate",
+          "title": "Isla de Okinawa",
+          "summary": "La isla de Okinawa (沖縄本島 Okinawa -hontō) es la mayor de las islas Ryūkyū de Japón, con una superficie de 1201.03 km², donde se sitúa la ciudad de Naha",
+          "externalUrl": "https://es.wikipedia.org/wiki/Isla_de_Okinawa",
+          "collectedAt": "2026-12-29T17:28:48.566Z"
+        },
+        {
+          "id": "wiki-1333305",
+          "source": "Wikipedia ES",
+          "category": "Karate",
+          "title": "Prefectura de Okinawa",
+          "summary": "La prefectura de Okinawa (沖縄県, Okinawa -ken?, okinawense: ウチナーチン Uchinā-chin) es una prefectura japonesa, que comprende una serie de 160 pequeñas islas",
+          "externalUrl": "https://es.wikipedia.org/wiki/Prefectura_de_Okinawa",
+          "collectedAt": "2026-12-29T17:28:48.566Z"
+        },
+        {
+          "id": "hn-51093837",
+          "source": "Tech Trends Live",
+          "category": "Ciencia y Tecnología",
+          "title": "Time to DeClaude",
+          "summary": "Tendencia tecnológica en vivo (1985 pts · 490 comentarios) para inspiración narrativa en tiempo real.",
+          "externalUrl": "https://de-claude.net/",
+          "collectedAt": "2026-12-29T17:28:48.566Z"
+        },
+        {
+          "id": "hn-51097445",
+          "source": "Tech Trends Live",
+          "category": "Ciencia y Tecnología",
+          "title": "Removing a fraud prevention test from Claude",
+          "summary": "Tendencia tecnológica en vivo (1014 pts · 709 comentarios) para inspiración narrativa en tiempo real.",
+          "externalUrl": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+          "collectedAt": "2026-12-29T17:28:48.566Z"
+        }
+      ],
+      "engineUsed": "BASA Omni 10X Showrunner + Live NASA/Wikipedia/Tech APIs",
+      "studioLine": "B",
+      "id": "omni-series-1798565334447-129",
+      "publishedToChannel": true,
+      "channelProdId": "omni-series-1798565334447-129",
+      "createdAt": "2026-12-29T17:28:54.447Z",
+      "updatedAt": "2026-12-29T17:28:58.775Z"
+    },
+    {
+      "title": "EXPEDICIÓN ARTEMISA: EVIDENCIA REAL · T1",
+      "subtitle": "Serie Autónoma 10X · NASA & Cosmos + Evidencia NASA + Mitos & Leyendas",
+      "category": "NASA & Cosmos",
+      "logline": "Las crónicas ancestrales de las estrellas conectadas con telemetría real de la NASA se entrelaza con evidencia real de James Webb Space Telescope NIRCam Image of the “Cosmic Cliffs” in Carina Nebula y tendencias globales.",
+      "synopsis": "Superproducción de NASA & Cosmos creada autónomamente por BASA AUDIO VISIÓN INTERNACIONAL. Evidencia real NASA Images: \"James Webb Space Telescope NIRCam Image of the “Cosmic Cliffs” in Carina Nebula\" — What looks much like craggy mountains on a moonlit evening is actually the edge of a nearby, young, star-forming region NGC 3324 in the Cari Referencia histórica/cultural (Wikipedia ES): Programa Artemis — El programa Artemis o Artemisa ​ es un programa de exploración lunar dirigido por la Administración Nacional de Aeronáutica y el E Pulso tecnológico en vivo: \"Time to DeClaude\"",
+      "mythLegendCore": "Las crónicas ancestrales de las estrellas conectadas con telemetría real de la NASA",
+      "nasaMissionHook": "Evidencia real NASA Images: \"James Webb Space Telescope NIRCam Image of the “Cosmic Cliffs” in Carina Nebula\" — What looks much like craggy mountains on a moonlit evening is actually the edge of a nearby, young, star-forming region NGC 3324 in the Cari",
+      "techInnovationNote": "Pulso tecnológico en vivo: \"Time to DeClaude\"",
+      "improvementMultiplier": 10,
+      "editionVersion": 1,
+      "posterUrl": "https://images-assets.nasa.gov/image/carina_nebula/carina_nebula~medium.jpg",
+      "backdropUrl": "https://images-assets.nasa.gov/image/carina_nebula/carina_nebula~medium.jpg",
+      "rating": "10/10 · NASA OMNI 10X",
+      "year": 2026,
+      "cast": [
+        {
+          "id": "omni-cast-1-1",
+          "name": "Lic. Pedro Baldera",
+          "role": "Director Científico / El Forense",
+          "photoUrl": "/src/assets/images/basa_studio_console_1794460217001.jpg",
+          "traits": "Investigador implacable que conecta evidencia NASA con mitos y arte universal."
+        },
+        {
+          "id": "omni-cast-2-1",
+          "name": "Dra. Elena Nova",
+          "role": "Astrofísica & Estratega IA",
+          "photoUrl": "https://images-assets.nasa.gov/image/carina_nebula/carina_nebula~medium.jpg",
+          "traits": "Especialista en telescopios espaciales, datos reales y sistemas autónomos."
+        },
+        {
+          "id": "omni-cast-3-1",
+          "name": "Mateo Vega",
+          "role": "Cronista de Leyendas",
+          "photoUrl": "/src/assets/images/cover_los_frailes_cine_1796523364222.jpg",
+          "traits": "Guardián de la disciplina ancestral, la cultura y la fuerza humana."
+        }
+      ],
+      "episodes": [
+        {
+          "episodeNumber": 1,
+          "title": "Episodio 1 · La Evidencia Imposible",
+          "duration": "09:15",
+          "synopsis": "Un hallazgo real en NASA & Cosmos despierta una investigación sin precedentes respaldada por datos de NASA Images.",
+          "nasaEvidenceHook": "Evidencia real NASA Images: \"James Webb Space Telescope NIRCam Image of the “Cosmic Cliffs” in Carina Nebula\" — What looks much like craggy mountains on a moonlit evening is actually the edge of a nearby, young, star-forming region NGC 3324 in the Cari",
+          "mythLegendElement": "Las crónicas ancestrales de las estrellas conectadas con telemetría real de la NASA",
+          "scenes": [
+            {
+              "sceneNumber": 1,
+              "title": "Apertura Cósmica Ep. 1",
+              "location": "Centro de Control BASA · Señal NASA",
+              "visualPrompt": "8K IMAX cinematic opening inspired by James Webb Space Telescope NIRCam Image of the “Cosmic Cliffs” in Carina Nebula, volumetric teal and gold lighting, ultra realistic",
+              "cameraAngle": "Drone Orbital 8K -> Dolly In",
+              "moodColor": "#48e1eb",
+              "narration": "Evidencia verificada: Evidencia real NASA Images: \"James Webb Space Telescope NIRCam Image of the “Cosmic Cliffs” in Carina Nebula\" — What looks much like craggy mountains on a moonlit evening is actually the edge of a nearby, young, star-forming region NGC 3324 in the Cari. Hoy unimos la ciencia real con Las crónicas ancestrales de las estrellas conectadas con telemetría real de la NASA.",
+              "dialogue": [
+                {
+                  "speaker": "Dra. Elena Nova",
+                  "line": "La señal acaba de confirmar los datos de James Webb Space Telescope NIRCam Image of the “Cosmic Cliffs” in Carina Nebula."
+                },
+                {
+                  "speaker": "Lic. Pedro Baldera",
+                  "line": "Si la ciencia y la leyenda coinciden, estamos frente a una serie histórica."
+                }
+              ],
+              "durationSec": 12
+            },
+            {
+              "sceneNumber": 2,
+              "title": "Clímax NASA & Cosmos · Revelación",
+              "location": "Galería / Laboratorio de Evidencia",
+              "visualPrompt": "Dramatic NASA & Cosmos sequence blending ancient myth symbolism and futuristic technology, Hollywood lighting, 8K film frame",
+              "cameraAngle": "35mm Anamórfico · Travelling Circular",
+              "moodColor": "#FFD700",
+              "narration": "Referencia histórica/cultural (Wikipedia ES): Programa Artemis — El programa Artemis o Artemisa ​ es un programa de exploración lunar dirigido por la Administración Nacional de Aeronáutica y el E. Pulso tecnológico en vivo: \"Time to DeClaude\".",
+              "dialogue": [
+                {
+                  "speaker": "Mateo Vega",
+                  "line": "Cada símbolo antiguo tenía una verdad esperando ser descifrada con inteligencia moderna."
+                }
+              ],
+              "durationSec": 14
+            }
+          ]
+        },
+        {
+          "episodeNumber": 2,
+          "title": "Episodio 2 · Mitos, Código y Disciplina",
+          "duration": "09:15",
+          "synopsis": "El equipo cruza Programa Artemis con inteligencia artificial avanzada para descifrar el origen del mito.",
+          "nasaEvidenceHook": "Evidencia real NASA Images: \"James Webb Space Telescope NIRCam Image of the “Cosmic Cliffs” in Carina Nebula\" — What looks much like craggy mountains on a moonlit evening is actually the edge of a nearby, young, star-forming region NGC 3324 in the Cari",
+          "mythLegendElement": "Las crónicas ancestrales de las estrellas conectadas con telemetría real de la NASA",
+          "scenes": [
+            {
+              "sceneNumber": 1,
+              "title": "Apertura Cósmica Ep. 2",
+              "location": "Centro de Control BASA · Señal NASA",
+              "visualPrompt": "8K IMAX cinematic opening inspired by James Webb Space Telescope NIRCam Image of the “Cosmic Cliffs” in Carina Nebula, volumetric teal and gold lighting, ultra realistic",
+              "cameraAngle": "Drone Orbital 8K -> Dolly In",
+              "moodColor": "#48e1eb",
+              "narration": "Evidencia verificada: Evidencia real NASA Images: \"James Webb Space Telescope NIRCam Image of the “Cosmic Cliffs” in Carina Nebula\" — What looks much like craggy mountains on a moonlit evening is actually the edge of a nearby, young, star-forming region NGC 3324 in the Cari. Hoy unimos la ciencia real con Las crónicas ancestrales de las estrellas conectadas con telemetría real de la NASA.",
+              "dialogue": [
+                {
+                  "speaker": "Dra. Elena Nova",
+                  "line": "La señal acaba de confirmar los datos de James Webb Space Telescope NIRCam Image of the “Cosmic Cliffs” in Carina Nebula."
+                },
+                {
+                  "speaker": "Lic. Pedro Baldera",
+                  "line": "Si la ciencia y la leyenda coinciden, estamos frente a una serie histórica."
+                }
+              ],
+              "durationSec": 12
+            },
+            {
+              "sceneNumber": 2,
+              "title": "Clímax NASA & Cosmos · Revelación",
+              "location": "Galería / Laboratorio de Evidencia",
+              "visualPrompt": "Dramatic NASA & Cosmos sequence blending ancient myth symbolism and futuristic technology, Hollywood lighting, 8K film frame",
+              "cameraAngle": "35mm Anamórfico · Travelling Circular",
+              "moodColor": "#FFD700",
+              "narration": "Referencia histórica/cultural (Wikipedia ES): Programa Artemis — El programa Artemis o Artemisa ​ es un programa de exploración lunar dirigido por la Administración Nacional de Aeronáutica y el E. Pulso tecnológico en vivo: \"Time to DeClaude\".",
+              "dialogue": [
+                {
+                  "speaker": "Mateo Vega",
+                  "line": "Cada símbolo antiguo tenía una verdad esperando ser descifrada con inteligencia moderna."
+                }
+              ],
+              "durationSec": 14
+            }
+          ]
+        },
+        {
+          "episodeNumber": 3,
+          "title": "Episodio 3 · Transmisión Mundial 10X",
+          "duration": "12:40",
+          "synopsis": "El enfrentamiento final revela cómo la ciencia, el arte y la tecnología reescriben el destino en vivo por Canal BASA TV.",
+          "nasaEvidenceHook": "Evidencia real NASA Images: \"James Webb Space Telescope NIRCam Image of the “Cosmic Cliffs” in Carina Nebula\" — What looks much like craggy mountains on a moonlit evening is actually the edge of a nearby, young, star-forming region NGC 3324 in the Cari",
+          "mythLegendElement": "Las crónicas ancestrales de las estrellas conectadas con telemetría real de la NASA",
+          "scenes": [
+            {
+              "sceneNumber": 1,
+              "title": "Apertura Cósmica Ep. 3",
+              "location": "Centro de Control BASA · Señal NASA",
+              "visualPrompt": "8K IMAX cinematic opening inspired by James Webb Space Telescope NIRCam Image of the “Cosmic Cliffs” in Carina Nebula, volumetric teal and gold lighting, ultra realistic",
+              "cameraAngle": "Drone Orbital 8K -> Dolly In",
+              "moodColor": "#48e1eb",
+              "narration": "Evidencia verificada: Evidencia real NASA Images: \"James Webb Space Telescope NIRCam Image of the “Cosmic Cliffs” in Carina Nebula\" — What looks much like craggy mountains on a moonlit evening is actually the edge of a nearby, young, star-forming region NGC 3324 in the Cari. Hoy unimos la ciencia real con Las crónicas ancestrales de las estrellas conectadas con telemetría real de la NASA.",
+              "dialogue": [
+                {
+                  "speaker": "Dra. Elena Nova",
+                  "line": "La señal acaba de confirmar los datos de James Webb Space Telescope NIRCam Image of the “Cosmic Cliffs” in Carina Nebula."
+                },
+                {
+                  "speaker": "Lic. Pedro Baldera",
+                  "line": "Si la ciencia y la leyenda coinciden, estamos frente a una serie histórica."
+                }
+              ],
+              "durationSec": 12
+            },
+            {
+              "sceneNumber": 2,
+              "title": "Clímax NASA & Cosmos · Revelación",
+              "location": "Galería / Laboratorio de Evidencia",
+              "visualPrompt": "Dramatic NASA & Cosmos sequence blending ancient myth symbolism and futuristic technology, Hollywood lighting, 8K film frame",
+              "cameraAngle": "35mm Anamórfico · Travelling Circular",
+              "moodColor": "#FFD700",
+              "narration": "Referencia histórica/cultural (Wikipedia ES): Programa Artemis — El programa Artemis o Artemisa ​ es un programa de exploración lunar dirigido por la Administración Nacional de Aeronáutica y el E. Pulso tecnológico en vivo: \"Time to DeClaude\".",
+              "dialogue": [
+                {
+                  "speaker": "Mateo Vega",
+                  "line": "Cada símbolo antiguo tenía una verdad esperando ser descifrada con inteligencia moderna."
+                }
+              ],
+              "durationSec": 14
+            }
+          ]
+        }
+      ],
+      "evidenceRefs": [
+        {
+          "id": "nasa-carina_nebula",
+          "source": "NASA Images",
+          "category": "NASA & Cosmos",
+          "title": "James Webb Space Telescope NIRCam Image of the “Cosmic Cliffs” in Carina Nebula",
+          "summary": "What looks much like craggy mountains on a moonlit evening is actually the edge of a nearby, young, star-forming region NGC 3324 in the Carina Nebula. Captured in infrared light by the Near-Infrared Camera (NIRCam) on NASA’s James Webb Space Telescope, this im",
+          "imageUrl": "https://images-assets.nasa.gov/image/carina_nebula/carina_nebula~medium.jpg",
+          "externalUrl": "https://images.nasa.gov/details/carina_nebula",
+          "dateHint": "2022-07-12",
+          "collectedAt": "2026-12-29T17:28:35.068Z"
+        },
+        {
+          "id": "nasa-NHQ202207120012",
+          "source": "NASA Images",
+          "category": "NASA & Cosmos",
+          "title": "JWST’s First Full-Color Images",
+          "summary": "One of the images captured by NASA’s James Webb Space Telescope of the planetary nebula cataloged as NGC 3132, and known informally as the Southern Ring Nebula, is seen on a screen as members of the media and guests watch the broadcast releasing the first full",
+          "imageUrl": "https://images-assets.nasa.gov/image/NHQ202207120012/NHQ202207120012~medium.jpg",
+          "externalUrl": "https://images.nasa.gov/details/NHQ202207120012",
+          "dateHint": "2022-07-12",
+          "collectedAt": "2026-12-29T17:28:35.068Z"
+        },
+        {
+          "id": "nasa-NHQ202207120010",
+          "source": "NASA Images",
+          "category": "NASA & Cosmos",
+          "title": "JWST’s First Full-Color Images",
+          "summary": "The image captured by NASA’s James Webb Space Telescope of the star-forming region called NGC 3324 in the Carina Nebula is seen on a screen as members of the media and guests watch the broadcast releasing the first full-color images from NASA’s James Webb Spac",
+          "imageUrl": "https://images-assets.nasa.gov/image/NHQ202207120010/NHQ202207120010~medium.jpg",
+          "externalUrl": "https://images.nasa.gov/details/NHQ202207120010",
+          "dateHint": "2022-07-12",
+          "collectedAt": "2026-12-29T17:28:35.068Z"
+        },
+        {
+          "id": "wiki-8926322",
+          "source": "Wikipedia ES",
+          "category": "NASA & Cosmos",
+          "title": "Programa Artemis",
+          "summary": "El programa Artemis o Artemisa ​ es un programa de exploración lunar dirigido por la Administración Nacional de Aeronáutica y el Espacio ( NASA ), junto con",
+          "externalUrl": "https://es.wikipedia.org/wiki/Programa_Artemis",
+          "collectedAt": "2026-12-29T17:28:35.068Z"
+        },
+        {
+          "id": "wiki-10697",
+          "source": "Wikipedia ES",
+          "category": "NASA & Cosmos",
+          "title": "NASA",
+          "summary": "​ El programa Artemis o Artemisa ​ es un programa de exploración lunar dirigido por la Administración Nacional de Aeronáutica y el Espacio ( NASA ), junto",
+          "externalUrl": "https://es.wikipedia.org/wiki/NASA",
+          "collectedAt": "2026-12-29T17:28:35.068Z"
+        },
+        {
+          "id": "wiki-9728885",
+          "source": "Wikipedia ES",
+          "category": "NASA & Cosmos",
+          "title": "Acuerdos Artemisa",
+          "summary": "considera la aceptación de los Acuerdos Artemisa un requisito previo para la participación en el programa Artemis de la NASA .​ \"El Tratado sobre el Espacio Ultraterreste",
+          "externalUrl": "https://es.wikipedia.org/wiki/Acuerdos_Artemisa",
+          "collectedAt": "2026-12-29T17:28:35.068Z"
+        }
+      ],
+      "engineUsed": "BASA Omni 10X Showrunner + Live NASA/Wikipedia/Tech APIs",
+      "studioLine": "B",
+      "id": "omni-series-1798565326821-683",
+      "publishedToChannel": true,
+      "channelProdId": "omni-series-1798565326821-683",
+      "createdAt": "2026-12-29T17:28:46.821Z",
+      "updatedAt": "2026-12-29T17:28:46.821Z"
+    }
+  ]
+}

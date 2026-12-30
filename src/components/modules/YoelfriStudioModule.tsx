@@ -142,7 +142,7 @@ const I18N = {
     genresLabel: 'Fusión de Géneros (máx. 3)',
     regionLabel: 'País / Región',
     promptPlaceholder: 'Describe tu canción, historia, vibra e instrumentos (ej. Bachata moderna con guitarra requinto y R&B)...',
-    lyricsLabel: 'Estructura de Letras (Gemini 2.5 Pro / Flash)',
+    lyricsLabel: 'Estructura de Letras (Gemini 3.5 Flash Lite / Helium)',
     structureBtn: 'Estructurar con Gemini',
     refTitle: 'Audio de Referencia o Tarareo (20s)',
     uploadRef: 'Subir MP3 / WAV',
@@ -169,7 +169,7 @@ const I18N = {
     genresLabel: 'Genre Fusion (max 3)',
     regionLabel: 'Country / Region',
     promptPlaceholder: 'Describe your song story, mood, instruments and vocal vibe...',
-    lyricsLabel: 'Lyrics Structurer (Gemini 2.5 Pro / Flash)',
+    lyricsLabel: 'Lyrics Structurer (Gemini 3.5 Flash Lite / Helium)',
     structureBtn: 'Structure with Gemini',
     refTitle: 'Audio Reference or 20s Hum',
     uploadRef: 'Upload MP3 / WAV',
@@ -206,7 +206,7 @@ export const YoelfriStudioModule: React.FC<YoelfriStudioModuleProps> = ({ onExit
   // Composition & Auto-Save State
   const [projectId, setProjectId] = useState<string>(() => `proj-${Date.now()}`);
   const [mode, setMode] = useState<YoelfriMode>('agent');
-  const [modelUsed, setModelUsed] = useState<string>('Mureka/BASA V11 + Gemini 2.5 Flash');
+  const [modelUsed, setModelUsed] = useState<string>('Mureka/BASA V11 + Gemini 3.5 Flash Lite');
   const [title, setTitle] = useState<string>('NOCHE CIAN EN SANTO DOMINGO');
   const [selectedGenres, setSelectedGenres] = useState<string[]>(['Bachata Moderna / Urbana', 'Pop Internacional', 'R&B / Neo-Soul Global']);
   const [regionFilter, setRegionFilter] = useState<string>('República Dominicana');
@@ -395,7 +395,11 @@ export const YoelfriStudioModule: React.FC<YoelfriStudioModuleProps> = ({ onExit
           language: songLanguage,
           vocalType,
           bpm,
-          modelPreference: modelUsed.includes('Pro') ? 'gemini-2.5-pro' : 'gemini-2.5-flash',
+          modelPreference: modelUsed.includes('Helium')
+            ? 'gemini-helium'
+            : modelUsed.includes('Hydrogen')
+            ? 'gemini-4-hydrogen'
+            : 'gemini-3.5-flash-lite',
         }),
       });
       const data = await res.json();
@@ -1052,8 +1056,9 @@ export const YoelfriStudioModule: React.FC<YoelfriStudioModuleProps> = ({ onExit
                     onChange={(e) => setModelUsed(e.target.value)}
                     className="bg-black border border-white/15 rounded-lg px-2.5 py-1.5 text-[11px] font-mono text-zinc-200 focus:border-[#48e1eb] outline-none"
                   >
-                    <option value="Mureka/BASA V11 + Gemini 2.5 Flash">Mureka/BASA V11 + Gemini 2.5 Flash</option>
-                    <option value="Mureka/BASA V11 + Gemini 2.5 Pro">Mureka/BASA V11 + Gemini 2.5 Pro</option>
+                    <option value="Mureka/BASA V11 + Gemini 3.5 Flash Lite">Mureka/BASA V11 + Gemini 3.5 Flash Lite</option>
+                    <option value="Mureka/BASA V11 + Gemini Helium">Mureka/BASA V11 + Gemini Helium (4 Flash)</option>
+                    <option value="Mureka/BASA V11 + Gemini 4 Hydrogen">Mureka/BASA V11 + Gemini 4 Hydrogen</option>
                     <option value="External GPU / Adapter Engine">Adaptador Engine Externo / GPU</option>
                   </select>
                 </div>

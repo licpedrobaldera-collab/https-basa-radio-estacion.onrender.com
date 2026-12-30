@@ -11,6 +11,7 @@ import { generateProBackingTrack48k, ProSynthPreset } from './utils/proMusicEngi
 import { mountYoelfriStudio } from './utils/yoelfriRoutes';
 import { mountCinema8kStudio } from './utils/cinema8kRoutes';
 import { mountMultiAiOrchestrator } from './utils/multiAiRoutes';
+import { mountNasaOmniSeries } from './utils/nasaOmniRoutes';
 import type { DualBroadcastController } from './utils/dualBroadcastEngine';
 
 dotenv.config();
@@ -1106,13 +1107,92 @@ function recordPlayEventEntry(params: {
 // Quota cooldown circuit breaker so exhausted Free Tier keys never spam 429 errors
 let serverGeminiCooldownUntilMs = 0;
 
+// Active Gemini Interactions API model cascade (fastest live-verified first)
+const ACTIVE_GEMINI_TEXT_MODELS: { id: string; thinkingLevel: 'minimal' | 'low' }[] = [
+  { id: 'gemini-3.5-flash-lite', thinkingLevel: 'minimal' },
+  { id: 'gemini-helium', thinkingLevel: 'low' },
+  { id: 'gemini-4-hydrogen', thinkingLevel: 'low' },
+];
+
+let lastActiveGeminiModel = 'gemini-3.5-flash-lite';
+let lastGeminiLatencyMs: number | null = null;
+let lastGeminiSuccessAt = '';
+
+function extractJsonSafely(raw: string): any | null {
+  const cleaned = String(raw || '').trim();
+  if (!cleaned) return null;
+  try {
+    return JSON.parse(cleaned);
+  } catch {
+    const fenced = cleaned.match(/```json\s*([\s\S]*?)\s*```/i) || cleaned.match(/(\{[\s\S]*\}|\[[\s\S]*\])/);
+    if (!fenced) return null;
+    try {
+      return JSON.parse(fenced[1]);
+    } catch {
+      return null;
+    }
+  }
+}
+
 function isQuotaError(err: unknown): boolean {
   const msg = err instanceof Error ? err.message : String(err || '');
   return msg.includes('429') || msg.includes('RESOURCE_EXHAUSTED') || msg.includes('Quota exceeded');
 }
 
-// Helper for safe Gemini text call with optional user key + 429 circuit breaker
-async function generateJsonWithGemini(prompt: string, timeoutMs = 8000, customKey?: string): Promise<any | null> {
+async function runGeminiInteraction(
+  client: GoogleGenAI,
+  prompt: string,
+  options: { jsonMode?: boolean; timeoutMs?: number; trackGlobal?: boolean } = {}
+): Promise<{ text: string; model: string; latencyMs: number } | null> {
+  const { jsonMode = false, timeoutMs = 8000, trackGlobal = true } = options;
+  const perModelTimeout = Math.max(3000, Math.min(timeoutMs, 6500));
+
+  for (const candidate of ACTIVE_GEMINI_TEXT_MODELS) {
+    const t0 = Date.now();
+    try {
+      const reqBody: any = {
+        model: candidate.id,
+        input: prompt,
+        generation_config: { thinking_level: candidate.thinkingLevel },
+        store: false,
+      };
+      if (jsonMode) {
+        reqBody.response_format = { type: 'text', mime_type: 'application/json' };
+      }
+      const timeoutPromise = new Promise<never>((_, reject) =>
+        setTimeout(() => reject(new Error(`${candidate.id} timeout`)), perModelTimeout)
+      );
+      const interaction: any = await Promise.race([
+        client.interactions.create(reqBody),
+        timeoutPromise,
+      ]);
+      const text = String(interaction?.output_text || '').trim();
+      if (text) {
+        const latencyMs = Date.now() - t0;
+        if (trackGlobal) {
+          lastActiveGeminiModel = candidate.id;
+          lastGeminiLatencyMs = latencyMs;
+          lastGeminiSuccessAt = new Date().toISOString();
+        }
+        return { text, model: candidate.id, latencyMs };
+      }
+    } catch (err) {
+      if (trackGlobal && isQuotaError(err)) {
+        if (Date.now() >= serverGeminiCooldownUntilMs) {
+          console.info('Gemini quota exhausted; engaging 15m Modo Libre cooldown cleanly.');
+        }
+        serverGeminiCooldownUntilMs = Date.now() + 15 * 60 * 1000;
+        return null;
+      }
+      const msg = err instanceof Error ? err.message.slice(0, 120) : 'timeout';
+      console.info(`Gemini [${candidate.id}] failover:`, msg);
+    }
+  }
+  return null;
+}
+
+// Helper for safe Gemini JSON call via modern Interactions API + active model cascade
+async function generateJsonWithGemini(prompt: string, timeoutMs = 9500, customKey?: string): Promise<any | null> {
   const hasCustomKey = Boolean(customKey && customKey.trim().length > 10);
   if (!hasCustomKey && Date.now() < serverGeminiCooldownUntilMs) {
     return null;
@@ -1125,31 +1205,14 @@ async function generateJsonWithGemini(prompt: string, timeoutMs = 8000, customKe
       })
     : ai;
   if (!client) return null;
-  try {
-    const timeoutPromise = new Promise<never>((_, reject) =>
-      setTimeout(() => reject(new Error('Gemini API timeout')), timeoutMs)
-    );
-    const call = client.models.generateContent({
-      model: 'gemini-4-hydrogen',
-      contents: prompt,
-      config: {
-        responseMimeType: 'application/json',
-      },
-    });
-    const res = await Promise.race([call, timeoutPromise]);
-    const text = (res.text || '{}').trim();
-    return JSON.parse(text);
-  } catch (err) {
-    if (!hasCustomKey && isQuotaError(err)) {
-      if (Date.now() >= serverGeminiCooldownUntilMs) {
-        console.info('Gemini quota exhausted; engaging 2h Modo Libre cooldown cleanly.');
-      }
-      serverGeminiCooldownUntilMs = Date.now() + 2 * 60 * 60 * 1000;
-      return null;
-    }
-    console.info('Gemini JSON fallback to Modo Libre:', err instanceof Error ? err.message.slice(0, 120) : 'timeout');
-    return null;
-  }
+
+  const result = await runGeminiInteraction(client, prompt, {
+    jsonMode: true,
+    timeoutMs,
+    trackGlobal: !hasCustomKey,
+  });
+  if (!result) return null;
+  return extractJsonSafely(result.text);
 }
 
 // Helper for free Pollinations.ai text generation (no API key needed)
@@ -1219,6 +1282,21 @@ app.get('/api/proxy/image', async (req: Request, res: Response) => {
   }
 });
 
+app.get('/api/ai/models-status', (_req: Request, res: Response) => {
+  res.json({
+    success: true,
+    apiSurface: 'Interactions API (ai.interactions.create)',
+    keyConfigured: Boolean(ai),
+    cooldownActive: Date.now() < serverGeminiCooldownUntilMs,
+    activePrimaryModel: lastActiveGeminiModel,
+    lastLatencyMs: lastGeminiLatencyMs,
+    lastSuccessAt: lastGeminiSuccessAt,
+    cascade: ACTIVE_GEMINI_TEXT_MODELS.map((m) => m.id),
+    ttsModels: ['gemini-3.8-flash-lite-tts', 'gemini-3.8-flash-tts'],
+    musicModels: ['lyria-4', 'lyria-3.5', 'lyria-3-clip-preview'],
+  });
+});
+
 app.post('/api/ai/free-text', async (req: Request, res: Response) => {
   try {
     const { prompt = '', customGeminiKey = '', fallbackText = '' } = req.body || {};
@@ -1226,46 +1304,42 @@ app.post('/api/ai/free-text', async (req: Request, res: Response) => {
       return res.status(400).json({ success: false, error: 'El prompt es obligatorio' });
     }
 
-    // 1. Optional user-supplied Gemini API key if provided
+    // 1. Optional user-supplied Gemini API key if provided (via Interactions API)
     if (customGeminiKey && String(customGeminiKey).trim().length > 10) {
       try {
         const customAi = new GoogleGenAI({
           apiKey: String(customGeminiKey).trim(),
           httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
         });
-        const gRes = await customAi.models.generateContent({
-          model: 'gemini-4-hydrogen',
-          contents: prompt,
+        const gRes = await runGeminiInteraction(customAi, prompt, {
+          timeoutMs: 7000,
+          trackGlobal: false,
         });
-        if (gRes.text) {
-          return res.json({ success: true, engine: 'gemini-optional', text: gRes.text.trim() });
+        if (gRes?.text) {
+          return res.json({ success: true, engine: `gemini-optional:${gRes.model}`, text: gRes.text });
         }
       } catch (e) {
         console.warn('Optional Gemini key failed, falling back to Modo Libre:', e);
       }
     }
 
-    // 2. Default Free Mode: Pollinations.ai text API (Zero API Key required!)
+    // 2. Server-side Gemini Interactions API (fast primary: gemini-3.5-flash-lite)
+    if (ai && Date.now() >= serverGeminiCooldownUntilMs) {
+      const sRes = await runGeminiInteraction(ai, prompt, { timeoutMs: 6500 });
+      if (sRes?.text) {
+        return res.json({
+          success: true,
+          engine: `gemini-interactions:${sRes.model}`,
+          latencyMs: sRes.latencyMs,
+          text: sRes.text,
+        });
+      }
+    }
+
+    // 3. Unlimited Free Mode fallback: Pollinations.ai text API (Zero API Key required!)
     const freeText = await generateTextWithPollinations(prompt, 11000);
     if (freeText) {
       return res.json({ success: true, engine: 'pollinations-free', text: freeText });
-    }
-
-    // 3. Server Gemini fallback only if configured and not in quota cooldown
-    if (ai && Date.now() >= serverGeminiCooldownUntilMs) {
-      try {
-        const sRes = await ai.models.generateContent({
-          model: 'gemini-4-hydrogen',
-          contents: prompt,
-        });
-        if (sRes.text) {
-          return res.json({ success: true, engine: 'studio-fallback', text: sRes.text.trim() });
-        }
-      } catch (err) {
-        if (isQuotaError(err)) {
-          serverGeminiCooldownUntilMs = Date.now() + 2 * 60 * 60 * 1000;
-        }
-      }
     }
 
     return res.json({
@@ -2022,6 +2096,7 @@ async function synthesizeMusicalVocalStem(
           generation_config: {
             speech_config: [{ language: ttsLang, voice }],
           },
+          store: false,
         }),
         new Promise<never>((_, rej) => setTimeout(() => rej(new Error('TTS timeout')), 9000)),
       ]);
@@ -2032,7 +2107,7 @@ async function synthesizeMusicalVocalStem(
       }
     } catch (e) {
       if (isQuotaError(e)) {
-        serverGeminiCooldownUntilMs = Date.now() + 2 * 60 * 60 * 1000;
+        serverGeminiCooldownUntilMs = Date.now() + 15 * 60 * 1000;
       }
     }
   }
@@ -3138,6 +3213,7 @@ app.post('/api/cinema/render-mp4', async (req: Request, res: Response) => {
           generation_config: {
             speech_config: [{ language: 'es-US', voice }],
           },
+          store: false,
         });
         if (interaction.output_audio?.data) {
           resolvedAudioDataUrl = `data:${interaction.output_audio.mime_type || 'audio/wav'};base64,${interaction.output_audio.data}`;
@@ -3214,6 +3290,7 @@ app.post('/api/ai/tts', async (req: Request, res: Response) => {
             ],
           },
         },
+        store: false,
       });
 
       const audio = interaction.output_audio;
@@ -3243,6 +3320,7 @@ app.post('/api/ai/tts', async (req: Request, res: Response) => {
             },
           ],
         },
+        store: false,
       });
 
       const audio = interaction.output_audio;
@@ -5556,6 +5634,71 @@ async function startServer() {
     generateJsonWithGemini: (prompt: string, timeoutMs = 9500) => generateJsonWithGemini(prompt, timeoutMs),
     generateTextWithPollinations: (prompt: string, timeoutMs = 9500) => generateTextWithPollinations(prompt, timeoutMs),
     synthesizeVocal: synthesizeMusicalVocalStem,
+  });
+
+  // Mount NASA & Omni 10x Autonomous AI Series Studio (Live NASA + Wikipedia + Tech Trends -> Auto-publish to Canal TV)
+  mountNasaOmniSeries(app, {
+    dataDir: DATA_DIR,
+    dualBroadcast: cinema8kHandles.dualBroadcast,
+    generateJsonWithGemini: (prompt: string, timeoutMs = 8000) => generateJsonWithGemini(prompt, timeoutMs),
+    generateTextWithPollinations: (prompt: string, timeoutMs = 7000) => generateTextWithPollinations(prompt, timeoutMs),
+    publishToChannel: (series) => {
+      const today = new Date().toISOString().split('T')[0];
+      const existingIdx = db.channel.findIndex((c: any) => c.id === series.channelProdId);
+      const prodObj = {
+        id: series.channelProdId,
+        type: 'series',
+        title: series.title,
+        subtitle: series.subtitle,
+        synopsis: series.synopsis,
+        genre: `${series.category} / Ciencia NASA & Mitos`,
+        year: series.year,
+        duration: `${series.episodes.length} Episodios · 10X`,
+        rating: series.rating,
+        posterUrl: series.posterUrl,
+        backdropUrl: series.backdropUrl,
+        protagonista: OFFICIAL_AUTHOR,
+        authorCredit: OFFICIAL_AUTHOR,
+        studioBrand: OFFICIAL_STUDIO,
+        lugar: OFFICIAL_STUDIO,
+        cast: series.cast,
+        episodes: series.episodes,
+        scenes: series.episodes[0]?.scenes || [],
+        views: existingIdx >= 0 ? (db.channel[existingIdx].views || 0) + 1200 : 8500,
+        likes: existingIdx >= 0 ? (db.channel[existingIdx].likes || 0) + 320 : 2100,
+        featured: false,
+        publishedAt: today,
+        autonomous: true,
+      };
+
+      if (existingIdx >= 0) {
+        db.channel[existingIdx] = prodObj;
+      } else {
+        const featIdx = db.channel.findIndex((c: any) => c.featured);
+        db.channel.splice(featIdx >= 0 ? featIdx + 1 : 0, 0, prodObj);
+        db.channel = db.channel.slice(0, 75);
+      }
+
+      db.autonomousLog.unshift({
+        id: `${series.id}-${Date.now()}`,
+        time: new Date().toLocaleTimeString('es-DO', { hour12: false }),
+        title: series.title,
+        type: 'series',
+        genre: `${series.category} · NASA Omni v${series.editionVersion}`,
+        status: `Publicada en Canal TV (Mejora x${series.improvementMultiplier})`,
+      });
+      db.autonomousLog = db.autonomousLog.slice(0, 50);
+
+      recordPublicationEntry({
+        productionId: series.channelProdId,
+        title: series.title,
+        genre: series.category,
+        destination: `Canal BASA TV (Serie NASA Omni x${series.improvementMultiplier}) + Estudio ${series.studioLine}`,
+        publicUrl: '/feed.xml',
+        mediaUrl: series.posterUrl,
+      });
+      saveDb(db);
+    },
   });
 
   if (process.env.NODE_ENV === 'production') {

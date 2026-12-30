@@ -306,7 +306,7 @@ export function mountYoelfriStudio(app: Express, deps: YoelfriRouterDeps) {
         language = 'es',
         vocalType = 'Masculina Juvenil',
         bpm = 126,
-        modelPreference = 'gemini-2.5-flash',
+        modelPreference = 'gemini-3.5-flash-lite',
       } = req.body || {};
 
       const langName = deps.languageMeta[language]?.name || 'Español';
