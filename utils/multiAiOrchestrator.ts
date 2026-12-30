@@ -6,7 +6,7 @@ import { GoogleGenAI } from '@google/genai';
 import { generateProFusionStems48k, ProSynthPreset } from './proMusicEngine';
 import { LUT_COLOR_FILTERS } from './cinema8kRenderer';
 
-export type EngineCategory = 'musica' | 'voz_libre' | 'guion_ia' | 'imagen_ia' | 'video_8k';
+export type EngineCategory = 'musica' | 'voz_libre' | 'guion_ia' | 'imagen_ia' | 'video_8k' | 'inteligencia_radar';
 export type EngineHealthStatus = 'ONLINE' | 'STANDBY' | 'CONFIGURABLE';
 
 export interface MirrorEngineInfo {
@@ -60,10 +60,32 @@ export interface MirrorProductionRecord {
   createdAt: string;
 }
 
+export interface AdoptedNovelty {
+  id: string;
+  source: 'Deezer Chart Live' | 'iTunes Global Radar' | 'GitHub AI Open-Source' | 'HuggingFace Daily AI' | 'Internet Archive Cine';
+  kind: 'musica' | 'ia_herramienta' | 'video_cine';
+  title: string;
+  summary: string;
+  suggestedFormat: MirrorProductionRecord['format'];
+  externalUrl: string;
+  adoptedAt: string;
+}
+
+export interface OrchestratorAutoConfig {
+  autoAdoptEnabled: boolean;
+  autoProduceEnabled: boolean;
+  intervalSec: number;
+  studioLine: 'A' | 'B';
+}
+
 export interface OrchestratorStateFile {
   engines: MirrorEngineInfo[];
   lastProbeAt: string;
+  lastAdoptScanAt: string;
   totalCompleted: number;
+  totalAdopted: number;
+  autoConfig: OrchestratorAutoConfig;
+  adoptedNovelties: AdoptedNovelty[];
   jobs: MirrorProductionRecord[];
 }
 
@@ -169,11 +191,15 @@ export async function probeAllMirrorEngines(): Promise<MirrorEngineInfo[]> {
         detail: 'Sin clave activa; usa Pollinations + Director Local',
       });
 
-  const [polTextProbe, polImgProbe, gTtsProbe, gemProbe] = await Promise.all([
+  const [polTextProbe, polImgProbe, gTtsProbe, gemProbe, deezerProbe, itunesProbe, ghProbe, archiveProbe] = await Promise.all([
     timedHttpProbe('https://text.pollinations.ai/ping', 4200),
     timedHttpProbe('https://image.pollinations.ai/prompt/studio?width=64&height=64', 4200),
     timedHttpProbe('https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=es&q=hola', 4200),
     gemProbePromise,
+    timedHttpProbe('https://api.deezer.com/chart/0/tracks?limit=2', 4200),
+    timedHttpProbe('https://itunes.apple.com/search?term=latin&entity=song&limit=2', 4200),
+    timedHttpProbe('https://api.github.com/search/repositories?q=music+generation+ai&sort=updated&per_page=2', 4200),
+    timedHttpProbe('https://archive.org/advancedsearch.php?q=mediatype:movies+AND+collection:feature_films&fl[]=identifier,title&rows=2&output=json', 4200),
   ]);
 
   return [
@@ -315,6 +341,58 @@ export async function probeAllMirrorEngines(): Promise<MirrorEngineInfo[]> {
         hasVeo || hasKling || hasRunway || hasComfy
           ? 'Uno o más conectores configurados'
           : 'Modo abierto activo; usa FFmpeg 8K Lanczos',
+    },
+    {
+      id: 'deezer_music_radar',
+      name: 'Deezer Global Music Chart Radar',
+      category: 'inteligencia_radar',
+      priority: 1,
+      status: deezerProbe.ok ? 'ONLINE' : 'STANDBY',
+      latencyMs: deezerProbe.latencyMs,
+      isFree: true,
+      mirrorRole: 'Capta éxitos musicales mundiales gratis y los adopta al estudio',
+      endpointHint: 'https://api.deezer.com/chart/0/tracks',
+      lastCheckedAt: now,
+      detail: deezerProbe.ok ? `HTTP ${deezerProbe.status} en ${deezerProbe.latencyMs}ms · Tendencias en vivo` : 'En espera',
+    },
+    {
+      id: 'itunes_music_radar',
+      name: 'iTunes / Apple Music Trend Scout',
+      category: 'inteligencia_radar',
+      priority: 2,
+      status: itunesProbe.ok ? 'ONLINE' : 'STANDBY',
+      latencyMs: itunesProbe.latencyMs,
+      isFree: true,
+      mirrorRole: 'Radar multi-género gratis (Bachata, Urbano, Pop, Electrónica)',
+      endpointHint: 'https://itunes.apple.com/search',
+      lastCheckedAt: now,
+      detail: itunesProbe.ok ? `HTTP ${itunesProbe.status} en ${itunesProbe.latencyMs}ms · Multi-género` : 'En espera',
+    },
+    {
+      id: 'github_ai_scout',
+      name: 'GitHub Open-Source AI Video/Music Scout',
+      category: 'inteligencia_radar',
+      priority: 1,
+      status: ghProbe.ok ? 'ONLINE' : 'STANDBY',
+      latencyMs: ghProbe.latencyMs,
+      isFree: true,
+      mirrorRole: 'Detecta y adopta repositorios IA nuevos (música, cine, video) cada día',
+      endpointHint: 'https://api.github.com/search/repositories',
+      lastCheckedAt: now,
+      detail: ghProbe.ok ? `HTTP ${ghProbe.status} en ${ghProbe.latencyMs}ms · Repos diarios` : 'Límite temporal GitHub',
+    },
+    {
+      id: 'archive_cinema_scout',
+      name: 'Internet Archive Public Domain Cinema',
+      category: 'inteligencia_radar',
+      priority: 1,
+      status: archiveProbe.ok ? 'ONLINE' : 'STANDBY',
+      latencyMs: archiveProbe.latencyMs,
+      isFree: true,
+      mirrorRole: 'Referencia de cine clásico libre para películas y series BASA',
+      endpointHint: 'https://archive.org/advancedsearch.php',
+      lastCheckedAt: now,
+      detail: archiveProbe.ok ? `HTTP ${archiveProbe.status} en ${archiveProbe.latencyMs}ms · Cine libre` : 'En espera',
     },
   ];
 }
@@ -635,10 +713,27 @@ export class MultiAiMirrorOrchestrator {
   }
 
   private loadState(): OrchestratorStateFile {
+    const defaultCfg: OrchestratorAutoConfig = {
+      autoAdoptEnabled: true,
+      autoProduceEnabled: true,
+      intervalSec: 240,
+      studioLine: 'B',
+    };
     try {
       if (fs.existsSync(this.statePath)) {
-        const parsed = JSON.parse(fs.readFileSync(this.statePath, 'utf-8')) as OrchestratorStateFile;
-        if (parsed && Array.isArray(parsed.jobs)) return parsed;
+        const parsed = JSON.parse(fs.readFileSync(this.statePath, 'utf-8')) as Partial<OrchestratorStateFile>;
+        if (parsed && Array.isArray(parsed.jobs)) {
+          return {
+            engines: Array.isArray(parsed.engines) ? parsed.engines : [],
+            lastProbeAt: parsed.lastProbeAt || '',
+            lastAdoptScanAt: parsed.lastAdoptScanAt || '',
+            totalCompleted: Number(parsed.totalCompleted || 0),
+            totalAdopted: Number(parsed.totalAdopted || 0),
+            autoConfig: { ...defaultCfg, ...(parsed.autoConfig || {}) },
+            adoptedNovelties: Array.isArray(parsed.adoptedNovelties) ? parsed.adoptedNovelties : [],
+            jobs: parsed.jobs,
+          };
+        }
       }
     } catch {
       // default
@@ -646,14 +741,152 @@ export class MultiAiMirrorOrchestrator {
     return {
       engines: [],
       lastProbeAt: '',
+      lastAdoptScanAt: '',
       totalCompleted: 0,
+      totalAdopted: 0,
+      autoConfig: defaultCfg,
+      adoptedNovelties: [],
       jobs: [],
     };
+  }
+
+  public updateAutoConfig(patch: Partial<OrchestratorAutoConfig>): OrchestratorAutoConfig {
+    const nextSec = Number(patch.intervalSec ?? this.state.autoConfig.intervalSec);
+    this.state.autoConfig = {
+      ...this.state.autoConfig,
+      ...patch,
+      intervalSec: Number.isFinite(nextSec) ? Math.max(90, Math.min(900, nextSec)) : 240,
+    };
+    this.saveState();
+    return this.state.autoConfig;
+  }
+
+  public async harvestAndAdoptNovelties(): Promise<AdoptedNovelty[]> {
+    const now = new Date().toISOString();
+    const fetchJson = async (url: string, timeoutMs = 4800): Promise<any | null> => {
+      try {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+        const r = await fetch(url, {
+          signal: ctrl.signal,
+          headers: { 'User-Agent': 'BasaAudioVision-AutoAdopt/11.0' },
+        });
+        clearTimeout(timer);
+        if (!r.ok) return null;
+        return await r.json();
+      } catch {
+        return null;
+      }
+    };
+
+    const [deezer, itunes, gh, hfPapers, archive] = await Promise.all([
+      fetchJson('https://api.deezer.com/chart/0/tracks?limit=4'),
+      fetchJson('https://itunes.apple.com/search?term=bachata+urbano+pop+2026&entity=song&limit=3'),
+      fetchJson('https://api.github.com/search/repositories?q=ai+video+OR+music+generation&sort=updated&per_page=4'),
+      fetchJson('https://huggingface.co/api/daily_papers?limit=3'),
+      fetchJson('https://archive.org/advancedsearch.php?q=mediatype:movies+AND+collection:feature_films&fl[]=identifier,title&rows=3&output=json'),
+    ]);
+
+    const fresh: AdoptedNovelty[] = [];
+
+    if (Array.isArray(deezer?.data)) {
+      deezer.data.slice(0, 3).forEach((tr: any) => {
+        if (!tr?.title) return;
+        fresh.push({
+          id: `dz-${tr.id}`,
+          source: 'Deezer Chart Live',
+          kind: 'musica',
+          title: `${tr.title} — ${tr.artist?.name || 'Global'}`,
+          summary: `Tendencia musical global en Deezer Chart adoptada como referencia de energía y gancho comercial.`,
+          suggestedFormat: 'cancion_48k',
+          externalUrl: tr.link || 'https://www.deezer.com',
+          adoptedAt: now,
+        });
+      });
+    }
+
+    if (Array.isArray(itunes?.results)) {
+      itunes.results.slice(0, 2).forEach((it: any) => {
+        if (!it?.trackName) return;
+        fresh.push({
+          id: `it-${it.trackId}`,
+          source: 'iTunes Global Radar',
+          kind: 'musica',
+          title: `${it.trackName} (${it.primaryGenreName || 'Latin'})`,
+          summary: `Artista: ${it.artistName || 'Internacional'} · Referencia rítmica para fusión 48kHz.`,
+          suggestedFormat: 'videoclip_hd_8k',
+          externalUrl: it.trackViewUrl || 'https://music.apple.com',
+          adoptedAt: now,
+        });
+      });
+    }
+
+    if (Array.isArray(gh?.items)) {
+      gh.items.slice(0, 3).forEach((repo: any) => {
+        if (!repo?.full_name) return;
+        fresh.push({
+          id: `gh-${repo.id}`,
+          source: 'GitHub AI Open-Source',
+          kind: 'ia_herramienta',
+          title: String(repo.full_name).slice(0, 80),
+          summary: String(repo.description || 'Herramienta IA open-source recién actualizada para video/música.').slice(0, 180),
+          suggestedFormat: 'suite_completa',
+          externalUrl: repo.html_url || 'https://github.com',
+          adoptedAt: now,
+        });
+      });
+    }
+
+    if (Array.isArray(hfPapers)) {
+      hfPapers.slice(0, 2).forEach((p: any, i: number) => {
+        const pt = p?.title || p?.paper?.title;
+        const pid = p?.paper?.id || i;
+        if (!pt) return;
+        fresh.push({
+          id: `hfa-${pid}`,
+          source: 'HuggingFace Daily AI',
+          kind: 'ia_herramienta',
+          title: String(pt).slice(0, 100),
+          summary: 'Avance diario de IA adoptado automáticamente en el flujo de producción creativa.',
+          suggestedFormat: 'serie_8k',
+          externalUrl: `https://huggingface.co/papers/${encodeURIComponent(String(pid))}`,
+          adoptedAt: now,
+        });
+      });
+    }
+
+    const docs = archive?.response?.docs;
+    if (Array.isArray(docs)) {
+      docs.slice(0, 2).forEach((d: any) => {
+        if (!d?.identifier || !d?.title) return;
+        fresh.push({
+          id: `ia-${d.identifier}`,
+          source: 'Internet Archive Cine',
+          kind: 'video_cine',
+          title: String(d.title).slice(0, 90),
+          summary: 'Clásico de dominio público adoptado como inspiración estructural cinematográfica 8K.',
+          suggestedFormat: 'pelicula_8k',
+          externalUrl: `https://archive.org/details/${encodeURIComponent(String(d.identifier))}`,
+          adoptedAt: now,
+        });
+      });
+    }
+
+    if (fresh.length > 0) {
+      const seen = new Set(this.state.adoptedNovelties.map((n) => n.id));
+      const newOnes = fresh.filter((n) => !seen.has(n.id));
+      this.state.adoptedNovelties = [...newOnes, ...this.state.adoptedNovelties.filter((n) => !fresh.some((f) => f.id === n.id))].slice(0, 24);
+      this.state.totalAdopted += newOnes.length;
+      this.state.lastAdoptScanAt = now;
+      this.saveState();
+    }
+    return fresh;
   }
 
   private saveState() {
     try {
       this.state.jobs = this.state.jobs.slice(0, 20);
+      this.state.adoptedNovelties = (this.state.adoptedNovelties || []).slice(0, 24);
       fs.writeFileSync(this.statePath, JSON.stringify(this.state, null, 2), 'utf-8');
     } catch {
       // ignore disk errors

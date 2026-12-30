@@ -15,6 +15,7 @@ import {
   FolderKanban,
   Cpu,
   Rocket,
+  Clapperboard,
 } from 'lucide-react';
 import { PWAInstallButton } from './PWAInstallButton';
 
@@ -54,6 +55,7 @@ export const TopBar: React.FC<TopBarProps> = ({
   ];
 
   const studioTools = [
+    { id: 'netflix_radar', label: 'Radar Netflix 10X', icon: Clapperboard },
     { id: 'omni', label: 'NASA & Series IA 10X', icon: Rocket },
     { id: 'orquestador', label: 'Espejo Multi-IA', icon: Cpu },
     { id: 'studio8k', label: 'Studio B 8K (Cine/Dual)', icon: Film },

@@ -10,7 +10,7 @@
       "isFree": true,
       "mirrorRole": "Motor Primario + Espejo Infallible (35 Géneros RD & Mundiales)",
       "endpointHint": "Local 48kHz Stereo · Karplus-Strong + FM + Brass + 808 + Human Swing",
-      "lastCheckedAt": "2026-12-30T01:43:03.762Z",
+      "lastCheckedAt": "2026-12-30T12:47:54.444Z",
       "detail": "Sub-bass seco + fills cada 4 compases + -14 LUFS EBU R128"
     },
     {
@@ -23,7 +23,7 @@
       "isFree": true,
       "mirrorRole": "Espejo GPU Externo Opcional",
       "endpointHint": "Variable .env: MUSIC_ENGINE_API_URL",
-      "lastCheckedAt": "2026-12-30T01:43:03.762Z",
+      "lastCheckedAt": "2026-12-30T12:47:54.444Z",
       "detail": "Listo para enlazar sin claves en pantalla"
     },
     {
@@ -36,7 +36,7 @@
       "isFree": false,
       "mirrorRole": "Extensión Premium Opcional (si hay clave de pago)",
       "endpointHint": "v1beta Interactions API",
-      "lastCheckedAt": "2026-12-30T01:43:03.762Z",
+      "lastCheckedAt": "2026-12-30T12:47:54.444Z",
       "detail": "Desactivado en modo 100% gratis (fallback automático a BASA 48kHz)"
     },
     {
@@ -45,12 +45,12 @@
       "category": "voz_libre",
       "priority": 1,
       "status": "ONLINE",
-      "latencyMs": 77,
+      "latencyMs": 86,
       "isFree": true,
       "mirrorRole": "Voz Libre Multi-Sección Ilimitada (ES/EN/FR/PT/IT/DE/JA/KO)",
       "endpointHint": "https://translate.google.com/translate_tts",
-      "lastCheckedAt": "2026-12-30T01:43:03.762Z",
-      "detail": "Responde HTTP 200 en 77ms · Multi-sección + Double-Track"
+      "lastCheckedAt": "2026-12-30T12:47:54.444Z",
+      "detail": "Responde HTTP 200 en 86ms · Multi-sección + Double-Track"
     },
     {
       "id": "gemini_tts",
@@ -62,7 +62,7 @@
       "isFree": false,
       "mirrorRole": "Primario Expresivo (con fallback instantáneo a Voz Libre)",
       "endpointHint": "Server-side GEMINI_API_KEY",
-      "lastCheckedAt": "2026-12-30T01:43:03.762Z",
+      "lastCheckedAt": "2026-12-30T12:47:54.444Z",
       "detail": "Clave de servidor presente"
     },
     {
@@ -71,12 +71,12 @@
       "category": "guion_ia",
       "priority": 1,
       "status": "ONLINE",
-      "latencyMs": 259,
+      "latencyMs": 239,
       "isFree": true,
       "mirrorRole": "Espejo Libre de Letras & Guiones sin API Key",
       "endpointHint": "https://text.pollinations.ai",
-      "lastCheckedAt": "2026-12-30T01:43:03.762Z",
-      "detail": "Responde HTTP 200 en 259ms"
+      "lastCheckedAt": "2026-12-30T12:47:54.444Z",
+      "detail": "Responde HTTP 200 en 239ms"
     },
     {
       "id": "gemini_llm",
@@ -84,12 +84,12 @@
       "category": "guion_ia",
       "priority": 1,
       "status": "ONLINE",
-      "latencyMs": 749,
+      "latencyMs": 3472,
       "isFree": true,
       "mirrorRole": "Primario Activo Ultra-Rápido + Cascada Helium / 4 Hydrogen",
       "endpointHint": "ai.interactions.create · store: false",
-      "lastCheckedAt": "2026-12-30T01:43:03.762Z",
-      "detail": "Interactions API activa · gemini-3.5-flash-lite respondió en 749ms (cascada: Helium → 4 Hydrogen)"
+      "lastCheckedAt": "2026-12-30T12:47:54.444Z",
+      "detail": "Interactions API activa · gemini-3.5-flash-lite respondió en 3472ms (cascada: Helium → 4 Hydrogen)"
     },
     {
       "id": "pollinations_image",
@@ -97,12 +97,12 @@
       "category": "imagen_ia",
       "priority": 1,
       "status": "ONLINE",
-      "latencyMs": 265,
+      "latencyMs": 248,
       "isFree": true,
       "mirrorRole": "Portadas, Posters & Storyboards Cinemáticos Gratis",
       "endpointHint": "https://image.pollinations.ai",
-      "lastCheckedAt": "2026-12-30T01:43:03.762Z",
-      "detail": "Responde HTTP 200 en 265ms"
+      "lastCheckedAt": "2026-12-30T12:47:54.444Z",
+      "detail": "Responde HTTP 200 en 248ms"
     },
     {
       "id": "ffmpeg_8k_lanczos",
@@ -110,11 +110,11 @@
       "category": "video_8k",
       "priority": 1,
       "status": "ONLINE",
-      "latencyMs": 109,
+      "latencyMs": 117,
       "isFree": true,
       "mirrorRole": "Render Video MP4 HD / 4K / 8K UHD (7680×4320) + Audio -14 LUFS",
       "endpointHint": "Local FFmpeg Engine (stream temp → 0 bloating)",
-      "lastCheckedAt": "2026-12-30T01:43:03.762Z",
+      "lastCheckedAt": "2026-12-30T12:47:54.444Z",
       "detail": "Operacional · Exportación bajo demanda 8K UHD"
     },
     {
@@ -127,13 +127,263 @@
       "isFree": false,
       "mirrorRole": "Espejo Generativo de Video Externo",
       "endpointHint": ".env: VEO/KLING/RUNWAY/COMFYUI URLs",
-      "lastCheckedAt": "2026-12-30T01:43:03.762Z",
+      "lastCheckedAt": "2026-12-30T12:47:54.444Z",
       "detail": "Modo abierto activo; usa FFmpeg 8K Lanczos"
+    },
+    {
+      "id": "deezer_music_radar",
+      "name": "Deezer Global Music Chart Radar",
+      "category": "inteligencia_radar",
+      "priority": 1,
+      "status": "ONLINE",
+      "latencyMs": 325,
+      "isFree": true,
+      "mirrorRole": "Capta éxitos musicales mundiales gratis y los adopta al estudio",
+      "endpointHint": "https://api.deezer.com/chart/0/tracks",
+      "lastCheckedAt": "2026-12-30T12:47:54.444Z",
+      "detail": "HTTP 200 en 325ms · Tendencias en vivo"
+    },
+    {
+      "id": "itunes_music_radar",
+      "name": "iTunes / Apple Music Trend Scout",
+      "category": "inteligencia_radar",
+      "priority": 2,
+      "status": "ONLINE",
+      "latencyMs": 26,
+      "isFree": true,
+      "mirrorRole": "Radar multi-género gratis (Bachata, Urbano, Pop, Electrónica)",
+      "endpointHint": "https://itunes.apple.com/search",
+      "lastCheckedAt": "2026-12-30T12:47:54.444Z",
+      "detail": "HTTP 200 en 26ms · Multi-género"
+    },
+    {
+      "id": "github_ai_scout",
+      "name": "GitHub Open-Source AI Video/Music Scout",
+      "category": "inteligencia_radar",
+      "priority": 1,
+      "status": "ONLINE",
+      "latencyMs": 63,
+      "isFree": true,
+      "mirrorRole": "Detecta y adopta repositorios IA nuevos (música, cine, video) cada día",
+      "endpointHint": "https://api.github.com/search/repositories",
+      "lastCheckedAt": "2026-12-30T12:47:54.444Z",
+      "detail": "HTTP 200 en 63ms · Repos diarios"
+    },
+    {
+      "id": "archive_cinema_scout",
+      "name": "Internet Archive Public Domain Cinema",
+      "category": "inteligencia_radar",
+      "priority": 1,
+      "status": "ONLINE",
+      "latencyMs": 137,
+      "isFree": true,
+      "mirrorRole": "Referencia de cine clásico libre para películas y series BASA",
+      "endpointHint": "https://archive.org/advancedsearch.php",
+      "lastCheckedAt": "2026-12-30T12:47:54.444Z",
+      "detail": "HTTP 200 en 137ms · Cine libre"
     }
   ],
-  "lastProbeAt": "2026-12-30T01:43:04.620Z",
-  "totalCompleted": 2,
+  "lastProbeAt": "2026-12-30T12:47:58.033Z",
+  "lastAdoptScanAt": "2026-12-30T12:47:58.291Z",
+  "totalCompleted": 3,
+  "totalAdopted": 24,
+  "autoConfig": {
+    "autoAdoptEnabled": true,
+    "autoProduceEnabled": true,
+    "intervalSec": 240,
+    "studioLine": "B"
+  },
+  "adoptedNovelties": [
+    {
+      "id": "dz-3818963601",
+      "source": "Deezer Chart Live",
+      "kind": "musica",
+      "title": "Dracula (with JENNIE) — Tame Impala",
+      "summary": "Tendencia musical global en Deezer Chart adoptada como referencia de energía y gancho comercial.",
+      "suggestedFormat": "cancion_48k",
+      "externalUrl": "https://www.deezer.com/track/3818963601",
+      "adoptedAt": "2026-12-30T12:47:58.291Z"
+    },
+    {
+      "id": "dz-3895241341",
+      "source": "Deezer Chart Live",
+      "kind": "musica",
+      "title": "Boston — STELLA LEFTY",
+      "summary": "Tendencia musical global en Deezer Chart adoptada como referencia de energía y gancho comercial.",
+      "suggestedFormat": "cancion_48k",
+      "externalUrl": "https://www.deezer.com/track/3895241341",
+      "adoptedAt": "2026-12-30T12:47:58.291Z"
+    },
+    {
+      "id": "dz-3602074142",
+      "source": "Deezer Chart Live",
+      "kind": "musica",
+      "title": "Choosin' Texas — Ella Langley",
+      "summary": "Tendencia musical global en Deezer Chart adoptada como referencia de energía y gancho comercial.",
+      "suggestedFormat": "cancion_48k",
+      "externalUrl": "https://www.deezer.com/track/3602074142",
+      "adoptedAt": "2026-12-30T12:47:58.291Z"
+    },
+    {
+      "id": "it-1269286798",
+      "source": "iTunes Global Radar",
+      "kind": "musica",
+      "title": "Se Preparó (Urbano latino)",
+      "summary": "Artista: Ozuna · Referencia rítmica para fusión 48kHz.",
+      "suggestedFormat": "videoclip_hd_8k",
+      "externalUrl": "https://music.apple.com/us/album/se-prepar%C3%B3/1269285897?i=1269286798&uo=4",
+      "adoptedAt": "2026-12-30T12:47:58.291Z"
+    },
+    {
+      "id": "it-1269286851",
+      "source": "iTunes Global Radar",
+      "kind": "musica",
+      "title": "Dile Que Tú Me Quieres (Urbano latino)",
+      "summary": "Artista: Ozuna · Referencia rítmica para fusión 48kHz.",
+      "suggestedFormat": "videoclip_hd_8k",
+      "externalUrl": "https://music.apple.com/us/album/dile-que-t%C3%BA-me-quieres/1269285897?i=1269286851&uo=4",
+      "adoptedAt": "2026-12-30T12:47:58.291Z"
+    },
+    {
+      "id": "gh-1518079319",
+      "source": "GitHub AI Open-Source",
+      "kind": "ia_herramienta",
+      "title": "synadshah2213/document-intelligence-rag",
+      "summary": "DocuMind: An AI-powered document intelligence system using Retrieval-Augmented Generation (RAG).",
+      "suggestedFormat": "suite_completa",
+      "externalUrl": "https://github.com/synadshah2213/document-intelligence-rag",
+      "adoptedAt": "2026-12-30T12:47:58.291Z"
+    },
+    {
+      "id": "gh-1488222585",
+      "source": "GitHub AI Open-Source",
+      "kind": "ia_herramienta",
+      "title": "Pulkit-123/claude-toolkit",
+      "summary": "Open-source Claude Code plugins, skills and tools: Word and PowerPoint generation, writing and research skills, second-opinion review, token saving, and a Python code quality gate ",
+      "suggestedFormat": "suite_completa",
+      "externalUrl": "https://github.com/Pulkit-123/claude-toolkit",
+      "adoptedAt": "2026-12-30T12:47:58.291Z"
+    },
+    {
+      "id": "gh-1432183781",
+      "source": "GitHub AI Open-Source",
+      "kind": "ia_herramienta",
+      "title": "nishalpandit/sanghi_industries",
+      "summary": "A Django-based marketing platform for creating customized business posters and promotional banners. Features include customizable brand kits with logos and contact details, dynamic",
+      "suggestedFormat": "suite_completa",
+      "externalUrl": "https://github.com/nishalpandit/sanghi_industries",
+      "adoptedAt": "2026-12-30T12:47:58.291Z"
+    },
+    {
+      "id": "hfa-2612.46239",
+      "source": "HuggingFace Daily AI",
+      "kind": "ia_herramienta",
+      "title": "Cast: Locality-Aware Co-location for Efficient Multi-Agent LLM Serving",
+      "summary": "Avance diario de IA adoptado automáticamente en el flujo de producción creativa.",
+      "suggestedFormat": "serie_8k",
+      "externalUrl": "https://huggingface.co/papers/2612.46239",
+      "adoptedAt": "2026-12-30T12:47:58.291Z"
+    },
+    {
+      "id": "hfa-2612.41409",
+      "source": "HuggingFace Daily AI",
+      "kind": "ia_herramienta",
+      "title": "DaCapo: Unified Real-Time Character Replacement for Minute-Scale Videos",
+      "summary": "Avance diario de IA adoptado automáticamente en el flujo de producción creativa.",
+      "suggestedFormat": "serie_8k",
+      "externalUrl": "https://huggingface.co/papers/2612.41409",
+      "adoptedAt": "2026-12-30T12:47:58.291Z"
+    },
+    {
+      "id": "ia-36-china-town-2006-dv-drip-x-264-aac-3-wansxz",
+      "source": "Internet Archive Cine",
+      "kind": "video_cine",
+      "title": "36 China Town 2006 Dv Drip X 264 AAC 3 Wansxz",
+      "summary": "Clásico de dominio público adoptado como inspiración estructural cinematográfica 8K.",
+      "suggestedFormat": "pelicula_8k",
+      "externalUrl": "https://archive.org/details/36-china-town-2006-dv-drip-x-264-aac-3-wansxz",
+      "adoptedAt": "2026-12-30T12:47:58.291Z"
+    },
+    {
+      "id": "ia-ansh-2002-dv-drip-x-264-aac-3-xenzks",
+      "source": "Internet Archive Cine",
+      "kind": "video_cine",
+      "title": "Ansh 2002 Dv Drip X 264 AAC 3 Xenzks",
+      "summary": "Clásico de dominio público adoptado como inspiración estructural cinematográfica 8K.",
+      "suggestedFormat": "pelicula_8k",
+      "externalUrl": "https://archive.org/details/ansh-2002-dv-drip-x-264-aac-3-xenzks",
+      "adoptedAt": "2026-12-30T12:47:58.291Z"
+    }
+  ],
   "jobs": [
+    {
+      "id": "mir_mya4rmdx_j7o",
+      "title": "CHOOSIN TEXAS ELLA (PERICO RIPIAO)",
+      "topic": "Choosin' Texas — Ella Langley — Tendencia musical global en Deezer Chart adoptada como referencia de energía y gancho come",
+      "genre": "Perico Ripiao / Merengue Típico",
+      "language": "es",
+      "voiceStyle": "Masculina Juvenil",
+      "format": "suite_completa",
+      "aspectRatio": "16:9",
+      "studioLine": "B",
+      "bpm": 140,
+      "musicalKey": "D Major",
+      "durationSec": 27,
+      "lufsIntegrated": -14,
+      "hasFullVocals": true,
+      "vocalSectionsCount": 6,
+      "lyrics": "[Intro]\n(Perico Ripiao / Merengue Típico · Masculina Juvenil · Máster 48kHz Real)\n¡Sube la señal que arrancó el espejo musical de BASA!\n\n[Verso 1]\nDesde el estudio encendimos cada pista de verdad,\nChoosin' Texas — Ella Langley — Tendencia musical global en Deezer Chart adoptada como referencia de energía y gancho come,\nEl bajo golpea seco con fuerza y claridad,\nY la percusión en vivo retumba la ciudad.\n\n[Pre-Coro]\nSiente cómo sube el ritmo, cómo entra el corazón,\nCada acorde afinado en plena vibración.\n\n[Coro]\n¡Que suene fuerte que este tema es real!\nDe Quisqueya pal planeta con calidad mundial.\nCHOOSIN TEXAS ELLA brillando sin bajar el nivel,\n¡Con la voz en vivo y el sonido a flor de piel!\n\n[Puente]\nBaja un segundo el bombo, deja la guitarra hablar,\nQue el coro entero vuelve listo para coronar.\n\n[Outro]\nLic. Pedro Baldera · El Forense de la Música · BASA Audio Visión Internacional.",
+      "scriptText": "GUIÓN AUDIOVISUAL ESPEJO MULTI-IA (SUITE_COMPLETA)\nTítulo: CHOOSIN TEXAS ELLA (PERICO RIPIAO)\nGénero: Perico Ripiao / Merengue Típico | Idioma: ES | Voz: Masculina Juvenil\nPremisa: Choosin' Texas — Ella Langley — Tendencia musical global en Deezer Chart adoptada como referencia de energía y gancho come\n\n[ESCENA 1 - APERTURA 8K IMAX]\nPlano drone aéreo dorado sobre el estudio de grabación. Entra el ritmo Perico Ripiao / Merengue Típico.\n[ESCENA 2 - INTERPRETACIÓN VOCAL]\nPrimer plano con lente 50mm anamórfico mientras la voz (Masculina Juvenil) canta el verso principal.\n[ESCENA 3 - CLÍMAX CORO Y SERIE]\nTravelling dinámico iluminado en Teal & Gold con pantalla dual en vivo.\n",
+      "mp3Url": "/orchestrator_media/mir_mya4rmdx_j7o_master.mp3",
+      "instUrl": "/orchestrator_media/mir_mya4rmdx_j7o_inst.mp3",
+      "videoUrl": "/orchestrator_media/mir_mya4rmdx_j7o_video.mp4",
+      "posterUrl": "/orchestrator_media/mir_mya4rmdx_j7o_poster.jpg",
+      "export8kUrl": "/api/orchestrator/export/mir_mya4rmdx_j7o?format=mp4_8k",
+      "exportZipUrl": "/api/orchestrator/export/mir_mya4rmdx_j7o?format=zip",
+      "enginesTrace": [
+        {
+          "stage": "Letras & Guion",
+          "engineUsed": "BASA Director Determinístico Local",
+          "fallbackUsed": true,
+          "status": "fallback",
+          "detail": "Cero errores: letra y guion rítmico construidos localmente",
+          "elapsedMs": 19742
+        },
+        {
+          "stage": "Música Real 48kHz",
+          "engineUsed": "BASA 48kHz Real Multi-Instrument Engine",
+          "fallbackUsed": false,
+          "status": "ok",
+          "detail": "27s · 140 BPM · D Major · Sub-bass seco + Swing humano",
+          "elapsedMs": 4601
+        },
+        {
+          "stage": "Voz Libre Full",
+          "engineUsed": "Multi-Section Free Voice Mirror + Double-Track",
+          "fallbackUsed": false,
+          "status": "ok",
+          "detail": "6 secciones vocales sincronizadas con sidechain -14 LUFS",
+          "elapsedMs": 35493
+        },
+        {
+          "stage": "Arte / Poster IA",
+          "engineUsed": "BASA Studio Local Poster Engine",
+          "fallbackUsed": true,
+          "status": "fallback",
+          "detail": "Poster HD teal & gold generado localmente sin error",
+          "elapsedMs": 2123
+        },
+        {
+          "stage": "Video / Cine 8K Ready",
+          "engineUsed": "FFmpeg Motion + 8K UHD Lanczos On-Demand",
+          "fallbackUsed": false,
+          "status": "ok",
+          "detail": "MP4 768x432 listo en vivo + exportable a 7680×4320 8K UHD",
+          "elapsedMs": 3178
+        }
+      ],
+      "createdAt": "2026-12-30T12:49:03.622Z"
+    },
     {
       "id": "mir_mxtt6n9a_lfa",
       "title": "DESDE SANTO DOMINGO (DEMBOW DOMINICANO)",

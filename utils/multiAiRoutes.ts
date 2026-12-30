@@ -22,6 +22,7 @@ export interface MultiAiRoutesDeps {
   generateJsonWithGemini: (prompt: string, timeoutMs?: number) => Promise<any | null>;
   generateTextWithPollinations: (prompt: string, timeoutMs?: number) => Promise<string | null>;
   synthesizeVocal: VocalSynthFn;
+  publishJobToChannel?: (job: MirrorProductionRecord) => void;
 }
 
 function runFfmpegStreamAsync(args: string[]): Promise<boolean> {
@@ -46,10 +47,92 @@ export function mountMultiAiOrchestrator(app: Express, deps: MultiAiRoutesDeps) 
     express.static(orchestrator.getMediaDir(), { acceptRanges: true, maxAge: '1h' })
   );
 
-  // Kick off one clean initial real probe in background so UI loads live status fast
+  // Kick off initial real probe + free novelty adoption in background so UI loads live status fast
+  let busyAuto = false;
+  const formatCycle: MirrorProductionRecord['format'][] = [
+    'suite_completa',
+    'videoclip_hd_8k',
+    'serie_8k',
+    'pelicula_8k',
+    'cancion_48k',
+  ];
+
+  const runAutoAdoptProduction = async (opts?: { noveltyId?: string; format?: MirrorProductionRecord['format'] }) => {
+    let st = orchestrator.getState();
+    if (st.adoptedNovelties.length === 0) {
+      await orchestrator.harvestAndAdoptNovelties();
+      st = orchestrator.getState();
+    }
+    const nov =
+      (opts?.noveltyId && st.adoptedNovelties.find((n) => n.id === opts.noveltyId)) ||
+      st.adoptedNovelties[st.totalCompleted % Math.max(1, st.adoptedNovelties.length)];
+
+    const genreKeys = Object.keys(deps.allGenres);
+    const chosenGenre = genreKeys[st.totalCompleted % genreKeys.length] || 'Dembow Dominicano';
+    const gInfo = deps.allGenres[chosenGenre];
+    const parsedBpm = parseInt(String(gInfo.bpm).split('-')[0].replace(/[^0-9]/g, ''), 10);
+    const bpm = Number.isFinite(parsedBpm) && parsedBpm >= 68 && parsedBpm <= 185 ? parsedBpm : 124;
+
+    const chosenFormat =
+      opts?.format ||
+      nov?.suggestedFormat ||
+      formatCycle[st.totalCompleted % formatCycle.length];
+
+    const record = await orchestrator.runMirrorProduction({
+      rootDir: deps.rootDir,
+      topic: nov ? `${nov.title} — ${nov.summary.slice(0, 90)}` : 'Superproducción Autónoma Multi-IA BASA',
+      genre: chosenGenre,
+      preset: gInfo.preset,
+      bpm,
+      musicalKey: gInfo.key || 'A Minor',
+      language: 'es',
+      ttsLang: deps.languageMeta['es']?.ttsLang || 'es-ES',
+      voiceStyle: st.totalCompleted % 2 === 0 ? 'Masculina Juvenil' : 'Femenina Melódica',
+      format: chosenFormat,
+      aspectRatio: '16:9',
+      studioLine: st.autoConfig.studioLine,
+      targetDurationSec: 26,
+      generateJsonWithGemini: deps.generateJsonWithGemini,
+      generateTextWithPollinations: deps.generateTextWithPollinations,
+      synthesizeVocal: deps.synthesizeVocal,
+    });
+
+    deps.dualBroadcast.pushToAirWhileRecording({
+      lineId: st.autoConfig.studioLine,
+      title: record.title,
+      format: `Auto-Adoptado (${nov?.source || 'Multi-IA'}) · ${chosenFormat.replace('_', ' ')}`,
+      mediaUrl: record.videoUrl || record.mp3Url,
+      mediaType: record.videoUrl ? 'video' : 'audio',
+      posterUrl: record.posterUrl,
+    });
+    deps.publishJobToChannel?.(record);
+    return { record, novelty: nov };
+  };
+
   setTimeout(() => {
     orchestrator.refreshProbes().catch(() => {});
-  }, 1800);
+    orchestrator.harvestAndAdoptNovelties().catch(() => {});
+  }, 2200);
+
+  let lastAutoAdoptMs = Date.now();
+  setInterval(async () => {
+    const cfg = orchestrator.getState().autoConfig;
+    if (!cfg.autoAdoptEnabled || busyAuto) return;
+    const waitMs = Math.max(90, cfg.intervalSec || 240) * 1000;
+    if (Date.now() - lastAutoAdoptMs < waitMs) return;
+    lastAutoAdoptMs = Date.now();
+    busyAuto = true;
+    try {
+      await orchestrator.harvestAndAdoptNovelties();
+      if (cfg.autoProduceEnabled) {
+        await runAutoAdoptProduction();
+      }
+    } catch {
+      // keep autonomous loop unbroken
+    } finally {
+      busyAuto = false;
+    }
+  }, 15000);
 
   app.get('/api/orchestrator/status', async (_req: Request, res: Response) => {
     let state = orchestrator.getState();
@@ -82,6 +165,51 @@ export function mountMultiAiOrchestrator(app: Express, deps: MultiAiRoutesDeps) 
     } catch (e: any) {
       res.status(500).json({ success: false, error: e?.message || 'Error sondeando motores' });
     }
+  });
+
+  app.post('/api/orchestrator/adopt-scan', async (_req: Request, res: Response) => {
+    try {
+      const fresh = await orchestrator.harvestAndAdoptNovelties();
+      res.json({
+        success: true,
+        freshCount: fresh.length,
+        fresh,
+        ...orchestrator.getState(),
+      });
+    } catch (e: any) {
+      res.status(500).json({ success: false, error: e?.message || 'Error adoptando novedades' });
+    }
+  });
+
+  app.post('/api/orchestrator/adopt-produce', async (req: Request, res: Response) => {
+    if (busyAuto) {
+      return res.status(409).json({ success: false, error: 'Hay una auto-producción full en curso; espera unos segundos.' });
+    }
+    busyAuto = true;
+    try {
+      const noveltyId = req.body?.noveltyId ? String(req.body.noveltyId) : undefined;
+      const requestedFormat = req.body?.format as MirrorProductionRecord['format'] | undefined;
+      const { record, novelty } = await runAutoAdoptProduction({
+        noveltyId,
+        format: requestedFormat,
+      });
+      lastAutoAdoptMs = Date.now();
+      res.json({
+        success: true,
+        job: record,
+        novelty,
+        totalCompleted: orchestrator.getState().totalCompleted,
+      });
+    } catch (e: any) {
+      res.status(500).json({ success: false, error: e?.message || 'Error en creación autónoma full' });
+    } finally {
+      busyAuto = false;
+    }
+  });
+
+  app.patch('/api/orchestrator/auto-config', (req: Request, res: Response) => {
+    const autoConfig = orchestrator.updateAutoConfig(req.body || {});
+    res.json({ success: true, autoConfig });
   });
 
   app.post('/api/orchestrator/produce', async (req: Request, res: Response) => {
@@ -136,6 +264,8 @@ export function mountMultiAiOrchestrator(app: Express, deps: MultiAiRoutesDeps) 
         mediaType: record.videoUrl ? 'video' : 'audio',
         posterUrl: record.posterUrl,
       });
+
+      deps.publishJobToChannel?.(record);
 
       res.json({
         success: true,

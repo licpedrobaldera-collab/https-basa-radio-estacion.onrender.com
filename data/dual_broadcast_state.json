@@ -11,15 +11,15 @@
     "isRecording": true,
     "isPlaying": true,
     "autonomousMode": true,
-    "currentTitle": "LÁGRIMAS DE ACERO Y ECOS DEL NARCOTRÁFICO",
-    "currentFormat": "Cine Orquestal / Épico · 48kHz Master",
-    "currentMediaUrl": "/media/l_grimas_de_acero_y_ecos_d_48k_1798594848608_uvmo.mp3",
+    "currentTitle": "ALLÁ MIAMI: LA HISTORIA DETRÁS",
+    "currentFormat": "Jazz / Lo-Fi Chill · 48kHz Master",
+    "currentMediaUrl": "/media/all_miami_la_historia_detr_48k_1798634904754_ux33.mp3",
     "currentMediaType": "audio",
     "posterUrl": "/src/assets/images/cover_dembow_navidad_album_1796523356111.jpg",
     "queueCount": 110,
-    "cyclesCompleted": 33,
-    "uptimeSec": 1065,
-    "lastHeartbeatAt": "2026-12-30T01:40:54.066Z"
+    "cyclesCompleted": 39,
+    "uptimeSec": 1380,
+    "lastHeartbeatAt": "2026-12-30T12:48:58.886Z"
   },
   "lineB": {
     "lineId": "B",
@@ -30,17 +30,105 @@
     "isRecording": true,
     "isPlaying": true,
     "autonomousMode": true,
-    "currentTitle": "PINTORES DE GALAXIAS: OBRA 10X · T4 (Arte)",
-    "currentFormat": "Serie Autónoma NASA Omni x10",
-    "currentMediaUrl": "/media/el_lapiz_pesa_mas_que_el_pico_16x9.mp4",
+    "currentTitle": "CHOOSIN TEXAS ELLA (PERICO RIPIAO)",
+    "currentFormat": "Auto-Adoptado (Deezer Chart Live) · suite completa",
+    "currentMediaUrl": "/orchestrator_media/mir_mya4rmdx_j7o_video.mp4",
     "currentMediaType": "video",
-    "posterUrl": "https://images-assets.nasa.gov/image/carina_nebula/carina_nebula~medium.jpg",
+    "posterUrl": "/orchestrator_media/mir_mya4rmdx_j7o_poster.jpg",
     "queueCount": 2,
-    "cyclesCompleted": 8,
-    "uptimeSec": 1065,
-    "lastHeartbeatAt": "2026-12-30T01:40:48.693Z"
+    "cyclesCompleted": 13,
+    "uptimeSec": 1380,
+    "lastHeartbeatAt": "2026-12-30T12:49:03.624Z"
   },
   "events": [
+    {
+      "id": "evt-1798634943624-lj3c",
+      "timestamp": "2026-12-30T12:49:03.624Z",
+      "type": "live_record_air",
+      "sourceLine": "B",
+      "targetLine": "B",
+      "message": "Estudio B transmitiendo al aire mientras graba: \"CHOOSIN TEXAS ELLA (PERICO RIPIAO)\"."
+    },
+    {
+      "id": "evt-1798634913855-l9tk",
+      "timestamp": "2026-12-30T12:48:33.855Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"ALLÁ MIAMI: LA HISTORIA DETRÁS\"."
+    },
+    {
+      "id": "evt-1798634897394-hau4",
+      "timestamp": "2026-12-30T12:48:17.394Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"TORMENTAS POTENTES: A MILLÓN EN LA ESQUINA\"."
+    },
+    {
+      "id": "evt-1798634851976-3ek9",
+      "timestamp": "2026-12-30T12:47:31.976Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"LUTO TELEVISIÓN: EL LÁPIZ TRIUNFA\"."
+    },
+    {
+      "id": "evt-1798634836358-r61u",
+      "timestamp": "2026-12-30T12:47:16.358Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"ALLÁ MIAMI: RETUMBA EN LA CIUDAD\"."
+    },
+    {
+      "id": "evt-1798596251659-qxch",
+      "timestamp": "2026-12-30T02:04:11.659Z",
+      "type": "live_record_air",
+      "sourceLine": "B",
+      "targetLine": "B",
+      "message": "Estudio B transmitiendo al aire mientras graba: \"SEÑAL REAL: BEYOND BLACK MIRROR (BASA x20)\"."
+    },
+    {
+      "id": "evt-1798596250487-yfbm",
+      "timestamp": "2026-12-30T02:04:10.487Z",
+      "type": "live_record_air",
+      "sourceLine": "B",
+      "targetLine": "B",
+      "message": "Estudio B transmitiendo al aire mientras graba: \"SEÑAL REAL: BEYOND BLACK MIRROR (BASA x10)\"."
+    },
+    {
+      "id": "evt-1798596227312-aecu",
+      "timestamp": "2026-12-30T02:03:47.312Z",
+      "type": "live_record_air",
+      "sourceLine": "B",
+      "targetLine": "B",
+      "message": "Estudio B transmitiendo al aire mientras graba: \"LOS HILOS DEL PODER (BASA x10)\"."
+    },
+    {
+      "id": "evt-1798596213970-fmr1",
+      "timestamp": "2026-12-30T02:03:33.970Z",
+      "type": "live_record_air",
+      "sourceLine": "B",
+      "targetLine": "B",
+      "message": "Estudio B transmitiendo al aire mientras graba: \"GOTICOSCENE (NASA & Cosmos)\"."
+    },
+    {
+      "id": "evt-1798596172626-bijm",
+      "timestamp": "2026-12-30T02:02:52.626Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"EEUU ATACA CUBA, EN UNA ESCALADA QUE DERIVA EN UNA RUPTURA DIPLOMÁTICA · EDICIÓN 903\"."
+    },
+    {
+      "id": "evt-1798596131718-mv96",
+      "timestamp": "2026-12-30T02:02:11.718Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"AVENGERS DOOMSDAY: TEMPORADA NOCTURNA\"."
+    },
     {
       "id": "evt-1798594854066-vozr",
       "timestamp": "2026-12-30T01:40:54.066Z",
@@ -272,94 +360,6 @@
       "sourceLine": "A",
       "targetLine": "A",
       "message": "Estudio A transmitiendo al aire mientras graba: \"ESTÁ PLANIFICANDO: SIN GUION EN VIVO\"."
-    },
-    {
-      "id": "evt-1797647742753-80mc",
-      "timestamp": "2026-12-19T02:35:42.753Z",
-      "type": "live_record_air",
-      "sourceLine": "A",
-      "targetLine": "A",
-      "message": "Estudio A transmitiendo al aire mientras graba: \"CAMBIO USCIS: EL LÁPIZ TRIUNFA\"."
-    },
-    {
-      "id": "evt-1797647727128-9ybl",
-      "timestamp": "2026-12-19T02:35:27.128Z",
-      "type": "live_record_air",
-      "sourceLine": "A",
-      "targetLine": "A",
-      "message": "Estudio A transmitiendo al aire mientras graba: \"AVENGERS DOOMSDAY: LUCES DORADAS\"."
-    },
-    {
-      "id": "evt-1797630580800-ll0z",
-      "timestamp": "2026-12-18T21:49:40.800Z",
-      "type": "live_record_air",
-      "sourceLine": "A",
-      "targetLine": "A",
-      "message": "Estudio A transmitiendo al aire mientras graba: \"CHRISTIAN NODAL: RETUMBA EN LA CIUDAD\"."
-    },
-    {
-      "id": "evt-1797630534317-3hhp",
-      "timestamp": "2026-12-18T21:48:54.317Z",
-      "type": "live_record_air",
-      "sourceLine": "A",
-      "targetLine": "A",
-      "message": "Estudio A transmitiendo al aire mientras graba: \"JUSTIN TIMBERLAKE: PISTA ENCENDÍA\"."
-    },
-    {
-      "id": "evt-1797630488618-0d6o",
-      "timestamp": "2026-12-18T21:48:08.618Z",
-      "type": "live_record_air",
-      "sourceLine": "A",
-      "targetLine": "A",
-      "message": "Estudio A transmitiendo al aire mientras graba: \"ESTÁ PLANIFICANDO: SIN GUION EN VIVO · EDICIÓN 573\"."
-    },
-    {
-      "id": "evt-1797630461652-4hv0",
-      "timestamp": "2026-12-18T21:47:41.652Z",
-      "type": "live_record_air",
-      "sourceLine": "A",
-      "targetLine": "A",
-      "message": "Estudio A transmitiendo al aire mientras graba: \"PREVÉ INTENSIFICAR: RETUMBA EN LA CIUDAD\"."
-    },
-    {
-      "id": "evt-1797630437189-t7e8",
-      "timestamp": "2026-12-18T21:47:17.189Z",
-      "type": "live_record_air",
-      "sourceLine": "B",
-      "targetLine": "B",
-      "message": "Estudio B transmitiendo al aire mientras graba: \"EL FORENSE: CÓDIGO EN 8K — Cap 1 · Establecimiento Aéreo #1\"."
-    },
-    {
-      "id": "evt-1797630414922-m474",
-      "timestamp": "2026-12-18T21:46:54.922Z",
-      "type": "live_record_air",
-      "sourceLine": "A",
-      "targetLine": "A",
-      "message": "Estudio A transmitiendo al aire mientras graba: \"AVENGERS DOOMSDAY: RETUMBA EN LA CIUDAD\"."
-    },
-    {
-      "id": "evt-1797630363093-u7r6",
-      "timestamp": "2026-12-18T21:46:03.093Z",
-      "type": "live_record_air",
-      "sourceLine": "A",
-      "targetLine": "A",
-      "message": "Estudio A transmitiendo al aire mientras graba: \"TRUMP DICE: RETUMBA EN LA CIUDAD\"."
-    },
-    {
-      "id": "evt-1797630329776-w3js",
-      "timestamp": "2026-12-18T21:45:29.776Z",
-      "type": "recovery",
-      "sourceLine": "A",
-      "targetLine": "BOTH",
-      "message": "Estudio A recuperado en línea; transmisión reintegrada en modo simultaneous."
-    },
-    {
-      "id": "evt-1797630329771-i8z2",
-      "timestamp": "2026-12-18T21:45:29.771Z",
-      "type": "failover",
-      "sourceLine": "A",
-      "targetLine": "B",
-      "message": "¡Caída detectada en Estudio A! Respaldo autónomo conmutó emisión 100% hacia Estudio B sin corte al aire."
     }
   ]
 }

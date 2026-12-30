@@ -20,6 +20,7 @@ import { YoelfriStudioModule } from './components/modules/YoelfriStudioModule';
 import { Hollywood8kStudioModule } from './components/modules/Hollywood8kStudioModule';
 import { MultiAiMirrorModule } from './components/modules/MultiAiMirrorModule';
 import { NasaOmniSeriesModule } from './components/modules/NasaOmniSeriesModule';
+import { NetflixRadarModule } from './components/modules/NetflixRadarModule';
 import {
   Track,
   MonitorStats,
@@ -628,6 +629,13 @@ export default function App() {
 
         {activeTab === 'omni' && (
           <NasaOmniSeriesModule
+            onNotify={showToast}
+            onSeriesPublished={loadServerData}
+          />
+        )}
+
+        {activeTab === 'netflix_radar' && (
+          <NetflixRadarModule
             onNotify={showToast}
             onSeriesPublished={loadServerData}
           />

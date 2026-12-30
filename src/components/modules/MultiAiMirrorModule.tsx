@@ -18,7 +18,7 @@ import {
 interface MirrorEngineInfo {
   id: string;
   name: string;
-  category: 'musica' | 'voz_libre' | 'guion_ia' | 'imagen_ia' | 'video_8k';
+  category: 'musica' | 'voz_libre' | 'guion_ia' | 'imagen_ia' | 'video_8k' | 'inteligencia_radar';
   priority: number;
   status: 'ONLINE' | 'STANDBY' | 'CONFIGURABLE';
   latencyMs: number | null;
@@ -66,12 +66,31 @@ interface MirrorJob {
   createdAt: string;
 }
 
+interface AdoptedNovelty {
+  id: string;
+  source: string;
+  kind: 'musica' | 'ia_herramienta' | 'video_cine';
+  title: string;
+  summary: string;
+  suggestedFormat: string;
+  externalUrl: string;
+  adoptedAt: string;
+}
+
+interface AutoConfig {
+  autoAdoptEnabled: boolean;
+  autoProduceEnabled: boolean;
+  intervalSec: number;
+  studioLine: 'A' | 'B';
+}
+
 const CATEGORY_LABEL: Record<MirrorEngineInfo['category'], string> = {
   musica: 'Música Real',
   voz_libre: 'Voz Libre',
   guion_ia: 'Letras & Guion',
   imagen_ia: 'Imagen / Arte',
   video_8k: 'Video / Cine 8K',
+  inteligencia_radar: 'Radar & Novedades',
 };
 
 export const MultiAiMirrorModule: React.FC<{ onNotify?: (msg: string) => void }> = ({ onNotify }) => {
@@ -89,8 +108,17 @@ export const MultiAiMirrorModule: React.FC<{ onNotify?: (msg: string) => void }>
   ]);
   const [lastProbeAt, setLastProbeAt] = useState<string>('');
   const [totalCompleted, setTotalCompleted] = useState<number>(0);
+  const [totalAdopted, setTotalAdopted] = useState<number>(0);
+  const [adoptedNovelties, setAdoptedNovelties] = useState<AdoptedNovelty[]>([]);
+  const [autoConfig, setAutoConfig] = useState<AutoConfig>({
+    autoAdoptEnabled: true,
+    autoProduceEnabled: true,
+    intervalSec: 240,
+    studioLine: 'B',
+  });
 
   const [isProbing, setIsProbing] = useState(false);
+  const [isAdopting, setIsAdopting] = useState(false);
   const [isProducing, setIsProducing] = useState(false);
   const [selectedJobId, setSelectedJobId] = useState<string>('');
   const [playInstrumental, setPlayInstrumental] = useState(false);
@@ -114,6 +142,9 @@ export const MultiAiMirrorModule: React.FC<{ onNotify?: (msg: string) => void }>
         setJobs(data.jobs || []);
         setLastProbeAt(data.lastProbeAt || '');
         setTotalCompleted(data.totalCompleted || 0);
+        setTotalAdopted(data.totalAdopted || 0);
+        setAdoptedNovelties(data.adoptedNovelties || []);
+        if (data.autoConfig) setAutoConfig(data.autoConfig);
         if (Array.isArray(data.genres) && data.genres.length > 0) {
           setGenres(data.genres);
           setGenre((cur) => (data.genres.includes(cur) ? cur : data.genres[0]));
@@ -143,6 +174,61 @@ export const MultiAiMirrorModule: React.FC<{ onNotify?: (msg: string) => void }>
       }
     } finally {
       setIsProbing(false);
+    }
+  };
+
+  const handleAdoptScan = async () => {
+    setIsAdopting(true);
+    try {
+      const res = await fetch('/api/orchestrator/adopt-scan', { method: 'POST' });
+      const data = await res.json();
+      if (data.success) {
+        setAdoptedNovelties(data.adoptedNovelties || []);
+        setTotalAdopted(data.totalAdopted || 0);
+        onNotify?.(`✓ ${data.freshCount} novedades detectadas y adoptadas (música, IA y cine libre)`);
+      }
+    } finally {
+      setIsAdopting(false);
+    }
+  };
+
+  const handleAdoptAndProduce = async (noveltyId?: string) => {
+    if (isProducing) return;
+    setIsProducing(true);
+    try {
+      const res = await fetch('/api/orchestrator/adopt-produce', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ noveltyId }),
+      });
+      const data = await res.json();
+      if (data.success && data.job) {
+        setJobs((prev) => [data.job, ...prev]);
+        setSelectedJobId(data.job.id);
+        setTotalCompleted(data.totalCompleted || totalCompleted + 1);
+        onNotify?.(`✓ Auto-creada y publicada "${data.job.title}" desde novedad adoptada`);
+      } else {
+        onNotify?.(`⚠ ${data.error || 'Espera unos segundos'}`);
+      }
+    } finally {
+      setIsProducing(false);
+    }
+  };
+
+  const handleToggleAuto = async () => {
+    try {
+      const res = await fetch('/api/orchestrator/auto-config', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ autoAdoptEnabled: !autoConfig.autoAdoptEnabled }),
+      });
+      const data = await res.json();
+      if (data.success && data.autoConfig) {
+        setAutoConfig(data.autoConfig);
+        onNotify?.(`Auto-Adopción 24/7: ${data.autoConfig.autoAdoptEnabled ? 'ACTIVA' : 'PAUSADA'}`);
+      }
+    } catch {
+      // ignore
     }
   };
 
@@ -269,6 +355,79 @@ export const MultiAiMirrorModule: React.FC<{ onNotify?: (msg: string) => void }>
               </div>
             );
           })}
+        </div>
+      </section>
+
+      {/* Autonomous Novelty Adoption & Full Content Creation */}
+      <section className="bg-[#0f1318] border border-[#48e1eb]/30 rounded-xl p-4 sm:p-5 space-y-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="text-sm font-black uppercase tracking-wider text-white flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-[#48e1eb]" />
+              <span>Monitor de Novedades & Auto-Adopción Full ({totalAdopted} adoptadas)</span>
+            </h2>
+            <p className="text-xs text-zinc-400">
+              Detecta y adopta automáticamente herramientas IA (GitHub/HuggingFace), éxitos musicales (Deezer/iTunes) y cine libre (Internet Archive) para crear música, videos, series y películas.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <button
+              onClick={handleToggleAuto}
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold border ${
+                autoConfig.autoAdoptEnabled
+                  ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40'
+                  : 'bg-zinc-900 text-zinc-300 border-zinc-700'
+              }`}
+            >
+              Auto-Adoptar {autoConfig.autoAdoptEnabled ? 'ON' : 'OFF'}
+            </button>
+            <button
+              onClick={handleAdoptScan}
+              disabled={isAdopting}
+              className="px-3 py-1.5 rounded-lg bg-[#090b0e] border border-[#48e1eb]/50 text-[#48e1eb] text-xs font-bold hover:bg-[#48e1eb]/15 disabled:opacity-50"
+            >
+              {isAdopting ? 'Adoptando...' : 'Escanear & Adoptar Novedades'}
+            </button>
+            <button
+              onClick={() => handleAdoptAndProduce()}
+              disabled={isProducing}
+              className="px-3 py-1.5 rounded-lg bg-[#FFD700] text-black text-xs font-black hover:bg-[#FFE566] disabled:opacity-50"
+            >
+              {isProducing ? 'Creando...' : 'Adoptar & Crear Full'}
+            </button>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5">
+          {adoptedNovelties.slice(0, 6).map((nov) => (
+            <div key={nov.id} className="rounded-lg bg-black/55 border border-zinc-800 p-3 flex flex-col justify-between gap-2">
+              <div className="space-y-1">
+                <div className="flex items-center justify-between text-[10px] font-mono">
+                  <span className="text-[#48e1eb] font-bold">{nov.source}</span>
+                  <span className="text-emerald-300 uppercase">Adoptada</span>
+                </div>
+                <div className="text-xs font-bold text-white line-clamp-1">{nov.title}</div>
+                <p className="text-[11px] text-zinc-400 line-clamp-2">{nov.summary}</p>
+              </div>
+              <div className="flex items-center justify-between gap-2 pt-1">
+                <button
+                  onClick={() => handleAdoptAndProduce(nov.id)}
+                  disabled={isProducing}
+                  className="px-2.5 py-1 rounded bg-[#48e1eb]/20 text-[#48e1eb] hover:bg-[#48e1eb]/30 text-[10px] font-bold"
+                >
+                  Crear ({nov.suggestedFormat.replace('_', ' ')})
+                </button>
+                <a
+                  href={nov.externalUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-[10px] font-mono text-zinc-400 hover:text-white underline"
+                >
+                  Fuente
+                </a>
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 

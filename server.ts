@@ -12,6 +12,7 @@ import { mountYoelfriStudio } from './utils/yoelfriRoutes';
 import { mountCinema8kStudio } from './utils/cinema8kRoutes';
 import { mountMultiAiOrchestrator } from './utils/multiAiRoutes';
 import { mountNasaOmniSeries } from './utils/nasaOmniRoutes';
+import { mountNetflixRadar } from './utils/netflixRadarRoutes';
 import type { DualBroadcastController } from './utils/dualBroadcastEngine';
 
 dotenv.config();
@@ -5634,6 +5635,51 @@ async function startServer() {
     generateJsonWithGemini: (prompt: string, timeoutMs = 9500) => generateJsonWithGemini(prompt, timeoutMs),
     generateTextWithPollinations: (prompt: string, timeoutMs = 9500) => generateTextWithPollinations(prompt, timeoutMs),
     synthesizeVocal: synthesizeMusicalVocalStem,
+    publishJobToChannel: (job) => {
+      const today = new Date().toISOString().split('T')[0];
+      const existingIdx = db.channel.findIndex((c: any) => c.id === job.id);
+      const isSeriesOrMovie = job.format === 'serie_8k' || job.format === 'pelicula_8k';
+      const prodObj = {
+        id: job.id,
+        type: job.format === 'pelicula_8k' ? 'movie' : job.format === 'serie_8k' ? 'series' : 'video',
+        title: job.title,
+        subtitle: `Espejo Multi-IA Full · ${job.genre} · ${job.voiceStyle}`,
+        synopsis: job.scriptText.slice(0, 320),
+        genre: `${job.genre} / Multi-IA ${isSeriesOrMovie ? '8K' : '48kHz'}`,
+        year: new Date().getFullYear(),
+        duration: `${job.durationSec}s · ${job.lufsIntegrated} LUFS`,
+        rating: '10/10 · MULTI-IA FULL',
+        posterUrl: job.posterUrl,
+        backdropUrl: job.posterUrl,
+        videoUrl: job.videoUrl || undefined,
+        audioUrl: job.mp3Url,
+        protagonista: OFFICIAL_AUTHOR,
+        authorCredit: OFFICIAL_AUTHOR,
+        studioBrand: OFFICIAL_STUDIO,
+        lugar: OFFICIAL_STUDIO,
+        views: 11200,
+        likes: 2800,
+        featured: false,
+        publishedAt: today,
+        autonomous: true,
+      };
+      if (existingIdx >= 0) db.channel[existingIdx] = prodObj;
+      else {
+        const featIdx = db.channel.findIndex((c: any) => c.featured);
+        db.channel.splice(featIdx >= 0 ? featIdx + 1 : 0, 0, prodObj);
+        db.channel = db.channel.slice(0, 75);
+      }
+      db.autonomousLog.unshift({
+        id: `${job.id}-auto`,
+        time: new Date().toLocaleTimeString('es-DO', { hour12: false }),
+        title: job.title,
+        type: prodObj.type,
+        genre: `${job.genre} · Multi-IA`,
+        status: `Auto-publicada en Canal TV (Línea ${job.studioLine})`,
+      });
+      db.autonomousLog = db.autonomousLog.slice(0, 50);
+      saveDb(db);
+    },
   });
 
   // Mount NASA & Omni 10x Autonomous AI Series Studio (Live NASA + Wikipedia + Tech Trends -> Auto-publish to Canal TV)
@@ -5694,6 +5740,83 @@ async function startServer() {
         title: series.title,
         genre: series.category,
         destination: `Canal BASA TV (Serie NASA Omni x${series.improvementMultiplier}) + Estudio ${series.studioLine}`,
+        publicUrl: '/feed.xml',
+        mediaUrl: series.posterUrl,
+      });
+      saveDb(db);
+    },
+  });
+
+  // Mount Netflix 10X Radar + Daily AI Feature Detector + Science & Education Auto-Updating Studio
+  mountNetflixRadar(app, {
+    dataDir: DATA_DIR,
+    dualBroadcast: cinema8kHandles.dualBroadcast,
+    generateJsonWithGemini: (prompt: string, timeoutMs = 8500) => generateJsonWithGemini(prompt, timeoutMs),
+    generateTextWithPollinations: (prompt: string, timeoutMs = 7000) => generateTextWithPollinations(prompt, timeoutMs),
+    publishToChannel: (series) => {
+      const today = new Date().toISOString().split('T')[0];
+      const existingIdx = db.channel.findIndex((c: any) => c.id === series.channelProdId);
+      const prodObj = {
+        id: series.channelProdId,
+        type: 'series',
+        title: series.title,
+        subtitle: `${series.seal} · Supera tendencia ${series.inspiredByTitle}`,
+        synopsis: series.synopsis,
+        genre: `${series.genre} / BASA Studio 10X`,
+        year: new Date().getFullYear(),
+        duration: `${series.episodes.length} Episodios · X${series.improvementMultiplier}`,
+        rating: series.rating,
+        posterUrl: series.posterUrl,
+        backdropUrl: series.backdropUrl,
+        protagonista: OFFICIAL_AUTHOR,
+        authorCredit: OFFICIAL_AUTHOR,
+        studioBrand: OFFICIAL_STUDIO,
+        lugar: OFFICIAL_STUDIO,
+        cast: series.cast.map((c, i) => ({
+          id: `${series.id}-c${i}`,
+          name: c.name,
+          role: c.role,
+          photoUrl: series.posterUrl,
+          traits: c.profile,
+        })),
+        episodes: series.episodes.map((ep) => ({
+          episodeNumber: ep.episodeNumber,
+          title: ep.title,
+          duration: ep.duration,
+          synopsis: ep.synopsis,
+          scenes: ep.scenes,
+        })),
+        scenes: series.episodes[0]?.scenes || [],
+        views: existingIdx >= 0 ? (db.channel[existingIdx].views || 0) + 1500 : 9800,
+        likes: existingIdx >= 0 ? (db.channel[existingIdx].likes || 0) + 410 : 2600,
+        featured: false,
+        publishedAt: today,
+        autonomous: true,
+      };
+
+      if (existingIdx >= 0) {
+        db.channel[existingIdx] = prodObj;
+      } else {
+        const featIdx = db.channel.findIndex((c: any) => c.featured);
+        db.channel.splice(featIdx >= 0 ? featIdx + 1 : 0, 0, prodObj);
+        db.channel = db.channel.slice(0, 75);
+      }
+
+      db.autonomousLog.unshift({
+        id: `${series.id}-${Date.now()}`,
+        time: new Date().toLocaleTimeString('es-DO', { hour12: false }),
+        title: series.title,
+        type: 'series',
+        genre: `Netflix 10X · v${series.editionVersion}`,
+        status: `Publicada BASA Studio (vs ${series.inspiredByTitle})`,
+      });
+      db.autonomousLog = db.autonomousLog.slice(0, 50);
+
+      recordPublicationEntry({
+        productionId: series.channelProdId,
+        title: series.title,
+        genre: series.genre,
+        destination: `Canal BASA TV (Original Netflix 10X · x${series.improvementMultiplier}) + Línea ${series.studioLine}`,
         publicUrl: '/feed.xml',
         mediaUrl: series.posterUrl,
       });

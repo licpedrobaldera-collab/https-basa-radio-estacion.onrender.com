@@ -1,0 +1,1155 @@
+{
+  "config": {
+    "autoUpdateEnabled": true,
+    "intervalSec": 180,
+    "autoProduce10x": true,
+    "autoPublishToChannel": true,
+    "studioLine": "B"
+  },
+  "lastScanAt": "2026-12-30T02:04:11.643Z",
+  "lastAutoUpdateDay": "2026-12-30",
+  "totalScans": 3,
+  "totalSeriesCreated": 2,
+  "totalUpgrades": 1,
+  "netflixTrends": [
+    {
+      "id": "tvm-27436",
+      "title": "La Casa de Papel",
+      "platform": "Netflix",
+      "genres": [
+        "Action",
+        "Crime",
+        "Thriller"
+      ],
+      "rating": 8,
+      "language": "Spanish",
+      "premiered": "2017-05-02",
+      "summary": "A group of very peculiar robbers have assaulted the Factory of Moneda and Timbre to carry out the most perfect robbery in the history of Spain and taking home 2,400 million euros.",
+      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/376/940830.jpg",
+      "officialUrl": "https://www.tvmaze.com/shows/27436/la-casa-de-papel",
+      "sourceTag": "Top Netflix Radar",
+      "detectedAt": "2026-12-30T02:04:10.495Z"
+    },
+    {
+      "id": "tvm-43687",
+      "title": "Squid Game",
+      "platform": "Netflix",
+      "genres": [
+        "Drama",
+        "Thriller",
+        "Mystery"
+      ],
+      "rating": 7.9,
+      "language": "Korean",
+      "premiered": "2021-09-17",
+      "summary": "Hundreds of cash-strapped players accept a strange invitation to compete in children's games. Inside, a tempting prize awaits — with deadly high stakes.",
+      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/576/1440521.jpg",
+      "officialUrl": "https://www.tvmaze.com/shows/43687/squid-game",
+      "sourceTag": "Top Netflix Radar",
+      "detectedAt": "2026-12-30T02:04:10.495Z"
+    },
+    {
+      "id": "tvm-59241",
+      "title": "Berlín",
+      "platform": "Netflix",
+      "genres": [
+        "Action",
+        "Crime",
+        "Thriller"
+      ],
+      "rating": 7.1,
+      "language": "Spanish",
+      "premiered": "2023-12-29",
+      "summary": "During his glory days, Berlin and a gang assembled in Paris for one of his greatest plans ever: stealing 44 million euros' worth of jewels in one night.",
+      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/497/1243972.jpg",
+      "officialUrl": "https://www.tvmaze.com/shows/59241/berlin",
+      "sourceTag": "Top Netflix Radar",
+      "detectedAt": "2026-12-30T02:04:10.495Z"
+    },
+    {
+      "id": "tvm-88894",
+      "title": "Berlín y la dama del armiño",
+      "platform": "Netflix",
+      "genres": [
+        "Action",
+        "Crime",
+        "Thriller"
+      ],
+      "rating": 7,
+      "language": "Spanish",
+      "premiered": "2026-05-15",
+      "summary": "Targeting a priceless work of art, Berlin assembles his gang of thieves in Seville in this explosive new installment from the creators of Money Heist .",
+      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/624/1562149.jpg",
+      "officialUrl": "https://www.tvmaze.com/shows/88894/berlin-y-la-dama-del-armino",
+      "sourceTag": "Top Netflix Radar",
+      "detectedAt": "2026-12-30T02:04:10.495Z"
+    },
+    {
+      "id": "tvm-62538",
+      "title": "Squid Game: The Challenge",
+      "platform": "Netflix",
+      "genres": [
+        "Drama"
+      ],
+      "rating": 7,
+      "language": "English",
+      "premiered": "2023-11-22",
+      "summary": "In this reality competition show inspired by Squid Game , 456 players put their skills to the ultimate test for a life-changing $4.56 million prize.",
+      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/595/1489986.jpg",
+      "officialUrl": "https://www.tvmaze.com/shows/62538/squid-game-the-challenge",
+      "sourceTag": "Top Netflix Radar",
+      "detectedAt": "2026-12-30T02:04:10.495Z"
+    },
+    {
+      "id": "tvm-33",
+      "title": "Hemlock Grove",
+      "platform": "Netflix",
+      "genres": [
+        "Drama",
+        "Horror",
+        "Thriller"
+      ],
+      "rating": 6.9,
+      "language": "English",
+      "premiered": "2013-04-19",
+      "summary": "Secrets are just a part of daily life in the small Pennsylvania town of Hemlock Grove , where the darkest evils hide in plain sight.",
+      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/0/305.jpg",
+      "officialUrl": "https://www.tvmaze.com/shows/33/hemlock-grove",
+      "sourceTag": "Top Netflix Radar",
+      "detectedAt": "2026-12-30T02:04:10.495Z"
+    },
+    {
+      "id": "tvm-59307",
+      "title": "Money Heist: Korea - Joint Economic Area",
+      "platform": "Netflix",
+      "genres": [
+        "Drama",
+        "Crime",
+        "Thriller"
+      ],
+      "rating": 6.6,
+      "language": "Korean",
+      "premiered": "2022-06-24",
+      "summary": "Thieves overtake the mint of a unified Korea. With hostages trapped inside, the police must stop them — as well as the shadowy mastermind behind it all.",
+      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/430/1076004.jpg",
+      "officialUrl": "https://www.tvmaze.com/shows/59307/money-heist-korea-joint-economic-area",
+      "sourceTag": "Top Netflix Radar",
+      "detectedAt": "2026-12-30T02:04:10.495Z"
+    },
+    {
+      "id": "tvm-66627",
+      "title": "Too Hot to Handle: Germany",
+      "platform": "Netflix",
+      "genres": [
+        "Romance"
+      ],
+      "rating": null,
+      "language": "German",
+      "premiered": "2023-02-28",
+      "summary": "The hottest German-speaking singles come together in a tropical paradise for what they think will be the most exotic and erotic time of their lives — but there's a twist. These commitment-phobes who love a casual hook-up, will have to give up all sexy touching",
+      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/449/1123365.jpg",
+      "officialUrl": "https://www.tvmaze.com/shows/66627/too-hot-to-handle-germany",
+      "sourceTag": "Streaming Hoy",
+      "detectedAt": "2026-12-30T02:04:10.495Z"
+    },
+    {
+      "id": "tvm-80841",
+      "title": "The Later Daters",
+      "platform": "Netflix",
+      "genres": [
+        "Romance"
+      ],
+      "rating": null,
+      "language": "English",
+      "premiered": "2024-11-29",
+      "summary": "Six silver singles learn the new rules of modern dating while overcoming trust and self-esteem issues on their journey to find meaningful connections.",
+      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/545/1364367.jpg",
+      "officialUrl": "https://www.tvmaze.com/shows/80841/the-later-daters",
+      "sourceTag": "Streaming Hoy",
+      "detectedAt": "2026-12-30T02:04:10.495Z"
+    },
+    {
+      "id": "tvm-2",
+      "title": "Person of Interest",
+      "platform": "CBS",
+      "genres": [
+        "Action",
+        "Crime",
+        "Science-Fiction"
+      ],
+      "rating": 8.8,
+      "language": "English",
+      "premiered": "2011-09-22",
+      "summary": "You are being watched. The government has a secret system, a machine that spies on you every hour of every day. I know because I built it. I designed the Machine to detect acts of terror but it sees everything. Violent crimes involving ordinary people. People ",
+      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/163/407679.jpg",
+      "officialUrl": "https://www.tvmaze.com/shows/2/person-of-interest",
+      "sourceTag": "Top Netflix Radar",
+      "detectedAt": "2026-12-30T02:04:10.495Z"
+    },
+    {
+      "id": "tvm-29",
+      "title": "Vikings",
+      "platform": "History",
+      "genres": [
+        "Drama",
+        "Action",
+        "History"
+      ],
+      "rating": 8.6,
+      "language": "English",
+      "premiered": "2013-03-03",
+      "summary": "Vikings transports us to the brutal and mysterious world of Ragnar Lothbrok, a Viking warrior and farmer who yearns to explore - and raid - the distant shores across the ocean.",
+      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/286/715906.jpg",
+      "officialUrl": "https://www.tvmaze.com/shows/29/vikings",
+      "sourceTag": "Top Netflix Radar",
+      "detectedAt": "2026-12-30T02:04:10.495Z"
+    },
+    {
+      "id": "tvm-32",
+      "title": "Fargo",
+      "platform": "FX",
+      "genres": [
+        "Drama",
+        "Comedy",
+        "Crime"
+      ],
+      "rating": 8.6,
+      "language": "English",
+      "premiered": "2014-04-15",
+      "summary": "Fargo is a seasonal anthology crime drama with some dark comical elements, inspired by the film Fargo written by the Coen brothers. Each season follows a new case and new characters, all entrenched in the trademark humor, murder and \"Minnesota nice\" that has m",
+      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/487/1219631.jpg",
+      "officialUrl": "https://www.tvmaze.com/shows/32/fargo",
+      "sourceTag": "Top Netflix Radar",
+      "detectedAt": "2026-12-30T02:04:10.495Z"
+    },
+    {
+      "id": "tvm-10",
+      "title": "Grimm",
+      "platform": "NBC",
+      "genres": [
+        "Drama",
+        "Crime",
+        "Supernatural"
+      ],
+      "rating": 8.4,
+      "language": "English",
+      "premiered": "2011-10-28",
+      "summary": "Grimm is a drama series inspired by the classic Grimm Brothers' Fairy Tales. After Portland homicide detective Nick Burkhardt discovers he's descended from an elite line of criminal profilers known as \"Grimms\", he increasingly finds his responsibilities as a d",
+      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/69/174906.jpg",
+      "officialUrl": "https://www.tvmaze.com/shows/10/grimm",
+      "sourceTag": "Top Netflix Radar",
+      "detectedAt": "2026-12-30T02:04:10.495Z"
+    },
+    {
+      "id": "tvm-19",
+      "title": "Supernatural",
+      "platform": "The CW",
+      "genres": [
+        "Drama",
+        "Action",
+        "Supernatural"
+      ],
+      "rating": 8.4,
+      "language": "English",
+      "premiered": "2005-09-13",
+      "summary": "This haunting series follows the Winchester brothers as they crisscross the lonely and mysterious back roads of the country in their '67 Chevy Impala, hunting down every evil supernatural force they encounter along the way.",
+      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/445/1114097.jpg",
+      "officialUrl": "https://www.tvmaze.com/shows/19/supernatural",
+      "sourceTag": "Top Netflix Radar",
+      "detectedAt": "2026-12-30T02:04:10.495Z"
+    },
+    {
+      "id": "tvm-56778",
+      "title": "Bad Monkey",
+      "platform": "Apple TV",
+      "genres": [
+        "Drama",
+        "Comedy",
+        "Crime"
+      ],
+      "rating": 7.6,
+      "language": "English",
+      "premiered": "2024-08-14",
+      "summary": "Bad Monkey tells the story of Andrew Yancy, a one-time detective demoted to restaurant inspector in Southern Florida. A severed arm found by a tourist out fishing pulls Yancy into the world of greed and corruption that decimates the land and environment in bot",
+      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/649/1623869.jpg",
+      "officialUrl": "https://www.tvmaze.com/shows/56778/bad-monkey",
+      "sourceTag": "Streaming Hoy",
+      "detectedAt": "2026-12-30T02:04:10.495Z"
+    },
+    {
+      "id": "tvm-82227",
+      "title": "Stick",
+      "platform": "Apple TV",
+      "genres": [
+        "Comedy",
+        "Sports"
+      ],
+      "rating": 6.4,
+      "language": "English",
+      "premiered": "2025-06-04",
+      "summary": "Pryce Cahill is an over-the-hill, ex-pro golfer whose career was derailed prematurely 20 years ago. After the collapse of his marriage and getting fired from his job at an Indiana sporting goods store, Pryce hedges his bets, and future, entirely on a troubled ",
+      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/646/1615054.jpg",
+      "officialUrl": "https://www.tvmaze.com/shows/82227/stick",
+      "sourceTag": "Streaming Hoy",
+      "detectedAt": "2026-12-30T02:04:10.495Z"
+    },
+    {
+      "id": "tvm-305",
+      "title": "Black Mirror",
+      "platform": "Netflix",
+      "genres": [
+        "Drama",
+        "Science-Fiction",
+        "Thriller"
+      ],
+      "rating": 8.4,
+      "language": "English",
+      "premiered": "2011-12-04",
+      "summary": "Over the last ten years, technology has transformed almost every aspect of our lives before we've had time to stop and question it. In every home; on every desk; in every palm - a plasma screen; a monitor; a smartphone--a black mirror of our 21st Century exist",
+      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/564/1411764.jpg",
+      "officialUrl": "https://www.tvmaze.com/shows/305/black-mirror",
+      "sourceTag": "Top Netflix Radar",
+      "detectedAt": "2026-12-30T02:03:49.651Z"
+    },
+    {
+      "id": "tvm-17861",
+      "title": "Dark",
+      "platform": "Netflix",
+      "genres": [
+        "Drama",
+        "Science-Fiction",
+        "Supernatural"
+      ],
+      "rating": 8.2,
+      "language": "German",
+      "premiered": "2017-12-01",
+      "summary": "A family saga with a supernatural twist, Dark is set in a German town in present day where the disappearance of two young children exposes the double lives and fractured relationships among four families.",
+      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/504/1262352.jpg",
+      "officialUrl": "https://www.tvmaze.com/shows/17861/dark",
+      "sourceTag": "Top Netflix Radar",
+      "detectedAt": "2026-12-30T02:03:49.651Z"
+    },
+    {
+      "id": "tvm-1819",
+      "title": "Dark Matter",
+      "platform": "CTV Sci-Fi Channel",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Science-Fiction"
+      ],
+      "rating": 8.2,
+      "language": "English",
+      "premiered": "2015-06-12",
+      "summary": "In Dark Matter , the crew of a derelict spaceship is awakened from stasis with no memories of who they are or how they got on board. Facing threats at every turn, they have to work together to survive a voyage charged with vengeance, betrayal and hidden secret",
+      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/122/305066.jpg",
+      "officialUrl": "https://www.tvmaze.com/shows/1819/dark-matter",
+      "sourceTag": "Top Netflix Radar",
+      "detectedAt": "2026-12-30T02:03:49.651Z"
+    },
+    {
+      "id": "tvm-61315",
+      "title": "Dark Matter",
+      "platform": "Apple TV",
+      "genres": [
+        "Science-Fiction",
+        "Thriller",
+        "Mystery"
+      ],
+      "rating": 7.5,
+      "language": "English",
+      "premiered": "2024-05-08",
+      "summary": "Hailed as one of the best sci-fi novels of the decade, Dark Matter is a story about the road not taken. The series follows Jason Dessen, a physicist, professor, and family man who – one night while walking home on the streets of Chicago – is abducted into an a",
+      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/633/1584721.jpg",
+      "officialUrl": "https://www.tvmaze.com/shows/61315/dark-matter",
+      "sourceTag": "Top Netflix Radar",
+      "detectedAt": "2026-12-30T02:03:49.651Z"
+    },
+    {
+      "id": "tvm-56325",
+      "title": "Dark Winds",
+      "platform": "AMC+",
+      "genres": [
+        "Crime",
+        "Thriller",
+        "Mystery"
+      ],
+      "rating": 7.5,
+      "language": "English",
+      "premiered": "2022-06-12",
+      "summary": "Based on the iconic Leaphorn & Chee book series by Tony Hillerman, Dark Winds is a psychological thriller that follows two Navajo police officers in the 1970s Southwest, as their search for clues in a grisly double murder case forces them to challenge their ow",
+      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/613/1534425.jpg",
+      "officialUrl": "https://www.tvmaze.com/shows/56325/dark-winds",
+      "sourceTag": "Top Netflix Radar",
+      "detectedAt": "2026-12-30T02:03:49.651Z"
+    },
+    {
+      "id": "tvm-75430",
+      "title": "Beast Games",
+      "platform": "Prime Video",
+      "genres": [
+        "Drama"
+      ],
+      "rating": 5.9,
+      "language": "English",
+      "premiered": "2024-12-19",
+      "summary": "From the groundbreaking mind of MrBeast comes a new, record-breaking competition series. A staggering 1,000 players compete in nail-biting, physical, mental, and social challenges, for a chance to win a whopping $5 million dollar cash prize. Week by week, play",
+      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/652/1630931.jpg",
+      "officialUrl": "https://www.tvmaze.com/shows/75430/beast-games",
+      "sourceTag": "Streaming Hoy",
+      "detectedAt": "2026-12-30T02:03:49.651Z"
+    },
+    {
+      "id": "tvm-3594",
+      "title": "The Crown",
+      "platform": "Netflix",
+      "genres": [
+        "Drama",
+        "History"
+      ],
+      "rating": 8.4,
+      "language": "English",
+      "premiered": "2016-11-04",
+      "summary": "The Crown tells the inside story of two of the most famous addresses in the world -- Buckingham Palace and 10 Downing Street - and the intrigues, love lives and machinations behind the great events that shaped the second half of the 20th century. Two houses, t",
+      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/632/1580063.jpg",
+      "officialUrl": "https://www.tvmaze.com/shows/3594/the-crown",
+      "sourceTag": "Top Netflix Radar",
+      "detectedAt": "2026-12-30T02:03:43.377Z"
+    },
+    {
+      "id": "tvm-2913",
+      "title": "The Hollow Crown",
+      "platform": "BBC Two",
+      "genres": [
+        "Drama",
+        "History"
+      ],
+      "rating": 8,
+      "language": "English",
+      "premiered": "2012-06-30",
+      "summary": "The Hollow Crown brings together four filmed adaptations of Shakespeare's History Plays - Richard II, Henry IV parts 1 and 2, and Henry V. Starting in the year 1399, this continuous story of monarchy follows events during sixteen years of dynastic and politica",
+      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/15/39857.jpg",
+      "officialUrl": "https://www.tvmaze.com/shows/2913/the-hollow-crown",
+      "sourceTag": "Top Netflix Radar",
+      "detectedAt": "2026-12-30T02:03:43.377Z"
+    }
+  ],
+  "aiFeatures": [
+    {
+      "id": "hfp-2612.41484",
+      "source": "HuggingFace Daily Papers",
+      "capability": "Video & Cine 8K",
+      "title": "DEYES: Denoise Everything You Ever Saw: Pretrained Visual Priors for Spatiotemporal Monte Carlo Denoising",
+      "summary": "Physically based rendering produces much of the synthetic data that vision models train on, and Monte Carlo sampling sets its cost. A denoiser must reconstruct unbounded linear HDR radiance corrupted by heavy-tailed noise, a probl",
+      "metricLabel": "1 disc. · Nuevo hoy",
+      "externalUrl": "https://huggingface.co/papers/2612.41484",
+      "detectedAt": "2026-12-30T02:04:10.496Z"
+    },
+    {
+      "id": "hfp-2612.45073",
+      "source": "HuggingFace Daily Papers",
+      "capability": "Audio / Voz / Música IA",
+      "title": "Should Chinese Open-Weight Language Models Be Trusted in Production? A Controlled Comparison of Five Chinese and Five US",
+      "summary": "US agencies and companies are restricting Chinese open-weight language models, citing risks that include data leaving for China, hidden backdoors, weaker code for some users, and state narratives. I test these claims on five Chine",
+      "metricLabel": "1 disc. · Nuevo hoy",
+      "externalUrl": "https://huggingface.co/papers/2612.45073",
+      "detectedAt": "2026-12-30T02:04:10.496Z"
+    },
+    {
+      "id": "hfp-2612.21216",
+      "source": "HuggingFace Daily Papers",
+      "capability": "Video & Cine 8K",
+      "title": "Covert Attenuation and Trainable Persistence of Antagonistic Behavior in LLMs",
+      "summary": "A large language model (LLM) can comply with a behavioral instruction in form while substantially altering its substance. We identify covert behavioral attenuation, a phenomenon in which models systematically soften requested soci",
+      "metricLabel": "2 disc. · Nuevo hoy",
+      "externalUrl": "https://huggingface.co/papers/2612.21216",
+      "detectedAt": "2026-12-30T02:04:10.496Z"
+    },
+    {
+      "id": "hfp-2612.31372",
+      "source": "HuggingFace Daily Papers",
+      "capability": "Video & Cine 8K",
+      "title": "Social Robots and Loneliness: A Meta-Analysis",
+      "summary": "Social robots are increasingly deployed to alleviate loneliness, yet loneliness itself may shape how people engage with them. We conducted a systematic review and meta-analysis of 53 studies to examine whether social robots reduce",
+      "metricLabel": "2 disc. · Nuevo hoy",
+      "externalUrl": "https://huggingface.co/papers/2612.31372",
+      "detectedAt": "2026-12-30T02:04:10.496Z"
+    },
+    {
+      "id": "hfp-2612.42892",
+      "source": "HuggingFace Daily Papers",
+      "capability": "Video & Cine 8K",
+      "title": "HOIDirector: Unified Co-Generation of Motion and Videos for Hand-Object Interaction",
+      "summary": "Video diffusion models synthesize complex and visually-compelling dynamical scenes, but extending their capabilities beyond pixels requires generating explicit motion that faithfully matches the video. Such co-generation could pow",
+      "metricLabel": "2 disc. · Nuevo hoy",
+      "externalUrl": "https://huggingface.co/papers/2612.42892",
+      "detectedAt": "2026-12-30T02:04:10.496Z"
+    },
+    {
+      "id": "hfm-TelegramMessenger/TinyASR",
+      "source": "HuggingFace Trending Models",
+      "capability": "Audio / Voz / Música IA",
+      "title": "TelegramMessenger/TinyASR (automatic-speech-recognition)",
+      "summary": "Modelo abierto en tendencia con score 1606 y 1992 likes; listo para integrar en el pipeline creativo.",
+      "metricLabel": "Trend 1606 · 1992 likes",
+      "externalUrl": "https://huggingface.co/TelegramMessenger/TinyASR",
+      "detectedAt": "2026-12-30T02:04:10.496Z"
+    },
+    {
+      "id": "hfm-zai-org/GLM-5.4",
+      "source": "HuggingFace Trending Models",
+      "capability": "LLM & Agentes",
+      "title": "zai-org/GLM-5.4 (text-generation)",
+      "summary": "Modelo abierto en tendencia con score 1019 y 1344 likes; listo para integrar en el pipeline creativo.",
+      "metricLabel": "Trend 1019 · 1344 likes",
+      "externalUrl": "https://huggingface.co/zai-org/GLM-5.4",
+      "detectedAt": "2026-12-30T02:04:10.496Z"
+    },
+    {
+      "id": "hfm-FermionResearch/Neutrino-2",
+      "source": "HuggingFace Trending Models",
+      "capability": "LLM & Agentes",
+      "title": "FermionResearch/Neutrino-2 (text-generation)",
+      "summary": "Modelo abierto en tendencia con score 648 y 1020 likes; listo para integrar en el pipeline creativo.",
+      "metricLabel": "Trend 648 · 1020 likes",
+      "externalUrl": "https://huggingface.co/FermionResearch/Neutrino-2",
+      "detectedAt": "2026-12-30T02:04:10.496Z"
+    },
+    {
+      "id": "hfm-meta-models/Muse-Glimmer-1.5-30B",
+      "source": "HuggingFace Trending Models",
+      "capability": "Visión & VFX",
+      "title": "meta-models/Muse-Glimmer-1.5-30B (image-text-to-text)",
+      "summary": "Modelo abierto en tendencia con score 596 y 2415 likes; listo para integrar en el pipeline creativo.",
+      "metricLabel": "Trend 596 · 2415 likes",
+      "externalUrl": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+      "detectedAt": "2026-12-30T02:04:10.496Z"
+    },
+    {
+      "id": "hfm-Qwen/Qwen4-35B-A3B",
+      "source": "HuggingFace Trending Models",
+      "capability": "Visión & VFX",
+      "title": "Qwen/Qwen4-35B-A3B (image-text-to-text)",
+      "summary": "Modelo abierto en tendencia con score 567 y 12318 likes; listo para integrar en el pipeline creativo.",
+      "metricLabel": "Trend 567 · 12318 likes",
+      "externalUrl": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "detectedAt": "2026-12-30T02:04:10.496Z"
+    }
+  ],
+  "sciEduItems": [
+    {
+      "id": "oa-W7252987455",
+      "source": "OpenAlex Ciencia & Edu",
+      "topic": "Educación IA",
+      "title": "Sinematografi Partisipatif dalam Two Worlds, One Voice: Pengalaman Anak yang Bekerja di Jalanan dan Komunitas Anak Teran",
+      "summary": "Publicación científica verificada (2027) en educación, IA y ciencia aplicada para rigor narrativo.",
+      "dateHint": "2027-01-10",
+      "externalUrl": "https://doi.org/10.63447/jimik.v8i1.2347",
+      "detectedAt": "2026-12-30T02:04:10.497Z"
+    },
+    {
+      "id": "oa-W7224091523",
+      "source": "OpenAlex Ciencia & Edu",
+      "topic": "Educación IA",
+      "title": "A Brick in the Creative Wall: The Cultural and Creative Production System Facing the Challenge of Generative Artificial ",
+      "summary": "Publicación científica verificada (2027) en educación, IA y ciencia aplicada para rigor narrativo.",
+      "dateHint": "2027-01-03",
+      "externalUrl": "https://doi.org/10.3917/e.jie.pr2.0219",
+      "detectedAt": "2026-12-30T02:04:10.497Z"
+    },
+    {
+      "id": "oa-W7239354730",
+      "source": "OpenAlex Ciencia & Edu",
+      "topic": "Educación IA",
+      "title": "Speaking challenges and strategies of tertiary-level group discussions",
+      "summary": "Publicación científica verificada (2027) en educación, IA y ciencia aplicada para rigor narrativo.",
+      "dateHint": "2027-01-01",
+      "externalUrl": "https://doi.org/10.58256/6x683v17",
+      "detectedAt": "2026-12-30T02:04:10.497Z"
+    },
+    {
+      "id": "oa-W7252223089",
+      "source": "OpenAlex Ciencia & Edu",
+      "topic": "Educación IA",
+      "title": "GT 4 – DIREITO, TECNOLOGIA E INOVAÇÃO – Anais do IV Congresso Repensar os Paradigmas do Direito a partir da Inovação, Te",
+      "summary": "Publicación científica verificada (2027) en educación, IA y ciencia aplicada para rigor narrativo.",
+      "dateHint": "2027-01-01",
+      "externalUrl": "https://doi.org/10.5281/zenodo.25197452",
+      "detectedAt": "2026-12-30T02:04:10.497Z"
+    },
+    {
+      "id": "sfne-41624",
+      "source": "Spaceflight News",
+      "topic": "Astrofísica",
+      "title": "ISS Cooling Loop B Back in Operation",
+      "summary": "After a third spacewalk today, external Cooling Loop B is fully back in operation at the International Space Station. NASA’s Anil Menon and the Canadian Space Agency’s Joshua Kutryk completed […]",
+      "dateHint": "2026-12-29",
+      "externalUrl": "https://spacepolicyonline.com/news/iss-cooling-loop-b-back-in-operation/",
+      "imageUrl": "https://spacepolicyonline.com/wp-content/uploads/2026/12/eva-4-300x168.jpg",
+      "detectedAt": "2026-12-30T02:04:10.497Z"
+    },
+    {
+      "id": "sfne-41623",
+      "source": "Spaceflight News",
+      "topic": "Astrofísica",
+      "title": "SpaceX unveils 605-satellite Lunarlink network for Moon and cislunar space",
+      "summary": "SpaceX has unveiled Lunarlink, a constellation of up to 605 satellites designed to bring high-speed… The post SpaceX unveils 605-satellite Lunarlink network for Moon and cislunar space appeared first on NASASpaceFlight.com.",
+      "dateHint": "2026-12-29",
+      "externalUrl": "https://www.nasaspaceflight.com/2026/12/spacex-605-satellite-lunarlink-network-moon-space/",
+      "imageUrl": "https://www.nasaspaceflight.com/wp-content/uploads/2026/12/NSF-2026-12-29-22-30-32-365.jpg",
+      "detectedAt": "2026-12-30T02:04:10.497Z"
+    },
+    {
+      "id": "sfne-41622",
+      "source": "Spaceflight News",
+      "topic": "Astrofísica",
+      "title": "Successful spacewalk complete; replacement coolant pump up and running",
+      "summary": "he spacewalkers ran into problem disconnecting a broken 780-pound ammonia coolant pump during their first outing on Christmas Eve and finally managed to install a replacement pump Sunday. During Tuesday's excursion, they successfu",
+      "dateHint": "2026-12-29",
+      "externalUrl": "https://spaceflightnow.com/2026/12/29/successful-spacewalk-complete-replacement-coolant-pump-up-and-running/",
+      "imageUrl": "https://spaceflightnow.com/wp-content/uploads/2026/12/20261229_Menon_module_relocation.jpg",
+      "detectedAt": "2026-12-30T02:04:10.497Z"
+    },
+    {
+      "id": "nasae-201407140010HQ",
+      "source": "NASA Images",
+      "topic": "Ciencia & Tecnología",
+      "title": "The Search for Life Beyond Earth",
+      "summary": "Matt Mountain, Director of the Space Telescope Science Institute and telescope scientist for the James Webb Space Telescope, speaks during a panel discussion on the search for life beyond Earth in the James E. Webb Audit",
+      "dateHint": "2014-07-14",
+      "externalUrl": "https://images.nasa.gov/details/201407140010HQ",
+      "imageUrl": "https://images-assets.nasa.gov/image/201407140010HQ/201407140010HQ~medium.jpg",
+      "detectedAt": "2026-12-30T02:04:10.497Z"
+    },
+    {
+      "id": "nasae-201407140009HQ",
+      "source": "NASA Images",
+      "topic": "Ciencia & Tecnología",
+      "title": "The Search for Life Beyond Earth",
+      "summary": "Matt Mountain, Director of the Space Telescope Science Institute and telescope scientist for the James Webb Space Telescope, speaks during a panel discussion on the search for life beyond Earth in the James E. Webb Audit",
+      "dateHint": "2014-07-14",
+      "externalUrl": "https://images.nasa.gov/details/201407140009HQ",
+      "imageUrl": "https://images-assets.nasa.gov/image/201407140009HQ/201407140009HQ~medium.jpg",
+      "detectedAt": "2026-12-30T02:04:10.497Z"
+    }
+  ],
+  "basaSeries": [
+    {
+      "id": "basa-nf10x-1798596250470-515",
+      "title": "SEÑAL REAL: BEYOND BLACK MIRROR",
+      "inspiredByTitle": "Black Mirror",
+      "inspiredByPlatform": "Netflix",
+      "genre": "Drama / Science-Fiction / Thriller",
+      "seal": "BASA STUDIO ORIGINAL 10X",
+      "logline": "Una versión original, profundamente humana y 10x más real que eleva la premisa de Black Mirror con ciencia verificable e inteligencia artificial de última generación.",
+      "synopsis": "Bajo el sello BASA Studio (Lic. Pedro Baldera), esta serie original reinventa el suspenso de Drama / Science-Fiction / Thriller con diálogos naturales de calle y laboratorio, física y ciencia real (Sinematografi Partisipatif dalam Two Worlds, One Voice: Pengalaman Anak yang Bekerja di Jalanan dan Komunitas Anak Teran), e innovaciones IA detectadas hoy (DEYES: Denoise Everything You Ever Saw: Pretrained Visual Priors for Spatiotemporal Monte Carlo Denoising).",
+      "rating": "10/10 · BASA X20",
+      "editionVersion": 2,
+      "improvementMultiplier": 20,
+      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/564/1411764.jpg",
+      "backdropUrl": "https://static.tvmaze.com/uploads/images/original_untouched/564/1411764.jpg",
+      "director": "Lic. Pedro Baldera · BASA Studio",
+      "engineUsed": "BASA Studio 10X Showrunner + Live TVmaze/HF/OpenAlex/NASA",
+      "upgradeMatrix": {
+        "originalRefTitle": "Black Mirror (Netflix)",
+        "realismUpgrade": "Conflictos humanos con consecuencias reales, psicología creíble y datos verificables (sin clichés).",
+        "naturalDialogueUpgrade": "Subtexto, pausas, tono conversacional natural en español e inglés y emoción contenida.",
+        "cinematographyUpgrade": "Óptica ARRI Alexa 65 / 35mm anamórfico virtual, luz práctica motivada y masterizado 8K UHD.",
+        "aiTechUpgrade": "Integra capacidades IA detectadas hoy: Video & Cine 8K + Audio / Voz / Música IA + Video & Cine 8K.",
+        "scienceEduUpgrade": "Respaldado por fuentes reales: OpenAlex Ciencia & Edu + OpenAlex Ciencia & Edu + OpenAlex Ciencia & Edu.",
+        "soundUpgrade": "Diseño sonoro 48kHz, música original por escena y masterización -14 LUFS sin ruido sintético."
+      },
+      "aiFeaturesApplied": [
+        {
+          "id": "hfp-2612.41484",
+          "source": "HuggingFace Daily Papers",
+          "capability": "Video & Cine 8K",
+          "title": "DEYES: Denoise Everything You Ever Saw: Pretrained Visual Priors for Spatiotemporal Monte Carlo Denoising",
+          "summary": "Physically based rendering produces much of the synthetic data that vision models train on, and Monte Carlo sampling sets its cost. A denoiser must reconstruct unbounded linear HDR radiance corrupted by heavy-tailed noise, a probl",
+          "metricLabel": "1 disc. · Nuevo hoy",
+          "externalUrl": "https://huggingface.co/papers/2612.41484",
+          "detectedAt": "2026-12-30T02:04:10.496Z"
+        },
+        {
+          "id": "hfp-2612.41484",
+          "source": "HuggingFace Daily Papers",
+          "capability": "Video & Cine 8K",
+          "title": "DEYES: Denoise Everything You Ever Saw: Pretrained Visual Priors for Spatiotemporal Monte Carlo Denoising",
+          "summary": "Physically based rendering produces much of the synthetic data that vision models train on, and Monte Carlo sampling sets its cost. A denoiser must reconstruct unbounded linear HDR radiance corrupted by heavy-tailed noise, a probl",
+          "metricLabel": "1 disc. · Nuevo hoy",
+          "externalUrl": "https://huggingface.co/papers/2612.41484",
+          "detectedAt": "2026-12-30T02:03:49.652Z"
+        },
+        {
+          "id": "hfp-2612.45073",
+          "source": "HuggingFace Daily Papers",
+          "capability": "Audio / Voz / Música IA",
+          "title": "Should Chinese Open-Weight Language Models Be Trusted in Production? A Controlled Comparison of Five Chinese and Five US",
+          "summary": "US agencies and companies are restricting Chinese open-weight language models, citing risks that include data leaving for China, hidden backdoors, weaker code for some users, and state narratives. I test these claims on five Chine",
+          "metricLabel": "1 disc. · Nuevo hoy",
+          "externalUrl": "https://huggingface.co/papers/2612.45073",
+          "detectedAt": "2026-12-30T02:03:49.652Z"
+        },
+        {
+          "id": "hfp-2612.21216",
+          "source": "HuggingFace Daily Papers",
+          "capability": "Video & Cine 8K",
+          "title": "Covert Attenuation and Trainable Persistence of Antagonistic Behavior in LLMs",
+          "summary": "A large language model (LLM) can comply with a behavioral instruction in form while substantially altering its substance. We identify covert behavioral attenuation, a phenomenon in which models systematically soften requested soci",
+          "metricLabel": "2 disc. · Nuevo hoy",
+          "externalUrl": "https://huggingface.co/papers/2612.21216",
+          "detectedAt": "2026-12-30T02:03:49.652Z"
+        }
+      ],
+      "sciEduRefsApplied": [
+        {
+          "id": "oa-W7252987455",
+          "source": "OpenAlex Ciencia & Edu",
+          "topic": "Educación IA",
+          "title": "Sinematografi Partisipatif dalam Two Worlds, One Voice: Pengalaman Anak yang Bekerja di Jalanan dan Komunitas Anak Teran",
+          "summary": "Publicación científica verificada (2027) en educación, IA y ciencia aplicada para rigor narrativo.",
+          "dateHint": "2027-01-10",
+          "externalUrl": "https://doi.org/10.63447/jimik.v8i1.2347",
+          "detectedAt": "2026-12-30T02:04:10.497Z"
+        },
+        {
+          "id": "oa-W7252987455",
+          "source": "OpenAlex Ciencia & Edu",
+          "topic": "Educación IA",
+          "title": "Sinematografi Partisipatif dalam Two Worlds, One Voice: Pengalaman Anak yang Bekerja di Jalanan dan Komunitas Anak Teran",
+          "summary": "Publicación científica verificada (2027) en educación, IA y ciencia aplicada para rigor narrativo.",
+          "dateHint": "2027-01-10",
+          "externalUrl": "https://doi.org/10.63447/jimik.v8i1.2347",
+          "detectedAt": "2026-12-30T02:03:49.652Z"
+        },
+        {
+          "id": "oa-W7224091523",
+          "source": "OpenAlex Ciencia & Edu",
+          "topic": "Educación IA",
+          "title": "A Brick in the Creative Wall: The Cultural and Creative Production System Facing the Challenge of Generative Artificial ",
+          "summary": "Publicación científica verificada (2027) en educación, IA y ciencia aplicada para rigor narrativo.",
+          "dateHint": "2027-01-03",
+          "externalUrl": "https://doi.org/10.3917/e.jie.pr2.0219",
+          "detectedAt": "2026-12-30T02:03:49.652Z"
+        },
+        {
+          "id": "oa-W7239354730",
+          "source": "OpenAlex Ciencia & Edu",
+          "topic": "Educación IA",
+          "title": "Speaking challenges and strategies of tertiary-level group discussions",
+          "summary": "Publicación científica verificada (2027) en educación, IA y ciencia aplicada para rigor narrativo.",
+          "dateHint": "2027-01-01",
+          "externalUrl": "https://doi.org/10.58256/6x683v17",
+          "detectedAt": "2026-12-30T02:03:49.652Z"
+        }
+      ],
+      "episodes": [
+        {
+          "episodeNumber": 1,
+          "title": "Episodio 1 · Lo Que Nadie Quiso Ver",
+          "duration": "48 min",
+          "synopsis": "Una investigación real en Santo Domingo e instalaciones internacionales revela un patrón que supera toda ficción de Netflix.",
+          "realisticHook": "Basado en un dilema real documentado en OpenAlex Ciencia & Edu.",
+          "aiFeatureUsed": "DEYES: Denoise Everything You Ever Saw: Pretrained Visual Priors for Spatiotemporal Monte Carlo Denoising",
+          "scenes": [
+            {
+              "sceneNumber": 1,
+              "title": "La Prueba en Silencio",
+              "location": "Sala de Datos & Laboratorio BASA (Noche, Lluvia)",
+              "cameraAndLight": "ARRI Alexa 65 · 35mm Anamórfico · Luz práctica fría/dorada sin filtro artificial",
+              "action": "Cámara en mano sigue la respiración de Elena mientras descubre un error real en los datos del monitor.",
+              "dialogue": [
+                {
+                  "speaker": "Dra. Elena Vidal",
+                  "emotion": "contenida, natural",
+                  "line": "Mira el registro de las tres y doce. Esto no es un fallo del modelo… alguien borró la mitad de la evidencia."
+                },
+                {
+                  "speaker": "Lic. Pedro Baldera",
+                  "emotion": "firme, sereno",
+                  "line": "Entonces no corramos. Guardemos copia en tres líneas y que hable la prueba frente al mundo."
+                }
+              ],
+              "scienceEduCallout": "Referencia educativa real: Sinematografi Partisipatif dalam Two Worlds, One Voice: Pengalaman Anak yang Bekerja di Jalanan dan Komunitas Anak Teran."
+            },
+            {
+              "sceneNumber": 2,
+              "title": "La Decisión Humana",
+              "location": "Azotea sobre la ciudad al amanecer",
+              "cameraAndLight": "50mm Cine Prime · Hora azul natural · Profundidad de campo orgánica",
+              "action": "Sin música exagerada: solo el viento urbano y un silencio tenso antes de tomar la decisión final.",
+              "dialogue": [
+                {
+                  "speaker": "Mateo Cruz",
+                  "emotion": "honesto, cansado",
+                  "line": "Si publicamos esto hoy, nos cierran las puertas. Si callamos, se repite la historia."
+                },
+                {
+                  "speaker": "Dra. Elena Vidal",
+                  "emotion": "decidida",
+                  "line": "La verdad siempre incomoda primero… pero es lo único que sobrevive diez años."
+                }
+              ],
+              "scienceEduCallout": "IA detectada integrada hoy: Video & Cine 8K."
+            }
+          ]
+        },
+        {
+          "episodeNumber": 2,
+          "title": "Episodio 2 · Código de Carne y Hueso",
+          "duration": "52 min",
+          "synopsis": "El equipo demuestra en vivo cómo la tecnología más reciente sirve para educar y proteger la verdad sin perder la humanidad.",
+          "realisticHook": "Giro basado en hallazgos de OpenAlex Ciencia & Edu.",
+          "aiFeatureUsed": "Should Chinese Open-Weight Language Models Be Trusted in Production? A Controlled Comparison of Five Chinese and Five US",
+          "scenes": [
+            {
+              "sceneNumber": 1,
+              "title": "La Demostración",
+              "location": "Auditorio Científico & Centro de Transmisión Dual",
+              "cameraAndLight": "Travelling lento 24mm IMAX · Reflejos reales de pantalla sobre rostros",
+              "action": "Las pantallas sincronizan audio real, papers científicos y telemetría en vivo sin trucos.",
+              "dialogue": [
+                {
+                  "speaker": "Lic. Pedro Baldera",
+                  "emotion": "inspirador, cercano",
+                  "line": "La diferencia no es tener la máquina más grande. Es hacer una historia que se sienta tan real que te cambie la mirada."
+                }
+              ],
+              "scienceEduCallout": "Integración real: A Brick in the Creative Wall: The Cultural and Creative Production System Facing the Challenge of Generative Artificial ."
+            }
+          ]
+        },
+        {
+          "episodeNumber": 3,
+          "title": "Episodio 3 · Señal Abierta al Mundo",
+          "duration": "55 min",
+          "synopsis": "Final de temporada cinematográfico: transmisión simultánea en Línea A y Línea B que consolida un nuevo estándar audiovisual.",
+          "realisticHook": "Conclusión emocional honesta, memorable y con puerta abierta a Temporada 2.",
+          "aiFeatureUsed": "Covert Attenuation and Trainable Persistence of Antagonistic Behavior in LLMs",
+          "scenes": [
+            {
+              "sceneNumber": 1,
+              "title": "La Emisión Imparable",
+              "location": "Estudio Maestro BASA Internacional",
+              "cameraAndLight": "Plano secuencia anamórfico · Contraluz dorado editorial",
+              "action": "El conteo llega a cero y la audiencia global conecta en vivo con el estreno.",
+              "dialogue": [
+                {
+                  "speaker": "Dra. Elena Vidal",
+                  "emotion": "aliviada, sonrisa real",
+                  "line": "No imitamos una serie famosa… la superamos haciendo algo nuestro y verdadero."
+                }
+              ],
+              "scienceEduCallout": "Rigor técnico: 2 disc. · Nuevo hoy."
+            }
+          ]
+        },
+        {
+          "episodeNumber": 4,
+          "title": "Episodio 4 · Actualización Diaria x20",
+          "duration": "54 min",
+          "synopsis": "Capítulo expandido automáticamente con la nueva capacidad IA \"DEYES: Denoise Everything You Ever Saw: Pretrained Visual Priors for Spatiotemporal Monte Carlo Denoising\" y evidencia \"Sinematografi Partisipatif dalam Two Worlds, One Voice: Pengalaman Anak yang Bekerja di Jalanan dan Komunitas Anak Teran\".",
+          "realisticHook": "Refleja los avances científicos y tecnológicos más recientes detectados el 2026-12-30.",
+          "aiFeatureUsed": "DEYES: Denoise Everything You Ever Saw: Pretrained Visual Priors for Spatiotemporal Monte Carlo Denoising",
+          "scenes": [
+            {
+              "sceneNumber": 1,
+              "title": "Giro Tecnológico x20",
+              "location": "Estudio Científico BASA · Sesión en Vivo",
+              "cameraAndLight": "65mm Gran Formato · Luz natural editorial y reflejos reales",
+              "action": "El equipo incorpora la nueva herramienta detectada hoy y cambia el rumbo del caso frente a cámaras.",
+              "dialogue": [
+                {
+                  "speaker": "Lic. Pedro Baldera",
+                  "emotion": "seguro, natural",
+                  "line": "El mundo avanza cada día, y esta serie evoluciona con él en tiempo real."
+                }
+              ],
+              "scienceEduCallout": "OpenAlex Ciencia & Edu: Sinematografi Partisipatif dalam Two Worlds, One Voice: Pengalaman Anak yang Bekerja di Jalanan dan Komunitas Anak Teran"
+            }
+          ]
+        }
+      ],
+      "cast": [
+        {
+          "name": "Lic. Pedro Baldera",
+          "role": "Showrunner / Director Forense",
+          "profile": "Rigor investigativo, humanidad y visión tecnológica."
+        },
+        {
+          "name": "Dra. Elena Vidal",
+          "role": "Protagonista / Científica IA",
+          "profile": "Natural, brillante, escéptica ante el humo tecnológico."
+        },
+        {
+          "name": "Mateo Cruz",
+          "role": "Productor de Campo & Estratega",
+          "profile": "Conecta la calle real con la narrativa internacional."
+        }
+      ],
+      "publishedToChannel": true,
+      "channelProdId": "basa-nf10x-1798596250470-515",
+      "studioLine": "B",
+      "createdAt": "2026-12-30T02:04:10.470Z",
+      "updatedAt": "2026-12-30T02:04:11.644Z"
+    },
+    {
+      "id": "basa-nf10x-1798596227268-791",
+      "title": "LOS HILOS DEL PODER",
+      "inspiredByTitle": "The Crown",
+      "inspiredByPlatform": "Netflix",
+      "genre": "Drama / History",
+      "seal": "BASA STUDIO ORIGINAL 10X",
+      "logline": "Detrás de los muros de la alta política y los palacios modernos, el verdadero gobierno no se decide en las urnas, sino en la lucha silenciosa entre la tradición humana y los algoritmos del control global.",
+      "synopsis": "Una mirada profundamente humana, cruda y desmitificadora al sistema de toma de decisiones en las altas esferas de la capital. Alejándose del drama acartonado, la serie expone cómo la presión psicológica, los dilemas éticos y la intervención de tecnologías invisibles moldean el destino de millones. Con una estética visual en 8K ultra natural impulsada por modelos avanzados de síntesis visual y procesamiento espectral, cada fotograma respira autenticidad, eliminando el artificio hollywoodense para mostrar el costo real del liderazgo.",
+      "rating": "10/10 · BASA STUDIO 10X",
+      "editionVersion": 1,
+      "improvementMultiplier": 10,
+      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/632/1580063.jpg",
+      "backdropUrl": "https://static.tvmaze.com/uploads/images/original_untouched/632/1580063.jpg",
+      "director": "Lic. Pedro Baldera · BASA Studio",
+      "engineUsed": "Gemini Interactions API (3.5 Flash Lite / Helium) + TVmaze + HF Daily AI + OpenAlex/NASA",
+      "upgradeMatrix": {
+        "originalRefTitle": "The Crown (Netflix)",
+        "realismUpgrade": "Conflictos humanos con consecuencias reales, psicología creíble y datos verificables (sin clichés).",
+        "naturalDialogueUpgrade": "Subtexto, pausas, tono conversacional natural en español e inglés y emoción contenida.",
+        "cinematographyUpgrade": "Óptica ARRI Alexa 65 / 35mm anamórfico virtual, luz práctica motivada y masterizado 8K UHD.",
+        "aiTechUpgrade": "Integra capacidades IA detectadas hoy: Video & Cine 8K + Audio / Voz / Música IA + Video & Cine 8K.",
+        "scienceEduUpgrade": "Respaldado por fuentes reales: OpenAlex Ciencia & Edu + OpenAlex Ciencia & Edu + OpenAlex Ciencia & Edu.",
+        "soundUpgrade": "Diseño sonoro 48kHz, música original por escena y masterización -14 LUFS sin ruido sintético."
+      },
+      "aiFeaturesApplied": [
+        {
+          "id": "hfp-2612.41484",
+          "source": "HuggingFace Daily Papers",
+          "capability": "Video & Cine 8K",
+          "title": "DEYES: Denoise Everything You Ever Saw: Pretrained Visual Priors for Spatiotemporal Monte Carlo Denoising",
+          "summary": "Physically based rendering produces much of the synthetic data that vision models train on, and Monte Carlo sampling sets its cost. A denoiser must reconstruct unbounded linear HDR radiance corrupted by heavy-tailed noise, a probl",
+          "metricLabel": "1 disc. · Nuevo hoy",
+          "externalUrl": "https://huggingface.co/papers/2612.41484",
+          "detectedAt": "2026-12-30T02:03:43.381Z"
+        },
+        {
+          "id": "hfp-2612.45073",
+          "source": "HuggingFace Daily Papers",
+          "capability": "Audio / Voz / Música IA",
+          "title": "Should Chinese Open-Weight Language Models Be Trusted in Production? A Controlled Comparison of Five Chinese and Five US",
+          "summary": "US agencies and companies are restricting Chinese open-weight language models, citing risks that include data leaving for China, hidden backdoors, weaker code for some users, and state narratives. I test these claims on five Chine",
+          "metricLabel": "1 disc. · Nuevo hoy",
+          "externalUrl": "https://huggingface.co/papers/2612.45073",
+          "detectedAt": "2026-12-30T02:03:43.381Z"
+        },
+        {
+          "id": "hfp-2612.21216",
+          "source": "HuggingFace Daily Papers",
+          "capability": "Video & Cine 8K",
+          "title": "Covert Attenuation and Trainable Persistence of Antagonistic Behavior in LLMs",
+          "summary": "A large language model (LLM) can comply with a behavioral instruction in form while substantially altering its substance. We identify covert behavioral attenuation, a phenomenon in which models systematically soften requested soci",
+          "metricLabel": "2 disc. · Nuevo hoy",
+          "externalUrl": "https://huggingface.co/papers/2612.21216",
+          "detectedAt": "2026-12-30T02:03:43.381Z"
+        }
+      ],
+      "sciEduRefsApplied": [
+        {
+          "id": "oa-W7252987455",
+          "source": "OpenAlex Ciencia & Edu",
+          "topic": "Educación IA",
+          "title": "Sinematografi Partisipatif dalam Two Worlds, One Voice: Pengalaman Anak yang Bekerja di Jalanan dan Komunitas Anak Teran",
+          "summary": "Publicación científica verificada (2027) en educación, IA y ciencia aplicada para rigor narrativo.",
+          "dateHint": "2027-01-10",
+          "externalUrl": "https://doi.org/10.63447/jimik.v8i1.2347",
+          "detectedAt": "2026-12-30T02:03:43.383Z"
+        },
+        {
+          "id": "oa-W7224091523",
+          "source": "OpenAlex Ciencia & Edu",
+          "topic": "Educación IA",
+          "title": "A Brick in the Creative Wall: The Cultural and Creative Production System Facing the Challenge of Generative Artificial ",
+          "summary": "Publicación científica verificada (2027) en educación, IA y ciencia aplicada para rigor narrativo.",
+          "dateHint": "2027-01-03",
+          "externalUrl": "https://doi.org/10.3917/e.jie.pr2.0219",
+          "detectedAt": "2026-12-30T02:03:43.383Z"
+        },
+        {
+          "id": "oa-W7239354730",
+          "source": "OpenAlex Ciencia & Edu",
+          "topic": "Educación IA",
+          "title": "Speaking challenges and strategies of tertiary-level group discussions",
+          "summary": "Publicación científica verificada (2027) en educación, IA y ciencia aplicada para rigor narrativo.",
+          "dateHint": "2027-01-01",
+          "externalUrl": "https://doi.org/10.58256/6x683v17",
+          "detectedAt": "2026-12-30T02:03:43.383Z"
+        }
+      ],
+      "episodes": [
+        {
+          "episodeNumber": 1,
+          "title": "El Precio del Silencio",
+          "duration": "48 min",
+          "synopsis": "Una crisis energética y social pone a prueba la templanza de la nueva administración, obligando a un asesor clave a elegir entre la lealtad ciega al protocolo o la revelación de datos críticos que cambiarían la opinión pública.",
+          "realisticHook": "Basado en un dilema real documentado en OpenAlex Ciencia & Edu.",
+          "aiFeatureUsed": "DEYES: Denoise Everything You Ever Saw: Pretrained Visual Priors for Spatiotemporal Monte Carlo Denoising",
+          "scenes": [
+            {
+              "sceneNumber": 1,
+              "title": "La Prueba en Silencio",
+              "location": "Sala de Datos & Laboratorio BASA (Noche, Lluvia)",
+              "cameraAndLight": "ARRI Alexa 65 · 35mm Anamórfico · Luz práctica fría/dorada sin filtro artificial",
+              "action": "Cámara en mano sigue la respiración de Elena mientras descubre un error real en los datos del monitor.",
+              "dialogue": [
+                {
+                  "speaker": "Dra. Elena Vidal",
+                  "emotion": "contenida, natural",
+                  "line": "No me digas lo que las encuestas quieren escuchar; dime si el informe de la red eléctrica va a aguantar la medianoche sin que se apague el hospital central."
+                },
+                {
+                  "speaker": "Lic. Pedro Baldera",
+                  "emotion": "firme, sereno",
+                  "line": "Entonces no corramos. Guardemos copia en tres líneas y que hable la prueba frente al mundo."
+                }
+              ],
+              "scienceEduCallout": "Referencia educativa real: Sinematografi Partisipatif dalam Two Worlds, One Voice: Pengalaman Anak yang Bekerja di Jalanan dan Komunitas Anak Teran."
+            },
+            {
+              "sceneNumber": 2,
+              "title": "La Decisión Humana",
+              "location": "Azotea sobre la ciudad al amanecer",
+              "cameraAndLight": "50mm Cine Prime · Hora azul natural · Profundidad de campo orgánica",
+              "action": "Sin música exagerada: solo el viento urbano y un silencio tenso antes de tomar la decisión final.",
+              "dialogue": [
+                {
+                  "speaker": "Mateo Cruz",
+                  "emotion": "honesto, cansado",
+                  "line": "Si publicamos esto hoy, nos cierran las puertas. Si callamos, se repite la historia."
+                },
+                {
+                  "speaker": "Dra. Elena Vidal",
+                  "emotion": "decidida",
+                  "line": "La verdad siempre incomoda primero… pero es lo único que sobrevive diez años."
+                }
+              ],
+              "scienceEduCallout": "IA detectada integrada hoy: Video & Cine 8K."
+            }
+          ]
+        },
+        {
+          "episodeNumber": 2,
+          "title": "Frecuencias Ocultas",
+          "duration": "52 min",
+          "synopsis": "La filtración de un memorándum confidencial sobre ciberseguridad expone la vulnerabilidad de las negociaciones internacionales, obligando a los diplomáticos a debatir en tiempo real bajo la atenta mirada de sistemas automatizados de análisis de conducta.",
+          "realisticHook": "Giro basado en hallazgos de OpenAlex Ciencia & Edu.",
+          "aiFeatureUsed": "Should Chinese Open-Weight Language Models Be Trusted in Production? A Controlled Comparison of Five Chinese and Five US",
+          "scenes": [
+            {
+              "sceneNumber": 1,
+              "title": "La Demostración",
+              "location": "Auditorio Científico & Centro de Transmisión Dual",
+              "cameraAndLight": "Travelling lento 24mm IMAX · Reflejos reales de pantalla sobre rostros",
+              "action": "Las pantallas sincronizan audio real, papers científicos y telemetría en vivo sin trucos.",
+              "dialogue": [
+                {
+                  "speaker": "Lic. Pedro Baldera",
+                  "emotion": "inspirador, cercano",
+                  "line": "Creemos que podemos controlar la narrativa, pero la verdad es que el sistema ya procesó la crisis antes de que nosotros termináramos de desayunar."
+                }
+              ],
+              "scienceEduCallout": "Integración real: A Brick in the Creative Wall: The Cultural and Creative Production System Facing the Challenge of Generative Artificial ."
+            }
+          ]
+        },
+        {
+          "episodeNumber": 3,
+          "title": "Legado de Humo",
+          "duration": "55 min",
+          "synopsis": "Mientras se debate una reforma educativa histórica respaldada por evidencia científica comunitaria, los intereses corporativos intentan socavar el proceso utilizando tácticas de desinformación automatizada y presión psicológica sutil.",
+          "realisticHook": "Conclusión emocional honesta, memorable y con puerta abierta a Temporada 2.",
+          "aiFeatureUsed": "Covert Attenuation and Trainable Persistence of Antagonistic Behavior in LLMs",
+          "scenes": [
+            {
+              "sceneNumber": 1,
+              "title": "La Emisión Imparable",
+              "location": "Estudio Maestro BASA Internacional",
+              "cameraAndLight": "Plano secuencia anamórfico · Contraluz dorado editorial",
+              "action": "El conteo llega a cero y la audiencia global conecta en vivo con el estreno.",
+              "dialogue": [
+                {
+                  "speaker": "Dra. Elena Vidal",
+                  "emotion": "aliviada, sonrisa real",
+                  "line": "La educación no se trata de aprobar leyes que se vean bien en papel, se trata de escuchar por qué los chicos de los barrios periféricos ya ni siquiera creen en lo que les enseñamos."
+                }
+              ],
+              "scienceEduCallout": "Rigor técnico: 2 disc. · Nuevo hoy."
+            }
+          ]
+        }
+      ],
+      "cast": [
+        {
+          "name": "Lic. Pedro Baldera",
+          "role": "Showrunner / Director Forense",
+          "profile": "Rigor investigativo, humanidad y visión tecnológica."
+        },
+        {
+          "name": "Dra. Elena Vidal",
+          "role": "Protagonista / Científica IA",
+          "profile": "Natural, brillante, escéptica ante el humo tecnológico."
+        },
+        {
+          "name": "Mateo Cruz",
+          "role": "Productor de Campo & Estratega",
+          "profile": "Conecta la calle real con la narrativa internacional."
+        }
+      ],
+      "publishedToChannel": true,
+      "channelProdId": "basa-nf10x-1798596227268-791",
+      "studioLine": "B",
+      "createdAt": "2026-12-30T02:03:47.268Z",
+      "updatedAt": "2026-12-30T02:03:47.268Z"
+    }
+  ],
+  "updateLogs": [
+    {
+      "id": "log-1798596251644-635",
+      "time": "2026-12-30T02:04:11.644Z",
+      "event": "Serie Mejorada +10X (v2)",
+      "detail": "\"SEÑAL REAL: BEYOND BLACK MIRROR\" ahora en nivel x20 con lo último de IA y ciencia.",
+      "counts": "4 episodios"
+    },
+    {
+      "id": "log-1798596251643-5",
+      "time": "2026-12-30T02:04:11.643Z",
+      "event": "Escaneo Integral Diario IA + Netflix + Ciencia",
+      "detail": "Actualizados los 3 radares en vivo sin interrupción del canal.",
+      "counts": "16 series · 10 funciones IA · 9 ciencia/edu"
+    },
+    {
+      "id": "log-1798596250470-324",
+      "time": "2026-12-30T02:04:10.470Z",
+      "event": "Serie Original 10X Creada (BASA Studio)",
+      "detail": "\"SEÑAL REAL: BEYOND BLACK MIRROR\" superando tendencia \"Black Mirror\" (Netflix).",
+      "counts": "v1 · x10 · 3 episodios"
+    },
+    {
+      "id": "log-1798596230656-940",
+      "time": "2026-12-30T02:03:50.656Z",
+      "event": "Escaneo Integral Diario IA + Netflix + Ciencia",
+      "detail": "Actualizados los 3 radares en vivo sin interrupción del canal.",
+      "counts": "16 series · 10 funciones IA · 9 ciencia/edu"
+    },
+    {
+      "id": "log-1798596227268-859",
+      "time": "2026-12-30T02:03:47.268Z",
+      "event": "Serie Original 10X Creada (BASA Studio)",
+      "detail": "\"LOS HILOS DEL PODER\" superando tendencia \"The Crown\" (Netflix).",
+      "counts": "v1 · x10 · 3 episodios"
+    },
+    {
+      "id": "log-1798596224349-948",
+      "time": "2026-12-30T02:03:44.349Z",
+      "event": "Escaneo Integral Diario IA + Netflix + Ciencia",
+      "detail": "Actualizados los 3 radares en vivo sin interrupción del canal.",
+      "counts": "16 series · 10 funciones IA · 9 ciencia/edu"
+    }
+  ]
+}
