@@ -19,6 +19,8 @@ import {
 } from 'lucide-react';
 import { BasaStandardPanel } from './BasaStandardPanel';
 import { FreeAiMagnetPanel } from './FreeAiMagnetPanel';
+import { EightCameraStudioPanel } from './EightCameraStudioPanel';
+import { Camera } from 'lucide-react';
 
 interface NetflixTrendItem {
   id: string;
@@ -159,7 +161,7 @@ interface RadarConfig {
   studioLine: 'A' | 'B';
 }
 
-type InnerTab = 'radar' | 'ai' | 'sciedu' | 'series' | 'standard' | 'magnet';
+type InnerTab = 'radar' | 'ai' | 'sciedu' | 'series' | 'standard' | 'magnet' | 'eightcam';
 
 export const NetflixRadarModule: React.FC<{
   onNotify?: (msg: string) => void;
@@ -472,6 +474,7 @@ export const NetflixRadarModule: React.FC<{
           { id: 'sciedu' as InnerTab, label: `Ciencia & Educación (${sciEdu.length})`, icon: FlaskConical },
           { id: 'series' as InnerTab, label: `Series BASA 10X (${basaSeries.length})`, icon: Award },
           { id: 'standard' as InnerTab, label: 'Estándar Pro BASA (2/4 · 4/4 · QC)', icon: Sliders },
+          { id: 'eightcam' as InnerTab, label: '8 Cámaras Cine IA', icon: Camera },
           { id: 'magnet' as InnerTab, label: 'Imán IA Gratis & Auto-Motores', icon: Zap },
         ].map((tab) => {
           const Icon = tab.icon;
@@ -977,6 +980,15 @@ export const NetflixRadarModule: React.FC<{
 
       {/* TAB 6: FREE AI MAGNET & SPONGE ENGINE (AUTO-ABSORB, ONLINE PROBES, AUTO-FAILOVER, CUSTOM ENGINES) */}
       {innerTab === 'magnet' && <FreeAiMagnetPanel onNotify={onNotify} />}
+
+      {/* TAB 7: 8-CAMERA SONY/NETFLIX NARRATED SCENE STUDIO */}
+      {innerTab === 'eightcam' && (
+        <EightCameraStudioPanel
+          trendTitles={trends.map((t) => t.title)}
+          onNotify={onNotify}
+          onPublished={onSeriesPublished}
+        />
+      )}
     </div>
   );
 };

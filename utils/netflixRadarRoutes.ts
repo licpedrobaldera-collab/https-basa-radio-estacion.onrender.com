@@ -432,15 +432,15 @@ export function mountNetflixRadar(app: Express, deps: NetflixRadarRoutesDeps) {
       //  • Harmony (Acordeón/Requinto/Metales): HP 160 Hz + subtle top shimmer
       //  • Master Bus: Streaming (-14 LUFS / -1.0 dBTP) OR Netflix QC (-27 LUFS / -2.0 dBTP), 48 kHz / 320 kbps
       const fc = [
-        `[0:a]aresample=48000,highpass=f=65,equalizer=f=350:t=q:w=1.4:g=-3.2,volume=0.95[perc]`,
-        `[1:a]aresample=48000,highpass=f=38,equalizer=f=250:t=q:w=1.2:g=-3.0,equalizer=f=850:t=q:w=1.2:g=2.5,volume=1.0[bass]`,
-        `[2:a]aresample=48000,highpass=f=160,treble=g=1.6:f=8500,volume=0.90[harm]`,
+        `[0:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,asetpts=PTS-STARTPTS,highpass=f=65,equalizer=f=350:t=q:w=1.4:g=-3.2,volume=0.95[perc]`,
+        `[1:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,asetpts=PTS-STARTPTS,highpass=f=38,equalizer=f=250:t=q:w=1.2:g=-3.0,equalizer=f=850:t=q:w=1.2:g=2.5,volume=1.0[bass]`,
+        `[2:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,asetpts=PTS-STARTPTS,highpass=f=160,treble=g=1.6:f=8500,volume=0.90[harm]`,
         `[perc][bass][harm]amix=inputs=3:duration=longest:normalize=0,acompressor=threshold=-16dB:ratio=2.4:attack=16:release=160,loudnorm=I=${profile.lufs}:TP=${profile.truePeak}:LRA=11[out]`,
       ].join(';');
 
       const ff = spawnSync(
         'ffmpeg',
-        ['-y', '-i', percWav, '-i', bassWav, '-i', harmWav, '-filter_complex', fc, '-map', '[out]', '-c:a', 'libmp3lame', '-b:a', '320k', '-ar', '48000', outDisk],
+        ['-y', '-i', percWav, '-i', bassWav, '-i', harmWav, '-filter_complex', fc, '-map', '[out]', '-ac', '2', '-c:a', 'libmp3lame', '-b:a', '320k', '-ar', '48000', outDisk],
         { encoding: 'utf-8' }
       );
       if (ff.status !== 0 || !fs.existsSync(outDisk)) {

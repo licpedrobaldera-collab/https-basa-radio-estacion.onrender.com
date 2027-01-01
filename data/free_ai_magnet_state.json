@@ -6,9 +6,9 @@
     "intervalSec": 300
   },
   "lastAbsorbAt": "2027-01-01T03:11:58.619Z",
-  "lastProbeAt": "2027-01-01T03:11:57.962Z",
+  "lastProbeAt": "2027-01-01T03:39:42.955Z",
   "totalAbsorbs": 2,
-  "totalProbes": 2,
+  "totalProbes": 4,
   "totalAutoHeals": 1,
   "totalEnginesCreated": 16,
   "discoveries": [
@@ -480,10 +480,10 @@
       "status": "online",
       "lastStatusCode": 200,
       "lastLatencyMs": 1,
-      "successCount": 2,
+      "successCount": 4,
       "failCount": 0,
       "lastError": "",
-      "lastCheckedAt": "2027-01-01T03:11:57.962Z",
+      "lastCheckedAt": "2027-01-01T03:39:42.955Z",
       "cooldownUntil": null
     },
     {
@@ -495,11 +495,11 @@
       "priority": 2,
       "status": "online",
       "lastStatusCode": 200,
-      "lastLatencyMs": 161,
-      "successCount": 2,
+      "lastLatencyMs": 126,
+      "successCount": 4,
       "failCount": 0,
       "lastError": "",
-      "lastCheckedAt": "2027-01-01T03:11:57.962Z",
+      "lastCheckedAt": "2027-01-01T03:39:42.955Z",
       "cooldownUntil": null
     },
     {
@@ -511,12 +511,12 @@
       "priority": 1,
       "status": "degraded",
       "lastStatusCode": 429,
-      "lastLatencyMs": 255,
+      "lastLatencyMs": 453,
       "successCount": 0,
-      "failCount": 2,
+      "failCount": 4,
       "lastError": "Límite temporal (429)",
-      "lastCheckedAt": "2027-01-01T03:11:57.962Z",
-      "cooldownUntil": "2027-01-01T03:16:58.217Z"
+      "lastCheckedAt": "2027-01-01T03:39:42.955Z",
+      "cooldownUntil": "2027-01-01T03:44:43.409Z"
     },
     {
       "id": "wikipedia_media",
@@ -527,11 +527,11 @@
       "priority": 2,
       "status": "online",
       "lastStatusCode": 200,
-      "lastLatencyMs": 248,
-      "successCount": 2,
+      "lastLatencyMs": 243,
+      "successCount": 4,
       "failCount": 0,
       "lastError": "",
-      "lastCheckedAt": "2027-01-01T03:11:57.962Z",
+      "lastCheckedAt": "2027-01-01T03:39:42.955Z",
       "cooldownUntil": null
     },
     {
@@ -543,11 +543,11 @@
       "priority": 3,
       "status": "online",
       "lastStatusCode": 200,
-      "lastLatencyMs": 256,
-      "successCount": 2,
+      "lastLatencyMs": 243,
+      "successCount": 4,
       "failCount": 0,
       "lastError": "",
-      "lastCheckedAt": "2027-01-01T03:11:57.962Z",
+      "lastCheckedAt": "2027-01-01T03:39:42.955Z",
       "cooldownUntil": null
     },
     {
@@ -559,11 +559,11 @@
       "priority": 1,
       "status": "online",
       "lastStatusCode": 200,
-      "lastLatencyMs": 617,
-      "successCount": 2,
+      "lastLatencyMs": 628,
+      "successCount": 4,
       "failCount": 0,
       "lastError": "",
-      "lastCheckedAt": "2027-01-01T03:11:57.962Z",
+      "lastCheckedAt": "2027-01-01T03:39:42.955Z",
       "cooldownUntil": null
     },
     {
@@ -575,11 +575,11 @@
       "priority": 1,
       "status": "online",
       "lastStatusCode": 200,
-      "lastLatencyMs": 259,
-      "successCount": 2,
+      "lastLatencyMs": 218,
+      "successCount": 4,
       "failCount": 0,
       "lastError": "",
-      "lastCheckedAt": "2027-01-01T03:11:57.962Z",
+      "lastCheckedAt": "2027-01-01T03:39:42.955Z",
       "cooldownUntil": null
     },
     {
@@ -592,10 +592,10 @@
       "status": "online",
       "lastStatusCode": 200,
       "lastLatencyMs": 111,
-      "successCount": 2,
+      "successCount": 4,
       "failCount": 0,
       "lastError": "",
-      "lastCheckedAt": "2027-01-01T03:11:57.962Z",
+      "lastCheckedAt": "2027-01-01T03:39:42.955Z",
       "cooldownUntil": null
     }
   ],
@@ -903,6 +903,20 @@
     }
   ],
   "repairLogs": [
+    {
+      "id": "mag-1798774783586-26",
+      "time": "2027-01-01T03:39:43.586Z",
+      "action": "Prueba Online Completa",
+      "detail": "7 en línea · 1 limitados · 0 caídos · 0 auto-reparaciones.",
+      "severity": "info"
+    },
+    {
+      "id": "mag-1798774650597-810",
+      "time": "2027-01-01T03:37:30.597Z",
+      "action": "Prueba Online Completa",
+      "detail": "7 en línea · 1 limitados · 0 caídos · 0 auto-reparaciones.",
+      "severity": "info"
+    },
     {
       "id": "mag-1798773118891-732",
       "time": "2027-01-01T03:11:58.891Z",

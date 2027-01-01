@@ -335,13 +335,17 @@ export async function renderVariantPackage(params: {
         '-i',
         choirStemWav,
         '-filter_complex',
-        `[1:a]asplit=2[vlead][vsc];` +
-          `[0:a][vsc]sidechaincompress=threshold=0.025:ratio=3:attack=20:release=250[ducked];` +
-          `[ducked][vlead][2:a]amix=inputs=3:weights=1 1.45 0.45:normalize=0,loudnorm=I=-14:TP=-1.0:LRA=7[m]`,
+        `[0:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,asetpts=PTS-STARTPTS[bg];` +
+          `[1:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,asetpts=PTS-STARTPTS,asplit=2[vlead][vsc];` +
+          `[2:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,asetpts=PTS-STARTPTS[ch];` +
+          `[bg][vsc]sidechaincompress=threshold=0.025:ratio=3:attack=20:release=250[ducked];` +
+          `[ducked][vlead][ch]amix=inputs=3:weights=1 1.45 0.45:normalize=0,loudnorm=I=-14:TP=-1.0:LRA=7[m]`,
         '-map',
         '[m]',
         '-t',
         dsp.durationSec.toFixed(2),
+        '-ac',
+        '2',
         '-c:a',
         'libmp3lame',
         '-b:a',

@@ -539,13 +539,13 @@ export async function synthesizeFullStructuredVocals(params: {
   const chains = validParts
     .map(
       (p, idx) =>
-        `[${idx + 1}:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,` +
-        `${pitchPart}highpass=f=95,equalizer=f=3200:t=q:w=1.3:g=3.0,equalizer=f=240:t=q:w=1.0:g=-1.5,` +
-        `acompressor=threshold=-16dB:ratio=3.2:attack=6:release=120,adelay=${p.delayMs}|${p.delayMs}[vp${idx}]`
+        `[${idx + 1}:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,asetpts=PTS-STARTPTS,` +
+        `${pitchPart}aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,highpass=f=95,equalizer=f=3200:t=q:w=1.3:g=3.0,equalizer=f=240:t=q:w=1.0:g=-1.5,` +
+        `acompressor=threshold=-16dB:ratio=3.2:attack=6:release=120,adelay=${p.delayMs}|${p.delayMs},apad=whole_dur=${params.durationSec.toFixed(2)},atrim=0:${params.durationSec.toFixed(2)},aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo[vp${idx}]`
     )
     .join(';');
 
-  const mixInputs = `[0:a]atrim=duration=${params.durationSec.toFixed(2)}[sil];${validParts
+  const mixInputs = `[0:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,atrim=duration=${params.durationSec.toFixed(2)}[sil];${validParts
     .map((_, i) => `[vp${i}]`)
     .join('')}`;
 
@@ -1090,10 +1090,14 @@ Devuelve SOLO JSON:
               '-i', voc.leadWavPath,
               '-i', voc.choirWavPath!,
               '-filter_complex',
-              `[1:a]asplit=2[vl][vsc];[0:a][vsc]sidechaincompress=threshold=0.028:ratio=3:attack=18:release=240[dk];` +
-                `[dk][vl][2:a]amix=inputs=3:weights=1.0 1.48 0.42:normalize=0,loudnorm=I=-14:TP=-1.0:LRA=7[m]`,
+              `[0:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,asetpts=PTS-STARTPTS[bg];` +
+                `[1:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,asetpts=PTS-STARTPTS,asplit=2[vl][vsc];` +
+                `[2:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,asetpts=PTS-STARTPTS[ch];` +
+                `[bg][vsc]sidechaincompress=threshold=0.028:ratio=3:attack=18:release=240[dk];` +
+                `[dk][vl][ch]amix=inputs=3:weights=1.0 1.48 0.42:normalize=0,loudnorm=I=-14:TP=-1.0:LRA=7[m]`,
               '-map', '[m]',
               '-t', dsp.durationSec.toFixed(2),
+              '-ac', '2',
               '-c:a', 'libmp3lame', '-b:a', '256k', '-ar', '48000',
               outMasterMp3,
             ]
@@ -1101,10 +1105,13 @@ Devuelve SOLO JSON:
               '-i', mixWav,
               '-i', voc.leadWavPath,
               '-filter_complex',
-              `[1:a]asplit=2[vl][vsc];[0:a][vsc]sidechaincompress=threshold=0.028:ratio=3:attack=18:release=240[dk];` +
+              `[0:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,asetpts=PTS-STARTPTS[bg];` +
+                `[1:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,asetpts=PTS-STARTPTS,asplit=2[vl][vsc];` +
+                `[bg][vsc]sidechaincompress=threshold=0.028:ratio=3:attack=18:release=240[dk];` +
                 `[dk][vl]amix=inputs=2:weights=1.0 1.45:normalize=0,loudnorm=I=-14:TP=-1.0:LRA=7[m]`,
               '-map', '[m]',
               '-t', dsp.durationSec.toFixed(2),
+              '-ac', '2',
               '-c:a', 'libmp3lame', '-b:a', '256k', '-ar', '48000',
               outMasterMp3,
             ];

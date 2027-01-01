@@ -360,7 +360,7 @@ export async function renderSceneClipMp4(params: {
           '-i',
           vocalWavPath,
           '-filter_complex',
-          `[0:a]volume=0.35,apad[bg];[1:a]volume=1.35,apad[v];[bg][v]amix=inputs=2:duration=first:normalize=0,atrim=0:${durationSec},loudnorm=I=-14:TP=-1.5:LRA=11[out]`,
+          `[0:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,asetpts=PTS-STARTPTS,volume=0.35,apad[bg];[1:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,asetpts=PTS-STARTPTS,volume=1.35,apad[v];[bg][v]amix=inputs=2:duration=first:normalize=0,atrim=0:${durationSec},loudnorm=I=-14:TP=-1.5:LRA=11[out]`,
           '-map',
           '[out]',
           '-ar',

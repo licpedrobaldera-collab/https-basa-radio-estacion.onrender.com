@@ -557,34 +557,44 @@ export async function buildCinemaMasterAssets(params: {
           .synthesizeVocal(turn.line, rawVp, emotionHint, 'es-US', 'es', profile.geminiVoice)
           .catch(() => false);
 
-        if (ok && fs.existsSync(rawVp)) {
-          // Subtle pitch/formant polish guarantees distinct vocal character even on free fallback voices
+        if (ok && fs.existsSync(rawVp) && fs.statSync(rawVp).size > 512) {
+          // Subtle pitch/formant polish guarantees distinct vocal character + forced 48kHz stereo fltp so amix never reinitializes filters
           const pf = profile.fallbackPitchFactor;
           const remainingBudget = Math.max(1.2, dur - localCursor - 0.55);
-          await runFfmpegAsync(
+          const tunedOk = await runFfmpegAsync(
             [
               '-i', rawVp,
-              '-af', `aresample=48000,asetrate=48000*${pf.toFixed(3)},atempo=${(1 / pf).toFixed(3)},aresample=48000,acompressor=threshold=-18dB:ratio=3:attack=8:release=140`,
+              '-af', `aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,asetrate=48000*${pf.toFixed(3)},atempo=${(1 / pf).toFixed(3)},aresample=48000,aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,acompressor=threshold=-18dB:ratio=3:attack=8:release=140,asetpts=PTS-STARTPTS`,
               '-t', remainingBudget.toFixed(2),
-              '-c:a', 'libmp3lame', '-b:a', '96k', '-ar', '48000',
-              tunedVp,
+              '-ac', '2',
+              '-ar', '48000',
+              '-c:a', 'pcm_s16le',
+              tunedVp.replace(/\.mp3$/i, '.wav'),
             ],
             `voice_${i}_${t}`
           );
-          const finalPath = fs.existsSync(tunedVp) ? tunedVp : rawVp;
-          const clipLen = Math.min(remainingBudget, Math.max(1.2, probeDurationSec(finalPath) || 3.0));
-          allSpokenTurns.push({
-            sceneIdx: i,
-            speaker: turn.speaker,
-            line: turn.line,
-            localStartSec: localCursor,
-            localEndSec: Math.min(dur - 0.25, localCursor + clipLen),
-            absStartMs: Math.round((sceneAbsStartSec + localCursor) * 1000),
-            audioPath: finalPath,
-          });
-          speakersSet.add(turn.speaker);
-          spokenInScene += 1;
-          localCursor += clipLen + 0.38; // natural breath between characters
+          const tunedWav = tunedVp.replace(/\.mp3$/i, '.wav');
+          const finalPath = tunedOk && fs.existsSync(tunedWav) && fs.statSync(tunedWav).size > 512
+            ? tunedWav
+            : '';
+          if (finalPath) {
+            const probedLen = probeDurationSec(finalPath);
+            if (probedLen >= 0.4) {
+              const clipLen = Math.min(remainingBudget, Math.max(0.8, probedLen));
+              allSpokenTurns.push({
+                sceneIdx: i,
+                speaker: turn.speaker,
+                line: turn.line,
+                localStartSec: localCursor,
+                localEndSec: Math.min(dur - 0.25, localCursor + clipLen),
+                absStartMs: Math.round((sceneAbsStartSec + localCursor) * 1000),
+                audioPath: finalPath,
+              });
+              speakersSet.add(turn.speaker);
+              spokenInScene += 1;
+              localCursor += clipLen + 0.38; // natural breath between characters
+            }
+          }
         }
       }
 
@@ -607,23 +617,32 @@ export async function buildCinemaMasterAssets(params: {
     const targetTp = masterProfile === 'netflix_qc' ? -2.0 : -1.0;
 
     let audioOk = false;
-    if (hasNarrationVoice) {
+    const validSpokenTurns = allSpokenTurns.filter(
+      (v) => v.audioPath && fs.existsSync(v.audioPath) && fs.statSync(v.audioPath).size > 512
+    );
+    if (validSpokenTurns.length > 0) {
       const inputs: string[] = ['-i', rawScoreWav];
-      allSpokenTurns.forEach((v) => inputs.push('-i', v.audioPath));
+      validSpokenTurns.forEach((v) => inputs.push('-i', v.audioPath));
 
       const fParts: string[] = [
-        // Pro Studio Mixing Console EQ on orchestral/band score: clean 32Hz sub, cut 260Hz mud, carve 2.6kHz vocal pocket, warm 10.5kHz air shelf
-        `[0:a]aresample=48000,atrim=0:${targetSec},highpass=f=32,equalizer=f=260:t=q:w=1.2:g=-2.8,equalizer=f=2600:t=q:w=1.4:g=-2.4,treble=g=1.8:f=10500,volume=0.86[score_raw]`,
+        // Pro Studio Mixing Console EQ on orchestral/band score: lock format to 48kHz stereo fltp first so filtergraph never reinitializes
+        `[0:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,asetpts=PTS-STARTPTS,atrim=0:${targetSec},highpass=f=32,equalizer=f=260:t=q:w=1.2:g=-2.8,equalizer=f=2600:t=q:w=1.4:g=-2.4,treble=g=1.8:f=10500,volume=0.86[score_raw]`,
       ];
       const vLabels: string[] = [];
-      allSpokenTurns.forEach((v, idx) => {
+      validSpokenTurns.forEach((v, idx) => {
         const inpIdx = idx + 1;
-        fParts.push(`[${inpIdx}:a]aresample=48000,adelay=${v.absStartMs}|${v.absStartMs},highpass=f=85,equalizer=f=3200:t=q:w=1.1:g=2.2,volume=1.22[vl${idx}]`);
+        fParts.push(
+          `[${inpIdx}:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,asetpts=PTS-STARTPTS,adelay=${v.absStartMs}|${v.absStartMs},highpass=f=85,equalizer=f=3200:t=q:w=1.1:g=2.2,volume=1.22,apad=whole_dur=${targetSec},atrim=0:${targetSec},aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo[vl${idx}]`
+        );
         vLabels.push(`[vl${idx}]`);
       });
 
       // Combine all character dialogue tracks cleanly, split for sidechain trigger + voice bus
-      fParts.push(`${vLabels.join('')}amix=inputs=${vLabels.length}:duration=longest:normalize=0,apad=whole_dur=${targetSec},atrim=0:${targetSec},asplit=2[vox_bus][vox_sc]`);
+      if (vLabels.length === 1) {
+        fParts.push(`${vLabels[0]}asplit=2[vox_bus][vox_sc]`);
+      } else {
+        fParts.push(`${vLabels.join('')}amix=inputs=${vLabels.length}:duration=longest:normalize=0,apad=whole_dur=${targetSec},atrim=0:${targetSec},asplit=2[vox_bus][vox_sc]`);
+      }
       // Orchestra automatically ducks -9dB whenever a character speaks, swells back between scenes!
       fParts.push(`[score_raw][vox_sc]sidechaincompress=threshold=0.04:ratio=4.5:attack=45:release=380:makeup=1[score_ducked]`);
       // Analog-style stereo bus glue compressor + Broadcast EBU R128 (Streaming -14 LUFS OR Netflix QC -27 LUFS)
@@ -635,6 +654,7 @@ export async function buildCinemaMasterAssets(params: {
           '-filter_complex', fParts.join(';'),
           '-map', '[out]',
           '-t', String(targetSec),
+          '-ac', '2',
           '-c:a', 'libmp3lame', '-b:a', '192k', '-ar', '48000',
           masterAudioDisk,
         ],
@@ -646,8 +666,9 @@ export async function buildCinemaMasterAssets(params: {
       audioOk = await runFfmpegAsync(
         [
           '-i', rawScoreWav,
-          '-af', `highpass=f=32,equalizer=f=260:t=q:w=1.2:g=-2.4,treble=g=1.6:f=10500,acompressor=threshold=-16dB:ratio=2.2:attack=18:release=180,loudnorm=I=${targetLufs}:TP=${targetTp}:LRA=11`,
+          '-af', `aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,highpass=f=32,equalizer=f=260:t=q:w=1.2:g=-2.4,treble=g=1.6:f=10500,acompressor=threshold=-16dB:ratio=2.2:attack=18:release=180,loudnorm=I=${targetLufs}:TP=${targetTp}:LRA=11`,
           '-t', String(targetSec),
+          '-ac', '2',
           '-c:a', 'libmp3lame', '-b:a', '192k', '-ar', '48000',
           masterAudioDisk,
         ],

@@ -11,15 +11,15 @@
     "isRecording": true,
     "isPlaying": true,
     "autonomousMode": true,
-    "currentTitle": "ACORDES DE ORIGEN",
+    "currentTitle": "SINFÓNICA DE LA RAÍZ",
     "currentFormat": "Disco · 48kHz Master",
-    "currentMediaUrl": "/media/acordes_de_origen_48k_1798772493930_xgc3.mp3",
+    "currentMediaUrl": "/media/sinf_nica_de_la_ra_z_48k_1798774904361_tb34.mp3",
     "currentMediaType": "audio",
     "posterUrl": "/src/assets/images/cover_dembow_navidad_album_1796523356111.jpg",
     "queueCount": 110,
-    "cyclesCompleted": 64,
-    "uptimeSec": 2390,
-    "lastHeartbeatAt": "2027-01-01T03:01:50.908Z"
+    "cyclesCompleted": 70,
+    "uptimeSec": 2605,
+    "lastHeartbeatAt": "2027-01-01T03:41:58.757Z"
   },
   "lineB": {
     "lineId": "B",
@@ -30,17 +30,73 @@
     "isRecording": true,
     "isPlaying": true,
     "autonomousMode": true,
-    "currentTitle": "AQUÍ TIENES UNA PROPUESTA CON UN ENFOQUE MÁS AMBICIOSO Y REALISTA, HUYEN (Serie BASA x10)",
-    "currentFormat": "Original BASA Studio 8K · vs Vikings",
-    "currentMediaUrl": "/netflix_radar_media/basa-nf10x-1798772387618-755_trailer.mp4",
+    "currentTitle": "ATLANTIS 51-J: EL UMBRAL DEL ABISMO (Acción)",
+    "currentFormat": "Serie Autónoma NASA Omni x10",
+    "currentMediaUrl": "/media/el_lapiz_pesa_mas_que_el_pico_16x9.mp4",
     "currentMediaType": "video",
-    "posterUrl": "/netflix_radar_media/basa-nf10x-1798772387618-755_poster.jpg",
+    "posterUrl": "https://images-assets.nasa.gov/image/51j-s-002/51j-s-002~medium.jpg",
     "queueCount": 2,
-    "cyclesCompleted": 21,
-    "uptimeSec": 2390,
-    "lastHeartbeatAt": "2027-01-01T03:01:52.571Z"
+    "cyclesCompleted": 22,
+    "uptimeSec": 2605,
+    "lastHeartbeatAt": "2027-01-01T03:41:52.798Z"
   },
   "events": [
+    {
+      "id": "evt-1798774918757-186t",
+      "timestamp": "2027-01-01T03:41:58.757Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"SINFÓNICA DE LA RAÍZ\"."
+    },
+    {
+      "id": "evt-1798774904392-mzdg",
+      "timestamp": "2027-01-01T03:41:44.392Z",
+      "type": "live_record_air",
+      "sourceLine": "B",
+      "targetLine": "B",
+      "message": "Estudio B transmitiendo al aire mientras graba: \"ATLANTIS 51-J: EL UMBRAL DEL ABISMO (Acción)\"."
+    },
+    {
+      "id": "evt-1798774892772-lnk4",
+      "timestamp": "2027-01-01T03:41:32.772Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"ACORDES DE ORIGEN\"."
+    },
+    {
+      "id": "evt-1798774843886-b6we",
+      "timestamp": "2027-01-01T03:40:43.886Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"LATINO SCRIBE · EDICIÓN 1313\"."
+    },
+    {
+      "id": "evt-1798774762440-uq9y",
+      "timestamp": "2027-01-01T03:39:22.440Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"AQUÍ TIENES 10 TÍTULOS ÚNICOS INSPIRADOS EN ESA FUSIÓN VIBRANTE:\"."
+    },
+    {
+      "id": "evt-1798774730617-zbpq",
+      "timestamp": "2027-01-01T03:38:50.617Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"EL CIERRE DEL BLOCK · EDICIÓN 1293\"."
+    },
+    {
+      "id": "evt-1798774708628-8fu0",
+      "timestamp": "2027-01-01T03:38:28.628Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"EL CIBAO EN LA LUNA: CUANDO EL ACORDEÓN CONQUISTA EL FIRMAMENTO\"."
+    },
     {
       "id": "evt-1798772512571-40ux",
       "timestamp": "2027-01-01T03:01:52.571Z",
@@ -304,62 +360,6 @@
       "sourceLine": "A",
       "targetLine": "A",
       "message": "Estudio A transmitiendo al aire mientras graba: \"NOMBRAR EL TÍTULO DEL ÁLBUM...\"."
-    },
-    {
-      "id": "evt-1798634943624-lj3c",
-      "timestamp": "2026-12-30T12:49:03.624Z",
-      "type": "live_record_air",
-      "sourceLine": "B",
-      "targetLine": "B",
-      "message": "Estudio B transmitiendo al aire mientras graba: \"CHOOSIN TEXAS ELLA (PERICO RIPIAO)\"."
-    },
-    {
-      "id": "evt-1798634913855-l9tk",
-      "timestamp": "2026-12-30T12:48:33.855Z",
-      "type": "live_record_air",
-      "sourceLine": "A",
-      "targetLine": "A",
-      "message": "Estudio A transmitiendo al aire mientras graba: \"ALLÁ MIAMI: LA HISTORIA DETRÁS\"."
-    },
-    {
-      "id": "evt-1798634897394-hau4",
-      "timestamp": "2026-12-30T12:48:17.394Z",
-      "type": "live_record_air",
-      "sourceLine": "A",
-      "targetLine": "A",
-      "message": "Estudio A transmitiendo al aire mientras graba: \"TORMENTAS POTENTES: A MILLÓN EN LA ESQUINA\"."
-    },
-    {
-      "id": "evt-1798634851976-3ek9",
-      "timestamp": "2026-12-30T12:47:31.976Z",
-      "type": "live_record_air",
-      "sourceLine": "A",
-      "targetLine": "A",
-      "message": "Estudio A transmitiendo al aire mientras graba: \"LUTO TELEVISIÓN: EL LÁPIZ TRIUNFA\"."
-    },
-    {
-      "id": "evt-1798634836358-r61u",
-      "timestamp": "2026-12-30T12:47:16.358Z",
-      "type": "live_record_air",
-      "sourceLine": "A",
-      "targetLine": "A",
-      "message": "Estudio A transmitiendo al aire mientras graba: \"ALLÁ MIAMI: RETUMBA EN LA CIUDAD\"."
-    },
-    {
-      "id": "evt-1798596251659-qxch",
-      "timestamp": "2026-12-30T02:04:11.659Z",
-      "type": "live_record_air",
-      "sourceLine": "B",
-      "targetLine": "B",
-      "message": "Estudio B transmitiendo al aire mientras graba: \"SEÑAL REAL: BEYOND BLACK MIRROR (BASA x20)\"."
-    },
-    {
-      "id": "evt-1798596250487-yfbm",
-      "timestamp": "2026-12-30T02:04:10.487Z",
-      "type": "live_record_air",
-      "sourceLine": "B",
-      "targetLine": "B",
-      "message": "Estudio B transmitiendo al aire mientras graba: \"SEÑAL REAL: BEYOND BLACK MIRROR (BASA x10)\"."
     }
   ]
 }
