@@ -366,15 +366,25 @@ function applyRoomReverbAndMaster(
     }
   }
 
+  // 30 Hz studio high-pass cleanup so kicks & bass stay tight and punchy without mud
+  const hpA = Math.exp((-2 * Math.PI * 30) / SAMPLE_RATE);
+  let xL = 0, yL = 0, xR = 0, yR = 0;
+  for (let i = 0; i < len; i++) {
+    const oL = hpA * (yL + left[i] - xL);
+    xL = left[i]; yL = oL; left[i] = oL;
+    const oR = hpA * (yR + right[i] - xR);
+    xR = right[i]; yR = oR; right[i] = oR;
+  }
+
   // Soft-knee analog-style saturation + peak normalize cleanly
   let peak = 0.001;
   for (let i = 0; i < len; i++) {
-    left[i] = Math.tanh(left[i] * 0.95);
-    right[i] = Math.tanh(right[i] * 0.95);
+    left[i] = Math.tanh(left[i] * 0.94);
+    right[i] = Math.tanh(right[i] * 0.94);
     const p = Math.max(Math.abs(left[i]), Math.abs(right[i]));
     if (p > peak) peak = p;
   }
-  const norm = Math.min(1.25, targetPeak / peak);
+  const norm = Math.min(1.22, targetPeak / peak);
   for (let i = 0; i < len; i++) {
     left[i] *= norm;
     right[i] *= norm;
@@ -425,148 +435,159 @@ interface StyleGroove {
 }
 
 const STYLE_GROOVES: Record<ProSynthPreset, StyleGroove> = {
+  // Authentic Dominican Bachata 4/4 (Derecho/Majao): Martillo bongo slap on beat 4, güira 8ths, sparse requinto motif
   bachata: {
     kick:  [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0],
     hat:   [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0],
     snare: [0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,1,0],
-    perc:  [0,1,0,1, 1,0,1,1, 0,1,0,1, 1,0,1,1], // Bongo martillo
-    bass:  [1,0,0,2, 0,0,1,0, 0,0,3,0, 1,0,2,0],
-    chord: [2,0,2,0, 2,0,2,0, 2,0,2,0, 2,0,2,0],
-    lead:  [0,2,4,2, 5,4,2,0, 1,3,5,4, 2,4,6,4],
-    swing: 0.03,
+    perc:  [0,1,0,1, 1,0,1,0, 0,1,0,1, 1,0,1,1],
+    bass:  [1,0,0,0, 0,0,2,0, 1,0,0,0, 0,0,2,0],
+    chord: [1,0,0,0, 2,0,0,2, 1,0,0,0, 2,0,0,0],
+    lead:  [0,-1,-1,2, -1,4,-1,-1, -1,-1,2,-1, 1,-1,0,-1],
+    swing: 0.035,
     bassStyle: 'electric',
     chordInst: 'guitar',
     leadInst: 'guitar',
   },
+  // Authentic Dominican Dembow 4/4 (tumpa-tumpa tresillo snare on 1-a, 2-and, 3-a, 4-and!)
   dembow: {
-    kick:  [1,0,0,0, 0,0,1,0, 0,0,1,0, 0,0,0,0],
-    hat:   [1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1],
-    snare: [0,0,0,1, 0,0,0,0, 0,0,0,1, 1,0,0,1],
-    perc:  [0,0,1,0, 0,0,0,1, 0,0,1,0, 0,1,0,0],
-    bass:  [1,0,0,0, 0,0,3,0, 0,0,1,0, 0,0,2,0],
-    chord: [1,0,0,0, 0,0,2,0, 0,0,1,0, 0,0,0,0],
-    lead:  [0,-1,2,-1, 4,-1,1,-1, 0,-1,3,-1, 5,-1,2,-1],
+    kick:  [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0],
+    hat:   [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0],
+    snare: [0,0,0,1, 0,0,1,0, 0,0,0,1, 0,0,1,0],
+    perc:  [0,0,0,0, 0,0,0,1, 0,0,0,0, 0,1,0,0],
+    bass:  [1,0,0,0, 0,0,3,0, 1,0,0,0, 0,0,2,0],
+    chord: [1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0],
+    lead:  [0,-1,-1,-1, 2,-1,4,-1, -1,-1,-1,-1, 3,-1,0,-1],
     swing: 0.02,
     bassStyle: 'sub808',
     chordInst: 'piano',
     leadInst: 'brass',
   },
+  // Authentic Merengue Típico / Perico Ripiao (fast 4/4 güira + tambora + syncopated accordion jaleo)
   ripiao: {
     kick:  [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0],
     hat:   [1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1],
-    snare: [0,0,1,0, 0,1,0,0, 0,0,1,0, 0,1,1,0],
-    perc:  [1,0,1,1, 0,1,1,0, 1,0,1,1, 0,1,1,0],
-    bass:  [1,0,0,2, 1,0,2,0, 1,0,0,2, 1,0,3,0],
-    chord: [1,0,2,0, 1,0,2,0, 1,0,2,0, 1,0,2,0],
-    lead:  [0,1,2,4, 2,1,0,2, 4,5,4,2, 1,2,4,2],
-    swing: 0.01,
+    snare: [0,0,1,0, 0,0,1,0, 0,0,1,0, 0,1,0,1],
+    perc:  [1,0,0,1, 0,0,1,0, 1,0,0,1, 0,0,1,0],
+    bass:  [1,0,0,0, 2,0,0,0, 1,0,0,0, 2,0,3,0],
+    chord: [1,0,0,2, 0,0,1,0, 0,0,2,0, 1,0,0,0],
+    lead:  [0,-1,2,4, -1,-1,2,-1, 4,-1,2,1, -1,0,-1,-1],
+    swing: 0.015,
     bassStyle: 'electric',
     chordInst: 'accordion',
     leadInst: 'accordion',
   },
+  // Authentic Merengue de Calle / Mambo (strong brass stabs on off-beats + tight tambora)
   mambo: {
     kick:  [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0],
     hat:   [1,0,1,1, 1,0,1,1, 1,0,1,1, 1,0,1,1],
     snare: [0,0,1,0, 0,0,1,0, 0,0,1,0, 0,1,0,1],
     perc:  [1,0,0,1, 0,0,1,0, 0,0,1,0, 1,0,0,0],
-    bass:  [1,0,2,0, 1,0,2,0, 1,0,2,0, 1,0,3,0],
-    chord: [1,0,0,1, 0,0,1,0, 0,1,0,0, 1,0,0,0],
-    lead:  [0,-1,2,4, -1,4,2,-1, 0,2,4,5, -1,4,2,0],
+    bass:  [1,0,0,0, 2,0,0,0, 1,0,0,0, 2,0,3,0],
+    chord: [1,0,0,1, 0,0,0,0, 0,0,1,0, 0,0,0,0],
+    lead:  [0,-1,-1,2, -1,-1,4,-1, -1,-1,2,-1, 4,-1,-1,-1],
     swing: 0.01,
     bassStyle: 'electric',
     chordInst: 'piano',
     leadInst: 'brass',
   },
+  // Authentic Salsa (3-2 Son Clave + anticipated Tumbao bass + real syncopated Montuno!)
   salsa: {
     kick:  [1,0,0,0, 0,0,1,0, 0,0,0,0, 0,0,1,0],
     hat:   [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0],
     snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,1,0],
     perc:  [1,0,0,1, 0,0,1,0, 0,0,1,0, 1,0,0,0],
-    bass:  [0,0,0,2, 0,0,1,0, 0,0,0,2, 0,0,3,0],
-    chord: [1,0,2,1, 0,2,1,0, 2,0,1,2, 0,1,0,2],
-    lead:  [0,-1,2,-1, 4,-1,5,-1, 4,-1,2,-1, 1,-1,0,-1],
-    swing: 0.02,
+    bass:  [0,0,0,0, 0,0,2,0, 0,0,0,0, 1,0,0,0],
+    chord: [1,0,0,2, 0,0,1,0, 0,2,0,0, 1,0,2,0],
+    lead:  [0,-1,-1,2, -1,-1,4,-1, -1,-1,-1,-1, 2,-1,0,-1],
+    swing: 0.025,
     bassStyle: 'upright',
     chordInst: 'piano',
     leadInst: 'brass',
   },
+  // Authentic Classic Reggaetón 4/4 (kick on 1-2-3-4 + tresillo dembow snare)
   reggaeton: {
     kick:  [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0],
-    hat:   [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,1],
+    hat:   [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0],
     snare: [0,0,0,1, 0,0,1,0, 0,0,0,1, 0,0,1,0],
     perc:  [0,1,0,0, 0,0,0,1, 0,1,0,0, 0,0,0,0],
-    bass:  [1,0,0,1, 0,0,2,0, 1,0,0,1, 0,0,2,0],
-    chord: [1,0,0,2, 0,0,1,0, 0,0,2,0, 1,0,0,0],
-    lead:  [0,-1,-1,2, -1,4,-1,-1, 3,-1,-1,1, -1,2,-1,0],
+    bass:  [1,0,0,0, 0,0,2,0, 1,0,0,0, 0,0,2,0],
+    chord: [1,0,0,0, 0,0,0,0, 2,0,0,0, 0,0,0,0],
+    lead:  [0,-1,-1,-1, -1,-1,2,-1, 4,-1,-1,-1, 2,-1,-1,-1],
     swing: 0.02,
     bassStyle: 'sub808',
     chordInst: 'piano',
     leadInst: 'guitar',
   },
+  // Modern Trap / Drill (half-time snare on beat 3, rolling hats, heavy 808 glides)
   trap_drill: {
     kick:  [1,0,0,0, 0,0,0,1, 0,0,1,0, 0,0,0,0],
-    hat:   [1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1],
-    snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
-    perc:  [0,0,1,0, 0,0,0,0, 0,1,0,1, 0,0,0,1],
+    hat:   [1,1,1,1, 1,0,1,1, 1,1,1,1, 1,0,1,1],
+    snare: [0,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0],
+    perc:  [0,0,1,0, 0,0,0,0, 0,0,0,1, 0,0,0,1],
     bass:  [1,0,0,0, 0,0,0,3, 0,0,1,0, 0,0,2,0],
-    chord: [1,0,0,0, 0,0,0,0, 2,0,0,0, 0,0,0,0],
-    lead:  [0,-1,-1,2, -1,-1,4,-1, 0,-1,-1,3, -1,5,-1,-1],
+    chord: [1,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0],
+    lead:  [0,-1,-1,-1, -1,-1,2,-1, -1,-1,-1,-1, 4,-1,-1,-1],
     swing: 0.01,
     bassStyle: 'sub808',
     chordInst: 'piano',
     leadInst: 'piano',
   },
+  // Authentic Afrobeat / Amapiano pocket (log drum bounce + syncopated guitar)
   afrobeat: {
     kick:  [1,0,0,0, 0,0,1,0, 0,0,1,0, 0,0,0,0],
-    hat:   [1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1],
+    hat:   [1,0,1,1, 1,0,1,0, 1,0,1,1, 1,0,1,0],
     snare: [0,0,0,1, 0,0,0,0, 0,0,0,1, 0,0,1,0],
     perc:  [1,0,0,1, 0,0,1,0, 0,0,1,0, 1,0,0,0],
-    bass:  [1,0,0,2, 0,0,1,0, 0,0,3,0, 0,2,0,0],
-    chord: [1,0,0,2, 0,0,1,0, 0,0,2,0, 0,0,0,0],
-    lead:  [0,-1,2,4, -1,2,-1,0, 1,-1,3,5, -1,4,2,-1],
-    swing: 0.05,
+    bass:  [1,0,0,2, 0,0,0,0, 0,0,3,0, 0,2,0,0],
+    chord: [1,0,0,0, 0,0,2,0, 0,0,0,0, 2,0,0,0],
+    lead:  [0,-1,-1,2, -1,-1,4,-1, -1,-1,2,-1, 1,-1,-1,-1],
+    swing: 0.06,
     bassStyle: 'logdrum',
     chordInst: 'guitar',
     leadInst: 'guitar',
   },
+  // Smooth Neo-Soul R&B / Jazz (swung pocket, warm Rhodes chords, sparse phrasing)
   rnb_jazz: {
     kick:  [1,0,0,0, 0,0,0,1, 0,0,1,0, 0,0,0,0],
     hat:   [1,0,1,0, 1,0,1,1, 1,0,1,0, 1,0,1,0],
     snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
     perc:  [0,0,1,0, 0,0,0,0, 0,0,0,1, 0,0,0,0],
-    bass:  [1,0,0,0, 0,0,2,0, 1,0,0,3, 0,0,2,0],
-    chord: [1,0,0,0, 0,0,2,0, 1,0,0,0, 0,0,2,0],
-    lead:  [0,-1,2,-1, 4,5,-1,2, -1,3,-1,1, 2,-1,4,-1],
-    swing: 0.08,
+    bass:  [1,0,0,0, 0,0,2,0, 1,0,0,0, 0,0,2,0],
+    chord: [1,0,0,0, 0,0,0,0, 2,0,0,0, 0,0,0,0],
+    lead:  [0,-1,-1,-1, 4,-1,-1,-1, -1,-1,2,-1, -1,-1,1,-1],
+    swing: 0.11,
     bassStyle: 'upright',
     chordInst: 'piano',
     leadInst: 'guitar',
   },
+  // Clean Pop / Rock 4/4 anthem (kick 1 & 3, backbeat snare 2 & 4, driving 8th bass)
   pop_rock: {
     kick:  [1,0,0,0, 0,0,0,0, 1,0,1,0, 0,0,0,0],
     hat:   [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0],
     snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
     perc:  [0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,1,0],
-    bass:  [1,0,1,0, 1,0,2,0, 1,0,1,0, 3,0,2,0],
-    chord: [1,0,2,0, 1,0,2,0, 1,0,2,0, 1,0,2,0],
-    lead:  [0,-1,2,-1, 4,-1,4,2, 0,-1,2,-1, 5,-1,4,-1],
+    bass:  [1,0,1,0, 1,0,2,0, 1,0,1,0, 2,0,1,0],
+    chord: [1,0,0,0, 2,0,0,0, 1,0,0,0, 2,0,0,0],
+    lead:  [0,-1,-1,-1, 2,-1,4,-1, -1,-1,-1,-1, 5,-1,4,-1],
     swing: 0,
     bassStyle: 'electric',
     chordInst: 'guitar',
     leadInst: 'piano',
   },
+  // Cinematic Orchestral 4/4 (sparse brass swells & timpani, ZERO frantic piano notes)
   orchestral: {
     kick:  [1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0],
-    hat:   [0,0,0,0, 0,0,0,0, 0,0,0,0, 1,0,0,0],
-    snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,1],
-    perc:  [1,0,0,0, 0,0,1,0, 0,0,0,0, 0,0,0,0],
+    hat:   [0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0],
+    snare: [0,0,0,0, 0,0,0,0, 0,0,0,0, 1,0,0,0],
+    perc:  [1,0,0,0, 0,0,0,0, 0,0,1,0, 0,0,0,0],
     bass:  [1,0,0,0, 0,0,0,0, 2,0,0,0, 0,0,0,0],
-    chord: [1,0,0,0, 0,0,0,0, 2,0,0,0, 0,0,0,0],
-    lead:  [0,-1,-1,2, -1,-1,4,-1, 5,-1,-1,4, -1,-1,2,-1],
+    chord: [1,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0],
+    lead:  [0,-1,-1,-1, -1,-1,-1,-1, 4,-1,-1,-1, -1,-1,-1,-1],
     swing: 0,
     bassStyle: 'upright',
     chordInst: 'brass',
-    leadInst: 'piano',
+    leadInst: 'brass',
   },
 };
 

@@ -13,6 +13,7 @@ export interface NetflixTrendItem {
   posterUrl: string;
   officialUrl: string;
   sourceTag: 'Streaming Hoy' | 'Top Netflix Radar';
+  country?: string;
   detectedAt: string;
 }
 
@@ -73,6 +74,10 @@ export interface BasaSeriesEpisode {
   synopsis: string;
   realisticHook: string;
   aiFeatureUsed: string;
+  act?: string;
+  tensionLevel?: number;
+  musicCue?: string;
+  keyCharacters?: string[];
   scenes: BasaSeriesScene[];
 }
 
@@ -210,23 +215,44 @@ function classifyAiCapability(text: string): AiCapabilityTag {
   return 'LLM & Agentes';
 }
 
+const GLOBAL_COUNTRY_FEEDS: { code: string; label: string }[] = [
+  { code: 'US', label: '🇺🇸 EE. UU.' },
+  { code: 'ES', label: '🇪🇸 España' },
+  { code: 'KR', label: '🇰🇷 Corea del Sur' },
+  { code: 'JP', label: '🇯🇵 Japón' },
+  { code: 'MX', label: '🇲🇽 México' },
+  { code: 'BR', label: '🇧🇷 Brasil' },
+  { code: 'GB', label: '🇬🇧 Reino Unido' },
+  { code: 'FR', label: '🇫🇷 Francia' },
+  { code: 'DE', label: '🇩🇪 Alemania' },
+  { code: 'IN', label: '🇮🇳 India' },
+];
+
 export async function scanNetflixTrendsLive(): Promise<NetflixTrendItem[]> {
   const now = new Date().toISOString();
   const today = now.slice(0, 10);
   const seedA = NETFLIX_SEARCH_SEEDS[Math.floor(Math.random() * NETFLIX_SEARCH_SEEDS.length)];
   const seedB = NETFLIX_SEARCH_SEEDS[(NETFLIX_SEARCH_SEEDS.indexOf(seedA) + 3) % NETFLIX_SEARCH_SEEDS.length];
+  // Rotate 3 international country feeds alongside US/Global every scan for broad worldwide coverage
+  const cIdx = new Date().getMinutes() % GLOBAL_COUNTRY_FEEDS.length;
+  const countryFeeds = [
+    GLOBAL_COUNTRY_FEEDS[cIdx],
+    GLOBAL_COUNTRY_FEEDS[(cIdx + 2) % GLOBAL_COUNTRY_FEEDS.length],
+    GLOBAL_COUNTRY_FEEDS[(cIdx + 5) % GLOBAL_COUNTRY_FEEDS.length],
+  ];
 
-  const [webSched, searchA, searchB, page0] = await Promise.all([
+  const [webSched, searchA, searchB, page0, ...countryScheds] = await Promise.all([
     fetchJsonSafe(`https://api.tvmaze.com/schedule/web?date=${today}`, 5500),
     fetchJsonSafe(`https://api.tvmaze.com/search/shows?q=${encodeURIComponent(seedA)}`, 5000),
     fetchJsonSafe(`https://api.tvmaze.com/search/shows?q=${encodeURIComponent(seedB)}`, 5000),
     fetchJsonSafe('https://api.tvmaze.com/shows?page=0', 5500),
+    ...countryFeeds.map((cf) => fetchJsonSafe(`https://api.tvmaze.com/schedule?country=${cf.code}&date=${today}`, 4500)),
   ]);
 
   const seen = new Set<string>();
   const out: NetflixTrendItem[] = [];
 
-  const pushShow = (show: any, sourceTag: NetflixTrendItem['sourceTag']) => {
+  const pushShow = (show: any, sourceTag: NetflixTrendItem['sourceTag'], countryHint?: string) => {
     if (!show?.id || !show?.name) return;
     const key = String(show.id);
     if (seen.has(key)) return;
@@ -235,6 +261,8 @@ export async function scanNetflixTrendsLive(): Promise<NetflixTrendItem[]> {
     const netName = show.webChannel?.name || show.network?.name || 'Streaming Global';
     const poster = show.image?.original || show.image?.medium || '';
     if (!poster) return;
+    const netCountry = show.network?.country?.name || show.webChannel?.country?.name;
+    const countryLabel = countryHint || netCountry || 'Global';
 
     out.push({
       id: `tvm-${show.id}`,
@@ -242,17 +270,17 @@ export async function scanNetflixTrendsLive(): Promise<NetflixTrendItem[]> {
       platform: String(netName),
       genres: Array.isArray(show.genres) && show.genres.length > 0 ? show.genres.slice(0, 3) : ['Drama'],
       rating: typeof show.rating?.average === 'number' ? show.rating.average : null,
-      language: String(show.language || 'English'),
+      language: String(show.language || 'Global'),
       premiered: String(show.premiered || today).slice(0, 10),
       summary: stripHtml(show.summary || `${show.name} — serie de alto impacto en ${netName}.`).slice(0, 260),
       posterUrl: String(poster).replace(/^http:\/\//i, 'https://'),
       officialUrl: String(show.url || 'https://www.tvmaze.com'),
       sourceTag,
+      country: countryLabel,
       detectedAt: now,
     });
   };
 
-  // 1. Curated iconic Netflix search hits
   for (const list of [searchA, searchB]) {
     if (Array.isArray(list)) {
       list.slice(0, 4).forEach((entry: any) => {
@@ -261,19 +289,26 @@ export async function scanNetflixTrendsLive(): Promise<NetflixTrendItem[]> {
     }
   }
 
-  // 2. Live streaming premieres today (prioritize Netflix / Max / Apple TV+ / Prime)
+  countryScheds.forEach((sched, idx) => {
+    if (Array.isArray(sched)) {
+      const cLabel = countryFeeds[idx]?.label || 'Global';
+      sched.slice(0, 3).forEach((ep: any) => {
+        if (ep?.show) pushShow(ep.show, 'Streaming Hoy', cLabel);
+      });
+    }
+  });
+
   if (Array.isArray(webSched)) {
     const preferred = webSched.filter((ep: any) => {
       const ch = String(ep?._embedded?.show?.webChannel?.name || '').toLowerCase();
       return /netflix|apple|max|prime|disney|hulu/.test(ch);
     });
     const fallbackSched = webSched.slice(0, 8);
-    [...preferred, ...fallbackSched].slice(0, 10).forEach((ep: any) => {
+    [...preferred, ...fallbackSched].slice(0, 8).forEach((ep: any) => {
       if (ep?._embedded?.show) pushShow(ep._embedded.show, 'Streaming Hoy');
     });
   }
 
-  // 3. Top rated Netflix originals from catalog page 0
   if (Array.isArray(page0)) {
     const nf = page0.filter((sh: any) => {
       const ch = String(sh?.webChannel?.name || sh?.network?.name || '').toLowerCase();
@@ -282,7 +317,6 @@ export async function scanNetflixTrendsLive(): Promise<NetflixTrendItem[]> {
     nf.slice(0, 6).forEach((sh: any) => pushShow(sh, 'Top Netflix Radar'));
   }
 
-  // Sort Netflix first, then highest rating
   return out
     .sort((a, b) => {
       const aNf = a.platform.toLowerCase().includes('netflix') ? 1 : 0;
@@ -290,7 +324,7 @@ export async function scanNetflixTrendsLive(): Promise<NetflixTrendItem[]> {
       if (aNf !== bNf) return bNf - aNf;
       return (b.rating || 0) - (a.rating || 0);
     })
-    .slice(0, 16);
+    .slice(0, 20);
 }
 
 export async function detectDailyAiFeaturesLive(): Promise<AiFeatureDetection[]> {
@@ -421,9 +455,11 @@ export function buildBasaSeriesBibleTxt(s: BasaNetflixSeriesRecord): string {
   const epTxt = s.episodes
     .map(
       (ep) =>
-        `\n--- EPISODIO ${ep.episodeNumber}: ${ep.title} (${ep.duration}) ---\n` +
+        `\n--- EPISODIO ${ep.episodeNumber}: ${ep.title} (${ep.duration})${ep.act ? ` [${ep.act}]` : ''}${ep.tensionLevel ? ` · Tensión ${ep.tensionLevel}/10` : ''} ---\n` +
         `Sinopsis: ${ep.synopsis}\n` +
         `Gancho realista: ${ep.realisticHook}\n` +
+        `${ep.keyCharacters?.length ? `Personajes clave: ${ep.keyCharacters.join(', ')}\n` : ''}` +
+        `${ep.musicCue ? `Cue musical BASA: ${ep.musicCue}\n` : ''}` +
         `Tecnología IA aplicada: ${ep.aiFeatureUsed}\n` +
         ep.scenes
           .map(
@@ -600,12 +636,17 @@ export class NetflixRadarManager {
     trendId?: string;
     customPremise?: string;
     formatKind?: 'serie' | 'pelicula';
+    episodeCount?: number;
     generateJsonWithGemini: (prompt: string, timeoutMs?: number) => Promise<any | null>;
     generateTextWithPollinations: (prompt: string, timeoutMs?: number) => Promise<string | null>;
   }): Promise<BasaNetflixSeriesRecord> {
     if (this.state.netflixTrends.length === 0 || this.state.aiFeatures.length === 0) {
       await this.scanAllMonitors();
     }
+    const targetEpisodeCount =
+      params.formatKind === 'pelicula'
+        ? 3
+        : Math.max(3, Math.min(37, Math.round(Number(params.episodeCount) || 3)));
 
     const refTrend =
       (params.trendId && this.state.netflixTrends.find((t) => t.id === params.trendId)) ||
@@ -720,6 +761,15 @@ export class NetflixRadarManager {
       },
     ];
 
+    let cast: { name: string; role: string; profile: string }[] = [
+      { name: 'Lic. Pedro Baldera', role: 'Showrunner / Director Forense', profile: 'Rigor investigativo, humanidad y visión tecnológica.' },
+      { name: 'Dra. Elena Vidal', role: 'Protagonista / Científica IA', profile: 'Natural, brillante, escéptica ante el humo tecnológico.' },
+      { name: 'Mateo Cruz', role: 'Productor de Campo & Estratega', profile: 'Conecta la calle real con la narrativa internacional.' },
+      { name: 'Valeria Montes', role: 'Fiscal Internacional & Aliada', profile: 'Desarma redes de poder con pruebas verificables.' },
+      { name: 'Comandante Marcos Reyes', role: 'Jefe de Inteligencia Cibernética', profile: 'Frío bajo presión, atrapado entre el deber y la verdad.' },
+      { name: 'Sofía Almonte', role: 'Analista de Señales & Acústica Forense', profile: 'Detecta manipulaciones en audio, video y datos satelitales.' },
+    ];
+
     const aiPrompt = `Eres Showrunner ganador del Emmy + Director de Cine 8K en BASA STUDIO (Lic. Pedro Baldera).
 Analizas una serie tendencia (${refTrend.platform}): "${refTrend.title}" (${safeGenre}, rating ${refTrend.rating ?? 'N/A'}).
 Sinopsis referencia: "${refTrend.summary.slice(0, 180)}"
@@ -728,11 +778,15 @@ NUEVAS FUNCIONES IA DETECTADAS HOY: ${aiSummary}
 EVIDENCIA CIENTÍFICA/EDUCATIVA HOY: ${sciSummary}
 
 Crea una serie ORIGINAL (legalmente distinta, no copia, con nombre propio) 10 VECES SUPERIOR: más humana, diálogos naturales (no robóticos), mayor realismo tecnológico, cinematográfico y educativo.
+Diseña un elenco de 6 personajes memorables e intensos creados según la necesidad dramática de la historia (además de Lic. Pedro Baldera como Showrunner/Director).
 Devuelve SOLO JSON válido:
 {
   "title": "TITULO ORIGINAL EN MAYUSCULAS",
   "logline": "frase gancho cinematográfica natural",
   "synopsis": "sinopsis realista, emocionante y educativa",
+  "cast": [
+    { "name": "Nombre Realista", "role": "Rol dramático", "profile": "Conflicto interno y evolución en la temporada" }
+  ],
   "episodes": [
     { "episodeNumber": 1, "title": "Ep 1", "synopsis": "sinopsis Ep 1", "dialogueSample": "línea de diálogo ultra natural" },
     { "episodeNumber": 2, "title": "Ep 2", "synopsis": "sinopsis Ep 2", "dialogueSample": "línea de diálogo ultra natural" },
@@ -740,11 +794,27 @@ Devuelve SOLO JSON válido:
   ]
 }`;
 
-    const gem = await params.generateJsonWithGemini(aiPrompt, 8500).catch(() => null);
+    const gem = await params.generateJsonWithGemini(aiPrompt, 12000).catch(() => null);
     if (gem?.title && gem?.synopsis) {
       title = String(gem.title).toUpperCase().slice(0, 72);
       logline = String(gem.logline || logline);
       synopsis = String(gem.synopsis || synopsis);
+      if (Array.isArray(gem.cast) && gem.cast.length >= 3) {
+        const parsedCast = gem.cast
+          .filter((c: any) => c && c.name && c.role)
+          .slice(0, 7)
+          .map((c: any) => ({
+            name: String(c.name).trim().slice(0, 60),
+            role: String(c.role).trim().slice(0, 70),
+            profile: String(c.profile || 'Evolución dramática clave en la temporada.').trim().slice(0, 180),
+          }));
+        if (parsedCast.length >= 3) {
+          cast = [
+            { name: 'Lic. Pedro Baldera', role: 'Showrunner / Director Forense', profile: 'Rigor investigativo, humanidad y visión tecnológica.' },
+            ...parsedCast.filter((c: any) => !/baldera/i.test(c.name)),
+          ].slice(0, 8);
+        }
+      }
       if (Array.isArray(gem.episodes) && gem.episodes.length >= 2) {
         episodes = episodes.map((baseEp, idx) => {
           const gEp = gem.episodes[idx];
@@ -754,7 +824,7 @@ Devuelve SOLO JSON válido:
             nextScenes[0] = {
               ...nextScenes[0],
               dialogue: [
-                { ...nextScenes[0].dialogue[0], line: String(gEp.dialogueSample).slice(0, 220) },
+                { ...nextScenes[0].dialogue[0], speaker: cast[1]?.name || nextScenes[0].dialogue[0].speaker, line: String(gEp.dialogueSample).slice(0, 220) },
                 ...nextScenes[0].dialogue.slice(1),
               ],
             };
@@ -777,9 +847,10 @@ Devuelve SOLO JSON válido:
         .catch(() => null);
       if (pol && pol.includes('|')) {
         const [pT, ...pR] = pol.split('|');
-        const cT = pT.replace(/["*#]/g, '').trim().toUpperCase().slice(0, 72);
-        const cS = pR.join(' ').trim().slice(0, 360);
-        if (cT.length >= 5 && cS.length >= 20) {
+        const cT = pT.replace(/["*#]/g, '').replace(/^(t[ií]tulo|nombre)\s*:\s*/i, '').trim().toUpperCase().slice(0, 72);
+        const cS = pR.join(' ').replace(/\*+/g, '').replace(/^(sinopsis|resumen)\s*:?\s*/i, '').trim().slice(0, 360);
+        const isFiller = /aqu[ií]\s+tienes|por\s+supuesto|claro,|te\s+presento|propuesta\s+con\s+un/i.test(cT);
+        if (!isFiller && cT.length >= 5 && cS.length >= 20) {
           title = cT;
           synopsis = cS;
           engineUsed = 'Pollinations Free LLM + Live TVmaze/HF/OpenAlex/NASA';
@@ -787,14 +858,196 @@ Devuelve SOLO JSON válido:
       }
     }
 
+    // Expand cleanly to full multi-episode series (up to 37 chapters) with Act I–IV AI scripting & locked BASA music cues
+    if (targetEpisodeCount > 3) {
+      const MUSIC_CUES_POOL = [
+        'Tensión Orquestal 4/4 · 92 BPM · -27 LUFS QC',
+        'Suspenso Pulso Grave 4/4 · 110 BPM · Abbey Road Bus',
+        'Bachata Tradicional Nocturna 4/4 · 128 BPM · Bongó + Requinto',
+        'Merengue de Orquesta Clímax 2/4 · 140 BPM · Metales L-C-R',
+        'Drama Cuerdas Legato 3/4 · 76 BPM · Dolby Atmos 7.1.4',
+        'Merengue Típico Raíz 2/4 · 148 BPM · Tambora + Güira',
+        'Bachata Moderna Urbana 4/4 · 132 BPM · -14 LUFS Master',
+        'Épico Híbrido Taiko + Coro 4/4 · 124 BPM · Sub HPF 32Hz',
+      ];
+      const LOCATIONS_POOL = [
+        'Sala de Crisis & Laboratorio BASA (Santo Domingo, Noche)',
+        'Observatorio Astronómico de Alta Montaña (Amanecer)',
+        'Puerto Internacional de Contenedores (Lluvia Anamórfica)',
+        'Tribunal Federal & Sala de Evidencias Digitales',
+        'Centro de Transmisión Satelital (Estudio 8K)',
+        'Azotea Urbana del Caribe (Hora Azul)',
+        'Archivo Subterráneo de Servidores y Cintas Forenses',
+        'Auditorio Científico Global en Vivo',
+      ];
+      const CAMERAS_POOL = [
+        'RED V-Raptor 8K · 35mm Anamórfico · 24fps Dolby Vision',
+        'ARRI Alexa 35 · 50mm Prime · Luz práctica fría/dorada',
+        'Sony Venice 2 · Plano secuencia 24mm IMAX · HDR10',
+        'Blackmagic URSA Cine 12K · Contraluz natural editorial',
+      ];
+      const getActInfo = (epNum: number) => {
+        const ratio = epNum / targetEpisodeCount;
+        if (ratio <= 0.25) return { act: 'Acto I · Detonación', baseTension: 5 + Math.round((epNum / Math.max(1, targetEpisodeCount * 0.25)) * 2) };
+        if (ratio <= 0.52) return { act: 'Acto II · Escalada y Conspiración', baseTension: 7 + (epNum % 2) };
+        if (ratio <= 0.79) return { act: 'Acto III · Revelación y Crisis', baseTension: 8 + (epNum % 2) };
+        return { act: 'Acto IV · Clímax y Desenlace', baseTension: epNum === targetEpisodeCount ? 10 : 9 };
+      };
+
+      const castNames = cast.map((c) => c.name);
+      const actRanges: { label: string; start: number; end: number; focus: string }[] = [];
+      const chunkSize = 10;
+      for (let start = 1; start <= targetEpisodeCount; start += chunkSize) {
+        const end = Math.min(targetEpisodeCount, start + chunkSize - 1);
+        const focus =
+          start === 1
+            ? 'Arranque explosivo, presentación del dilema humano y evidencia científica imposible'
+            : end === targetEpisodeCount
+            ? 'Confrontación final, revelación definitiva y cierre épico de temporada (ep final inolvidable)'
+            : start <= 19
+            ? 'Escalada internacional, alianzas rotas, giro de mitad de temporada y dilemas morales'
+            : 'Traiciones internas, caída y sacrificio, juicio público y carrera contra el reloj';
+        actRanges.push({ label: `Bloque ${start}-${end}`, start, end, focus });
+      }
+
+      const aiEpisodesByNum = new Map<
+        number,
+        { title: string; synopsis: string; hook: string; speaker: string; dialogue: string; location: string; emotion: string }
+      >();
+
+      const batchResults = await Promise.all(
+        actRanges.map(async (rng) => {
+          const prompt = `Eres Showrunner de "${title}" (${safeGenre}) en BASA STUDIO.
+Logline: "${logline}"
+Elenco disponible: ${castNames.join(', ')}
+Tendencias reales hoy: ${topAi.map((a) => a.title).join(' | ').slice(0, 220)}
+Ciencia real hoy: ${topSci.map((s) => s.title).join(' | ').slice(0, 220)}
+Escribe EXACTAMENTE los episodios ${rng.start} al ${rng.end} de una temporada de ${targetEpisodeCount} capítulos.
+Foco dramático de este bloque: ${rng.focus}.
+Cada episodio debe ser único, progresivo, intenso, humano y superior a Netflix (cero repetición).
+Devuelve SOLO JSON válido:
+{
+  "episodes": [
+    {
+      "n": ${rng.start},
+      "title": "Título dramático corto y potente",
+      "synopsis": "Resumen concreto de qué ocurre en este capítulo (1-2 frases)",
+      "hook": "Giro final que obliga a ver el siguiente",
+      "location": "Escenario cinematográfico concreto",
+      "speaker": "Nombre del elenco",
+      "emotion": "emoción humana natural",
+      "dialogue": "Frase memorable y natural de este capítulo"
+    }
+  ]
+}`;
+          const res = await params.generateJsonWithGemini(prompt, 15000).catch(() => null);
+          return Array.isArray(res?.episodes) ? res.episodes : [];
+        })
+      );
+
+      for (const batch of batchResults) {
+        for (const item of batch) {
+          const n = Math.round(Number(item?.n));
+          if (Number.isFinite(n) && n >= 1 && n <= targetEpisodeCount && item?.title) {
+            aiEpisodesByNum.set(n, {
+              title: String(item.title).trim().slice(0, 90),
+              synopsis: String(item.synopsis || '').trim().slice(0, 320),
+              hook: String(item.hook || '').trim().slice(0, 220),
+              location: String(item.location || '').trim().slice(0, 90),
+              speaker: String(item.speaker || castNames[1] || 'Dra. Elena Vidal').trim().slice(0, 60),
+              emotion: String(item.emotion || 'contenida, firme').trim().slice(0, 40),
+              dialogue: String(item.dialogue || '').trim().slice(0, 240),
+            });
+          }
+        }
+      }
+
+      const fullEpisodes: BasaSeriesEpisode[] = [];
+      for (let epNum = 1; epNum <= targetEpisodeCount; epNum++) {
+        const aiEp = aiEpisodesByNum.get(epNum);
+        const { act, baseTension } = getActInfo(epNum);
+        const leadA = aiEp?.speaker && castNames.includes(aiEp.speaker) ? aiEp.speaker : castNames[epNum % castNames.length];
+        const leadB = castNames[(epNum + 1) % castNames.length];
+        const leadC = castNames[(epNum + 2) % castNames.length];
+        const aiRef = this.state.aiFeatures[epNum % Math.max(1, this.state.aiFeatures.length)];
+        const sciRef = this.state.sciEduItems[epNum % Math.max(1, this.state.sciEduItems.length)];
+        const existingBase = episodes[epNum - 1];
+        const loc = aiEp?.location || LOCATIONS_POOL[(epNum - 1) % LOCATIONS_POOL.length];
+        const cam = CAMERAS_POOL[(epNum - 1) % CAMERAS_POOL.length];
+        const musicCue = MUSIC_CUES_POOL[(epNum - 1) % MUSIC_CUES_POOL.length];
+        const durationMin = 47 + ((epNum * 3) % 10);
+
+        const epTitle = aiEp?.title
+          ? `Ep ${epNum} · ${aiEp.title.replace(/^Ep\s*\d+\s*[·:–-]\s*/i, '')}`
+          : existingBase?.title || `Ep ${epNum} · ${act.split('·')[1]?.trim() || 'Punto de Quiebre'}`;
+
+        const epSynopsis =
+          aiEp?.synopsis ||
+          existingBase?.synopsis ||
+          `${leadA} y ${leadB} enfrentan una nueva consecuencia en ${loc}, vinculada a ${sciRef?.title || 'evidencia forense global'}.`;
+
+        const epHook =
+          aiEp?.hook ||
+          existingBase?.realisticHook ||
+          `En el cierre del capítulo ${epNum}, una señal verificada en ${sciRef?.source || 'red internacional'} cambia las reglas del juego.`;
+
+        const mainLine =
+          aiEp?.dialogue ||
+          existingBase?.scenes?.[0]?.dialogue?.[0]?.line ||
+          `No estamos peleando contra una máquina, ${leadB.split(' ')[0]}; estamos peleando contra quien la usa para esconder la verdad.`;
+
+        fullEpisodes.push({
+          episodeNumber: epNum,
+          title: epTitle,
+          duration: `${durationMin} min · Master 8K Ready`,
+          synopsis: epSynopsis,
+          realisticHook: epHook,
+          aiFeatureUsed: aiRef?.title || 'Pipeline VFX 8K & Voces Naturales IA',
+          act,
+          tensionLevel: Math.min(10, baseTension),
+          musicCue,
+          keyCharacters: Array.from(new Set([leadA, leadB, leadC])).slice(0, 3),
+          scenes: [
+            {
+              sceneNumber: 1,
+              title: epNum === 1 ? 'La Prueba en Silencio' : epNum === targetEpisodeCount ? 'Señal Definitiva al Mundo' : `Secuencia Clave · ${epNum}`,
+              location: loc,
+              cameraAndLight: cam,
+              action: `Toma anamórfica sigue a ${leadA} y ${leadB} mientras toman una decisión irreversible en ${loc}.`,
+              dialogue: [
+                { speaker: leadA, emotion: aiEp?.emotion || 'intensa, natural', line: mainLine },
+                { speaker: leadB, emotion: 'preciso, alerta', line: epNum === targetEpisodeCount ? 'Las líneas están abiertas. Que la historia juzgue cada prueba.' : `Si cruzamos esa puerta en el capítulo ${epNum}, ya no habrá regreso.` },
+              ],
+              scienceEduCallout: sciRef ? `${sciRef.source}: ${sciRef.title}` : 'Rigor científico y técnico verificado.',
+            },
+            {
+              sceneNumber: 2,
+              title: 'El Giro del Cierre',
+              location: LOCATIONS_POOL[(epNum + 2) % LOCATIONS_POOL.length],
+              cameraAndLight: CAMERAS_POOL[(epNum + 1) % CAMERAS_POOL.length],
+              action: `Corte de música hacia el motivo ${musicCue}; ${leadC} descubre el rastro que conecta con el siguiente capítulo.`,
+              dialogue: [
+                { speaker: leadC, emotion: 'tenso, contenido', line: epHook },
+              ],
+              scienceEduCallout: aiRef ? `IA diaria integrada: ${aiRef.capability} — ${aiRef.title}` : 'Motor IA auto-actualizado BASA 10X.',
+            },
+          ],
+        });
+      }
+      episodes = fullEpisodes;
+      if (aiEpisodesByNum.size > 0) {
+        engineUsed = `${engineUsed} · Guión ${targetEpisodeCount} Capítulos (${aiEpisodesByNum.size}/${targetEpisodeCount} IA)`;
+      }
+    }
+
     const upgradeMatrix: BasaUpgradeMatrix = {
       originalRefTitle: `${refTrend.title} (${refTrend.platform})`,
       realismUpgrade: 'Conflictos humanos con consecuencias reales, psicología creíble y datos verificables (sin clichés).',
       naturalDialogueUpgrade: 'Subtexto, pausas, tono conversacional natural en español e inglés y emoción contenida.',
-      cinematographyUpgrade: 'Óptica ARRI Alexa 65 / 35mm anamórfico virtual, luz práctica motivada y masterizado 8K UHD.',
+      cinematographyUpgrade: 'Óptica ARRI Alexa 35 / RED V-Raptor 8K / 35mm anamórfico virtual, 24fps Dolby Vision y flujo IMF.',
       aiTechUpgrade: `Integra capacidades IA detectadas hoy: ${topAi.map((a) => a.capability).join(' + ') || 'Video 8K & Voz IA'}.`,
       scienceEduUpgrade: `Respaldado por fuentes reales: ${topSci.map((s) => s.source).join(' + ') || 'OpenAlex & NASA'}.`,
-      soundUpgrade: 'Diseño sonoro 48kHz, música original por escena y masterización -14 LUFS sin ruido sintético.',
+      soundUpgrade: 'Diseño sonoro 48kHz/24-bit, tempo/compás bloqueado (2/4, 4/4, 3/4), consola SSL y master -14 / -27 LUFS QC.',
     };
 
     const now = new Date().toISOString();
@@ -819,11 +1072,7 @@ Devuelve SOLO JSON válido:
       aiFeaturesApplied: topAi,
       sciEduRefsApplied: topSci,
       episodes,
-      cast: [
-        { name: 'Lic. Pedro Baldera', role: 'Showrunner / Director Forense', profile: 'Rigor investigativo, humanidad y visión tecnológica.' },
-        { name: 'Dra. Elena Vidal', role: 'Protagonista / Científica IA', profile: 'Natural, brillante, escéptica ante el humo tecnológico.' },
-        { name: 'Mateo Cruz', role: 'Productor de Campo & Estratega', profile: 'Conecta la calle real con la narrativa internacional.' },
-      ],
+      cast,
       publishedToChannel: this.state.config.autoPublishToChannel,
       channelProdId: id,
       studioLine: this.state.config.studioLine,

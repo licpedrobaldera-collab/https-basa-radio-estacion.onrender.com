@@ -14,6 +14,19 @@ import {
   renderOnDemand8kTrailerMp4,
   SceneBriefInput,
 } from './sonyNetflix8kBuilder';
+import {
+  BASA_GENRE_RULES,
+  BASA_GLOBAL_TECH_COUNTRIES,
+  BASA_INSTRUMENT_CHAINS,
+  BASA_MASTER_PROFILES,
+  BASA_NETFLIX_QC_SPEC,
+  buildDawSessionTemplateTxt,
+  buildLockedTempoMidiBuffer,
+  fixHalfTimeBpm,
+  getBasaGenreRule,
+} from './basaStudioSpec';
+import { generateProFusionStems48k } from './proMusicEngine';
+import { spawnSync } from 'node:child_process';
 import type { VocalSynthFn } from './multiAiOrchestrator';
 
 export interface NetflixRadarRoutesDeps {
@@ -59,12 +72,15 @@ export function mountNetflixRadar(app: Express, deps: NetflixRadarRoutesDeps) {
     customPremise?: string;
     formatKind?: 'serie' | 'pelicula';
     targetDurationSec?: number;
+    episodeCount?: number;
+    masterProfile?: 'streaming' | 'netflix_qc';
   }): Promise<BasaNetflixSeriesRecord> => {
     const requestedDuration = Math.max(12, Math.min(300, Math.round(Number(opts?.targetDurationSec) || 45)));
     const draft = await manager.reinventSeries10x({
       trendId: opts?.trendId,
       customPremise: opts?.customPremise,
       formatKind: opts?.formatKind,
+      episodeCount: opts?.episodeCount,
       generateJsonWithGemini: deps.generateJsonWithGemini,
       generateTextWithPollinations: deps.generateTextWithPollinations,
     });
@@ -113,6 +129,7 @@ export function mountNetflixRadar(app: Express, deps: NetflixRadarRoutesDeps) {
         dialogueSample: sampleLine,
         targetDurationSec: requestedDuration,
         scenesBrief,
+        masterProfile: opts?.masterProfile === 'netflix_qc' ? 'netflix_qc' : 'streaming',
         posterSourceHint: draft.posterUrl,
         synthesizeVocal: deps.synthesizeVocal,
       });
@@ -202,8 +219,11 @@ export function mountNetflixRadar(app: Express, deps: NetflixRadarRoutesDeps) {
       const customPremise = req.body?.customPremise ? String(req.body.customPremise).trim() : undefined;
       const formatKind: 'serie' | 'pelicula' = req.body?.formatKind === 'pelicula' ? 'pelicula' : 'serie';
       const targetDurationSec = Math.max(12, Math.min(300, Math.round(Number(req.body?.targetDurationSec) || 45)));
-      const series = await produceFullWith8kAudio({ trendId, customPremise, formatKind, targetDurationSec });
-      if (manager.getState().config.autoPublishToChannel) {
+      const episodeCount = formatKind === 'pelicula' ? 3 : Math.max(3, Math.min(37, Math.round(Number(req.body?.episodeCount) || 3)));
+      const masterProfile: 'streaming' | 'netflix_qc' = req.body?.masterProfile === 'netflix_qc' ? 'netflix_qc' : 'streaming';
+      const forcePublish = Boolean(req.body?.forcePublish);
+      const series = await produceFullWith8kAudio({ trendId, customPremise, formatKind, targetDurationSec, episodeCount, masterProfile });
+      if (forcePublish || manager.getState().config.autoPublishToChannel) {
         pushPublished(series);
       }
       lastAutoRunMs = Date.now();
@@ -321,6 +341,140 @@ export function mountNetflixRadar(app: Express, deps: NetflixRadarRoutesDeps) {
       return res.send(buildBasaSeriesBibleTxt(series));
     } catch (e: any) {
       res.status(500).json({ success: false, error: e?.message || 'Error exportando recurso 8K' });
+    }
+  });
+
+  // === BASA STUDIO OFFICIAL STANDARD: TEMPO/COMPÁS, PRO TOOLS/LOGIC/MIDI TEMPLATES & MIXING TEST ===
+  app.get('/api/basa-spec/info', (_req: Request, res: Response) => {
+    res.json({
+      success: true,
+      genres: BASA_GENRE_RULES,
+      instrumentChains: BASA_INSTRUMENT_CHAINS,
+      masterProfiles: BASA_MASTER_PROFILES,
+      netflixQc: BASA_NETFLIX_QC_SPEC,
+      globalTech: BASA_GLOBAL_TECH_COUNTRIES,
+    });
+  });
+
+  app.get('/api/basa-spec/template', (req: Request, res: Response) => {
+    const genreId = String(req.query.genre || 'merengue_tipico');
+    const format = String(req.query.format || 'txt').toLowerCase();
+    const project = String(req.query.project || 'Brindis de los Baldera').slice(0, 60);
+    const rule = getBasaGenreRule(genreId);
+    const bpmCheck = fixHalfTimeBpm(genreId, Number(req.query.bpm) || rule.bpmDefault);
+    const safeName = `${project.replace(/[^a-zA-Z0-9_-]/g, '_')}_${rule.id}_${bpmCheck.bpm}BPM`;
+
+    if (format === 'mid' || format === 'midi') {
+      const midiBuf = buildLockedTempoMidiBuffer(genreId, bpmCheck.bpm);
+      res.setHeader('Content-Type', 'audio/midi');
+      res.setHeader('Content-Disposition', `attachment; filename="${safeName}_${rule.timeSignature.replace('/', 'x')}.mid"`);
+      return res.send(midiBuf);
+    }
+
+    if (format === 'json') {
+      res.setHeader('Content-Type', 'application/json; charset=utf-8');
+      res.setHeader('Content-Disposition', `attachment; filename="${safeName}_TEMPLATE.json"`);
+      return res.send(
+        JSON.stringify(
+          {
+            studio: 'BASA STUDIO',
+            project,
+            genre: rule,
+            bpmLocked: bpmCheck,
+            instrumentChains: BASA_INSTRUMENT_CHAINS,
+            masterProfiles: BASA_MASTER_PROFILES,
+            netflixQc: BASA_NETFLIX_QC_SPEC,
+            globalTech: BASA_GLOBAL_TECH_COUNTRIES,
+          },
+          null,
+          2
+        )
+      );
+    }
+
+    res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+    res.setHeader('Content-Disposition', `attachment; filename="${safeName}_PROTOOLS_LOGIC.txt"`);
+    return res.send(buildDawSessionTemplateTxt(genreId, project));
+  });
+
+  app.post('/api/basa-spec/render-test', (req: Request, res: Response) => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'basa-brindis-'));
+    try {
+      const genreId = String(req.body?.genre || 'merengue_tipico');
+      const profileId: 'streaming' | 'netflix_qc' = req.body?.masterProfile === 'netflix_qc' ? 'netflix_qc' : 'streaming';
+      const rule = getBasaGenreRule(genreId);
+      const bpmCheck = fixHalfTimeBpm(genreId, Number(req.body?.bpm) || rule.bpmDefault);
+      const profile = BASA_MASTER_PROFILES[profileId];
+
+      const mixWav = path.join(tmpDir, 'mix.wav');
+      const bassWav = path.join(tmpDir, 'bass.wav');
+      const percWav = path.join(tmpDir, 'perc.wav');
+      const harmWav = path.join(tmpDir, 'harm.wav');
+
+      generateProFusionStems48k({
+        outMixPath: mixWav,
+        outBassPath: bassWav,
+        outPercPath: percWav,
+        outHarmonyPath: harmWav,
+        presets: [rule.presetKey],
+        bpm: bpmCheck.bpm,
+        chords: rule.presetKey === 'bachata' ? ['Am', 'F', 'C', 'G'] : ['Dm', 'C', 'Bb', 'A7'],
+        variant: 'original',
+        bars: 16,
+      });
+
+      const outName = `basa_brindis_${rule.id}_${bpmCheck.bpm}bpm_${profileId}.mp3`;
+      const outDisk = path.join(mediaDir, outName);
+
+      // Apply exact BASA STUDIO per-instrument mixing console chain:
+      //  • Tambora/Perc: HP 65 Hz + box cut 350 Hz (-3.2 dB) + güira presence
+      //  • Bass: cut 250 Hz (-3.0 dB) + 850 Hz presence boost (+2.5 dB) for small speakers
+      //  • Harmony (Acordeón/Requinto/Metales): HP 160 Hz + subtle top shimmer
+      //  • Master Bus: Streaming (-14 LUFS / -1.0 dBTP) OR Netflix QC (-27 LUFS / -2.0 dBTP), 48 kHz / 320 kbps
+      const fc = [
+        `[0:a]aresample=48000,highpass=f=65,equalizer=f=350:t=q:w=1.4:g=-3.2,volume=0.95[perc]`,
+        `[1:a]aresample=48000,highpass=f=38,equalizer=f=250:t=q:w=1.2:g=-3.0,equalizer=f=850:t=q:w=1.2:g=2.5,volume=1.0[bass]`,
+        `[2:a]aresample=48000,highpass=f=160,treble=g=1.6:f=8500,volume=0.90[harm]`,
+        `[perc][bass][harm]amix=inputs=3:duration=longest:normalize=0,acompressor=threshold=-16dB:ratio=2.4:attack=16:release=160,loudnorm=I=${profile.lufs}:TP=${profile.truePeak}:LRA=11[out]`,
+      ].join(';');
+
+      const ff = spawnSync(
+        'ffmpeg',
+        ['-y', '-i', percWav, '-i', bassWav, '-i', harmWav, '-filter_complex', fc, '-map', '[out]', '-c:a', 'libmp3lame', '-b:a', '320k', '-ar', '48000', outDisk],
+        { encoding: 'utf-8' }
+      );
+      if (ff.status !== 0 || !fs.existsSync(outDisk)) {
+        return res.status(500).json({ success: false, error: 'Error en cadena de mezcla FFmpeg' });
+      }
+
+      const probe = spawnSync(
+        'ffprobe',
+        ['-v', 'error', '-show_entries', 'format=duration,bit_rate,size', '-of', 'json', outDisk],
+        { encoding: 'utf-8' }
+      );
+      let stats: any = {};
+      try {
+        stats = JSON.parse(probe.stdout || '{}').format || {};
+      } catch {
+        stats = {};
+      }
+
+      res.json({
+        success: true,
+        audioUrl: `/netflix_radar_media/${outName}?t=${Date.now()}`,
+        title: `Brindis de los Baldera · ${rule.name}`,
+        bpm: bpmCheck.bpm,
+        bpmNote: bpmCheck.note,
+        timeSignature: rule.timeSignature,
+        masterProfile: profile,
+        structure: rule.structure,
+        durationSec: Math.round((Number(stats.duration) || 0) * 10) / 10,
+        bitrateKbps: Math.round((Number(stats.bit_rate) || 320000) / 1000),
+      });
+    } catch (e: any) {
+      res.status(500).json({ success: false, error: e?.message || 'Error generando prueba BASA' });
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
     }
   });
 

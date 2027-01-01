@@ -372,6 +372,7 @@ export async function buildCinemaMasterAssets(params: {
   dialogueSample: string;
   targetDurationSec?: number;
   scenesBrief?: SceneBriefInput[];
+  masterProfile?: 'streaming' | 'netflix_qc';
   posterSourceHint?: string;
   synthesizeVocal: VocalSynthFn;
 }): Promise<CinemaMasterAssetsResult> {
@@ -601,16 +602,23 @@ export async function buildCinemaMasterAssets(params: {
     const masterAudioFile = `${params.seriesId}_audio.mp3`;
     const masterAudioDisk = path.join(params.mediaDir, masterAudioFile);
 
+    const masterProfile = params.masterProfile === 'netflix_qc' ? 'netflix_qc' : 'streaming';
+    const targetLufs = masterProfile === 'netflix_qc' ? -27 : -14;
+    const targetTp = masterProfile === 'netflix_qc' ? -2.0 : -1.0;
+
     let audioOk = false;
     if (hasNarrationVoice) {
       const inputs: string[] = ['-i', rawScoreWav];
       allSpokenTurns.forEach((v) => inputs.push('-i', v.audioPath));
 
-      const fParts: string[] = [`[0:a]aresample=48000,atrim=0:${targetSec},volume=0.82[score_raw]`];
+      const fParts: string[] = [
+        // Pro Studio Mixing Console EQ on orchestral/band score: clean 32Hz sub, cut 260Hz mud, carve 2.6kHz vocal pocket, warm 10.5kHz air shelf
+        `[0:a]aresample=48000,atrim=0:${targetSec},highpass=f=32,equalizer=f=260:t=q:w=1.2:g=-2.8,equalizer=f=2600:t=q:w=1.4:g=-2.4,treble=g=1.8:f=10500,volume=0.86[score_raw]`,
+      ];
       const vLabels: string[] = [];
       allSpokenTurns.forEach((v, idx) => {
         const inpIdx = idx + 1;
-        fParts.push(`[${inpIdx}:a]aresample=48000,adelay=${v.absStartMs}|${v.absStartMs},volume=1.18[vl${idx}]`);
+        fParts.push(`[${inpIdx}:a]aresample=48000,adelay=${v.absStartMs}|${v.absStartMs},highpass=f=85,equalizer=f=3200:t=q:w=1.1:g=2.2,volume=1.22[vl${idx}]`);
         vLabels.push(`[vl${idx}]`);
       });
 
@@ -618,7 +626,8 @@ export async function buildCinemaMasterAssets(params: {
       fParts.push(`${vLabels.join('')}amix=inputs=${vLabels.length}:duration=longest:normalize=0,apad=whole_dur=${targetSec},atrim=0:${targetSec},asplit=2[vox_bus][vox_sc]`);
       // Orchestra automatically ducks -9dB whenever a character speaks, swells back between scenes!
       fParts.push(`[score_raw][vox_sc]sidechaincompress=threshold=0.04:ratio=4.5:attack=45:release=380:makeup=1[score_ducked]`);
-      fParts.push(`[score_ducked][vox_bus]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[out]`);
+      // Analog-style stereo bus glue compressor + Broadcast EBU R128 (Streaming -14 LUFS OR Netflix QC -27 LUFS)
+      fParts.push(`[score_ducked][vox_bus]amix=inputs=2:duration=first:normalize=0,acompressor=threshold=-16dB:ratio=2.2:attack=18:release=180,loudnorm=I=${targetLufs}:TP=${targetTp}:LRA=11[out]`);
 
       audioOk = await runFfmpegAsync(
         [
@@ -626,10 +635,10 @@ export async function buildCinemaMasterAssets(params: {
           '-filter_complex', fParts.join(';'),
           '-map', '[out]',
           '-t', String(targetSec),
-          '-c:a', 'libmp3lame', '-b:a', '128k', '-ar', '48000',
+          '-c:a', 'libmp3lame', '-b:a', '192k', '-ar', '48000',
           masterAudioDisk,
         ],
-        'master_audio_sidechain'
+        'master_audio_console_sidechain'
       );
     }
 
@@ -637,15 +646,21 @@ export async function buildCinemaMasterAssets(params: {
       audioOk = await runFfmpegAsync(
         [
           '-i', rawScoreWav,
-          '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11',
+          '-af', `highpass=f=32,equalizer=f=260:t=q:w=1.2:g=-2.4,treble=g=1.6:f=10500,acompressor=threshold=-16dB:ratio=2.2:attack=18:release=180,loudnorm=I=${targetLufs}:TP=${targetTp}:LRA=11`,
           '-t', String(targetSec),
-          '-c:a', 'libmp3lame', '-b:a', '128k', '-ar', '48000',
+          '-c:a', 'libmp3lame', '-b:a', '192k', '-ar', '48000',
           masterAudioDisk,
         ],
-        'master_audio_score_fallback'
+        'master_audio_console_fallback'
       );
     }
-    if (audioOk) agentsUsed.push(`Mezcla Cine Sidechain + EBU R128 (-14 LUFS / 48kHz)`);
+    if (audioOk) {
+      agentsUsed.push(
+        masterProfile === 'netflix_qc'
+          ? `Master Netflix QC (${targetLufs} LUFS / ${targetTp} dBTP / 48kHz)`
+          : `Consola Master Streaming (${targetLufs} LUFS / ${targetTp} dBTP / 48kHz)`
+      );
+    }
 
     // 5. Save crisp 1280x720 Hero Poster JPG (Scene 0 graded)
     const posterFile = `${params.seriesId}_poster.jpg`;
@@ -709,11 +724,11 @@ export async function buildCinemaMasterAssets(params: {
       fs.writeFileSync(hdrFile, `${sc.title} · ${sc.cameraHint}`.slice(0, 72), 'utf-8');
 
       const filters: string[] = [
-        `scale=1600:900:force_original_aspect_ratio=increase,crop=1600:900,${lut}`,
+        `scale=1600:900:force_original_aspect_ratio=increase,crop=1600:900,${lut},vignette=PI/5`,
         zoomExpr,
         // Subtle theatrical letterbox bars + bottom subtitle scrim
-        `drawbox=x=0:y=0:w=iw:h=46:color=black@0.55:t=fill`,
-        `drawbox=x=0:y=ih-122:w=iw:h=122:color=black@0.68:t=fill`,
+        `drawbox=x=0:y=0:w=iw:h=46:color=black@0.58:t=fill`,
+        `drawbox=x=0:y=ih-122:w=iw:h=122:color=black@0.70:t=fill`,
         `drawtext=fontfile=${FONT_MONO}:textfile=${locFile}:fontcolor=#48e1eb:fontsize=15:x=28:y=14`,
         `drawtext=fontfile=${FONT_BOLD}:textfile=${hdrFile}:fontcolor=#FFD700:fontsize=15:x=w-tw-28:y=14:enable='between(t,0.3,${Math.min(dur, 4.2).toFixed(2)})'`,
       ];

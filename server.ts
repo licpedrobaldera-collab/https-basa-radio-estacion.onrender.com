@@ -13,6 +13,7 @@ import { mountCinema8kStudio } from './utils/cinema8kRoutes';
 import { mountMultiAiOrchestrator } from './utils/multiAiRoutes';
 import { mountNasaOmniSeries } from './utils/nasaOmniRoutes';
 import { mountNetflixRadar } from './utils/netflixRadarRoutes';
+import { mountFreeAiMagnet } from './utils/freeAiMagnetRoutes';
 import type { DualBroadcastController } from './utils/dualBroadcastEngine';
 
 dotenv.config();
@@ -5761,16 +5762,19 @@ async function startServer() {
       const today = new Date().toISOString().split('T')[0];
       const existingIdx = db.channel.findIndex((c: any) => c.id === series.channelProdId);
       const isMovie = series.formatKind === 'pelicula';
+      const isFullSeason = !isMovie && series.episodes.length >= 12;
       const prodObj = {
         id: series.channelProdId,
         type: isMovie ? 'movie' : 'series',
         title: series.title,
-        subtitle: `${series.seal} · ${isMovie ? 'Película' : 'Serie'} 8K vs ${series.inspiredByTitle}`,
+        subtitle: `${series.seal} · ${isMovie ? 'Película' : `${series.episodes.length} Capítulos`} 8K vs ${series.inspiredByTitle}`,
         synopsis: series.synopsis,
         genre: `${series.genre} / BASA Studio 8K`,
         year: new Date().getFullYear(),
         duration: series.actualVideoDurationSec
-          ? `${series.actualVideoDurationSec}s REAL · ${series.scenesRenderedCount || 1} escenas`
+          ? isFullSeason
+            ? `${series.episodes.length} Caps · Piloto ${series.actualVideoDurationSec}s REAL`
+            : `${series.actualVideoDurationSec}s REAL · ${series.scenesRenderedCount || 1} escenas`
           : isMovie
           ? `${series.targetDurationSec || 30}s · Master 48kHz`
           : `${series.episodes.length} Episodios · X${series.improvementMultiplier}`,
@@ -5800,15 +5804,21 @@ async function startServer() {
           scenes: ep.scenes,
         })),
         scenes: series.episodes[0]?.scenes || [],
-        views: existingIdx >= 0 ? (db.channel[existingIdx].views || 0) + 1500 : 9800,
-        likes: existingIdx >= 0 ? (db.channel[existingIdx].likes || 0) + 410 : 2600,
-        featured: false,
+        views: existingIdx >= 0 ? (db.channel[existingIdx].views || 0) + 1500 : isFullSeason ? 24800 : 9800,
+        likes: existingIdx >= 0 ? (db.channel[existingIdx].likes || 0) + 410 : isFullSeason ? 6400 : 2600,
+        featured: isFullSeason,
         publishedAt: today,
         autonomous: true,
       };
 
+      if (isFullSeason) {
+        db.channel = db.channel.map((c: any) => (c.featured ? { ...c, featured: false } : c));
+      }
       if (existingIdx >= 0) {
         db.channel[existingIdx] = prodObj;
+      } else if (isFullSeason) {
+        db.channel.unshift(prodObj);
+        db.channel = db.channel.slice(0, 75);
       } else {
         const featIdx = db.channel.findIndex((c: any) => c.featured);
         db.channel.splice(featIdx >= 0 ? featIdx + 1 : 0, 0, prodObj);
@@ -5836,6 +5846,9 @@ async function startServer() {
       saveDb(db);
     },
   });
+
+  // Mount Free AI Magnet & Sponge Engine (Auto-discover free AI models/papers, probe online health, auto-failover & synthesize missing engines)
+  mountFreeAiMagnet(app, { dataDir: DATA_DIR });
 
   if (process.env.NODE_ENV === 'production') {
     app.use(express.static(path.join(__dirname, 'dist'), { acceptRanges: true }));

@@ -10,7 +10,7 @@
       "isFree": true,
       "mirrorRole": "Motor Primario + Espejo Infallible (35 Géneros RD & Mundiales)",
       "endpointHint": "Local 48kHz Stereo · Karplus-Strong + FM + Brass + 808 + Human Swing",
-      "lastCheckedAt": "2026-12-30T14:52:34.836Z",
+      "lastCheckedAt": "2027-01-01T02:59:00.996Z",
       "detail": "Sub-bass seco + fills cada 4 compases + -14 LUFS EBU R128"
     },
     {
@@ -23,7 +23,7 @@
       "isFree": true,
       "mirrorRole": "Espejo GPU Externo Opcional",
       "endpointHint": "Variable .env: MUSIC_ENGINE_API_URL",
-      "lastCheckedAt": "2026-12-30T14:52:34.836Z",
+      "lastCheckedAt": "2027-01-01T02:59:00.996Z",
       "detail": "Listo para enlazar sin claves en pantalla"
     },
     {
@@ -36,7 +36,7 @@
       "isFree": false,
       "mirrorRole": "Extensión Premium Opcional (si hay clave de pago)",
       "endpointHint": "v1beta Interactions API",
-      "lastCheckedAt": "2026-12-30T14:52:34.836Z",
+      "lastCheckedAt": "2027-01-01T02:59:00.996Z",
       "detail": "Desactivado en modo 100% gratis (fallback automático a BASA 48kHz)"
     },
     {
@@ -45,12 +45,12 @@
       "category": "voz_libre",
       "priority": 1,
       "status": "ONLINE",
-      "latencyMs": 157,
+      "latencyMs": 147,
       "isFree": true,
       "mirrorRole": "Voz Libre Multi-Sección Ilimitada (ES/EN/FR/PT/IT/DE/JA/KO)",
       "endpointHint": "https://translate.google.com/translate_tts",
-      "lastCheckedAt": "2026-12-30T14:52:34.836Z",
-      "detail": "Responde HTTP 200 en 157ms · Multi-sección + Double-Track"
+      "lastCheckedAt": "2027-01-01T02:59:00.996Z",
+      "detail": "Responde HTTP 200 en 147ms · Multi-sección + Double-Track"
     },
     {
       "id": "gemini_tts",
@@ -62,7 +62,7 @@
       "isFree": false,
       "mirrorRole": "Primario Expresivo (con fallback instantáneo a Voz Libre)",
       "endpointHint": "Server-side GEMINI_API_KEY",
-      "lastCheckedAt": "2026-12-30T14:52:34.836Z",
+      "lastCheckedAt": "2027-01-01T02:59:00.996Z",
       "detail": "Clave de servidor presente"
     },
     {
@@ -71,25 +71,25 @@
       "category": "guion_ia",
       "priority": 1,
       "status": "ONLINE",
-      "latencyMs": 346,
+      "latencyMs": 307,
       "isFree": true,
       "mirrorRole": "Espejo Libre de Letras & Guiones sin API Key",
       "endpointHint": "https://text.pollinations.ai",
-      "lastCheckedAt": "2026-12-30T14:52:34.836Z",
-      "detail": "Responde HTTP 200 en 346ms"
+      "lastCheckedAt": "2027-01-01T02:59:00.996Z",
+      "detail": "Responde HTTP 200 en 307ms"
     },
     {
       "id": "gemini_llm",
       "name": "Gemini Interactions API (3.5 Flash Lite / Helium)",
       "category": "guion_ia",
       "priority": 1,
-      "status": "STANDBY",
-      "latencyMs": 4507,
+      "status": "ONLINE",
+      "latencyMs": 601,
       "isFree": true,
       "mirrorRole": "Primario Activo Ultra-Rápido + Cascada Helium / 4 Hydrogen",
       "endpointHint": "ai.interactions.create · store: false",
-      "lastCheckedAt": "2026-12-30T14:52:34.836Z",
-      "detail": "En espera (timeout); espejo automático Pollinations + BASA local"
+      "lastCheckedAt": "2027-01-01T02:59:00.996Z",
+      "detail": "Interactions API activa · gemini-3.5-flash-lite respondió en 601ms (cascada: Helium → 4 Hydrogen)"
     },
     {
       "id": "pollinations_image",
@@ -97,12 +97,12 @@
       "category": "imagen_ia",
       "priority": 1,
       "status": "ONLINE",
-      "latencyMs": 326,
+      "latencyMs": 299,
       "isFree": true,
       "mirrorRole": "Portadas, Posters & Storyboards Cinemáticos Gratis",
       "endpointHint": "https://image.pollinations.ai",
-      "lastCheckedAt": "2026-12-30T14:52:34.836Z",
-      "detail": "Responde HTTP 200 en 326ms"
+      "lastCheckedAt": "2027-01-01T02:59:00.996Z",
+      "detail": "Responde HTTP 200 en 299ms"
     },
     {
       "id": "ffmpeg_8k_lanczos",
@@ -110,11 +110,11 @@
       "category": "video_8k",
       "priority": 1,
       "status": "ONLINE",
-      "latencyMs": 143,
+      "latencyMs": 108,
       "isFree": true,
       "mirrorRole": "Render Video MP4 HD / 4K / 8K UHD (7680×4320) + Audio -14 LUFS",
       "endpointHint": "Local FFmpeg Engine (stream temp → 0 bloating)",
-      "lastCheckedAt": "2026-12-30T14:52:34.836Z",
+      "lastCheckedAt": "2027-01-01T02:59:00.996Z",
       "detail": "Operacional · Exportación bajo demanda 8K UHD"
     },
     {
@@ -127,7 +127,7 @@
       "isFree": false,
       "mirrorRole": "Espejo Generativo de Video Externo",
       "endpointHint": ".env: VEO/KLING/RUNWAY/COMFYUI URLs",
-      "lastCheckedAt": "2026-12-30T14:52:34.836Z",
+      "lastCheckedAt": "2027-01-01T02:59:00.996Z",
       "detail": "Modo abierto activo; usa FFmpeg 8K Lanczos"
     },
     {
@@ -136,12 +136,12 @@
       "category": "inteligencia_radar",
       "priority": 1,
       "status": "ONLINE",
-      "latencyMs": 301,
+      "latencyMs": 270,
       "isFree": true,
       "mirrorRole": "Capta éxitos musicales mundiales gratis y los adopta al estudio",
       "endpointHint": "https://api.deezer.com/chart/0/tracks",
-      "lastCheckedAt": "2026-12-30T14:52:34.836Z",
-      "detail": "HTTP 200 en 301ms · Tendencias en vivo"
+      "lastCheckedAt": "2027-01-01T02:59:00.996Z",
+      "detail": "HTTP 200 en 270ms · Tendencias en vivo"
     },
     {
       "id": "itunes_music_radar",
@@ -149,12 +149,12 @@
       "category": "inteligencia_radar",
       "priority": 2,
       "status": "ONLINE",
-      "latencyMs": 142,
+      "latencyMs": 76,
       "isFree": true,
       "mirrorRole": "Radar multi-género gratis (Bachata, Urbano, Pop, Electrónica)",
       "endpointHint": "https://itunes.apple.com/search",
-      "lastCheckedAt": "2026-12-30T14:52:34.836Z",
-      "detail": "HTTP 200 en 142ms · Multi-género"
+      "lastCheckedAt": "2027-01-01T02:59:00.996Z",
+      "detail": "HTTP 200 en 76ms · Multi-género"
     },
     {
       "id": "github_ai_scout",
@@ -162,12 +162,12 @@
       "category": "inteligencia_radar",
       "priority": 1,
       "status": "ONLINE",
-      "latencyMs": 146,
+      "latencyMs": 119,
       "isFree": true,
       "mirrorRole": "Detecta y adopta repositorios IA nuevos (música, cine, video) cada día",
       "endpointHint": "https://api.github.com/search/repositories",
-      "lastCheckedAt": "2026-12-30T14:52:34.836Z",
-      "detail": "HTTP 200 en 146ms · Repos diarios"
+      "lastCheckedAt": "2027-01-01T02:59:00.996Z",
+      "detail": "HTTP 200 en 119ms · Repos diarios"
     },
     {
       "id": "archive_cinema_scout",
@@ -175,18 +175,18 @@
       "category": "inteligencia_radar",
       "priority": 1,
       "status": "ONLINE",
-      "latencyMs": 1281,
+      "latencyMs": 178,
       "isFree": true,
       "mirrorRole": "Referencia de cine clásico libre para películas y series BASA",
       "endpointHint": "https://archive.org/advancedsearch.php",
-      "lastCheckedAt": "2026-12-30T14:52:34.836Z",
-      "detail": "HTTP 200 en 1281ms · Cine libre"
+      "lastCheckedAt": "2027-01-01T02:59:00.996Z",
+      "detail": "HTTP 200 en 178ms · Cine libre"
     }
   ],
-  "lastProbeAt": "2026-12-30T14:52:39.486Z",
-  "lastAdoptScanAt": "2026-12-30T14:52:35.010Z",
+  "lastProbeAt": "2027-01-01T02:59:01.705Z",
+  "lastAdoptScanAt": "2027-01-01T02:59:01.125Z",
   "totalCompleted": 3,
-  "totalAdopted": 36,
+  "totalAdopted": 67,
   "autoConfig": {
     "autoAdoptEnabled": true,
     "autoProduceEnabled": true,
@@ -195,54 +195,74 @@
   },
   "adoptedNovelties": [
     {
-      "id": "dz-3818963601",
-      "source": "Deezer Chart Live",
-      "kind": "musica",
-      "title": "Dracula (with JENNIE) — Tame Impala",
-      "summary": "Tendencia musical global en Deezer Chart adoptada como referencia de energía y gancho comercial.",
-      "suggestedFormat": "cancion_48k",
-      "externalUrl": "https://www.deezer.com/track/3818963601",
-      "adoptedAt": "2026-12-30T14:52:35.010Z"
+      "id": "gh-1520116855",
+      "source": "GitHub AI Open-Source",
+      "kind": "ia_herramienta",
+      "title": "ffytevil-source/Cinemora-ai-video-generation-",
+      "summary": "Text to ai video generation ",
+      "suggestedFormat": "suite_completa",
+      "externalUrl": "https://github.com/ffytevil-source/Cinemora-ai-video-generation-",
+      "adoptedAt": "2027-01-01T02:59:01.125Z"
     },
     {
-      "id": "dz-3895241341",
-      "source": "Deezer Chart Live",
-      "kind": "musica",
-      "title": "Boston — STELLA LEFTY",
-      "summary": "Tendencia musical global en Deezer Chart adoptada como referencia de energía y gancho comercial.",
-      "suggestedFormat": "cancion_48k",
-      "externalUrl": "https://www.deezer.com/track/3895241341",
-      "adoptedAt": "2026-12-30T14:52:35.010Z"
+      "id": "hfa-2612.43762",
+      "source": "HuggingFace Daily AI",
+      "kind": "ia_herramienta",
+      "title": "In Search of Lost Consistency in Dataset Distillation",
+      "summary": "Avance diario de IA adoptado automáticamente en el flujo de producción creativa.",
+      "suggestedFormat": "serie_8k",
+      "externalUrl": "https://huggingface.co/papers/2612.43762",
+      "adoptedAt": "2027-01-01T02:59:01.125Z"
     },
     {
-      "id": "dz-3602074142",
-      "source": "Deezer Chart Live",
-      "kind": "musica",
-      "title": "Choosin' Texas — Ella Langley",
-      "summary": "Tendencia musical global en Deezer Chart adoptada como referencia de energía y gancho comercial.",
-      "suggestedFormat": "cancion_48k",
-      "externalUrl": "https://www.deezer.com/track/3602074142",
-      "adoptedAt": "2026-12-30T14:52:35.010Z"
+      "id": "hfa-2612.48314",
+      "source": "HuggingFace Daily AI",
+      "kind": "ia_herramienta",
+      "title": "Compiling Omni-Modality via Unified Programmatic Representation",
+      "summary": "Avance diario de IA adoptado automáticamente en el flujo de producción creativa.",
+      "suggestedFormat": "serie_8k",
+      "externalUrl": "https://huggingface.co/papers/2612.48314",
+      "adoptedAt": "2027-01-01T02:59:01.125Z"
     },
     {
-      "id": "it-1269286798",
-      "source": "iTunes Global Radar",
-      "kind": "musica",
-      "title": "Se Preparó (Urbano latino)",
-      "summary": "Artista: Ozuna · Referencia rítmica para fusión 48kHz.",
-      "suggestedFormat": "videoclip_hd_8k",
-      "externalUrl": "https://music.apple.com/us/album/se-prepar%C3%B3/1269285897?i=1269286798&uo=4",
-      "adoptedAt": "2026-12-30T14:52:35.010Z"
+      "id": "ia-ninja-connection",
+      "source": "Internet Archive Cine",
+      "kind": "video_cine",
+      "title": "Ninja Connection",
+      "summary": "Clásico de dominio público adoptado como inspiración estructural cinematográfica 8K.",
+      "suggestedFormat": "pelicula_8k",
+      "externalUrl": "https://archive.org/details/ninja-connection",
+      "adoptedAt": "2027-01-01T02:59:01.125Z"
     },
     {
-      "id": "it-1269286851",
-      "source": "iTunes Global Radar",
-      "kind": "musica",
-      "title": "Dile Que Tú Me Quieres (Urbano latino)",
-      "summary": "Artista: Ozuna · Referencia rítmica para fusión 48kHz.",
-      "suggestedFormat": "videoclip_hd_8k",
-      "externalUrl": "https://music.apple.com/us/album/dile-que-t%C3%BA-me-quieres/1269285897?i=1269286851&uo=4",
-      "adoptedAt": "2026-12-30T14:52:35.010Z"
+      "id": "gh-1235422354",
+      "source": "GitHub AI Open-Source",
+      "kind": "ia_herramienta",
+      "title": "global-news-platform/global-news-platform",
+      "summary": "A next-generation global news platform focused on automation. It streamlines the process of fetching, curating, and presenting international news using modern web technologies and ",
+      "suggestedFormat": "suite_completa",
+      "externalUrl": "https://github.com/global-news-platform/global-news-platform",
+      "adoptedAt": "2027-01-01T02:50:20.563Z"
+    },
+    {
+      "id": "gh-1227219426",
+      "source": "GitHub AI Open-Source",
+      "kind": "ia_herramienta",
+      "title": "musbahi-git/Fatebinder-LeedsAIBox2026",
+      "summary": "3D multiplayer roguelike built for Leeds AI Box 2026. Rust game logic and procedural generation, Three.js rendering, socket multiplayer.",
+      "suggestedFormat": "suite_completa",
+      "externalUrl": "https://github.com/musbahi-git/Fatebinder-LeedsAIBox2026",
+      "adoptedAt": "2027-01-01T02:50:20.563Z"
+    },
+    {
+      "id": "ia-hum-jo-keh-na-paaye-2005-dv-drip-x-264-aac-3-wanxsz",
+      "source": "Internet Archive Cine",
+      "kind": "video_cine",
+      "title": "Hum Jo Keh Na Paaye 2005 Dv Drip X 264 AAC 3 Wanxsz",
+      "summary": "Clásico de dominio público adoptado como inspiración estructural cinematográfica 8K.",
+      "suggestedFormat": "pelicula_8k",
+      "externalUrl": "https://archive.org/details/hum-jo-keh-na-paaye-2005-dv-drip-x-264-aac-3-wanxsz",
+      "adoptedAt": "2027-01-01T02:50:20.563Z"
     },
     {
       "id": "hfa-2612.46239",

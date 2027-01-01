@@ -11,15 +11,15 @@
     "isRecording": true,
     "isPlaying": true,
     "autonomousMode": true,
-    "currentTitle": "LÁGRIMAS DE ACERO Y ECOS DEL NARCOTRÁFICO",
-    "currentFormat": "Christian · 48kHz Master",
-    "currentMediaUrl": "/media/l_grimas_de_acero_y_ecos_d_48k_1798642500650_twf7.mp3",
+    "currentTitle": "ACORDES DE ORIGEN",
+    "currentFormat": "Disco · 48kHz Master",
+    "currentMediaUrl": "/media/acordes_de_origen_48k_1798772493930_xgc3.mp3",
     "currentMediaType": "audio",
     "posterUrl": "/src/assets/images/cover_dembow_navidad_album_1796523356111.jpg",
     "queueCount": 110,
-    "cyclesCompleted": 51,
-    "uptimeSec": 1985,
-    "lastHeartbeatAt": "2026-12-30T14:55:30.918Z"
+    "cyclesCompleted": 64,
+    "uptimeSec": 2390,
+    "lastHeartbeatAt": "2027-01-01T03:01:50.908Z"
   },
   "lineB": {
     "lineId": "B",
@@ -30,17 +30,145 @@
     "isRecording": true,
     "isPlaying": true,
     "autonomousMode": true,
-    "currentTitle": "LA ÚLTIMA SEÑAL SOBRE EL MALECÓN DE SANTO DOMING · BASA 10X (Película BASA x10)",
-    "currentFormat": "Original BASA Studio 8K · vs Squid Game: The Challenge",
-    "currentMediaUrl": "/netflix_radar_media/basa-nf10x-1798642382112-109_trailer.mp4",
+    "currentTitle": "AQUÍ TIENES UNA PROPUESTA CON UN ENFOQUE MÁS AMBICIOSO Y REALISTA, HUYEN (Serie BASA x10)",
+    "currentFormat": "Original BASA Studio 8K · vs Vikings",
+    "currentMediaUrl": "/netflix_radar_media/basa-nf10x-1798772387618-755_trailer.mp4",
     "currentMediaType": "video",
-    "posterUrl": "/netflix_radar_media/basa-nf10x-1798642382112-109_poster.jpg",
+    "posterUrl": "/netflix_radar_media/basa-nf10x-1798772387618-755_poster.jpg",
     "queueCount": 2,
-    "cyclesCompleted": 18,
-    "uptimeSec": 1985,
-    "lastHeartbeatAt": "2026-12-30T14:55:34.451Z"
+    "cyclesCompleted": 21,
+    "uptimeSec": 2390,
+    "lastHeartbeatAt": "2027-01-01T03:01:52.571Z"
   },
   "events": [
+    {
+      "id": "evt-1798772512571-40ux",
+      "timestamp": "2027-01-01T03:01:52.571Z",
+      "type": "live_record_air",
+      "sourceLine": "B",
+      "targetLine": "B",
+      "message": "Estudio B transmitiendo al aire mientras graba: \"AQUÍ TIENES UNA PROPUESTA CON UN ENFOQUE MÁS AMBICIOSO Y REALISTA, HUYEN (Serie BASA x10)\"."
+    },
+    {
+      "id": "evt-1798772510892-jyii",
+      "timestamp": "2027-01-01T03:01:50.892Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"ACORDES DE ORIGEN\"."
+    },
+    {
+      "id": "evt-1798772488575-mhac",
+      "timestamp": "2027-01-01T03:01:28.575Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"EL CIERRE DEL BLOCK\"."
+    },
+    {
+      "id": "evt-1798772463683-ub3o",
+      "timestamp": "2027-01-01T03:01:03.683Z",
+      "type": "live_record_air",
+      "sourceLine": "B",
+      "targetLine": "B",
+      "message": "Estudio B transmitiendo al aire mientras graba: \"HORIZONTE 2026: EL PULSO DE LA CREACIÓN (Drama)\"."
+    },
+    {
+      "id": "evt-1798772450987-wxvx",
+      "timestamp": "2027-01-01T03:00:50.987Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"AQUÍ TIENES 10 TÍTULOS ÚNICOS INSPIRADOS EN ESA FUSIÓN VIBRANTE:\"."
+    },
+    {
+      "id": "evt-1798772407116-lzbq",
+      "timestamp": "2027-01-01T03:00:07.116Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"DEMBOW ATABALES: LA CONQUISTA GLOBAL · EDICIÓN 1203\"."
+    },
+    {
+      "id": "evt-1798772294379-3mdd",
+      "timestamp": "2027-01-01T02:58:14.379Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"TÍTULO 1 · EDICIÓN 1193\"."
+    },
+    {
+      "id": "evt-1798772275544-wywm",
+      "timestamp": "2027-01-01T02:57:55.544Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"POR LA PASIÓN DEL JUEGO\"."
+    },
+    {
+      "id": "evt-1798771710582-v0dz",
+      "timestamp": "2027-01-01T02:48:30.582Z",
+      "type": "live_record_air",
+      "sourceLine": "B",
+      "targetLine": "B",
+      "message": "Estudio B transmitiendo al aire mientras graba: \"NEXO GLOBAL: HORIZONTE CERO (Película BASA x10)\"."
+    },
+    {
+      "id": "evt-1798771674610-2ugn",
+      "timestamp": "2027-01-01T02:47:54.610Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"DEMBOW ATABALES: LA CONQUISTA GLOBAL\"."
+    },
+    {
+      "id": "evt-1798771654453-8w74",
+      "timestamp": "2027-01-01T02:47:34.453Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"TÍTULO 1\"."
+    },
+    {
+      "id": "evt-1798771626161-j045",
+      "timestamp": "2027-01-01T02:47:06.161Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"LATINO SCRIBE\"."
+    },
+    {
+      "id": "evt-1798771597059-mjsw",
+      "timestamp": "2027-01-01T02:46:37.059Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"ACORDES DE ORIGEN\"."
+    },
+    {
+      "id": "evt-1798771564646-tbv3",
+      "timestamp": "2027-01-01T02:46:04.646Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"DOBLE SUELDO: DETRÁS DEL MICRÓFONO\"."
+    },
+    {
+      "id": "evt-1798771546474-2jve",
+      "timestamp": "2027-01-01T02:45:46.474Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"SALSA BRAVA DEL CALLEJÓN Y TIMBAL EN VIVO\"."
+    },
+    {
+      "id": "evt-1798771526795-ebej",
+      "timestamp": "2027-01-01T02:45:26.795Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"POR LA PASIÓN DEL JUEGO\"."
+    },
     {
       "id": "evt-1798642534451-a8bp",
       "timestamp": "2026-12-30T14:55:34.451Z",
@@ -232,134 +360,6 @@
       "sourceLine": "B",
       "targetLine": "B",
       "message": "Estudio B transmitiendo al aire mientras graba: \"SEÑAL REAL: BEYOND BLACK MIRROR (BASA x10)\"."
-    },
-    {
-      "id": "evt-1798596227312-aecu",
-      "timestamp": "2026-12-30T02:03:47.312Z",
-      "type": "live_record_air",
-      "sourceLine": "B",
-      "targetLine": "B",
-      "message": "Estudio B transmitiendo al aire mientras graba: \"LOS HILOS DEL PODER (BASA x10)\"."
-    },
-    {
-      "id": "evt-1798596213970-fmr1",
-      "timestamp": "2026-12-30T02:03:33.970Z",
-      "type": "live_record_air",
-      "sourceLine": "B",
-      "targetLine": "B",
-      "message": "Estudio B transmitiendo al aire mientras graba: \"GOTICOSCENE (NASA & Cosmos)\"."
-    },
-    {
-      "id": "evt-1798596172626-bijm",
-      "timestamp": "2026-12-30T02:02:52.626Z",
-      "type": "live_record_air",
-      "sourceLine": "A",
-      "targetLine": "A",
-      "message": "Estudio A transmitiendo al aire mientras graba: \"EEUU ATACA CUBA, EN UNA ESCALADA QUE DERIVA EN UNA RUPTURA DIPLOMÁTICA · EDICIÓN 903\"."
-    },
-    {
-      "id": "evt-1798596131718-mv96",
-      "timestamp": "2026-12-30T02:02:11.718Z",
-      "type": "live_record_air",
-      "sourceLine": "A",
-      "targetLine": "A",
-      "message": "Estudio A transmitiendo al aire mientras graba: \"AVENGERS DOOMSDAY: TEMPORADA NOCTURNA\"."
-    },
-    {
-      "id": "evt-1798594854066-vozr",
-      "timestamp": "2026-12-30T01:40:54.066Z",
-      "type": "live_record_air",
-      "sourceLine": "A",
-      "targetLine": "A",
-      "message": "Estudio A transmitiendo al aire mientras graba: \"LÁGRIMAS DE ACERO Y ECOS DEL NARCOTRÁFICO\"."
-    },
-    {
-      "id": "evt-1798594843678-z4gx",
-      "timestamp": "2026-12-30T01:40:43.678Z",
-      "type": "live_record_air",
-      "sourceLine": "A",
-      "targetLine": "A",
-      "message": "Estudio A transmitiendo al aire mientras graba: \"EEUU ATACA CUBA, EN UNA ESCALADA QUE DERIVA EN UNA RUPTURA DIPLOMÁTICA\"."
-    },
-    {
-      "id": "evt-1798594797542-0nf6",
-      "timestamp": "2026-12-30T01:39:57.542Z",
-      "type": "live_record_air",
-      "sourceLine": "A",
-      "targetLine": "A",
-      "message": "Estudio A transmitiendo al aire mientras graba: \"EL DESPERTAR DEL CÓNDOR · EDICIÓN 823\"."
-    },
-    {
-      "id": "evt-1798594760728-6pt1",
-      "timestamp": "2026-12-30T01:39:20.728Z",
-      "type": "live_record_air",
-      "sourceLine": "A",
-      "targetLine": "A",
-      "message": "Estudio A transmitiendo al aire mientras graba: \"CLAUDIA SHEINBAUM: LA HISTORIA DETRÁS\"."
-    },
-    {
-      "id": "evt-1798594755753-jqx3",
-      "timestamp": "2026-12-30T01:39:15.753Z",
-      "type": "live_record_air",
-      "sourceLine": "B",
-      "targetLine": "B",
-      "message": "Estudio B transmitiendo al aire mientras graba: \"PINTORES DE GALAXIAS: OBRA 10X · T4 (Arte)\"."
-    },
-    {
-      "id": "evt-1798594726677-f0p4",
-      "timestamp": "2026-12-30T01:38:46.677Z",
-      "type": "live_record_air",
-      "sourceLine": "A",
-      "targetLine": "A",
-      "message": "Estudio A transmitiendo al aire mientras graba: \"EEUU ATACA CUBA, EN UNA ESCALADA QUE DERIVA EN UNA RUPTURA DIPLOMÁTICA · EDICIÓN 803\"."
-    },
-    {
-      "id": "evt-1798594710870-bazy",
-      "timestamp": "2026-12-30T01:38:30.870Z",
-      "type": "live_record_air",
-      "sourceLine": "A",
-      "targetLine": "A",
-      "message": "Estudio A transmitiendo al aire mientras graba: \"NUNCA DEJES QUE LA KARMA TE PIERDA\"."
-    },
-    {
-      "id": "evt-1798594683779-x37z",
-      "timestamp": "2026-12-30T01:38:03.779Z",
-      "type": "live_record_air",
-      "sourceLine": "A",
-      "targetLine": "A",
-      "message": "Estudio A transmitiendo al aire mientras graba: \"\"FILMS OF SILENCE\"\"."
-    },
-    {
-      "id": "evt-1798594665074-epey",
-      "timestamp": "2026-12-30T01:37:45.074Z",
-      "type": "live_record_air",
-      "sourceLine": "A",
-      "targetLine": "A",
-      "message": "Estudio A transmitiendo al aire mientras graba: \"EL DESPERTAR DEL CÓNDOR · EDICIÓN 773\"."
-    },
-    {
-      "id": "evt-1798594645863-isgl",
-      "timestamp": "2026-12-30T01:37:25.863Z",
-      "type": "live_record_air",
-      "sourceLine": "B",
-      "targetLine": "B",
-      "message": "Estudio B transmitiendo al aire mientras graba: \"EL SÉPTIMO KATA DEL COSMOS · T3 (Karate)\"."
-    },
-    {
-      "id": "evt-1798594628069-74u8",
-      "timestamp": "2026-12-30T01:37:08.069Z",
-      "type": "live_record_air",
-      "sourceLine": "A",
-      "targetLine": "A",
-      "message": "Estudio A transmitiendo al aire mientras graba: \"MOMENTOS DE PLATA · EDICIÓN 763\"."
-    },
-    {
-      "id": "evt-1798594612315-4p2r",
-      "timestamp": "2026-12-30T01:36:52.315Z",
-      "type": "live_record_air",
-      "sourceLine": "A",
-      "targetLine": "A",
-      "message": "Estudio A transmitiendo al aire mientras graba: \"EEUU ATACA CUBA, EN UNA ESCALADA QUE DERIVA EN UNA RUPTURA DIPLOMÁTICA · EDICIÓN 753\"."
     }
   ]
 }

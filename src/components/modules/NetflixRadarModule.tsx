@@ -15,7 +15,10 @@ import {
   Zap,
   Clock,
   BookOpen,
+  Sliders,
 } from 'lucide-react';
+import { BasaStandardPanel } from './BasaStandardPanel';
+import { FreeAiMagnetPanel } from './FreeAiMagnetPanel';
 
 interface NetflixTrendItem {
   id: string;
@@ -29,6 +32,7 @@ interface NetflixTrendItem {
   posterUrl: string;
   officialUrl: string;
   sourceTag: 'Streaming Hoy' | 'Top Netflix Radar';
+  country?: string;
 }
 
 interface AiFeatureDetection {
@@ -70,6 +74,10 @@ interface BasaSeriesEpisode {
   synopsis: string;
   realisticHook: string;
   aiFeatureUsed: string;
+  act?: string;
+  tensionLevel?: number;
+  musicCue?: string;
+  keyCharacters?: string[];
   scenes: BasaSeriesScene[];
 }
 
@@ -151,7 +159,7 @@ interface RadarConfig {
   studioLine: 'A' | 'B';
 }
 
-type InnerTab = 'radar' | 'ai' | 'sciedu' | 'series';
+type InnerTab = 'radar' | 'ai' | 'sciedu' | 'series' | 'standard' | 'magnet';
 
 export const NetflixRadarModule: React.FC<{
   onNotify?: (msg: string) => void;
@@ -178,6 +186,9 @@ export const NetflixRadarModule: React.FC<{
   const [customPremise, setCustomPremise] = useState('');
   const [formatKind, setFormatKind] = useState<'serie' | 'pelicula'>('serie');
   const [targetDurationSec, setTargetDurationSec] = useState<number>(45);
+  const [episodeCount, setEpisodeCount] = useState<number>(37);
+  const [masterProfile, setMasterProfile] = useState<'streaming' | 'netflix_qc'>('streaming');
+  const [actFilter, setActFilter] = useState<string>('ALL');
   const [busyScan, setBusyScan] = useState(false);
   const [busyReinventId, setBusyReinventId] = useState<string | null>(null);
   const [busyUpgradeId, setBusyUpgradeId] = useState<string | null>(null);
@@ -242,6 +253,8 @@ export const NetflixRadarModule: React.FC<{
           trendId,
           formatKind,
           targetDurationSec,
+          episodeCount: formatKind === 'pelicula' ? 3 : episodeCount,
+          masterProfile,
           customPremise: trendId ? '' : customPremise,
         }),
       });
@@ -397,6 +410,19 @@ export const NetflixRadarModule: React.FC<{
             <option value="serie">Serie 8K</option>
             <option value="pelicula">Película 8K</option>
           </select>
+          {formatKind === 'serie' && (
+            <select
+              value={episodeCount}
+              onChange={(e) => setEpisodeCount(Number(e.target.value))}
+              title="Cantidad de capítulos de la temporada"
+              className="bg-black/70 border border-amber-400/45 rounded-lg px-3 py-2 text-xs font-bold text-amber-300 outline-none"
+            >
+              <option value={3}>3 Capítulos</option>
+              <option value={12}>12 Capítulos</option>
+              <option value={24}>24 Capítulos</option>
+              <option value={37}>37 Capítulos (Full)</option>
+            </select>
+          )}
           <select
             value={targetDurationSec}
             onChange={(e) => setTargetDurationSec(Number(e.target.value))}
@@ -413,6 +439,15 @@ export const NetflixRadarModule: React.FC<{
             <option value={240}>240s · 4 min (8 escenas)</option>
             <option value={300}>300s · 5 min Full (8 escenas)</option>
           </select>
+          <select
+            value={masterProfile}
+            onChange={(e) => setMasterProfile(e.target.value as 'streaming' | 'netflix_qc')}
+            title="Perfil de mastering y sonoridad"
+            className="bg-black/70 border border-emerald-400/40 rounded-lg px-3 py-2 text-xs font-bold text-emerald-300 outline-none"
+          >
+            <option value="streaming">Master -14 LUFS</option>
+            <option value="netflix_qc">Netflix QC -27 LUFS</option>
+          </select>
           <input
             value={customPremise}
             onChange={(e) => setCustomPremise(e.target.value)}
@@ -424,7 +459,7 @@ export const NetflixRadarModule: React.FC<{
             disabled={Boolean(busyReinventId)}
             className="px-4 py-2 rounded-lg text-xs font-bold bg-[#E50914] text-white hover:bg-[#ff1c28] whitespace-nowrap disabled:opacity-60"
           >
-            Producir {formatKind === 'pelicula' ? 'Película' : 'Serie'} ({targetDurationSec}s REAL)
+            Producir {formatKind === 'pelicula' ? 'Película' : `Serie (${episodeCount} Caps)`} · {targetDurationSec}s REAL
           </button>
         </div>
       </section>
@@ -436,6 +471,8 @@ export const NetflixRadarModule: React.FC<{
           { id: 'ai' as InnerTab, label: `Detector IA Diario (${aiFeatures.length})`, icon: Cpu },
           { id: 'sciedu' as InnerTab, label: `Ciencia & Educación (${sciEdu.length})`, icon: FlaskConical },
           { id: 'series' as InnerTab, label: `Series BASA 10X (${basaSeries.length})`, icon: Award },
+          { id: 'standard' as InnerTab, label: 'Estándar Pro BASA (2/4 · 4/4 · QC)', icon: Sliders },
+          { id: 'magnet' as InnerTab, label: 'Imán IA Gratis & Auto-Motores', icon: Zap },
         ].map((tab) => {
           const Icon = tab.icon;
           const active = innerTab === tab.id;
@@ -482,6 +519,11 @@ export const NetflixRadarModule: React.FC<{
                   >
                     {item.platform}
                   </span>
+                  {item.country && (
+                    <span className="px-1.5 py-0.5 rounded bg-black/80 text-zinc-200 border border-white/15 text-[9px] font-mono font-bold">
+                      {item.country}
+                    </span>
+                  )}
                 </div>
                 {item.rating !== null && (
                   <span className="absolute top-2 right-2 px-1.5 py-0.5 rounded bg-black/80 text-[#FFD700] text-[10px] font-mono font-bold">
@@ -830,37 +872,94 @@ export const NetflixRadarModule: React.FC<{
                     </div>
                   </div>
 
-                  {/* Episodes & Realistic Dialogue */}
-                  <div className="space-y-3">
-                    <h3 className="text-xs font-black text-white uppercase tracking-wider">
-                      Episodios & Escenas con Diálogo Natural ({activeSeries.episodes.length})
-                    </h3>
-                    {activeSeries.episodes.map((ep) => (
-                      <div key={ep.episodeNumber} className="rounded-xl bg-black/45 border border-white/10 p-3.5 space-y-2">
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <div className="text-xs font-black text-white">
-                            {ep.title} <span className="text-zinc-400 font-normal">· {ep.duration}</span>
-                          </div>
-                          <span className="text-[10px] font-mono text-[#48e1eb]">{ep.aiFeatureUsed}</span>
-                        </div>
-                        <p className="text-[11px] text-zinc-300">{ep.synopsis}</p>
-                        {ep.scenes.map((sc) => (
-                          <div key={sc.sceneNumber} className="border-t border-white/10 pt-2 mt-2 space-y-1">
-                            <div className="text-[11px] font-bold text-[#FFD700]">
-                              Escena {sc.sceneNumber}: {sc.title} — <span className="text-zinc-400 font-normal">{sc.location}</span>
-                            </div>
-                            <div className="text-[10px] font-mono text-zinc-400">{sc.cameraAndLight}</div>
-                            {sc.dialogue.map((d, di) => (
-                              <div key={di} className="text-[11px] text-zinc-200 pl-2 border-l-2 border-[#FFD700]/40">
-                                <span className="font-bold text-white">{d.speaker}</span>{' '}
-                                <span className="text-zinc-400 text-[10px]">({d.emotion})</span>: “{d.line}”
-                              </div>
-                            ))}
-                            <div className="text-[10px] text-emerald-300 font-mono">{sc.scienceEduCallout}</div>
+                  {/* Dynamic AI Cast */}
+                  {activeSeries.cast?.length > 0 && (
+                    <div className="space-y-2">
+                      <h3 className="text-xs font-black text-white uppercase tracking-wider">
+                        Elenco Principal Creado con IA ({activeSeries.cast.length})
+                      </h3>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                        {activeSeries.cast.map((c, ci) => (
+                          <div key={ci} className="rounded-xl bg-black/45 border border-white/10 p-2.5 space-y-0.5">
+                            <div className="text-[11px] font-black text-[#FFD700]">{c.name}</div>
+                            <div className="text-[10px] font-semibold text-[#48e1eb]">{c.role}</div>
+                            <div className="text-[10px] text-zinc-400 leading-snug">{c.profile}</div>
                           </div>
                         ))}
                       </div>
-                    ))}
+                    </div>
+                  )}
+
+                  {/* Episodes & Realistic Dialogue */}
+                  <div className="space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <h3 className="text-xs font-black text-white uppercase tracking-wider">
+                        Episodios & Escenas con Diálogo Natural ({activeSeries.episodes.length})
+                      </h3>
+                      {activeSeries.episodes.some((ep) => ep.act) && (
+                        <div className="flex flex-wrap gap-1">
+                          {['ALL', 'Acto I', 'Acto II', 'Acto III', 'Acto IV'].map((label) => (
+                            <button
+                              key={label}
+                              onClick={() => setActFilter(label)}
+                              className={`px-2 py-0.5 rounded text-[10px] font-bold border transition ${
+                                actFilter === label
+                                  ? 'bg-[#FFD700] text-black border-[#FFD700]'
+                                  : 'bg-black/50 text-zinc-300 border-white/15 hover:border-[#FFD700]/40'
+                              }`}
+                            >
+                              {label === 'ALL' ? `Todos (${activeSeries.episodes.length})` : label}
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                    {activeSeries.episodes
+                      .filter((ep) => actFilter === 'ALL' || (ep.act && ep.act.startsWith(actFilter)))
+                      .map((ep) => (
+                        <div key={ep.episodeNumber} className="rounded-xl bg-black/45 border border-white/10 p-3.5 space-y-2">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <div className="text-xs font-black text-white">
+                              {ep.title} <span className="text-zinc-400 font-normal">· {ep.duration}</span>
+                            </div>
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              {ep.act && (
+                                <span className="text-[10px] font-bold text-[#FFD700]">{ep.act}</span>
+                              )}
+                              {ep.tensionLevel && (
+                                <span className="text-[10px] font-mono text-rose-300">Tensión {ep.tensionLevel}/10</span>
+                              )}
+                              <span className="text-[10px] font-mono text-[#48e1eb]">{ep.aiFeatureUsed}</span>
+                            </div>
+                          </div>
+                          {(ep.keyCharacters?.length || ep.musicCue) && (
+                            <div className="flex flex-wrap gap-x-4 gap-y-1 text-[10px] font-mono text-zinc-400">
+                              {ep.keyCharacters?.length ? (
+                                <span>Personajes: <span className="text-zinc-200">{ep.keyCharacters.join(' · ')}</span></span>
+                              ) : null}
+                              {ep.musicCue ? (
+                                <span>Música BASA: <span className="text-emerald-300">{ep.musicCue}</span></span>
+                              ) : null}
+                            </div>
+                          )}
+                          <p className="text-[11px] text-zinc-300">{ep.synopsis}</p>
+                          {ep.scenes.map((sc) => (
+                            <div key={sc.sceneNumber} className="border-t border-white/10 pt-2 mt-2 space-y-1">
+                              <div className="text-[11px] font-bold text-[#FFD700]">
+                                Escena {sc.sceneNumber}: {sc.title} — <span className="text-zinc-400 font-normal">{sc.location}</span>
+                              </div>
+                              <div className="text-[10px] font-mono text-zinc-400">{sc.cameraAndLight}</div>
+                              {sc.dialogue.map((d, di) => (
+                                <div key={di} className="text-[11px] text-zinc-200 pl-2 border-l-2 border-[#FFD700]/40">
+                                  <span className="font-bold text-white">{d.speaker}</span>{' '}
+                                  <span className="text-zinc-400 text-[10px]">({d.emotion})</span>: “{d.line}”
+                                </div>
+                              ))}
+                              <div className="text-[10px] text-emerald-300 font-mono">{sc.scienceEduCallout}</div>
+                            </div>
+                          ))}
+                        </div>
+                      ))}
                   </div>
                 </div>
               </div>
@@ -872,6 +971,12 @@ export const NetflixRadarModule: React.FC<{
           </div>
         </div>
       )}
+
+      {/* TAB 5: OFFICIAL BASA STUDIO STANDARD (TEMPO/COMPÁS, PRO TOOLS/LOGIC/MIDI, MIXING CHAIN, NETFLIX QC) */}
+      {innerTab === 'standard' && <BasaStandardPanel onNotify={onNotify} />}
+
+      {/* TAB 6: FREE AI MAGNET & SPONGE ENGINE (AUTO-ABSORB, ONLINE PROBES, AUTO-FAILOVER, CUSTOM ENGINES) */}
+      {innerTab === 'magnet' && <FreeAiMagnetPanel onNotify={onNotify} />}
     </div>
   );
 };

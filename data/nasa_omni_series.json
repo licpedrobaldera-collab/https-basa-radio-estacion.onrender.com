@@ -7,11 +7,111 @@
     "autoUpgrade10x": true,
     "studioLine": "B"
   },
-  "cycleCount": 7,
-  "totalPublished": 7,
-  "lastHarvestAt": "2026-12-30T14:54:38.054Z",
-  "lastSeriesAt": "2026-12-30T14:54:57.833Z",
+  "cycleCount": 8,
+  "totalPublished": 8,
+  "lastHarvestAt": "2027-01-01T03:01:01.499Z",
+  "lastSeriesAt": "2027-01-01T03:01:03.666Z",
   "evidenceVault": [
+    {
+      "id": "nasa-S68-49301",
+      "source": "NASA Images",
+      "category": "Drama",
+      "title": "Overall view of Mission Control on first day of Apollo 7 space mission",
+      "summary": "Overall view of activity in the Mission Operations Control Room in the Mission Control Center, Bldg 30, on the first day of the Apollo 7 space mission.",
+      "imageUrl": "https://images-assets.nasa.gov/image/S68-49301/S68-49301~medium.jpg",
+      "externalUrl": "https://images.nasa.gov/details/S68-49301",
+      "dateHint": "1968-10-11",
+      "collectedAt": "2027-01-01T03:00:59.013Z"
+    },
+    {
+      "id": "nasa-S69-26301",
+      "source": "NASA Images",
+      "category": "Drama",
+      "title": "View of Mission Control during Apollo 9 earth orbital mission",
+      "summary": "S69-26301 (March 1969) --- Overall view of the Mission Operations Control Room in the Mission Control Center, Building 30, during the Apollo 9 Earth-orbital mission. When this photograph was taken a live television transmission was being received from Apollo 9",
+      "imageUrl": "https://images-assets.nasa.gov/image/S69-26301/S69-26301~medium.jpg",
+      "externalUrl": "https://images.nasa.gov/details/S69-26301",
+      "dateHint": "1969-03-03",
+      "collectedAt": "2027-01-01T03:00:59.013Z"
+    },
+    {
+      "id": "nasa-S71-18400",
+      "source": "NASA Images",
+      "category": "Drama",
+      "title": "Flight Controllers in Mission Control Center during splashdown of Apollo 14",
+      "summary": "S71-18400 (9 Feb. 1971) --- Flight controllers in the Mission Operations Control Room (MOCR) of the Mission Control Center (MCC) view a colorful display which signals the successful splashdown and recovery of the crew of the Apollo 14 lunar landing mission. Th",
+      "imageUrl": "https://images-assets.nasa.gov/image/S71-18400/S71-18400~medium.jpg",
+      "externalUrl": "https://images.nasa.gov/details/S71-18400",
+      "dateHint": "1971-02-09",
+      "collectedAt": "2027-01-01T03:00:59.013Z"
+    },
+    {
+      "id": "sfn-41638",
+      "source": "Spaceflight News",
+      "category": "NASA & Cosmos",
+      "title": "Experiments, Dragon relocation, and repair EVAs keep Expedition 75 busy in December",
+      "summary": "December aboard the International Space Station was expected to wind down with routine cargo unpacking,… The post Experiments, Dragon relocation, and repair EVAs keep Expedition 75 busy in December appeared first on NASASpaceFlight.com.",
+      "imageUrl": "https://www.nasaspaceflight.com/wp-content/uploads/2026/12/IMG_3671.jpeg",
+      "externalUrl": "https://www.nasaspaceflight.com/2026/12/iss-roundup-123126/",
+      "dateHint": "2026-12-31",
+      "collectedAt": "2027-01-01T03:00:59.013Z"
+    },
+    {
+      "id": "sfn-41637",
+      "source": "Spaceflight News",
+      "category": "NASA & Cosmos",
+      "title": "Trump Signs 2026 NASA Authorization Into Law",
+      "summary": "President Trump has signed the 2026 NASA Authorization Act into law, the first reauthorization for NASA since 2022. Among its many provisions, the bill strongly supports NASA’s human spaceflight plans […]",
+      "imageUrl": "https://pbs.twimg.com/profile_images/548027983/Website_logo_400x400.jpg",
+      "externalUrl": "https://spacepolicyonline.com/news/trump-signs-2026-nasa-authorization-into-law/",
+      "dateHint": "2026-12-31",
+      "collectedAt": "2027-01-01T03:00:59.013Z"
+    },
+    {
+      "id": "wiki-306337",
+      "source": "Wikipedia ES",
+      "category": "Drama",
+      "title": "Descubrimiento",
+      "summary": "que son \"descubiertos\". Los \" descubrimientos \" son tanto de piezas aisladas (restos humanos -propiamente descubrimientos antropológicos o paleontológicos-​",
+      "externalUrl": "https://es.wikipedia.org/wiki/Descubrimiento",
+      "collectedAt": "2027-01-01T03:00:59.013Z"
+    },
+    {
+      "id": "wiki-227506",
+      "source": "Wikipedia ES",
+      "category": "Drama",
+      "title": "Era de los Descubrimientos",
+      "summary": "La Era de los Descubrimientos fue un período histórico que comenzó a principios del siglo XV, extendiéndose hasta comienzos del siglo XVII, realizándose",
+      "externalUrl": "https://es.wikipedia.org/wiki/Era_de_los_Descubrimientos",
+      "collectedAt": "2027-01-01T03:00:59.013Z"
+    },
+    {
+      "id": "wiki-8596",
+      "source": "Wikipedia ES",
+      "category": "Drama",
+      "title": "Descubrimiento de América",
+      "summary": "Cartas anunciando el descubrimiento de las Indias Tratado de Tordesillas Conquista de América Día de la Raza Era de los Descubrimientos Historia de América",
+      "externalUrl": "https://es.wikipedia.org/wiki/Descubrimiento_de_Am%C3%A9rica",
+      "collectedAt": "2027-01-01T03:00:59.013Z"
+    },
+    {
+      "id": "hn-51133672",
+      "source": "Tech Trends Live",
+      "category": "Ciencia y Tecnología",
+      "title": "ChatGPT Desktop uploads local code with training and analytics off",
+      "summary": "Tendencia tecnológica en vivo (1331 pts · 473 comentarios) para inspiración narrativa en tiempo real.",
+      "externalUrl": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
+      "collectedAt": "2027-01-01T03:00:59.013Z"
+    },
+    {
+      "id": "hn-51138528",
+      "source": "Tech Trends Live",
+      "category": "Ciencia y Tecnología",
+      "title": "Grok 5",
+      "summary": "Tendencia tecnológica en vivo (739 pts · 535 comentarios) para inspiración narrativa en tiempo real.",
+      "externalUrl": "https://spacexsi.com/news/grok-5",
+      "collectedAt": "2027-01-01T03:00:59.013Z"
+    },
     {
       "id": "nasa-PIA17148",
       "source": "NASA Images",
@@ -481,6 +581,258 @@
     }
   ],
   "seriesHistory": [
+    {
+      "title": "HORIZONTE 2026: EL PULSO DE LA CREACIÓN",
+      "subtitle": "Serie Autónoma 10X · Drama + Evidencia NASA + Mitos & Leyendas",
+      "category": "Drama",
+      "logline": "Cuando la Ley NASA 2026 y la Expedición 75 descubren un eco anómalo en el espacio profundo, una ingeniera de control de misión revive el mito ancestral de Prometeo para descifrar la señal antes de que el Congreso decida silenciarla.",
+      "synopsis": "En una época marcada por la recien firmada Ley NASA 2026 y la intensa actividad científica de la Expedición 75 en la Estación Espacial Internacional, el Centro de Control de Misión detecta una fluctuación cuántica que desafía las leyes de la física conocida. Elena Valenzuela, veterana ingeniera de vuelo, vincula este fenómeno con la antigua leyenda sumeria de Enki y el fuego de la sabiduría. Mientras la burocracia política y las presiones globales amenazan con desviar la atención hacia la minería comercial, Elena y su equipo deben arriesgar sus carreras para descifrar un mensaje que no es solo científico, sino el origen mitológico de la humanidad llamando de vuelta a casa.",
+      "mythLegendCore": "El mito de Enki y la creación de la humanidad a través del Abzu, reinterpretado como una señal de radio cósmica latente.",
+      "nasaMissionHook": "Evidencia real NASA Images: \"Overall view of Mission Control on first day of Apollo 7 space mission\" — Overall view of activity in the Mission Operations Control Room in the Mission Control Center, Bldg 30, on the first day of the Apollo 7 spa",
+      "techInnovationNote": "Pulso tecnológico en vivo: \"ChatGPT Desktop uploads local code with training and analytics off\"",
+      "improvementMultiplier": 10,
+      "editionVersion": 1,
+      "posterUrl": "https://images-assets.nasa.gov/image/S68-49301/S68-49301~medium.jpg",
+      "backdropUrl": "https://images-assets.nasa.gov/image/S68-49301/S68-49301~medium.jpg",
+      "rating": "10/10 · NASA OMNI 10X",
+      "year": 2026,
+      "cast": [
+        {
+          "id": "omni-cast-1-8",
+          "name": "Lic. Pedro Baldera",
+          "role": "Director Científico / El Forense",
+          "photoUrl": "/src/assets/images/basa_studio_console_1794460217001.jpg",
+          "traits": "Investigador implacable que conecta evidencia NASA con mitos y arte universal."
+        },
+        {
+          "id": "omni-cast-2-8",
+          "name": "Dra. Elena Nova",
+          "role": "Astrofísica & Estratega IA",
+          "photoUrl": "https://images-assets.nasa.gov/image/S68-49301/S68-49301~medium.jpg",
+          "traits": "Especialista en telescopios espaciales, datos reales y sistemas autónomos."
+        },
+        {
+          "id": "omni-cast-3-8",
+          "name": "Mateo Vega",
+          "role": "Cronista de Leyendas",
+          "photoUrl": "/src/assets/images/cover_los_frailes_cine_1796523364222.jpg",
+          "traits": "Guardián de la disciplina ancestral, la cultura y la fuerza humana."
+        }
+      ],
+      "episodes": [
+        {
+          "episodeNumber": 1,
+          "title": "Firma en el Vacío",
+          "duration": "09:15",
+          "synopsis": "Con la tinta fresca de la Ley NASA 2026, la tripulación de la Expedición 75 en la ISS y el MOCR registran una anomalía gravitacional que coincide exactamente con coordenadas celestes descritas en tablillas cuneiformes.",
+          "nasaEvidenceHook": "Evidencia real NASA Images: \"Overall view of Mission Control on first day of Apollo 7 space mission\" — Overall view of activity in the Mission Operations Control Room in the Mission Control Center, Bldg 30, on the first day of the Apollo 7 spa",
+          "mythLegendElement": "El mito del Oráculo del Tiempo y el sacrificio de quienes defienden la verdad",
+          "scenes": [
+            {
+              "sceneNumber": 1,
+              "title": "Apertura Cósmica Ep. 1",
+              "location": "Centro de Control BASA · Señal NASA",
+              "visualPrompt": "8K IMAX cinematic opening inspired by Overall view of Mission Control on first day of Apollo 7 space mission, volumetric teal and gold lighting, ultra realistic",
+              "cameraAngle": "Drone Orbital 8K -> Dolly In",
+              "moodColor": "#48e1eb",
+              "narration": "Evidencia verificada: Evidencia real NASA Images: \"Overall view of Mission Control on first day of Apollo 7 space mission\" — Overall view of activity in the Mission Operations Control Room in the Mission Control Center, Bldg 30, on the first day of the Apollo 7 spa. Hoy unimos la ciencia real con El mito del Oráculo del Tiempo y el sacrificio de quienes defienden la verdad.",
+              "dialogue": [
+                {
+                  "speaker": "Dra. Elena Nova",
+                  "line": "La señal acaba de confirmar los datos de Overall view of Mission Control on first day of Apollo 7 space mission."
+                },
+                {
+                  "speaker": "Lic. Pedro Baldera",
+                  "line": "Si la ciencia y la leyenda coinciden, estamos frente a una serie histórica."
+                }
+              ],
+              "durationSec": 12
+            },
+            {
+              "sceneNumber": 2,
+              "title": "Clímax Drama · Revelación",
+              "location": "Galería / Laboratorio de Evidencia",
+              "visualPrompt": "Dramatic Drama sequence blending ancient myth symbolism and futuristic technology, Hollywood lighting, 8K film frame",
+              "cameraAngle": "35mm Anamórfico · Travelling Circular",
+              "moodColor": "#FFD700",
+              "narration": "Referencia histórica/cultural (Wikipedia ES): Descubrimiento — que son \"descubiertos\". Los \" descubrimientos \" son tanto de piezas aisladas (restos humanos -propiamente descubrimientos antropol. Pulso tecnológico en vivo: \"ChatGPT Desktop uploads local code with training and analytics off\".",
+              "dialogue": [
+                {
+                  "speaker": "Mateo Vega",
+                  "line": "Cada símbolo antiguo tenía una verdad esperando ser descifrada con inteligencia moderna."
+                }
+              ],
+              "durationSec": 14
+            }
+          ]
+        },
+        {
+          "episodeNumber": 2,
+          "title": "La Frecuencia del Abzu",
+          "duration": "09:15",
+          "synopsis": "Elena desafía los protocolos del director de misión tras decodificar parte de la señal, descubriendo un patrón biológico que sugiere que la vida en la Tierra fue moldeada por inteligencia exterior.",
+          "nasaEvidenceHook": "Evidencia real NASA Images: \"Overall view of Mission Control on first day of Apollo 7 space mission\" — Overall view of activity in the Mission Operations Control Room in the Mission Control Center, Bldg 30, on the first day of the Apollo 7 spa",
+          "mythLegendElement": "El mito del Oráculo del Tiempo y el sacrificio de quienes defienden la verdad",
+          "scenes": [
+            {
+              "sceneNumber": 1,
+              "title": "Apertura Cósmica Ep. 2",
+              "location": "Centro de Control BASA · Señal NASA",
+              "visualPrompt": "8K IMAX cinematic opening inspired by Overall view of Mission Control on first day of Apollo 7 space mission, volumetric teal and gold lighting, ultra realistic",
+              "cameraAngle": "Drone Orbital 8K -> Dolly In",
+              "moodColor": "#48e1eb",
+              "narration": "Evidencia verificada: Evidencia real NASA Images: \"Overall view of Mission Control on first day of Apollo 7 space mission\" — Overall view of activity in the Mission Operations Control Room in the Mission Control Center, Bldg 30, on the first day of the Apollo 7 spa. Hoy unimos la ciencia real con El mito del Oráculo del Tiempo y el sacrificio de quienes defienden la verdad.",
+              "dialogue": [
+                {
+                  "speaker": "Dra. Elena Nova",
+                  "line": "La señal acaba de confirmar los datos de Overall view of Mission Control on first day of Apollo 7 space mission."
+                },
+                {
+                  "speaker": "Lic. Pedro Baldera",
+                  "line": "Si la ciencia y la leyenda coinciden, estamos frente a una serie histórica."
+                }
+              ],
+              "durationSec": 12
+            },
+            {
+              "sceneNumber": 2,
+              "title": "Clímax Drama · Revelación",
+              "location": "Galería / Laboratorio de Evidencia",
+              "visualPrompt": "Dramatic Drama sequence blending ancient myth symbolism and futuristic technology, Hollywood lighting, 8K film frame",
+              "cameraAngle": "35mm Anamórfico · Travelling Circular",
+              "moodColor": "#FFD700",
+              "narration": "Referencia histórica/cultural (Wikipedia ES): Descubrimiento — que son \"descubiertos\". Los \" descubrimientos \" son tanto de piezas aisladas (restos humanos -propiamente descubrimientos antropol. Pulso tecnológico en vivo: \"ChatGPT Desktop uploads local code with training and analytics off\".",
+              "dialogue": [
+                {
+                  "speaker": "Mateo Vega",
+                  "line": "Cada símbolo antiguo tenía una verdad esperando ser descifrada con inteligencia moderna."
+                }
+              ],
+              "durationSec": 14
+            }
+          ]
+        },
+        {
+          "episodeNumber": 3,
+          "title": "El Despertar de Titanes",
+          "duration": "12:40",
+          "synopsis": "Mientras una caminata espacial de emergencia (EVA) en la ISS intenta reparar el sensor que capta la señal, el gobierno ordena el apagado total, obligando a Elena a transmitir los datos al dominio público mundial.",
+          "nasaEvidenceHook": "Evidencia real NASA Images: \"Overall view of Mission Control on first day of Apollo 7 space mission\" — Overall view of activity in the Mission Operations Control Room in the Mission Control Center, Bldg 30, on the first day of the Apollo 7 spa",
+          "mythLegendElement": "El mito del Oráculo del Tiempo y el sacrificio de quienes defienden la verdad",
+          "scenes": [
+            {
+              "sceneNumber": 1,
+              "title": "Apertura Cósmica Ep. 3",
+              "location": "Centro de Control BASA · Señal NASA",
+              "visualPrompt": "8K IMAX cinematic opening inspired by Overall view of Mission Control on first day of Apollo 7 space mission, volumetric teal and gold lighting, ultra realistic",
+              "cameraAngle": "Drone Orbital 8K -> Dolly In",
+              "moodColor": "#48e1eb",
+              "narration": "Evidencia verificada: Evidencia real NASA Images: \"Overall view of Mission Control on first day of Apollo 7 space mission\" — Overall view of activity in the Mission Operations Control Room in the Mission Control Center, Bldg 30, on the first day of the Apollo 7 spa. Hoy unimos la ciencia real con El mito del Oráculo del Tiempo y el sacrificio de quienes defienden la verdad.",
+              "dialogue": [
+                {
+                  "speaker": "Dra. Elena Nova",
+                  "line": "La señal acaba de confirmar los datos de Overall view of Mission Control on first day of Apollo 7 space mission."
+                },
+                {
+                  "speaker": "Lic. Pedro Baldera",
+                  "line": "Si la ciencia y la leyenda coinciden, estamos frente a una serie histórica."
+                }
+              ],
+              "durationSec": 12
+            },
+            {
+              "sceneNumber": 2,
+              "title": "Clímax Drama · Revelación",
+              "location": "Galería / Laboratorio de Evidencia",
+              "visualPrompt": "Dramatic Drama sequence blending ancient myth symbolism and futuristic technology, Hollywood lighting, 8K film frame",
+              "cameraAngle": "35mm Anamórfico · Travelling Circular",
+              "moodColor": "#FFD700",
+              "narration": "Referencia histórica/cultural (Wikipedia ES): Descubrimiento — que son \"descubiertos\". Los \" descubrimientos \" son tanto de piezas aisladas (restos humanos -propiamente descubrimientos antropol. Pulso tecnológico en vivo: \"ChatGPT Desktop uploads local code with training and analytics off\".",
+              "dialogue": [
+                {
+                  "speaker": "Mateo Vega",
+                  "line": "Cada símbolo antiguo tenía una verdad esperando ser descifrada con inteligencia moderna."
+                }
+              ],
+              "durationSec": 14
+            }
+          ]
+        }
+      ],
+      "evidenceRefs": [
+        {
+          "id": "nasa-S68-49301",
+          "source": "NASA Images",
+          "category": "Drama",
+          "title": "Overall view of Mission Control on first day of Apollo 7 space mission",
+          "summary": "Overall view of activity in the Mission Operations Control Room in the Mission Control Center, Bldg 30, on the first day of the Apollo 7 space mission.",
+          "imageUrl": "https://images-assets.nasa.gov/image/S68-49301/S68-49301~medium.jpg",
+          "externalUrl": "https://images.nasa.gov/details/S68-49301",
+          "dateHint": "1968-10-11",
+          "collectedAt": "2027-01-01T03:00:59.013Z"
+        },
+        {
+          "id": "nasa-S69-26301",
+          "source": "NASA Images",
+          "category": "Drama",
+          "title": "View of Mission Control during Apollo 9 earth orbital mission",
+          "summary": "S69-26301 (March 1969) --- Overall view of the Mission Operations Control Room in the Mission Control Center, Building 30, during the Apollo 9 Earth-orbital mission. When this photograph was taken a live television transmission was being received from Apollo 9",
+          "imageUrl": "https://images-assets.nasa.gov/image/S69-26301/S69-26301~medium.jpg",
+          "externalUrl": "https://images.nasa.gov/details/S69-26301",
+          "dateHint": "1969-03-03",
+          "collectedAt": "2027-01-01T03:00:59.013Z"
+        },
+        {
+          "id": "nasa-S71-18400",
+          "source": "NASA Images",
+          "category": "Drama",
+          "title": "Flight Controllers in Mission Control Center during splashdown of Apollo 14",
+          "summary": "S71-18400 (9 Feb. 1971) --- Flight controllers in the Mission Operations Control Room (MOCR) of the Mission Control Center (MCC) view a colorful display which signals the successful splashdown and recovery of the crew of the Apollo 14 lunar landing mission. Th",
+          "imageUrl": "https://images-assets.nasa.gov/image/S71-18400/S71-18400~medium.jpg",
+          "externalUrl": "https://images.nasa.gov/details/S71-18400",
+          "dateHint": "1971-02-09",
+          "collectedAt": "2027-01-01T03:00:59.013Z"
+        },
+        {
+          "id": "sfn-41638",
+          "source": "Spaceflight News",
+          "category": "NASA & Cosmos",
+          "title": "Experiments, Dragon relocation, and repair EVAs keep Expedition 75 busy in December",
+          "summary": "December aboard the International Space Station was expected to wind down with routine cargo unpacking,… The post Experiments, Dragon relocation, and repair EVAs keep Expedition 75 busy in December appeared first on NASASpaceFlight.com.",
+          "imageUrl": "https://www.nasaspaceflight.com/wp-content/uploads/2026/12/IMG_3671.jpeg",
+          "externalUrl": "https://www.nasaspaceflight.com/2026/12/iss-roundup-123126/",
+          "dateHint": "2026-12-31",
+          "collectedAt": "2027-01-01T03:00:59.013Z"
+        },
+        {
+          "id": "sfn-41637",
+          "source": "Spaceflight News",
+          "category": "NASA & Cosmos",
+          "title": "Trump Signs 2026 NASA Authorization Into Law",
+          "summary": "President Trump has signed the 2026 NASA Authorization Act into law, the first reauthorization for NASA since 2022. Among its many provisions, the bill strongly supports NASA’s human spaceflight plans […]",
+          "imageUrl": "https://pbs.twimg.com/profile_images/548027983/Website_logo_400x400.jpg",
+          "externalUrl": "https://spacepolicyonline.com/news/trump-signs-2026-nasa-authorization-into-law/",
+          "dateHint": "2026-12-31",
+          "collectedAt": "2027-01-01T03:00:59.013Z"
+        },
+        {
+          "id": "wiki-306337",
+          "source": "Wikipedia ES",
+          "category": "Drama",
+          "title": "Descubrimiento",
+          "summary": "que son \"descubiertos\". Los \" descubrimientos \" son tanto de piezas aisladas (restos humanos -propiamente descubrimientos antropológicos o paleontológicos-​",
+          "externalUrl": "https://es.wikipedia.org/wiki/Descubrimiento",
+          "collectedAt": "2027-01-01T03:00:59.013Z"
+        }
+      ],
+      "engineUsed": "Gemini Interactions API (3.5 Flash Lite / Helium) + Live NASA/Spaceflight/Wiki/Tech",
+      "studioLine": "B",
+      "id": "omni-series-1798772463666-230",
+      "publishedToChannel": true,
+      "channelProdId": "omni-series-1798772463666-230",
+      "createdAt": "2027-01-01T03:01:03.666Z",
+      "updatedAt": "2027-01-01T03:01:03.666Z"
+    },
     {
       "title": "MITOS CÓSMICOS: LA BRECHA DE SATURNO",
       "subtitle": "Serie Autónoma 10X · Mitos y Leyendas + Evidencia NASA + Mitos & Leyendas",
