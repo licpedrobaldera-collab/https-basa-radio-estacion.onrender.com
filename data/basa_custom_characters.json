@@ -1,0 +1,42 @@
+[
+  {
+    "id": "actor_lic_pedro_baldera",
+    "name": "Lic. Pedro Aníbal Baldera",
+    "role": "Showrunner · Protagonista Forense",
+    "description": "Director visionario, auditor forense y narrador principal de BASA Studio.",
+    "traits": "Firme, sereno, analítico y profundamente humano.",
+    "backstory": "Transforma hechos reales y tecnología avanzada en historias memorables para el mundo.",
+    "catchphrase": "La verdad siempre deja evidencia; solo hay que saber escucharla.",
+    "voiceName": "Charon",
+    "pitchFactor": 0.95,
+    "visualPrompt": "Photorealistic cinema portrait of a distinguished Dominican executive director in dark suit, moody warm studio lighting, 85mm lens",
+    "mediaKind": "photo",
+    "mediaUrl": "/assets/aistudio/lic_pedro_baldera_bd36bbf0.jpeg",
+    "posterUrl": "/assets/aistudio/lic_pedro_baldera_bd36bbf0.jpeg",
+    "mediaSource": "user_upload",
+    "injectedSeriesIds": [],
+    "createdAt": "2027-01-02T01:20:31.005Z",
+    "lastSpeakingVideoUrl": "/actor_media/speak_actor_lic_pedro_baldera_1798852850403.mp4",
+    "lastSpokenLine": "La verdad siempre deja evidencia; BASA Studio transmite cine real para el mundo."
+  },
+  {
+    "id": "actor_elena_vidal",
+    "name": "Dra. Elena Vidal",
+    "role": "Científica Principal · Especialista IA",
+    "description": "Investigadora brillante que descubre conspiraciones digitales y anomalías orbitales.",
+    "traits": "Valiente, directa, intuitiva y rigurosa.",
+    "backstory": "Lidera el laboratorio forense donde cada dato real cambia el rumbo de la temporada.",
+    "catchphrase": "Los números no mienten… pero sí delatan a quien los borró.",
+    "voiceName": "Aoede",
+    "pitchFactor": 1,
+    "visualPrompt": "Photorealistic cinema portrait of a sharp Latina AI scientist in a dark laboratory with subtle cyan rim light, 85mm anamorphic lens",
+    "mediaKind": "photo",
+    "posterUrl": "/assets/aistudio/2-CONSEJO_MADRE_6abd3218.jpg",
+    "mediaUrl": "/assets/aistudio/2-CONSEJO_MADRE_6abd3218.jpg",
+    "mediaSource": "real_photo",
+    "injectedSeriesIds": [
+      "basa-nf10x-1798851413865-927"
+    ],
+    "createdAt": "2027-01-02T01:20:31.005Z"
+  }
+]

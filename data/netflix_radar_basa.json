@@ -978,6 +978,11 @@
                   "speaker": "Valeri Cruz",
                   "emotion": "preciso, alerta",
                   "line": "Si cruzamos esa puerta en el capítulo 1, ya no habrá regreso."
+                },
+                {
+                  "speaker": "Dra. Elena Vidal",
+                  "emotion": "real, natural",
+                  "line": "Los números no mienten… pero sí delatan a quien los borró."
                 }
               ],
               "scienceEduCallout": "OpenAlex Ciencia & Edu: A Brick in the Creative Wall: The Cultural and Creative Production System Facing the Challenge of Generative Artificial "
@@ -1613,6 +1618,11 @@
           "name": "Ramiro Sterling",
           "role": "Ejecutivo Corporativo y Antagonista",
           "profile": "Frío, pragmático y encantador. Ve el mundo como una ecuación de riesgo donde el factor humano es solo un error temporal que la IA debe corregir."
+        },
+        {
+          "name": "Dra. Elena Vidal",
+          "role": "Científica Principal · Especialista IA",
+          "profile": "Valiente, directa, intuitiva y rigurosa. — \"Los números no mienten… pero sí delatan a quien los borró.\""
         }
       ],
       "publishedToChannel": true,

@@ -16,6 +16,8 @@ import { mountNetflixRadar } from './utils/netflixRadarRoutes';
 import { mountFreeAiMagnet } from './utils/freeAiMagnetRoutes';
 import { mountEightCameraStudio } from './utils/eightCameraRoutes';
 import { mountAlwaysOnFactory247 } from './utils/alwaysOnFactoryRoutes';
+import { mountCharacterActors } from './utils/characterActorRoutes';
+import { mountEpisode45m } from './utils/episode45mRoutes';
 import type { DualBroadcastController } from './utils/dualBroadcastEngine';
 
 dotenv.config();
@@ -4672,6 +4674,21 @@ app.get('/api/public/series/:id', (req: Request, res: Response) => {
     return res.status(404).json({ success: false, error: 'Serie oficial no encontrada.' });
   }
 
+  const resolveLiveMediaUrl = (url?: string): string => {
+    if (!url) return '';
+    const clean = String(url).split('?')[0];
+    if (clean.startsWith('/netflix_radar_media/')) {
+      return fs.existsSync(path.join(DATA_DIR, 'netflix_radar_media', path.basename(clean))) ? clean : '';
+    }
+    if (clean.startsWith('/eight_cam_media/')) {
+      return fs.existsSync(path.join(DATA_DIR, 'eight_cam_media', path.basename(clean))) ? clean : '';
+    }
+    if (clean.startsWith('/actor_media/')) {
+      return fs.existsSync(path.join(DATA_DIR, 'actor_media', path.basename(clean))) ? clean : '';
+    }
+    return clean;
+  };
+
   res.json({
     success: true,
     series: {
@@ -4686,10 +4703,10 @@ app.get('/api/public/series/:id', (req: Request, res: Response) => {
       logline: radarItem?.logline || '',
       synopsis: radarItem?.synopsis || chItem?.synopsis || '',
       director: radarItem?.director || chItem?.authorCredit || OFFICIAL_AUTHOR,
-      posterUrl: radarItem?.posterUrl || chItem?.posterUrl || '',
-      backdropUrl: radarItem?.backdropUrl || chItem?.backdropUrl || chItem?.posterUrl || '',
-      videoUrl: radarItem?.trailerVideoUrl || chItem?.videoUrl || chItem?.videoDataUrl || '',
-      audioUrl: radarItem?.masterAudioUrl || chItem?.audioUrl || chItem?.audioDataUrl || '',
+      posterUrl: resolveLiveMediaUrl(radarItem?.posterUrl || chItem?.posterUrl) || '/assets/aistudio/lic_pedro_baldera_bd36bbf0.jpeg',
+      backdropUrl: resolveLiveMediaUrl(radarItem?.backdropUrl || chItem?.backdropUrl || chItem?.posterUrl) || '/assets/aistudio/lic_pedro_baldera_bd36bbf0.jpeg',
+      videoUrl: resolveLiveMediaUrl(radarItem?.trailerVideoUrl || chItem?.videoUrl || chItem?.videoDataUrl),
+      audioUrl: resolveLiveMediaUrl(radarItem?.masterAudioUrl || chItem?.audioUrl || chItem?.audioDataUrl),
       actualVideoDurationSec: radarItem?.actualVideoDurationSec || undefined,
       views: chItem?.views || 0,
       likes: chItem?.likes || 0,
@@ -6025,6 +6042,57 @@ async function startServer() {
         return { onlineCount: probe.onlineCount, heals: probe.healsTriggered, addedFree: abs.added };
       },
     },
+  });
+
+  // Mount Custom AI Speaking Actors (Voice/Text/Photo/Video -> Speaking MP4 & Series Injection)
+  mountCharacterActors(app, {
+    rootDir: __dirname,
+    dataDir: DATA_DIR,
+    generateJsonWithGemini: (prompt: string, timeoutMs = 9500) => generateJsonWithGemini(prompt, timeoutMs),
+    synthesizeVocal: synthesizeMusicalVocalStem,
+    injectIntoChannelSeries: (seriesId: string, actor: any) => {
+      const target = (db.channel || []).find((c: any) => c.id === seriesId || c.channelProdId === seriesId);
+      if (!target) return false;
+      target.cast = Array.isArray(target.cast) ? target.cast : [];
+      if (!target.cast.some((c: any) => c.name === actor.name)) {
+        target.cast.push({
+          id: actor.id,
+          name: actor.name,
+          role: actor.role,
+          photoUrl: actor.posterUrl || actor.mediaUrl,
+          traits: `${actor.traits} — "${actor.catchphrase}"`,
+        });
+      }
+      if (Array.isArray(target.scenes) && target.scenes[0]?.dialogue) {
+        if (!target.scenes[0].dialogue.some((d: any) => d.speaker === actor.name)) {
+          target.scenes[0].dialogue.push({
+            speaker: actor.name,
+            emotion: 'real, natural',
+            line: actor.catchphrase,
+          });
+        }
+      }
+      if (Array.isArray(target.episodes) && target.episodes[0]?.scenes?.[0]?.dialogue) {
+        const dl = target.episodes[0].scenes[0].dialogue;
+        if (!dl.some((d: any) => d.speaker === actor.name)) {
+          dl.push({
+            speaker: actor.name,
+            emotion: 'real, natural',
+            line: actor.catchphrase,
+          });
+        }
+      }
+      saveDb(db);
+      return true;
+    },
+  });
+
+  // Mount 45-minute Episode 1 Full Mobile Theater (Android & iPhone streaming + LRU TTS voices)
+  mountEpisode45m(app, {
+    rootDir: __dirname,
+    dataDir: DATA_DIR,
+    generateJsonWithGemini: (prompt: string, timeoutMs = 14000) => generateJsonWithGemini(prompt, timeoutMs),
+    synthesizeVocal: synthesizeMusicalVocalStem,
   });
 
   if (process.env.NODE_ENV === 'production') {

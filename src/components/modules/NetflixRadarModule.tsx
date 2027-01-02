@@ -21,7 +21,9 @@ import { BasaStandardPanel } from './BasaStandardPanel';
 import { FreeAiMagnetPanel } from './FreeAiMagnetPanel';
 import { EightCameraStudioPanel } from './EightCameraStudioPanel';
 import { Factory247Panel } from './Factory247Panel';
-import { Camera, Trophy } from 'lucide-react';
+import { CharacterActorsPanel } from './CharacterActorsPanel';
+import { Episode45mPlayer } from '../Episode45mPlayer';
+import { Camera, Trophy, Users, Smartphone } from 'lucide-react';
 
 interface NetflixTrendItem {
   id: string;
@@ -162,7 +164,7 @@ interface RadarConfig {
   studioLine: 'A' | 'B';
 }
 
-type InnerTab = 'radar' | 'ai' | 'sciedu' | 'series' | 'standard' | 'magnet' | 'eightcam' | 'factory247';
+type InnerTab = 'radar' | 'ai' | 'sciedu' | 'series' | 'standard' | 'magnet' | 'eightcam' | 'factory247' | 'actors' | 'ep45';
 
 export const NetflixRadarModule: React.FC<{
   onNotify?: (msg: string) => void;
@@ -486,7 +488,9 @@ export const NetflixRadarModule: React.FC<{
           { id: 'sciedu' as InnerTab, label: `Ciencia & Educación (${sciEdu.length})`, icon: FlaskConical },
           { id: 'series' as InnerTab, label: `Series BASA 10X (${basaSeries.length})`, icon: Award },
           { id: 'standard' as InnerTab, label: 'Estándar Pro BASA (2/4 · 4/4 · QC)', icon: Sliders },
+          { id: 'ep45' as InnerTab, label: 'Serie Full Online (45m/Cap)', icon: Smartphone },
           { id: 'eightcam' as InnerTab, label: '8 Cámaras Cine IA', icon: Camera },
+          { id: 'actors' as InnerTab, label: 'Personajes IA (Voz/Foto/Video)', icon: Users },
           { id: 'factory247' as InnerTab, label: 'Fábrica 24/7 & Ranking', icon: Trophy },
           { id: 'magnet' as InnerTab, label: 'Imán IA Gratis & Auto-Motores', icon: Zap },
         ].map((tab) => {
@@ -1010,6 +1014,30 @@ export const NetflixRadarModule: React.FC<{
           onChannelUpdated={onSeriesPublished}
         />
       )}
+      {/* TAB 9: CUSTOM SPEAKING AI CHARACTERS (VOICE / TEXT / PHOTO / VIDEO) */}
+      {innerTab === 'actors' && (
+        <CharacterActorsPanel
+          seriesList={basaSeries.map((s) => ({ id: s.id, title: s.title }))}
+          onNotify={onNotify}
+          onUpdated={() => {
+            loadStatus();
+            onSeriesPublished?.();
+          }}
+        />
+      )}
+      {/* TAB 10: FULL-SEASON ONLINE STREAMING THEATER (45 MIN PER EPISODE) */}
+      {innerTab === 'ep45' && (() => {
+        const activeSeries =
+          basaSeries.find((s) => s.id === selectedSeriesId) || basaSeries[0];
+        const sid = activeSeries?.id || 'basa-nf10x-1798851413865-927';
+        return (
+          <Episode45mPlayer
+            seriesId={sid}
+            totalEpisodes={activeSeries?.episodes?.length || 12}
+            sharedMobileUrl={`https://ais-pre-4osvowl6wokf3benmlby72-182188652662.us-west2.run.app/?view=public&watch=${encodeURIComponent(sid)}&ep45=1`}
+          />
+        );
+      })()}
     </div>
   );
 };

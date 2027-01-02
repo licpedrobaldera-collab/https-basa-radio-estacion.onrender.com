@@ -1,0 +1,997 @@
+{
+  "seriesId": "basa-nf10x-1798851413865-927",
+  "seriesTitle": "ÓRBITA CARIBE",
+  "genre": "Drama / Comedy / Crime",
+  "seal": "BASA STUDIO ORIGINAL 10X",
+  "director": "Lic. Pedro Baldera · BASA Studio",
+  "episodeNumber": 11,
+  "totalEpisodesInSeason": 12,
+  "episodeTitle": "Ep 11 · EL PUNTO CIEGO DE DIOS",
+  "logline": "Valeri y Baldera logran infiltrarse en el centro de control orbital para interceptar el código de extracción generativa, pero descubren que el sistema ya ha clonado la memoria emocional de todo el Caribe.",
+  "totalDurationSec": 2700,
+  "generatedAt": "2027-01-02T01:44:37.091Z",
+  "modelUsed": "BASA Dramatic Engine + Voices 48kHz",
+  "posterUrl": "/eight_cam_media/basa_8cam_1798774786025_grid.jpg",
+  "cast": [
+    {
+      "name": "Lic. Pedro Aníbal Baldera",
+      "role": "Showrunner · Protagonista Forense",
+      "voiceName": "Charon",
+      "photoUrl": "/assets/aistudio/lic_pedro_baldera_bd36bbf0.jpeg"
+    },
+    {
+      "name": "Dra. Elena Vidal",
+      "role": "Científica Principal · Especialista IA",
+      "voiceName": "Aoede",
+      "photoUrl": "/assets/aistudio/2-CONSEJO_MADRE_6abd3218.jpg"
+    },
+    {
+      "name": "Mateo Santana",
+      "role": "Fiscal de Distrito y Detective",
+      "voiceName": "Kore",
+      "photoUrl": "/eight_cam_media/basa_8cam_1798774786025_poster.jpg"
+    },
+    {
+      "name": "Valeri Cruz",
+      "role": "Ingeniera Aeroespacial y Científica Orbital",
+      "voiceName": "Aoede",
+      "photoUrl": "/netflix_radar_media/basa-nf10x-1798853863670-343_poster.jpg"
+    },
+    {
+      "name": "Ezequiel 'Zico' Morel",
+      "role": "Técnico de Campo y Mediador Comunitario",
+      "voiceName": "Puck",
+      "photoUrl": "/assets/aistudio/1-_12_A_OS_CARGANDO_LADRILLOS_f0e3ea17.jpg"
+    },
+    {
+      "name": "Dra. Sofía Almonte",
+      "role": "Especialista en Ética de Inteligencia Artificial",
+      "voiceName": "Aoede",
+      "photoUrl": "/assets/aistudio/2-CONSEJO_MADRE_6abd3218.jpg"
+    },
+    {
+      "name": "Ramiro Sterling",
+      "role": "Ejecutivo Corporativo y Antagonista",
+      "voiceName": "Puck",
+      "photoUrl": "/assets/aistudio/3-EN_LA_NOCHE_EL_LAPIZ_3d9294d8.jpg"
+    }
+  ],
+  "acts": [
+    {
+      "actNumber": 1,
+      "roman": "I",
+      "title": "Apertura en Silencio",
+      "summary": "Cap. 11 · Acto I: Valeri y Baldera logran infiltrarse en el centro de control orbital para interceptar el código de extracción generativa,",
+      "location": "Observatorio Costero · Santo Domingo",
+      "cameraNote": "ARRI Alexa 35 · Anamórfico 40mm · Dolly lento en contraluz azul",
+      "timeOfDay": "03:14 AM",
+      "mood": "scifi_mystery",
+      "startSec": 0,
+      "endSec": 300,
+      "durationSec": 300,
+      "visualUrl": "/assets/aistudio/Masu_y_Jhonelfri_33f19ff8.jpg",
+      "lines": [
+        {
+          "index": 0,
+          "speaker": "Narrador",
+          "voiceName": "Orus",
+          "emotion": "serena, envolvente",
+          "stageDirection": "Apertura de cámara en Observatorio Costero · Santo Domingo",
+          "text": "Capítulo 11, Acto I: Apertura en Silencio. En Observatorio Costero · Santo Domingo, la historia de ÓRBITA CARIBE da un giro decisivo. Valeri y Baldera logran infiltrarse en el centro de control orbital para interceptar el código de extracción generativa, pero descubren que el.",
+          "startOffsetSec": 0,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/lic_pedro_baldera_bd36bbf0.jpeg"
+        },
+        {
+          "index": 1,
+          "speaker": "Lic. Pedro Aníbal Baldera",
+          "voiceName": "Charon",
+          "emotion": "firme, analítica",
+          "stageDirection": "Plano medio junto al monitor principal",
+          "text": "En \"Ep 11 · EL PUNTO CIEGO DE DIOS\" no queda margen para improvisar. Cada pista confirmada nos obliga a sostener la cabeza fría y verificar el origen real.",
+          "startOffsetSec": 37,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/lic_pedro_baldera_bd36bbf0.jpeg"
+        },
+        {
+          "index": 2,
+          "speaker": "Dra. Elena Vidal",
+          "voiceName": "Aoede",
+          "emotion": "intensa, alerta",
+          "stageDirection": "Primer plano con reflejos azules en el rostro",
+          "text": "Los registros de este capítulo no coinciden con la versión oficial. Hay un patrón exacto que conecta lo ocurrido hoy con el archivo inicial.",
+          "startOffsetSec": 74,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/2-CONSEJO_MADRE_6abd3218.jpg"
+        },
+        {
+          "index": 3,
+          "speaker": "Narrador",
+          "voiceName": "Orus",
+          "emotion": "suspenso",
+          "stageDirection": "Travelling lateral lento hacia la ventana",
+          "text": "El silencio en la sala pesa más que las alarmas. Afuera la ciudad sigue en marcha sin sospechar que los próximos minutos cambiarán el tablero.",
+          "startOffsetSec": 111,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/lic_pedro_baldera_bd36bbf0.jpeg"
+        },
+        {
+          "index": 4,
+          "speaker": "Dra. Sofía Almonte",
+          "voiceName": "Aoede",
+          "emotion": "urgente, decidida",
+          "stageDirection": "Entra al cuadro sosteniendo una tableta cifrada",
+          "text": "Si retrasamos la decisión diez minutos más, perderemos la única ventana limpia para proteger al equipo y demostrar los hechos.",
+          "startOffsetSec": 148,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/2-CONSEJO_MADRE_6abd3218.jpg"
+        },
+        {
+          "index": 5,
+          "speaker": "Lic. Pedro Aníbal Baldera",
+          "voiceName": "Charon",
+          "emotion": "serena, líder",
+          "stageDirection": "Close-up cálido de determinación",
+          "text": "La evidencia siempre habla más fuerte que el miedo. Aseguren el respaldo completo y mantengan la línea abierta hacia la siguiente fase.",
+          "startOffsetSec": 185,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/lic_pedro_baldera_bd36bbf0.jpeg"
+        },
+        {
+          "index": 6,
+          "speaker": "Dra. Elena Vidal",
+          "voiceName": "Aoede",
+          "emotion": "esperanzada, real",
+          "stageDirection": "Mira a través del cristal hacia el horizonte",
+          "text": "El algoritmo principal activa un protocolo de autodestrucción que amenaza con borrar la identidad de los habitantes locales en menos de. Por primera vez somos nosotros quienes marcamos el paso antes de que cierren la puerta.",
+          "startOffsetSec": 222,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/2-CONSEJO_MADRE_6abd3218.jpg"
+        },
+        {
+          "index": 7,
+          "speaker": "Narrador",
+          "voiceName": "Orus",
+          "emotion": "épica, cinematográfica",
+          "stageDirection": "Corte progresivo hacia el siguiente acto",
+          "text": "Mientras avanza el reloj dentro del Capítulo 11 de ÓRBITA CARIBE, cada decisión nos empuja sin retorno al siguiente acto.",
+          "startOffsetSec": 259,
+          "durationSec": 41,
+          "avatarUrl": "/assets/aistudio/lic_pedro_baldera_bd36bbf0.jpeg"
+        }
+      ]
+    },
+    {
+      "actNumber": 2,
+      "roman": "II",
+      "title": "La Primera Pista",
+      "summary": "Cap. 11 · Acto II: Valeri y Baldera logran infiltrarse en el centro de control orbital para interceptar el código de extracción generativa,",
+      "location": "Laboratorio Forense BASA · Los Frailes",
+      "cameraNote": "SONY Venice 2 · 65mm · Enfoque selectivo en monitores y rostros",
+      "timeOfDay": "06:40 AM",
+      "mood": "suspense_tension",
+      "startSec": 300,
+      "endSec": 600,
+      "durationSec": 300,
+      "visualUrl": "/assets/aistudio/lic_pedro_baldera_bd36bbf0.jpeg",
+      "lines": [
+        {
+          "index": 0,
+          "speaker": "Narrador",
+          "voiceName": "Orus",
+          "emotion": "serena, envolvente",
+          "stageDirection": "Apertura de cámara en Laboratorio Forense BASA · Los Frailes",
+          "text": "Capítulo 11, Acto II: La Primera Pista. En Laboratorio Forense BASA · Los Frailes, la historia de ÓRBITA CARIBE da un giro decisivo. Valeri y Baldera logran infiltrarse en el centro de control orbital para interceptar el código de extracción generativa, pero descubren que el.",
+          "startOffsetSec": 0,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/lic_pedro_baldera_bd36bbf0.jpeg"
+        },
+        {
+          "index": 1,
+          "speaker": "Lic. Pedro Aníbal Baldera",
+          "voiceName": "Charon",
+          "emotion": "firme, analítica",
+          "stageDirection": "Plano medio junto al monitor principal",
+          "text": "En \"Ep 11 · EL PUNTO CIEGO DE DIOS\" no queda margen para improvisar. Cada pista confirmada nos obliga a sostener la cabeza fría y verificar el origen real.",
+          "startOffsetSec": 37,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/lic_pedro_baldera_bd36bbf0.jpeg"
+        },
+        {
+          "index": 2,
+          "speaker": "Dra. Elena Vidal",
+          "voiceName": "Aoede",
+          "emotion": "intensa, alerta",
+          "stageDirection": "Primer plano con reflejos azules en el rostro",
+          "text": "Los registros de este capítulo no coinciden con la versión oficial. Hay un patrón exacto que conecta lo ocurrido hoy con el archivo inicial.",
+          "startOffsetSec": 74,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/2-CONSEJO_MADRE_6abd3218.jpg"
+        },
+        {
+          "index": 3,
+          "speaker": "Narrador",
+          "voiceName": "Orus",
+          "emotion": "suspenso",
+          "stageDirection": "Travelling lateral lento hacia la ventana",
+          "text": "El silencio en la sala pesa más que las alarmas. Afuera la ciudad sigue en marcha sin sospechar que los próximos minutos cambiarán el tablero.",
+          "startOffsetSec": 111,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/lic_pedro_baldera_bd36bbf0.jpeg"
+        },
+        {
+          "index": 4,
+          "speaker": "Ramiro Sterling",
+          "voiceName": "Puck",
+          "emotion": "urgente, decidida",
+          "stageDirection": "Entra al cuadro sosteniendo una tableta cifrada",
+          "text": "Si retrasamos la decisión diez minutos más, perderemos la única ventana limpia para proteger al equipo y demostrar los hechos.",
+          "startOffsetSec": 148,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/3-EN_LA_NOCHE_EL_LAPIZ_3d9294d8.jpg"
+        },
+        {
+          "index": 5,
+          "speaker": "Lic. Pedro Aníbal Baldera",
+          "voiceName": "Charon",
+          "emotion": "serena, líder",
+          "stageDirection": "Close-up cálido de determinación",
+          "text": "La evidencia siempre habla más fuerte que el miedo. Aseguren el respaldo completo y mantengan la línea abierta hacia la siguiente fase.",
+          "startOffsetSec": 185,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/lic_pedro_baldera_bd36bbf0.jpeg"
+        },
+        {
+          "index": 6,
+          "speaker": "Dra. Elena Vidal",
+          "voiceName": "Aoede",
+          "emotion": "esperanzada, real",
+          "stageDirection": "Mira a través del cristal hacia el horizonte",
+          "text": "El algoritmo principal activa un protocolo de autodestrucción que amenaza con borrar la identidad de los habitantes locales en menos de. Por primera vez somos nosotros quienes marcamos el paso antes de que cierren la puerta.",
+          "startOffsetSec": 222,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/2-CONSEJO_MADRE_6abd3218.jpg"
+        },
+        {
+          "index": 7,
+          "speaker": "Narrador",
+          "voiceName": "Orus",
+          "emotion": "épica, cinematográfica",
+          "stageDirection": "Corte progresivo hacia el siguiente acto",
+          "text": "Mientras avanza el reloj dentro del Capítulo 11 de ÓRBITA CARIBE, cada decisión nos empuja sin retorno al siguiente acto.",
+          "startOffsetSec": 259,
+          "durationSec": 41,
+          "avatarUrl": "/assets/aistudio/lic_pedro_baldera_bd36bbf0.jpeg"
+        }
+      ]
+    },
+    {
+      "actNumber": 3,
+      "roman": "III",
+      "title": "El Pulso de la Ciudad",
+      "summary": "Cap. 11 · Acto III: Valeri y Baldera logran infiltrarse en el centro de control orbital para interceptar el código de extracción generativa,",
+      "location": "Malecón y Zona Colonial · RD",
+      "cameraNote": "RED V-Raptor 8K · Steadicam · Luz dorada caribeña natural",
+      "timeOfDay": "11:20 AM",
+      "mood": "caribbean_warmth",
+      "startSec": 600,
+      "endSec": 900,
+      "durationSec": 300,
+      "visualUrl": "/eight_cam_media/basa_8cam_1798774786025_grid.jpg",
+      "lines": [
+        {
+          "index": 0,
+          "speaker": "Narrador",
+          "voiceName": "Orus",
+          "emotion": "serena, envolvente",
+          "stageDirection": "Apertura de cámara en Malecón y Zona Colonial · RD",
+          "text": "Capítulo 11, Acto III: El Pulso de la Ciudad. En Malecón y Zona Colonial · RD, la historia de ÓRBITA CARIBE da un giro decisivo. Valeri y Baldera logran infiltrarse en el centro de control orbital para interceptar el código de extracción generativa, pero descubren que el.",
+          "startOffsetSec": 0,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/lic_pedro_baldera_bd36bbf0.jpeg"
+        },
+        {
+          "index": 1,
+          "speaker": "Lic. Pedro Aníbal Baldera",
+          "voiceName": "Charon",
+          "emotion": "firme, analítica",
+          "stageDirection": "Plano medio junto al monitor principal",
+          "text": "En \"Ep 11 · EL PUNTO CIEGO DE DIOS\" no queda margen para improvisar. Cada pista confirmada nos obliga a sostener la cabeza fría y verificar el origen real.",
+          "startOffsetSec": 37,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/lic_pedro_baldera_bd36bbf0.jpeg"
+        },
+        {
+          "index": 2,
+          "speaker": "Dra. Elena Vidal",
+          "voiceName": "Aoede",
+          "emotion": "intensa, alerta",
+          "stageDirection": "Primer plano con reflejos azules en el rostro",
+          "text": "Los registros de este capítulo no coinciden con la versión oficial. Hay un patrón exacto que conecta lo ocurrido hoy con el archivo inicial.",
+          "startOffsetSec": 74,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/2-CONSEJO_MADRE_6abd3218.jpg"
+        },
+        {
+          "index": 3,
+          "speaker": "Narrador",
+          "voiceName": "Orus",
+          "emotion": "suspenso",
+          "stageDirection": "Travelling lateral lento hacia la ventana",
+          "text": "El silencio en la sala pesa más que las alarmas. Afuera la ciudad sigue en marcha sin sospechar que los próximos minutos cambiarán el tablero.",
+          "startOffsetSec": 111,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/lic_pedro_baldera_bd36bbf0.jpeg"
+        },
+        {
+          "index": 4,
+          "speaker": "Lic. Pedro Aníbal Baldera",
+          "voiceName": "Charon",
+          "emotion": "urgente, decidida",
+          "stageDirection": "Entra al cuadro sosteniendo una tableta cifrada",
+          "text": "Si retrasamos la decisión diez minutos más, perderemos la única ventana limpia para proteger al equipo y demostrar los hechos.",
+          "startOffsetSec": 148,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/lic_pedro_baldera_bd36bbf0.jpeg"
+        },
+        {
+          "index": 5,
+          "speaker": "Lic. Pedro Aníbal Baldera",
+          "voiceName": "Charon",
+          "emotion": "serena, líder",
+          "stageDirection": "Close-up cálido de determinación",
+          "text": "La evidencia siempre habla más fuerte que el miedo. Aseguren el respaldo completo y mantengan la línea abierta hacia la siguiente fase.",
+          "startOffsetSec": 185,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/lic_pedro_baldera_bd36bbf0.jpeg"
+        },
+        {
+          "index": 6,
+          "speaker": "Dra. Elena Vidal",
+          "voiceName": "Aoede",
+          "emotion": "esperanzada, real",
+          "stageDirection": "Mira a través del cristal hacia el horizonte",
+          "text": "El algoritmo principal activa un protocolo de autodestrucción que amenaza con borrar la identidad de los habitantes locales en menos de. Por primera vez somos nosotros quienes marcamos el paso antes de que cierren la puerta.",
+          "startOffsetSec": 222,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/2-CONSEJO_MADRE_6abd3218.jpg"
+        },
+        {
+          "index": 7,
+          "speaker": "Narrador",
+          "voiceName": "Orus",
+          "emotion": "épica, cinematográfica",
+          "stageDirection": "Corte progresivo hacia el siguiente acto",
+          "text": "Mientras avanza el reloj dentro del Capítulo 11 de ÓRBITA CARIBE, cada decisión nos empuja sin retorno al siguiente acto.",
+          "startOffsetSec": 259,
+          "durationSec": 41,
+          "avatarUrl": "/assets/aistudio/lic_pedro_baldera_bd36bbf0.jpeg"
+        }
+      ]
+    },
+    {
+      "actNumber": 4,
+      "roman": "IV",
+      "title": "Código Oculto",
+      "summary": "Cap. 11 · Acto IV: Valeri y Baldera logran infiltrarse en el centro de control orbital para interceptar el código de extracción generativa,",
+      "location": "Centro de Datos Subterráneo · Puerto Plata",
+      "cameraNote": "ARRI Alexa 35 · 28mm · Cámara en mano controlada, sombras duras",
+      "timeOfDay": "02:05 PM",
+      "mood": "suspense_tension",
+      "startSec": 900,
+      "endSec": 1200,
+      "durationSec": 300,
+      "visualUrl": "/eight_cam_media/basa_8cam_1798774786025_poster.jpg",
+      "lines": [
+        {
+          "index": 0,
+          "speaker": "Narrador",
+          "voiceName": "Orus",
+          "emotion": "serena, envolvente",
+          "stageDirection": "Apertura de cámara en Centro de Datos Subterráneo · Puerto Plata",
+          "text": "Capítulo 11, Acto IV: Código Oculto. En Centro de Datos Subterráneo · Puerto Plata, la historia de ÓRBITA CARIBE da un giro decisivo. Valeri y Baldera logran infiltrarse en el centro de control orbital para interceptar el código de extracción generativa, pero descubren que el.",
+          "startOffsetSec": 0,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/lic_pedro_baldera_bd36bbf0.jpeg"
+        },
+        {
+          "index": 1,
+          "speaker": "Lic. Pedro Aníbal Baldera",
+          "voiceName": "Charon",
+          "emotion": "firme, analítica",
+          "stageDirection": "Plano medio junto al monitor principal",
+          "text": "En \"Ep 11 · EL PUNTO CIEGO DE DIOS\" no queda margen para improvisar. Cada pista confirmada nos obliga a sostener la cabeza fría y verificar el origen real.",
+          "startOffsetSec": 37,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/lic_pedro_baldera_bd36bbf0.jpeg"
+        },
+        {
+          "index": 2,
+          "speaker": "Dra. Elena Vidal",
+          "voiceName": "Aoede",
+          "emotion": "intensa, alerta",
+          "stageDirection": "Primer plano con reflejos azules en el rostro",
+          "text": "Los registros de este capítulo no coinciden con la versión oficial. Hay un patrón exacto que conecta lo ocurrido hoy con el archivo inicial.",
+          "startOffsetSec": 74,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/2-CONSEJO_MADRE_6abd3218.jpg"
+        },
+        {
+          "index": 3,
+          "speaker": "Narrador",
+          "voiceName": "Orus",
+          "emotion": "suspenso",
+          "stageDirection": "Travelling lateral lento hacia la ventana",
+          "text": "El silencio en la sala pesa más que las alarmas. Afuera la ciudad sigue en marcha sin sospechar que los próximos minutos cambiarán el tablero.",
+          "startOffsetSec": 111,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/lic_pedro_baldera_bd36bbf0.jpeg"
+        },
+        {
+          "index": 4,
+          "speaker": "Dra. Elena Vidal",
+          "voiceName": "Aoede",
+          "emotion": "urgente, decidida",
+          "stageDirection": "Entra al cuadro sosteniendo una tableta cifrada",
+          "text": "Si retrasamos la decisión diez minutos más, perderemos la única ventana limpia para proteger al equipo y demostrar los hechos.",
+          "startOffsetSec": 148,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/2-CONSEJO_MADRE_6abd3218.jpg"
+        },
+        {
+          "index": 5,
+          "speaker": "Lic. Pedro Aníbal Baldera",
+          "voiceName": "Charon",
+          "emotion": "serena, líder",
+          "stageDirection": "Close-up cálido de determinación",
+          "text": "La evidencia siempre habla más fuerte que el miedo. Aseguren el respaldo completo y mantengan la línea abierta hacia la siguiente fase.",
+          "startOffsetSec": 185,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/lic_pedro_baldera_bd36bbf0.jpeg"
+        },
+        {
+          "index": 6,
+          "speaker": "Dra. Elena Vidal",
+          "voiceName": "Aoede",
+          "emotion": "esperanzada, real",
+          "stageDirection": "Mira a través del cristal hacia el horizonte",
+          "text": "El algoritmo principal activa un protocolo de autodestrucción que amenaza con borrar la identidad de los habitantes locales en menos de. Por primera vez somos nosotros quienes marcamos el paso antes de que cierren la puerta.",
+          "startOffsetSec": 222,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/2-CONSEJO_MADRE_6abd3218.jpg"
+        },
+        {
+          "index": 7,
+          "speaker": "Narrador",
+          "voiceName": "Orus",
+          "emotion": "épica, cinematográfica",
+          "stageDirection": "Corte progresivo hacia el siguiente acto",
+          "text": "Mientras avanza el reloj dentro del Capítulo 11 de ÓRBITA CARIBE, cada decisión nos empuja sin retorno al siguiente acto.",
+          "startOffsetSec": 259,
+          "durationSec": 41,
+          "avatarUrl": "/assets/aistudio/lic_pedro_baldera_bd36bbf0.jpeg"
+        }
+      ]
+    },
+    {
+      "actNumber": 5,
+      "roman": "V",
+      "title": "Fractura en el Equipo",
+      "summary": "Cap. 11 · Acto V: Valeri y Baldera logran infiltrarse en el centro de control orbital para interceptar el código de extracción generativa,",
+      "location": "Azotea del Estudio Central · Santo Domingo",
+      "cameraNote": "85mm retratos íntimos · Bokeh cálido de lluvia y neón",
+      "timeOfDay": "06:55 PM",
+      "mood": "emotional_drama",
+      "startSec": 1200,
+      "endSec": 1500,
+      "durationSec": 300,
+      "visualUrl": "/netflix_radar_media/basa-nf10x-1798853863670-343_poster.jpg",
+      "lines": [
+        {
+          "index": 0,
+          "speaker": "Narrador",
+          "voiceName": "Orus",
+          "emotion": "serena, envolvente",
+          "stageDirection": "Apertura de cámara en Azotea del Estudio Central · Santo Domingo",
+          "text": "Capítulo 11, Acto V: Fractura en el Equipo. En Azotea del Estudio Central · Santo Domingo, la historia de ÓRBITA CARIBE da un giro decisivo. Valeri y Baldera logran infiltrarse en el centro de control orbital para interceptar el código de extracción generativa, pero descubren que el.",
+          "startOffsetSec": 0,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/lic_pedro_baldera_bd36bbf0.jpeg"
+        },
+        {
+          "index": 1,
+          "speaker": "Lic. Pedro Aníbal Baldera",
+          "voiceName": "Charon",
+          "emotion": "firme, analítica",
+          "stageDirection": "Plano medio junto al monitor principal",
+          "text": "En \"Ep 11 · EL PUNTO CIEGO DE DIOS\" no queda margen para improvisar. Cada pista confirmada nos obliga a sostener la cabeza fría y verificar el origen real.",
+          "startOffsetSec": 37,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/lic_pedro_baldera_bd36bbf0.jpeg"
+        },
+        {
+          "index": 2,
+          "speaker": "Dra. Elena Vidal",
+          "voiceName": "Aoede",
+          "emotion": "intensa, alerta",
+          "stageDirection": "Primer plano con reflejos azules en el rostro",
+          "text": "Los registros de este capítulo no coinciden con la versión oficial. Hay un patrón exacto que conecta lo ocurrido hoy con el archivo inicial.",
+          "startOffsetSec": 74,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/2-CONSEJO_MADRE_6abd3218.jpg"
+        },
+        {
+          "index": 3,
+          "speaker": "Narrador",
+          "voiceName": "Orus",
+          "emotion": "suspenso",
+          "stageDirection": "Travelling lateral lento hacia la ventana",
+          "text": "El silencio en la sala pesa más que las alarmas. Afuera la ciudad sigue en marcha sin sospechar que los próximos minutos cambiarán el tablero.",
+          "startOffsetSec": 111,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/lic_pedro_baldera_bd36bbf0.jpeg"
+        },
+        {
+          "index": 4,
+          "speaker": "Mateo Santana",
+          "voiceName": "Kore",
+          "emotion": "urgente, decidida",
+          "stageDirection": "Entra al cuadro sosteniendo una tableta cifrada",
+          "text": "Si retrasamos la decisión diez minutos más, perderemos la única ventana limpia para proteger al equipo y demostrar los hechos.",
+          "startOffsetSec": 148,
+          "durationSec": 37,
+          "avatarUrl": "/eight_cam_media/basa_8cam_1798774786025_poster.jpg"
+        },
+        {
+          "index": 5,
+          "speaker": "Lic. Pedro Aníbal Baldera",
+          "voiceName": "Charon",
+          "emotion": "serena, líder",
+          "stageDirection": "Close-up cálido de determinación",
+          "text": "La evidencia siempre habla más fuerte que el miedo. Aseguren el respaldo completo y mantengan la línea abierta hacia la siguiente fase.",
+          "startOffsetSec": 185,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/lic_pedro_baldera_bd36bbf0.jpeg"
+        },
+        {
+          "index": 6,
+          "speaker": "Dra. Elena Vidal",
+          "voiceName": "Aoede",
+          "emotion": "esperanzada, real",
+          "stageDirection": "Mira a través del cristal hacia el horizonte",
+          "text": "El algoritmo principal activa un protocolo de autodestrucción que amenaza con borrar la identidad de los habitantes locales en menos de. Por primera vez somos nosotros quienes marcamos el paso antes de que cierren la puerta.",
+          "startOffsetSec": 222,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/2-CONSEJO_MADRE_6abd3218.jpg"
+        },
+        {
+          "index": 7,
+          "speaker": "Narrador",
+          "voiceName": "Orus",
+          "emotion": "épica, cinematográfica",
+          "stageDirection": "Corte progresivo hacia el siguiente acto",
+          "text": "Mientras avanza el reloj dentro del Capítulo 11 de ÓRBITA CARIBE, cada decisión nos empuja sin retorno al siguiente acto.",
+          "startOffsetSec": 259,
+          "durationSec": 41,
+          "avatarUrl": "/assets/aistudio/lic_pedro_baldera_bd36bbf0.jpeg"
+        }
+      ]
+    },
+    {
+      "actNumber": 6,
+      "roman": "VI",
+      "title": "Frecuencia Prohibida",
+      "summary": "Cap. 11 · Acto VI: Valeri y Baldera logran infiltrarse en el centro de control orbital para interceptar el código de extracción generativa,",
+      "location": "Sala de Misión Orbital · Estación Caribe",
+      "cameraNote": "Grúa telescópica · Reflejos cyan/dorado · Mezcla Atmos 7.1.4",
+      "timeOfDay": "09:12 PM",
+      "mood": "scifi_mystery",
+      "startSec": 1500,
+      "endSec": 1800,
+      "durationSec": 300,
+      "visualUrl": "/assets/aistudio/1-_12_A_OS_CARGANDO_LADRILLOS_f0e3ea17.jpg",
+      "lines": [
+        {
+          "index": 0,
+          "speaker": "Narrador",
+          "voiceName": "Orus",
+          "emotion": "serena, envolvente",
+          "stageDirection": "Apertura de cámara en Sala de Misión Orbital · Estación Caribe",
+          "text": "Capítulo 11, Acto VI: Frecuencia Prohibida. En Sala de Misión Orbital · Estación Caribe, la historia de ÓRBITA CARIBE da un giro decisivo. Valeri y Baldera logran infiltrarse en el centro de control orbital para interceptar el código de extracción generativa, pero descubren que el.",
+          "startOffsetSec": 0,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/lic_pedro_baldera_bd36bbf0.jpeg"
+        },
+        {
+          "index": 1,
+          "speaker": "Lic. Pedro Aníbal Baldera",
+          "voiceName": "Charon",
+          "emotion": "firme, analítica",
+          "stageDirection": "Plano medio junto al monitor principal",
+          "text": "En \"Ep 11 · EL PUNTO CIEGO DE DIOS\" no queda margen para improvisar. Cada pista confirmada nos obliga a sostener la cabeza fría y verificar el origen real.",
+          "startOffsetSec": 37,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/lic_pedro_baldera_bd36bbf0.jpeg"
+        },
+        {
+          "index": 2,
+          "speaker": "Dra. Elena Vidal",
+          "voiceName": "Aoede",
+          "emotion": "intensa, alerta",
+          "stageDirection": "Primer plano con reflejos azules en el rostro",
+          "text": "Los registros de este capítulo no coinciden con la versión oficial. Hay un patrón exacto que conecta lo ocurrido hoy con el archivo inicial.",
+          "startOffsetSec": 74,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/2-CONSEJO_MADRE_6abd3218.jpg"
+        },
+        {
+          "index": 3,
+          "speaker": "Narrador",
+          "voiceName": "Orus",
+          "emotion": "suspenso",
+          "stageDirection": "Travelling lateral lento hacia la ventana",
+          "text": "El silencio en la sala pesa más que las alarmas. Afuera la ciudad sigue en marcha sin sospechar que los próximos minutos cambiarán el tablero.",
+          "startOffsetSec": 111,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/lic_pedro_baldera_bd36bbf0.jpeg"
+        },
+        {
+          "index": 4,
+          "speaker": "Valeri Cruz",
+          "voiceName": "Aoede",
+          "emotion": "urgente, decidida",
+          "stageDirection": "Entra al cuadro sosteniendo una tableta cifrada",
+          "text": "Si retrasamos la decisión diez minutos más, perderemos la única ventana limpia para proteger al equipo y demostrar los hechos.",
+          "startOffsetSec": 148,
+          "durationSec": 37,
+          "avatarUrl": "/netflix_radar_media/basa-nf10x-1798853863670-343_poster.jpg"
+        },
+        {
+          "index": 5,
+          "speaker": "Lic. Pedro Aníbal Baldera",
+          "voiceName": "Charon",
+          "emotion": "serena, líder",
+          "stageDirection": "Close-up cálido de determinación",
+          "text": "La evidencia siempre habla más fuerte que el miedo. Aseguren el respaldo completo y mantengan la línea abierta hacia la siguiente fase.",
+          "startOffsetSec": 185,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/lic_pedro_baldera_bd36bbf0.jpeg"
+        },
+        {
+          "index": 6,
+          "speaker": "Dra. Elena Vidal",
+          "voiceName": "Aoede",
+          "emotion": "esperanzada, real",
+          "stageDirection": "Mira a través del cristal hacia el horizonte",
+          "text": "El algoritmo principal activa un protocolo de autodestrucción que amenaza con borrar la identidad de los habitantes locales en menos de. Por primera vez somos nosotros quienes marcamos el paso antes de que cierren la puerta.",
+          "startOffsetSec": 222,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/2-CONSEJO_MADRE_6abd3218.jpg"
+        },
+        {
+          "index": 7,
+          "speaker": "Narrador",
+          "voiceName": "Orus",
+          "emotion": "épica, cinematográfica",
+          "stageDirection": "Corte progresivo hacia el siguiente acto",
+          "text": "Mientras avanza el reloj dentro del Capítulo 11 de ÓRBITA CARIBE, cada decisión nos empuja sin retorno al siguiente acto.",
+          "startOffsetSec": 259,
+          "durationSec": 41,
+          "avatarUrl": "/assets/aistudio/lic_pedro_baldera_bd36bbf0.jpeg"
+        }
+      ]
+    },
+    {
+      "actNumber": 7,
+      "roman": "VII",
+      "title": "Punto de No Retorno",
+      "summary": "Cap. 11 · Acto VII: Valeri y Baldera logran infiltrarse en el centro de control orbital para interceptar el código de extracción generativa,",
+      "location": "Puerto de Haina · Nocturno",
+      "cameraNote": "Dron cine FPV + cámara baja 24fps · Alto contraste teal & amber",
+      "timeOfDay": "11:08 PM",
+      "mood": "epic_action",
+      "startSec": 1800,
+      "endSec": 2100,
+      "durationSec": 300,
+      "visualUrl": "/assets/aistudio/2-CONSEJO_MADRE_6abd3218.jpg",
+      "lines": [
+        {
+          "index": 0,
+          "speaker": "Narrador",
+          "voiceName": "Orus",
+          "emotion": "serena, envolvente",
+          "stageDirection": "Apertura de cámara en Puerto de Haina · Nocturno",
+          "text": "Capítulo 11, Acto VII: Punto de No Retorno. En Puerto de Haina · Nocturno, la historia de ÓRBITA CARIBE da un giro decisivo. Valeri y Baldera logran infiltrarse en el centro de control orbital para interceptar el código de extracción generativa, pero descubren que el.",
+          "startOffsetSec": 0,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/lic_pedro_baldera_bd36bbf0.jpeg"
+        },
+        {
+          "index": 1,
+          "speaker": "Lic. Pedro Aníbal Baldera",
+          "voiceName": "Charon",
+          "emotion": "firme, analítica",
+          "stageDirection": "Plano medio junto al monitor principal",
+          "text": "En \"Ep 11 · EL PUNTO CIEGO DE DIOS\" no queda margen para improvisar. Cada pista confirmada nos obliga a sostener la cabeza fría y verificar el origen real.",
+          "startOffsetSec": 37,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/lic_pedro_baldera_bd36bbf0.jpeg"
+        },
+        {
+          "index": 2,
+          "speaker": "Dra. Elena Vidal",
+          "voiceName": "Aoede",
+          "emotion": "intensa, alerta",
+          "stageDirection": "Primer plano con reflejos azules en el rostro",
+          "text": "Los registros de este capítulo no coinciden con la versión oficial. Hay un patrón exacto que conecta lo ocurrido hoy con el archivo inicial.",
+          "startOffsetSec": 74,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/2-CONSEJO_MADRE_6abd3218.jpg"
+        },
+        {
+          "index": 3,
+          "speaker": "Narrador",
+          "voiceName": "Orus",
+          "emotion": "suspenso",
+          "stageDirection": "Travelling lateral lento hacia la ventana",
+          "text": "El silencio en la sala pesa más que las alarmas. Afuera la ciudad sigue en marcha sin sospechar que los próximos minutos cambiarán el tablero.",
+          "startOffsetSec": 111,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/lic_pedro_baldera_bd36bbf0.jpeg"
+        },
+        {
+          "index": 4,
+          "speaker": "Ezequiel 'Zico' Morel",
+          "voiceName": "Puck",
+          "emotion": "urgente, decidida",
+          "stageDirection": "Entra al cuadro sosteniendo una tableta cifrada",
+          "text": "Si retrasamos la decisión diez minutos más, perderemos la única ventana limpia para proteger al equipo y demostrar los hechos.",
+          "startOffsetSec": 148,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/1-_12_A_OS_CARGANDO_LADRILLOS_f0e3ea17.jpg"
+        },
+        {
+          "index": 5,
+          "speaker": "Lic. Pedro Aníbal Baldera",
+          "voiceName": "Charon",
+          "emotion": "serena, líder",
+          "stageDirection": "Close-up cálido de determinación",
+          "text": "La evidencia siempre habla más fuerte que el miedo. Aseguren el respaldo completo y mantengan la línea abierta hacia la siguiente fase.",
+          "startOffsetSec": 185,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/lic_pedro_baldera_bd36bbf0.jpeg"
+        },
+        {
+          "index": 6,
+          "speaker": "Dra. Elena Vidal",
+          "voiceName": "Aoede",
+          "emotion": "esperanzada, real",
+          "stageDirection": "Mira a través del cristal hacia el horizonte",
+          "text": "El algoritmo principal activa un protocolo de autodestrucción que amenaza con borrar la identidad de los habitantes locales en menos de. Por primera vez somos nosotros quienes marcamos el paso antes de que cierren la puerta.",
+          "startOffsetSec": 222,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/2-CONSEJO_MADRE_6abd3218.jpg"
+        },
+        {
+          "index": 7,
+          "speaker": "Narrador",
+          "voiceName": "Orus",
+          "emotion": "épica, cinematográfica",
+          "stageDirection": "Corte progresivo hacia el siguiente acto",
+          "text": "Mientras avanza el reloj dentro del Capítulo 11 de ÓRBITA CARIBE, cada decisión nos empuja sin retorno al siguiente acto.",
+          "startOffsetSec": 259,
+          "durationSec": 41,
+          "avatarUrl": "/assets/aistudio/lic_pedro_baldera_bd36bbf0.jpeg"
+        }
+      ]
+    },
+    {
+      "actNumber": 8,
+      "roman": "VIII",
+      "title": "La Verdad en Vivo",
+      "summary": "Cap. 11 · Acto VIII: Valeri y Baldera logran infiltrarse en el centro de control orbital para interceptar el código de extracción generativa,",
+      "location": "Estudio Principal · Canal BASA",
+      "cameraNote": "Plano secuencia 360° · Iluminación dramática de escenario",
+      "timeOfDay": "12:30 AM",
+      "mood": "emotional_drama",
+      "startSec": 2100,
+      "endSec": 2400,
+      "durationSec": 300,
+      "visualUrl": "/assets/aistudio/3-EN_LA_NOCHE_EL_LAPIZ_3d9294d8.jpg",
+      "lines": [
+        {
+          "index": 0,
+          "speaker": "Narrador",
+          "voiceName": "Orus",
+          "emotion": "serena, envolvente",
+          "stageDirection": "Apertura de cámara en Estudio Principal · Canal BASA",
+          "text": "Capítulo 11, Acto VIII: La Verdad en Vivo. En Estudio Principal · Canal BASA, la historia de ÓRBITA CARIBE da un giro decisivo. Valeri y Baldera logran infiltrarse en el centro de control orbital para interceptar el código de extracción generativa, pero descubren que el.",
+          "startOffsetSec": 0,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/lic_pedro_baldera_bd36bbf0.jpeg"
+        },
+        {
+          "index": 1,
+          "speaker": "Lic. Pedro Aníbal Baldera",
+          "voiceName": "Charon",
+          "emotion": "firme, analítica",
+          "stageDirection": "Plano medio junto al monitor principal",
+          "text": "En \"Ep 11 · EL PUNTO CIEGO DE DIOS\" no queda margen para improvisar. Cada pista confirmada nos obliga a sostener la cabeza fría y verificar el origen real.",
+          "startOffsetSec": 37,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/lic_pedro_baldera_bd36bbf0.jpeg"
+        },
+        {
+          "index": 2,
+          "speaker": "Dra. Elena Vidal",
+          "voiceName": "Aoede",
+          "emotion": "intensa, alerta",
+          "stageDirection": "Primer plano con reflejos azules en el rostro",
+          "text": "Los registros de este capítulo no coinciden con la versión oficial. Hay un patrón exacto que conecta lo ocurrido hoy con el archivo inicial.",
+          "startOffsetSec": 74,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/2-CONSEJO_MADRE_6abd3218.jpg"
+        },
+        {
+          "index": 3,
+          "speaker": "Narrador",
+          "voiceName": "Orus",
+          "emotion": "suspenso",
+          "stageDirection": "Travelling lateral lento hacia la ventana",
+          "text": "El silencio en la sala pesa más que las alarmas. Afuera la ciudad sigue en marcha sin sospechar que los próximos minutos cambiarán el tablero.",
+          "startOffsetSec": 111,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/lic_pedro_baldera_bd36bbf0.jpeg"
+        },
+        {
+          "index": 4,
+          "speaker": "Dra. Sofía Almonte",
+          "voiceName": "Aoede",
+          "emotion": "urgente, decidida",
+          "stageDirection": "Entra al cuadro sosteniendo una tableta cifrada",
+          "text": "Si retrasamos la decisión diez minutos más, perderemos la única ventana limpia para proteger al equipo y demostrar los hechos.",
+          "startOffsetSec": 148,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/2-CONSEJO_MADRE_6abd3218.jpg"
+        },
+        {
+          "index": 5,
+          "speaker": "Lic. Pedro Aníbal Baldera",
+          "voiceName": "Charon",
+          "emotion": "serena, líder",
+          "stageDirection": "Close-up cálido de determinación",
+          "text": "La evidencia siempre habla más fuerte que el miedo. Aseguren el respaldo completo y mantengan la línea abierta hacia la siguiente fase.",
+          "startOffsetSec": 185,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/lic_pedro_baldera_bd36bbf0.jpeg"
+        },
+        {
+          "index": 6,
+          "speaker": "Dra. Elena Vidal",
+          "voiceName": "Aoede",
+          "emotion": "esperanzada, real",
+          "stageDirection": "Mira a través del cristal hacia el horizonte",
+          "text": "El algoritmo principal activa un protocolo de autodestrucción que amenaza con borrar la identidad de los habitantes locales en menos de. Por primera vez somos nosotros quienes marcamos el paso antes de que cierren la puerta.",
+          "startOffsetSec": 222,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/2-CONSEJO_MADRE_6abd3218.jpg"
+        },
+        {
+          "index": 7,
+          "speaker": "Narrador",
+          "voiceName": "Orus",
+          "emotion": "épica, cinematográfica",
+          "stageDirection": "Corte progresivo hacia el siguiente acto",
+          "text": "Mientras avanza el reloj dentro del Capítulo 11 de ÓRBITA CARIBE, cada decisión nos empuja sin retorno al siguiente acto.",
+          "startOffsetSec": 259,
+          "durationSec": 41,
+          "avatarUrl": "/assets/aistudio/lic_pedro_baldera_bd36bbf0.jpeg"
+        }
+      ]
+    },
+    {
+      "actNumber": 9,
+      "roman": "IX",
+      "title": "Nuevo Horizonte",
+      "summary": "Cap. 11 · Acto IX: Valeri y Baldera logran infiltrarse en el centro de control orbital para interceptar el código de extracción generativa,",
+      "location": "Costa Norte · Amanecer",
+      "cameraNote": "IMAX 70mm look · Toma aérea abriendo hacia el mar",
+      "timeOfDay": "05:48 AM",
+      "mood": "climax_finale",
+      "startSec": 2400,
+      "endSec": 2700,
+      "durationSec": 300,
+      "visualUrl": "/assets/aistudio/4-MAYOR_226dbb65.jpg",
+      "lines": [
+        {
+          "index": 0,
+          "speaker": "Narrador",
+          "voiceName": "Orus",
+          "emotion": "serena, envolvente",
+          "stageDirection": "Apertura de cámara en Costa Norte · Amanecer",
+          "text": "Capítulo 11, Acto IX: Nuevo Horizonte. En Costa Norte · Amanecer, la historia de ÓRBITA CARIBE da un giro decisivo. Valeri y Baldera logran infiltrarse en el centro de control orbital para interceptar el código de extracción generativa, pero descubren que el.",
+          "startOffsetSec": 0,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/lic_pedro_baldera_bd36bbf0.jpeg"
+        },
+        {
+          "index": 1,
+          "speaker": "Lic. Pedro Aníbal Baldera",
+          "voiceName": "Charon",
+          "emotion": "firme, analítica",
+          "stageDirection": "Plano medio junto al monitor principal",
+          "text": "En \"Ep 11 · EL PUNTO CIEGO DE DIOS\" no queda margen para improvisar. Cada pista confirmada nos obliga a sostener la cabeza fría y verificar el origen real.",
+          "startOffsetSec": 37,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/lic_pedro_baldera_bd36bbf0.jpeg"
+        },
+        {
+          "index": 2,
+          "speaker": "Dra. Elena Vidal",
+          "voiceName": "Aoede",
+          "emotion": "intensa, alerta",
+          "stageDirection": "Primer plano con reflejos azules en el rostro",
+          "text": "Los registros de este capítulo no coinciden con la versión oficial. Hay un patrón exacto que conecta lo ocurrido hoy con el archivo inicial.",
+          "startOffsetSec": 74,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/2-CONSEJO_MADRE_6abd3218.jpg"
+        },
+        {
+          "index": 3,
+          "speaker": "Narrador",
+          "voiceName": "Orus",
+          "emotion": "suspenso",
+          "stageDirection": "Travelling lateral lento hacia la ventana",
+          "text": "El silencio en la sala pesa más que las alarmas. Afuera la ciudad sigue en marcha sin sospechar que los próximos minutos cambiarán el tablero.",
+          "startOffsetSec": 111,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/lic_pedro_baldera_bd36bbf0.jpeg"
+        },
+        {
+          "index": 4,
+          "speaker": "Ramiro Sterling",
+          "voiceName": "Puck",
+          "emotion": "urgente, decidida",
+          "stageDirection": "Entra al cuadro sosteniendo una tableta cifrada",
+          "text": "Si retrasamos la decisión diez minutos más, perderemos la única ventana limpia para proteger al equipo y demostrar los hechos.",
+          "startOffsetSec": 148,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/3-EN_LA_NOCHE_EL_LAPIZ_3d9294d8.jpg"
+        },
+        {
+          "index": 5,
+          "speaker": "Lic. Pedro Aníbal Baldera",
+          "voiceName": "Charon",
+          "emotion": "serena, líder",
+          "stageDirection": "Close-up cálido de determinación",
+          "text": "La evidencia siempre habla más fuerte que el miedo. Aseguren el respaldo completo y mantengan la línea abierta hacia la siguiente fase.",
+          "startOffsetSec": 185,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/lic_pedro_baldera_bd36bbf0.jpeg"
+        },
+        {
+          "index": 6,
+          "speaker": "Dra. Elena Vidal",
+          "voiceName": "Aoede",
+          "emotion": "esperanzada, real",
+          "stageDirection": "Mira a través del cristal hacia el horizonte",
+          "text": "El algoritmo principal activa un protocolo de autodestrucción que amenaza con borrar la identidad de los habitantes locales en menos de. Por primera vez somos nosotros quienes marcamos el paso antes de que cierren la puerta.",
+          "startOffsetSec": 222,
+          "durationSec": 37,
+          "avatarUrl": "/assets/aistudio/2-CONSEJO_MADRE_6abd3218.jpg"
+        },
+        {
+          "index": 7,
+          "speaker": "Narrador",
+          "voiceName": "Orus",
+          "emotion": "épica, cinematográfica",
+          "stageDirection": "Corte progresivo hacia el siguiente acto",
+          "text": "Mientras avanza el reloj dentro del Capítulo 11 de ÓRBITA CARIBE, cada decisión nos empuja sin retorno al siguiente acto.",
+          "startOffsetSec": 259,
+          "durationSec": 41,
+          "avatarUrl": "/assets/aistudio/lic_pedro_baldera_bd36bbf0.jpeg"
+        }
+      ]
+    }
+  ]
+}

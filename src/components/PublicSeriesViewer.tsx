@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { Award, Film, Heart, Play, Share2, Tv, Users, Volume2 } from 'lucide-react';
+import { Award, Clock, Film, Heart, Play, Share2, Smartphone, Tv, Users, Volume2 } from 'lucide-react';
+import { Episode45mPlayer } from './Episode45mPlayer';
 
 interface PublicSeriesData {
   id: string;
@@ -44,6 +45,30 @@ export const PublicSeriesViewer: React.FC<{
   const [actFilter, setActFilter] = useState('ALL');
   const [liked, setLiked] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [showEp45, setShowEp45] = useState<boolean>(true);
+  const [selectedEp, setSelectedEp] = useState<number>(() => {
+    if (typeof window !== 'undefined') {
+      const sp = new URLSearchParams(window.location.search);
+      const q = parseInt(sp.get('ep') || '', 10);
+      if (Number.isFinite(q) && q >= 1) return q;
+      try {
+        const last = JSON.parse(localStorage.getItem(`basa_last_ep_${seriesId}`) || 'null');
+        if (last?.ep >= 1) return Number(last.ep);
+      } catch {
+        // ignore
+      }
+    }
+    return 1;
+  });
+  const [resumeHint, setResumeHint] = useState<{ ep: number; sec: number; title?: string } | null>(() => {
+    if (typeof window === 'undefined') return null;
+    try {
+      const last = JSON.parse(localStorage.getItem(`basa_last_ep_${seriesId}`) || 'null');
+      return last?.ep >= 1 && last?.sec > 10 ? last : null;
+    } catch {
+      return null;
+    }
+  });
 
   useEffect(() => {
     let active = true;
@@ -152,10 +177,42 @@ export const PublicSeriesViewer: React.FC<{
       </header>
 
       <main className="max-w-6xl mx-auto px-4 py-6 space-y-6">
-        {/* Hero Screening Theater */}
+        {/* Resume Watching Banner */}
+        {resumeHint && (
+          <div className="rounded-2xl border border-[#FFD700]/35 bg-[#FFD700]/10 px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+            <div className="text-xs text-white">
+              <span className="font-black text-[#FFD700]">Continuar viendo:</span>{' '}
+              Capítulo {resumeHint.ep} ({Math.floor(resumeHint.sec / 60)}:{String(resumeHint.sec % 60).padStart(2, '0')})
+              {resumeHint.title ? ` — ${resumeHint.title}` : ''}
+            </div>
+            <button
+              onClick={() => {
+                setSelectedEp(resumeHint.ep);
+                setShowEp45(true);
+                setResumeHint(null);
+              }}
+              className="px-3 py-1.5 rounded-lg bg-[#FFD700] text-black text-xs font-black"
+            >
+              Reanudar
+            </button>
+          </div>
+        )}
+
+        {/* Hero Full-Season Online Screening Room (Android & iPhone Ready) */}
+        {showEp45 && (
+          <Episode45mPlayer
+            seriesId={seriesId}
+            episodeNumber={selectedEp}
+            totalEpisodes={Math.max(1, episodes.length)}
+            onSelectEpisode={(epNum) => setSelectedEp(epNum)}
+            autoScroll={typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('ep45') === '1'}
+          />
+        )}
+
+        {/* Series Info & Optional Pilot MP4 */}
         <section className="rounded-3xl overflow-hidden border border-white/10 bg-[#0d1016]">
           <div className="relative bg-black">
-            {data.videoUrl ? (
+            {!showEp45 && data.videoUrl ? (
               <video
                 src={data.videoUrl}
                 poster={data.posterUrl || data.backdropUrl}
@@ -163,29 +220,44 @@ export const PublicSeriesViewer: React.FC<{
                 playsInline
                 className="w-full aspect-video max-h-[540px] object-contain bg-black"
               />
-            ) : (
-              <div className="relative aspect-video max-h-[460px] w-full overflow-hidden">
+            ) : !showEp45 ? (
+              <div className="relative aspect-video max-h-[420px] w-full overflow-hidden">
                 <img
                   src={data.backdropUrl || data.posterUrl}
                   alt={data.title}
-                  className="w-full h-full object-cover opacity-70"
+                  className="w-full h-full object-cover opacity-75"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0d1016] via-transparent to-black/30 flex items-end p-6">
-                  <div className="text-xs font-mono text-[#48e1eb]">Audio master y guía de episodios disponibles abajo</div>
+                  <button
+                    onClick={() => setShowEp45(true)}
+                    className="px-4 py-2.5 rounded-xl bg-[#FFD700] text-black text-xs font-black flex items-center gap-2 hover:bg-[#ffe44d]"
+                  >
+                    <Play className="w-4 h-4 fill-current" />
+                    Abrir Capítulo 1 Full (45:00)
+                  </button>
                 </div>
               </div>
-            )}
+            ) : null}
           </div>
 
           <div className="p-5 sm:p-7 space-y-4">
-            <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold">
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded bg-[#FFD700] text-black">
-                <Award className="w-3 h-3" />
-                {data.seal || 'BASA STUDIO ORIGINAL OFICIAL'}
-              </span>
-              {data.rating && <span className="text-emerald-300">{data.rating}</span>}
-              {data.duration && <span className="text-zinc-300">· {data.duration}</span>}
-              {data.year && <span className="text-zinc-400">· {data.year}</span>}
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold">
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded bg-[#FFD700] text-black">
+                  <Award className="w-3 h-3" />
+                  {data.seal || 'BASA STUDIO ORIGINAL OFICIAL'}
+                </span>
+                {data.rating && <span className="text-emerald-300">{data.rating}</span>}
+                {data.duration && <span className="text-zinc-300">· {data.duration}</span>}
+                {data.year && <span className="text-zinc-400">· {data.year}</span>}
+              </div>
+              <button
+                onClick={() => setShowEp45((v) => !v)}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#48e1eb]/15 border border-[#48e1eb]/40 text-[#48e1eb] text-[11px] font-bold hover:bg-[#48e1eb]/25"
+              >
+                {showEp45 ? <Smartphone className="w-3.5 h-3.5" /> : <Clock className="w-3.5 h-3.5" />}
+                {showEp45 ? 'Ocultar Reproductor 45:00' : 'Ver Capítulo 1 Full (45:00)'}
+              </button>
             </div>
 
             <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
@@ -254,7 +326,7 @@ export const PublicSeriesViewer: React.FC<{
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-sm font-black uppercase tracking-wider text-white flex items-center gap-2">
                 <Play className="w-4 h-4 text-[#E50914]" />
-                Temporada Oficial · {episodes.length} Capítulos
+                Temporada Online · {episodes.length} Capítulos ({Math.floor((episodes.length * 45) / 60)}h {(episodes.length * 45) % 60}m)
               </h2>
               {hasActs && (
                 <div className="flex flex-wrap gap-1.5">
@@ -275,23 +347,51 @@ export const PublicSeriesViewer: React.FC<{
               )}
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {visibleEpisodes.map((ep) => (
-                <div key={ep.episodeNumber} className="rounded-2xl border border-white/10 bg-[#0d1016] p-4 space-y-1.5">
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="text-xs sm:text-sm font-black text-white">{ep.title}</div>
-                    <span className="text-[10px] font-mono text-zinc-400 shrink-0">{ep.duration}</span>
+              {visibleEpisodes.map((ep) => {
+                const isActive = showEp45 && selectedEp === ep.episodeNumber;
+                return (
+                  <div
+                    key={ep.episodeNumber}
+                    className={`rounded-2xl border p-4 space-y-2 transition ${
+                      isActive
+                        ? 'border-[#FFD700] bg-[#FFD700]/10'
+                        : 'border-white/10 bg-[#0d1016] hover:border-white/25'
+                    }`}
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="text-xs sm:text-sm font-black text-white">{ep.title}</div>
+                      <span className="text-[10px] font-mono text-[#FFD700] shrink-0">45:00</span>
+                    </div>
+                    <div className="flex flex-wrap gap-2 text-[10px] font-mono">
+                      {ep.act && <span className="text-[#FFD700]">{ep.act}</span>}
+                      {ep.tensionLevel && <span className="text-rose-300">Tensión {ep.tensionLevel}/10</span>}
+                      {ep.musicCue && <span className="text-emerald-300">{ep.musicCue}</span>}
+                    </div>
+                    {ep.synopsis && <p className="text-xs text-zinc-300 leading-snug">{ep.synopsis}</p>}
+                    {ep.realisticHook && (
+                      <p className="text-[11px] text-[#48e1eb]/90 italic leading-snug">Gancho: {ep.realisticHook}</p>
+                    )}
+                    <div className="pt-1">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSelectedEp(ep.episodeNumber);
+                          setShowEp45(true);
+                          window.scrollTo({ top: 0, behavior: 'smooth' });
+                        }}
+                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-black transition ${
+                          isActive
+                            ? 'bg-[#FFD700] text-black'
+                            : 'bg-white/10 hover:bg-[#FFD700] hover:text-black text-white'
+                        }`}
+                      >
+                        <Play className="w-3 h-3 fill-current" />
+                        {isActive ? 'Reproduciendo Cap. ' + ep.episodeNumber : 'Ver Cap. ' + ep.episodeNumber + ' (45:00)'}
+                      </button>
+                    </div>
                   </div>
-                  <div className="flex flex-wrap gap-2 text-[10px] font-mono">
-                    {ep.act && <span className="text-[#FFD700]">{ep.act}</span>}
-                    {ep.tensionLevel && <span className="text-rose-300">Tensión {ep.tensionLevel}/10</span>}
-                    {ep.musicCue && <span className="text-emerald-300">{ep.musicCue}</span>}
-                  </div>
-                  {ep.synopsis && <p className="text-xs text-zinc-300 leading-snug">{ep.synopsis}</p>}
-                  {ep.realisticHook && (
-                    <p className="text-[11px] text-[#48e1eb]/90 italic leading-snug">Gancho: {ep.realisticHook}</p>
-                  )}
-                </div>
-              ))}
+                );
+              })}
             </div>
           </section>
         )}

@@ -10,7 +10,7 @@
       "isFree": true,
       "mirrorRole": "Motor Primario + Espejo Infallible (35 Géneros RD & Mundiales)",
       "endpointHint": "Local 48kHz Stereo · Karplus-Strong + FM + Brass + 808 + Human Swing",
-      "lastCheckedAt": "2027-01-01T02:59:00.996Z",
+      "lastCheckedAt": "2027-01-02T01:44:15.144Z",
       "detail": "Sub-bass seco + fills cada 4 compases + -14 LUFS EBU R128"
     },
     {
@@ -23,7 +23,7 @@
       "isFree": true,
       "mirrorRole": "Espejo GPU Externo Opcional",
       "endpointHint": "Variable .env: MUSIC_ENGINE_API_URL",
-      "lastCheckedAt": "2027-01-01T02:59:00.996Z",
+      "lastCheckedAt": "2027-01-02T01:44:15.144Z",
       "detail": "Listo para enlazar sin claves en pantalla"
     },
     {
@@ -36,7 +36,7 @@
       "isFree": false,
       "mirrorRole": "Extensión Premium Opcional (si hay clave de pago)",
       "endpointHint": "v1beta Interactions API",
-      "lastCheckedAt": "2027-01-01T02:59:00.996Z",
+      "lastCheckedAt": "2027-01-02T01:44:15.144Z",
       "detail": "Desactivado en modo 100% gratis (fallback automático a BASA 48kHz)"
     },
     {
@@ -45,12 +45,12 @@
       "category": "voz_libre",
       "priority": 1,
       "status": "ONLINE",
-      "latencyMs": 147,
+      "latencyMs": 129,
       "isFree": true,
       "mirrorRole": "Voz Libre Multi-Sección Ilimitada (ES/EN/FR/PT/IT/DE/JA/KO)",
       "endpointHint": "https://translate.google.com/translate_tts",
-      "lastCheckedAt": "2027-01-01T02:59:00.996Z",
-      "detail": "Responde HTTP 200 en 147ms · Multi-sección + Double-Track"
+      "lastCheckedAt": "2027-01-02T01:44:15.144Z",
+      "detail": "Responde HTTP 200 en 129ms · Multi-sección + Double-Track"
     },
     {
       "id": "gemini_tts",
@@ -62,7 +62,7 @@
       "isFree": false,
       "mirrorRole": "Primario Expresivo (con fallback instantáneo a Voz Libre)",
       "endpointHint": "Server-side GEMINI_API_KEY",
-      "lastCheckedAt": "2027-01-01T02:59:00.996Z",
+      "lastCheckedAt": "2027-01-02T01:44:15.144Z",
       "detail": "Clave de servidor presente"
     },
     {
@@ -71,12 +71,12 @@
       "category": "guion_ia",
       "priority": 1,
       "status": "ONLINE",
-      "latencyMs": 307,
+      "latencyMs": 333,
       "isFree": true,
       "mirrorRole": "Espejo Libre de Letras & Guiones sin API Key",
       "endpointHint": "https://text.pollinations.ai",
-      "lastCheckedAt": "2027-01-01T02:59:00.996Z",
-      "detail": "Responde HTTP 200 en 307ms"
+      "lastCheckedAt": "2027-01-02T01:44:15.144Z",
+      "detail": "Responde HTTP 200 en 333ms"
     },
     {
       "id": "gemini_llm",
@@ -84,12 +84,12 @@
       "category": "guion_ia",
       "priority": 1,
       "status": "ONLINE",
-      "latencyMs": 601,
+      "latencyMs": 599,
       "isFree": true,
       "mirrorRole": "Primario Activo Ultra-Rápido + Cascada Helium / 4 Hydrogen",
       "endpointHint": "ai.interactions.create · store: false",
-      "lastCheckedAt": "2027-01-01T02:59:00.996Z",
-      "detail": "Interactions API activa · gemini-3.5-flash-lite respondió en 601ms (cascada: Helium → 4 Hydrogen)"
+      "lastCheckedAt": "2027-01-02T01:44:15.144Z",
+      "detail": "Interactions API activa · gemini-3.5-flash-lite respondió en 599ms (cascada: Helium → 4 Hydrogen)"
     },
     {
       "id": "pollinations_image",
@@ -97,12 +97,12 @@
       "category": "imagen_ia",
       "priority": 1,
       "status": "ONLINE",
-      "latencyMs": 299,
+      "latencyMs": 331,
       "isFree": true,
       "mirrorRole": "Portadas, Posters & Storyboards Cinemáticos Gratis",
       "endpointHint": "https://image.pollinations.ai",
-      "lastCheckedAt": "2027-01-01T02:59:00.996Z",
-      "detail": "Responde HTTP 200 en 299ms"
+      "lastCheckedAt": "2027-01-02T01:44:15.144Z",
+      "detail": "Responde HTTP 200 en 331ms"
     },
     {
       "id": "ffmpeg_8k_lanczos",
@@ -110,11 +110,11 @@
       "category": "video_8k",
       "priority": 1,
       "status": "ONLINE",
-      "latencyMs": 108,
+      "latencyMs": 123,
       "isFree": true,
       "mirrorRole": "Render Video MP4 HD / 4K / 8K UHD (7680×4320) + Audio -14 LUFS",
       "endpointHint": "Local FFmpeg Engine (stream temp → 0 bloating)",
-      "lastCheckedAt": "2027-01-01T02:59:00.996Z",
+      "lastCheckedAt": "2027-01-02T01:44:15.144Z",
       "detail": "Operacional · Exportación bajo demanda 8K UHD"
     },
     {
@@ -127,7 +127,7 @@
       "isFree": false,
       "mirrorRole": "Espejo Generativo de Video Externo",
       "endpointHint": ".env: VEO/KLING/RUNWAY/COMFYUI URLs",
-      "lastCheckedAt": "2027-01-01T02:59:00.996Z",
+      "lastCheckedAt": "2027-01-02T01:44:15.144Z",
       "detail": "Modo abierto activo; usa FFmpeg 8K Lanczos"
     },
     {
@@ -136,12 +136,12 @@
       "category": "inteligencia_radar",
       "priority": 1,
       "status": "ONLINE",
-      "latencyMs": 270,
+      "latencyMs": 283,
       "isFree": true,
       "mirrorRole": "Capta éxitos musicales mundiales gratis y los adopta al estudio",
       "endpointHint": "https://api.deezer.com/chart/0/tracks",
-      "lastCheckedAt": "2027-01-01T02:59:00.996Z",
-      "detail": "HTTP 200 en 270ms · Tendencias en vivo"
+      "lastCheckedAt": "2027-01-02T01:44:15.144Z",
+      "detail": "HTTP 200 en 283ms · Tendencias en vivo"
     },
     {
       "id": "itunes_music_radar",
@@ -149,12 +149,12 @@
       "category": "inteligencia_radar",
       "priority": 2,
       "status": "ONLINE",
-      "latencyMs": 76,
+      "latencyMs": 101,
       "isFree": true,
       "mirrorRole": "Radar multi-género gratis (Bachata, Urbano, Pop, Electrónica)",
       "endpointHint": "https://itunes.apple.com/search",
-      "lastCheckedAt": "2027-01-01T02:59:00.996Z",
-      "detail": "HTTP 200 en 76ms · Multi-género"
+      "lastCheckedAt": "2027-01-02T01:44:15.144Z",
+      "detail": "HTTP 200 en 101ms · Multi-género"
     },
     {
       "id": "github_ai_scout",
@@ -162,12 +162,12 @@
       "category": "inteligencia_radar",
       "priority": 1,
       "status": "ONLINE",
-      "latencyMs": 119,
+      "latencyMs": 139,
       "isFree": true,
       "mirrorRole": "Detecta y adopta repositorios IA nuevos (música, cine, video) cada día",
       "endpointHint": "https://api.github.com/search/repositories",
-      "lastCheckedAt": "2027-01-01T02:59:00.996Z",
-      "detail": "HTTP 200 en 119ms · Repos diarios"
+      "lastCheckedAt": "2027-01-02T01:44:15.144Z",
+      "detail": "HTTP 200 en 139ms · Repos diarios"
     },
     {
       "id": "archive_cinema_scout",
@@ -175,18 +175,18 @@
       "category": "inteligencia_radar",
       "priority": 1,
       "status": "ONLINE",
-      "latencyMs": 178,
+      "latencyMs": 193,
       "isFree": true,
       "mirrorRole": "Referencia de cine clásico libre para películas y series BASA",
       "endpointHint": "https://archive.org/advancedsearch.php",
-      "lastCheckedAt": "2027-01-01T02:59:00.996Z",
-      "detail": "HTTP 200 en 178ms · Cine libre"
+      "lastCheckedAt": "2027-01-02T01:44:15.144Z",
+      "detail": "HTTP 200 en 193ms · Cine libre"
     }
   ],
-  "lastProbeAt": "2027-01-01T02:59:01.705Z",
-  "lastAdoptScanAt": "2027-01-01T02:59:01.125Z",
+  "lastProbeAt": "2027-01-02T01:44:15.866Z",
+  "lastAdoptScanAt": "2027-01-02T01:44:15.291Z",
   "totalCompleted": 3,
-  "totalAdopted": 67,
+  "totalAdopted": 92,
   "autoConfig": {
     "autoAdoptEnabled": true,
     "autoProduceEnabled": true,
@@ -194,6 +194,36 @@
     "studioLine": "B"
   },
   "adoptedNovelties": [
+    {
+      "id": "gh-1521198090",
+      "source": "GitHub AI Open-Source",
+      "kind": "ia_herramienta",
+      "title": "NotCCG/AIT-Generations",
+      "summary": "Herramienta IA open-source recién actualizada para video/música.",
+      "suggestedFormat": "suite_completa",
+      "externalUrl": "https://github.com/NotCCG/AIT-Generations",
+      "adoptedAt": "2027-01-02T01:44:15.291Z"
+    },
+    {
+      "id": "ia-hum-jo-keh-na-paaye-2005-dv-drip-x-264-aac-3-wanxsz",
+      "source": "Internet Archive Cine",
+      "kind": "video_cine",
+      "title": "Hum Jo Keh Na Paaye 2005 Dv Drip X 264 AAC 3 Wanxsz",
+      "summary": "Clásico de dominio público adoptado como inspiración estructural cinematográfica 8K.",
+      "suggestedFormat": "pelicula_8k",
+      "externalUrl": "https://archive.org/details/hum-jo-keh-na-paaye-2005-dv-drip-x-264-aac-3-wanxsz",
+      "adoptedAt": "2027-01-02T01:44:15.291Z"
+    },
+    {
+      "id": "gh-1143582135",
+      "source": "GitHub AI Open-Source",
+      "kind": "ia_herramienta",
+      "title": "heytcass/claudeos",
+      "summary": "A NixOS daily driver maintained by an AI agent: it heals failed units, names generations, and opens PRs to change itself.",
+      "suggestedFormat": "suite_completa",
+      "externalUrl": "https://github.com/heytcass/claudeos",
+      "adoptedAt": "2027-01-02T01:42:21.372Z"
+    },
     {
       "id": "gh-1520116855",
       "source": "GitHub AI Open-Source",
@@ -255,16 +285,6 @@
       "adoptedAt": "2027-01-01T02:50:20.563Z"
     },
     {
-      "id": "ia-hum-jo-keh-na-paaye-2005-dv-drip-x-264-aac-3-wanxsz",
-      "source": "Internet Archive Cine",
-      "kind": "video_cine",
-      "title": "Hum Jo Keh Na Paaye 2005 Dv Drip X 264 AAC 3 Wanxsz",
-      "summary": "Clásico de dominio público adoptado como inspiración estructural cinematográfica 8K.",
-      "suggestedFormat": "pelicula_8k",
-      "externalUrl": "https://archive.org/details/hum-jo-keh-na-paaye-2005-dv-drip-x-264-aac-3-wanxsz",
-      "adoptedAt": "2027-01-01T02:50:20.563Z"
-    },
-    {
       "id": "hfa-2612.46239",
       "source": "HuggingFace Daily AI",
       "kind": "ia_herramienta",
@@ -312,26 +332,6 @@
       "summary": "DocuMind: An AI-powered document intelligence system using Retrieval-Augmented Generation (RAG).",
       "suggestedFormat": "suite_completa",
       "externalUrl": "https://github.com/synadshah2213/document-intelligence-rag",
-      "adoptedAt": "2026-12-30T12:47:58.291Z"
-    },
-    {
-      "id": "gh-1488222585",
-      "source": "GitHub AI Open-Source",
-      "kind": "ia_herramienta",
-      "title": "Pulkit-123/claude-toolkit",
-      "summary": "Open-source Claude Code plugins, skills and tools: Word and PowerPoint generation, writing and research skills, second-opinion review, token saving, and a Python code quality gate ",
-      "suggestedFormat": "suite_completa",
-      "externalUrl": "https://github.com/Pulkit-123/claude-toolkit",
-      "adoptedAt": "2026-12-30T12:47:58.291Z"
-    },
-    {
-      "id": "gh-1432183781",
-      "source": "GitHub AI Open-Source",
-      "kind": "ia_herramienta",
-      "title": "nishalpandit/sanghi_industries",
-      "summary": "A Django-based marketing platform for creating customized business posters and promotional banners. Features include customizable brand kits with logos and contact details, dynamic",
-      "suggestedFormat": "suite_completa",
-      "externalUrl": "https://github.com/nishalpandit/sanghi_industries",
       "adoptedAt": "2026-12-30T12:47:58.291Z"
     }
   ],
