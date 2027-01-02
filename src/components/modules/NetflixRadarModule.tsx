@@ -168,7 +168,13 @@ export const NetflixRadarModule: React.FC<{
   onNotify?: (msg: string) => void;
   onSeriesPublished?: () => void;
 }> = ({ onNotify, onSeriesPublished }) => {
-  const [innerTab, setInnerTab] = useState<InnerTab>('radar');
+  const [innerTab, setInnerTab] = useState<InnerTab>(() => {
+    if (typeof window !== 'undefined') {
+      const sp = new URLSearchParams(window.location.search);
+      if (sp.get('admin') === '1' && sp.get('watch')) return 'series';
+    }
+    return 'radar';
+  });
   const [config, setConfig] = useState<RadarConfig>({
     autoUpdateEnabled: true,
     intervalSec: 180,
@@ -185,7 +191,12 @@ export const NetflixRadarModule: React.FC<{
   const [totalScans, setTotalScans] = useState(0);
   const [totalSeriesCreated, setTotalSeriesCreated] = useState(0);
 
-  const [selectedSeriesId, setSelectedSeriesId] = useState('');
+  const [selectedSeriesId, setSelectedSeriesId] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return new URLSearchParams(window.location.search).get('watch') || '';
+    }
+    return '';
+  });
   const [customPremise, setCustomPremise] = useState('');
   const [formatKind, setFormatKind] = useState<'serie' | 'pelicula'>('serie');
   const [targetDurationSec, setTargetDurationSec] = useState<number>(45);

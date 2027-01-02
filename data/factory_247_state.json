@@ -7,7 +7,7 @@
     "autoPromoteTopRank": true
   },
   "startedAt": "2027-01-01T03:50:21.922Z",
-  "lastHeartbeatAt": "2027-01-01T03:50:36.342Z",
+  "lastHeartbeatAt": "2027-01-02T00:58:56.239Z",
   "lastCycleAt": "2027-01-01T03:50:37.451Z",
   "nextCycleAt": "2027-01-01T03:55:37.451Z",
   "lastCycleAction": "magnet_heal",
@@ -18,7 +18,7 @@
   "totalHealsAndAbsorbs": 1,
   "totalRecoveredOffline": 0,
   "consecutiveErrors": 0,
-  "dataDirMb": 18.3,
+  "dataDirMb": 23.4,
   "rankingTop10": [
     {
       "rank": 1,
@@ -37,12 +37,33 @@
       "hasVideo": true,
       "hasAudio": true,
       "episodesCount": 37,
-      "views": 24801,
+      "views": 24802,
+      "likes": 6400,
+      "featured": false
+    },
+    {
+      "rank": 2,
+      "id": "basa-nf10x-1798851413865-927",
+      "title": "ÓRBITA CARIBE",
+      "type": "series",
+      "duration": "12 Caps · Piloto 60s REAL",
+      "score": 80,
+      "breakdown": [
+        "Video Real",
+        "Audio 48kHz",
+        "12 Caps",
+        "Tendencia 10X",
+        "Audiencia +15"
+      ],
+      "hasVideo": true,
+      "hasAudio": true,
+      "episodesCount": 12,
+      "views": 24800,
       "likes": 6400,
       "featured": true
     },
     {
-      "rank": 2,
+      "rank": 3,
       "id": "basa_8cam_1798774786025",
       "title": "CONSPIRACIÓN ORBITAL: LA SEÑAL OCULTA",
       "type": "movie",
@@ -63,27 +84,6 @@
       "featured": false
     },
     {
-      "rank": 3,
-      "id": "basa-nf10x-1798771612344-613",
-      "title": "NEXO GLOBAL: HORIZONTE CERO",
-      "type": "movie",
-      "duration": "45s REAL · 4 escenas",
-      "score": 66,
-      "breakdown": [
-        "Video Real",
-        "Audio 48kHz",
-        "3 Caps",
-        "Tendencia 10X",
-        "Audiencia +7"
-      ],
-      "hasVideo": true,
-      "hasAudio": true,
-      "episodesCount": 3,
-      "views": 9800,
-      "likes": 2600,
-      "featured": false
-    },
-    {
       "rank": 4,
       "id": "prod-doc-el-lapiz",
       "title": "EL LÁPIZ PESA MÁS QUE EL PICO",
@@ -100,7 +100,7 @@
       "episodesCount": 0,
       "views": 48605,
       "likes": 9420,
-      "featured": true
+      "featured": false
     },
     {
       "rank": 5,
@@ -123,6 +123,44 @@
     },
     {
       "rank": 6,
+      "id": "auto-10x-1798851407346-1",
+      "title": "EL CÁLIDO ABRAZO DEL CAFÉ",
+      "type": "movie",
+      "duration": "1h 18m",
+      "score": 24,
+      "breakdown": [
+        "Audio 48kHz",
+        "Tendencia 10X",
+        "Audiencia +1"
+      ],
+      "hasVideo": false,
+      "hasAudio": true,
+      "episodesCount": 0,
+      "views": 971,
+      "likes": 159,
+      "featured": false
+    },
+    {
+      "rank": 7,
+      "id": "auto-10x-1798851489128-0",
+      "title": "LATINO SCRIBE",
+      "type": "music_video",
+      "duration": "3:12",
+      "score": 24,
+      "breakdown": [
+        "Audio 48kHz",
+        "Tendencia 10X",
+        "Audiencia +1"
+      ],
+      "hasVideo": false,
+      "hasAudio": true,
+      "episodesCount": 0,
+      "views": 965,
+      "likes": 162,
+      "featured": false
+    },
+    {
+      "rank": 8,
       "id": "auto-10x-1798774730617-1",
       "title": "LA BOCINA DEL BARRIO · EDICIÓN 1294",
       "type": "series",
@@ -141,7 +179,26 @@
       "featured": false
     },
     {
-      "rank": 7,
+      "rank": 9,
+      "id": "auto-10x-1798851441311-1",
+      "title": "\"SEMILLAS DE MEDIANOCHE\"",
+      "type": "series",
+      "duration": "2 Episodios",
+      "score": 24,
+      "breakdown": [
+        "Audio 48kHz",
+        "Tendencia 10X",
+        "Audiencia +1"
+      ],
+      "hasVideo": false,
+      "hasAudio": true,
+      "episodesCount": 1,
+      "views": 905,
+      "likes": 169,
+      "featured": false
+    },
+    {
+      "rank": 10,
       "id": "auto-10x-1798772407115-1",
       "title": "TARIMAS ROTAS, CORAZONES ROTOS: SINFONÍA DEMBOW · EDICIÓN 1205",
       "type": "series",
@@ -157,63 +214,6 @@
       "episodesCount": 1,
       "views": 886,
       "likes": 148,
-      "featured": false
-    },
-    {
-      "rank": 8,
-      "id": "auto-10x-1798771742931-1",
-      "title": "FUEGO Y VISIÓN: SINFONÍA LÁPIZ #1156",
-      "type": "movie",
-      "duration": "1h 18m",
-      "score": 24,
-      "breakdown": [
-        "Audio 48kHz",
-        "Tendencia 10X",
-        "Audiencia +1"
-      ],
-      "hasVideo": false,
-      "hasAudio": true,
-      "episodesCount": 0,
-      "views": 837,
-      "likes": 173,
-      "featured": false
-    },
-    {
-      "rank": 9,
-      "id": "auto-10x-1798772275543-1",
-      "title": "LA FIESTA DEL BEISBOL",
-      "type": "movie",
-      "duration": "1h 18m",
-      "score": 24,
-      "breakdown": [
-        "Audio 48kHz",
-        "Tendencia 10X",
-        "Audiencia +1"
-      ],
-      "hasVideo": false,
-      "hasAudio": true,
-      "episodesCount": 0,
-      "views": 798,
-      "likes": 189,
-      "featured": false
-    },
-    {
-      "rank": 10,
-      "id": "auto-10x-1798773896533-0",
-      "title": "POR LA PASIÓN DEL JUEGO · EDICIÓN 1263",
-      "type": "series",
-      "duration": "2 Episodios",
-      "score": 24,
-      "breakdown": [
-        "Audio 48kHz",
-        "Tendencia 10X",
-        "Audiencia +1"
-      ],
-      "hasVideo": false,
-      "hasAudio": true,
-      "episodesCount": 1,
-      "views": 773,
-      "likes": 181,
       "featured": false
     }
   ],

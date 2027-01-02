@@ -4654,6 +4654,52 @@ ${xmlItems}
   res.send(rssXml);
 });
 
+app.get('/api/public/series/:id', (req: Request, res: Response) => {
+  const reqId = String(req.params.id || '').trim();
+  const chItem = (db.channel || []).find((c: any) => c.id === reqId);
+  let radarItem: any = null;
+  try {
+    const radarPath = path.join(DATA_DIR, 'netflix_radar_basa.json');
+    if (fs.existsSync(radarPath)) {
+      const rJson = JSON.parse(fs.readFileSync(radarPath, 'utf-8'));
+      radarItem = (rJson?.basaSeries || []).find((s: any) => s.id === reqId || s.channelProdId === reqId) || null;
+    }
+  } catch {
+    radarItem = null;
+  }
+
+  if (!chItem && !radarItem) {
+    return res.status(404).json({ success: false, error: 'Serie oficial no encontrada.' });
+  }
+
+  res.json({
+    success: true,
+    series: {
+      id: chItem?.id || radarItem?.id,
+      title: radarItem?.title || chItem?.title,
+      subtitle: chItem?.subtitle || radarItem?.seal,
+      seal: radarItem?.seal || 'BASA STUDIO ORIGINAL OFICIAL',
+      genre: radarItem?.genre || chItem?.genre,
+      year: chItem?.year || new Date().getFullYear(),
+      duration: chItem?.duration || (radarItem?.actualVideoDurationSec ? `${radarItem.episodes?.length || 1} Caps · Piloto ${radarItem.actualVideoDurationSec}s REAL` : ''),
+      rating: radarItem?.rating || chItem?.rating || '10/10 · OFICIAL',
+      logline: radarItem?.logline || '',
+      synopsis: radarItem?.synopsis || chItem?.synopsis || '',
+      director: radarItem?.director || chItem?.authorCredit || OFFICIAL_AUTHOR,
+      posterUrl: radarItem?.posterUrl || chItem?.posterUrl || '',
+      backdropUrl: radarItem?.backdropUrl || chItem?.backdropUrl || chItem?.posterUrl || '',
+      videoUrl: radarItem?.trailerVideoUrl || chItem?.videoUrl || chItem?.videoDataUrl || '',
+      audioUrl: radarItem?.masterAudioUrl || chItem?.audioUrl || chItem?.audioDataUrl || '',
+      actualVideoDurationSec: radarItem?.actualVideoDurationSec || undefined,
+      views: chItem?.views || 0,
+      likes: chItem?.likes || 0,
+      cast: radarItem?.cast || chItem?.cast || [],
+      episodes: radarItem?.episodes || chItem?.episodes || [],
+      publishedAt: chItem?.publishedAt || radarItem?.createdAt || '',
+    },
+  });
+});
+
 app.get('/api/public/basa-feed.json', (req: Request, res: Response) => {
   const origin = getPublicOrigin(req);
   res.json({

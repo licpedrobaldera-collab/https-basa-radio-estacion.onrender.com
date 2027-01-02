@@ -21,6 +21,7 @@ import { Hollywood8kStudioModule } from './components/modules/Hollywood8kStudioM
 import { MultiAiMirrorModule } from './components/modules/MultiAiMirrorModule';
 import { NasaOmniSeriesModule } from './components/modules/NasaOmniSeriesModule';
 import { NetflixRadarModule } from './components/modules/NetflixRadarModule';
+import { PublicSeriesViewer } from './components/PublicSeriesViewer';
 import {
   Track,
   MonitorStats,
@@ -50,10 +51,21 @@ const INITIAL_FACTORY_STATE: FactoryState = {
 };
 
 export default function App() {
-  // Default to Yoelfri DAW when loaded on isolated /studio path, otherwise Canal TV
+  const [publicWatchId, setPublicWatchId] = useState<string>(() => {
+    if (typeof window === 'undefined') return '';
+    const sp = new URLSearchParams(window.location.search);
+    if (sp.get('view') === 'public' && sp.get('watch')) return String(sp.get('watch'));
+    return '';
+  });
+
+  // Default to Yoelfri DAW on /studio, Netflix Radar on ?admin=1&watch=..., otherwise Canal TV
   const [activeTab, setActiveTab] = useState<string>(() => {
-    if (typeof window !== 'undefined' && (window.location.pathname.startsWith('/studio') || window.location.hash === '#yoelfri')) {
-      return 'yoelfri';
+    if (typeof window !== 'undefined') {
+      const sp = new URLSearchParams(window.location.search);
+      if (sp.get('admin') === '1' && sp.get('watch')) return 'netflix_radar';
+      if (window.location.pathname.startsWith('/studio') || window.location.hash === '#yoelfri') {
+        return 'yoelfri';
+      }
     }
     return 'canal';
   });
@@ -538,6 +550,21 @@ export default function App() {
     { id: 'radio', label: 'Radio', icon: Radio },
     { id: 'proyectos', label: 'Proyectos', icon: FolderKanban },
   ];
+
+  if (publicWatchId) {
+    return (
+      <PublicSeriesViewer
+        seriesId={publicWatchId}
+        onExitToChannel={() => {
+          if (typeof window !== 'undefined') {
+            window.history.replaceState(null, '', '/');
+          }
+          setPublicWatchId('');
+          setActiveTab('canal');
+        }}
+      />
+    );
+  }
 
   if (activeTab === 'yoelfri') {
     return (

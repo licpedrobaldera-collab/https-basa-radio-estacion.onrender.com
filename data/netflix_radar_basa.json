@@ -6,12 +6,376 @@
     "autoPublishToChannel": true,
     "studioLine": "B"
   },
-  "lastScanAt": "2027-01-01T02:59:06.497Z",
-  "lastAutoUpdateDay": "2027-01-01",
-  "totalScans": 5,
-  "totalSeriesCreated": 7,
+  "lastScanAt": "2027-01-02T00:56:24.445Z",
+  "lastAutoUpdateDay": "2027-01-02",
+  "totalScans": 6,
+  "totalSeriesCreated": 8,
   "totalUpgrades": 1,
   "netflixTrends": [
+    {
+      "id": "tvm-55138",
+      "title": "Arcane: League of Legends",
+      "platform": "Netflix",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Fantasy"
+      ],
+      "rating": 8.5,
+      "language": "English",
+      "premiered": "2021-11-06",
+      "summary": "Set in utopian Piltover and the oppressed underground of Zaun, the story follows the origins of two iconic League champions — and the power that will tear them apart.",
+      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/536/1340287.jpg",
+      "officialUrl": "https://www.tvmaze.com/shows/55138/arcane-league-of-legends",
+      "sourceTag": "Top Netflix Radar",
+      "country": "Global",
+      "detectedAt": "2027-01-02T00:56:23.477Z"
+    },
+    {
+      "id": "tvm-2993",
+      "title": "Stranger Things",
+      "platform": "Netflix",
+      "genres": [
+        "Drama",
+        "Horror",
+        "Science-Fiction"
+      ],
+      "rating": 8.4,
+      "language": "English",
+      "premiered": "2016-07-15",
+      "summary": "When a young boy vanishes, a small town uncovers a mystery involving secret experiments, terrifying supernatural forces and one strange little girl.",
+      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/595/1489169.jpg",
+      "officialUrl": "https://www.tvmaze.com/shows/2993/stranger-things",
+      "sourceTag": "Top Netflix Radar",
+      "country": "Global",
+      "detectedAt": "2027-01-02T00:56:23.477Z"
+    },
+    {
+      "id": "tvm-33",
+      "title": "Hemlock Grove",
+      "platform": "Netflix",
+      "genres": [
+        "Drama",
+        "Horror",
+        "Thriller"
+      ],
+      "rating": 6.9,
+      "language": "English",
+      "premiered": "2013-04-19",
+      "summary": "Secrets are just a part of daily life in the small Pennsylvania town of Hemlock Grove , where the darkest evils hide in plain sight.",
+      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/0/305.jpg",
+      "officialUrl": "https://www.tvmaze.com/shows/33/hemlock-grove",
+      "sourceTag": "Top Netflix Radar",
+      "country": "Global",
+      "detectedAt": "2027-01-02T00:56:23.477Z"
+    },
+    {
+      "id": "tvm-85214",
+      "title": "Stranger Things: Tales from '85",
+      "platform": "Netflix",
+      "genres": [
+        "Science-Fiction",
+        "Mystery",
+        "Supernatural"
+      ],
+      "rating": 6.7,
+      "language": "English",
+      "premiered": "2026-04-23",
+      "summary": "In the winter of 1985, snow blankets the town and the horrors of the Upside Down are finally fading. Our heroes Eleven, Mike, Will, Dustin, Lucas, and Max have settled back into a normal life of D&D, snowball fights, and quiet days. But beneath the ice, someth",
+      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/622/1556313.jpg",
+      "officialUrl": "https://www.tvmaze.com/shows/85214/stranger-things-tales-from-85",
+      "sourceTag": "Top Netflix Radar",
+      "country": "Global",
+      "detectedAt": "2027-01-02T00:56:23.477Z"
+    },
+    {
+      "id": "tvm-32942",
+      "title": "Beyond Stranger Things",
+      "platform": "Netflix",
+      "genres": [
+        "Comedy"
+      ],
+      "rating": 6,
+      "language": "English",
+      "premiered": "2017-10-27",
+      "summary": "Hosted by writer, producer, actor and super fan Jim Rash, Beyond Stranger Things tackles inspiration for the series, behind-the-scenes stories, and analyzes every aspect of the second season – answering all the burning questions. The series features Stranger T",
+      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/133/332859.jpg",
+      "officialUrl": "https://www.tvmaze.com/shows/32942/beyond-stranger-things",
+      "sourceTag": "Top Netflix Radar",
+      "country": "Global",
+      "detectedAt": "2027-01-02T00:56:23.477Z"
+    },
+    {
+      "id": "tvm-2",
+      "title": "Person of Interest",
+      "platform": "CBS",
+      "genres": [
+        "Action",
+        "Crime",
+        "Science-Fiction"
+      ],
+      "rating": 8.8,
+      "language": "English",
+      "premiered": "2011-09-22",
+      "summary": "You are being watched. The government has a secret system, a machine that spies on you every hour of every day. I know because I built it. I designed the Machine to detect acts of terror but it sees everything. Violent crimes involving ordinary people. People ",
+      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/163/407679.jpg",
+      "officialUrl": "https://www.tvmaze.com/shows/2/person-of-interest",
+      "sourceTag": "Top Netflix Radar",
+      "country": "United States",
+      "detectedAt": "2027-01-02T00:56:23.477Z"
+    },
+    {
+      "id": "tvm-29",
+      "title": "Vikings",
+      "platform": "History",
+      "genres": [
+        "Drama",
+        "Action",
+        "History"
+      ],
+      "rating": 8.6,
+      "language": "English",
+      "premiered": "2013-03-03",
+      "summary": "Vikings transports us to the brutal and mysterious world of Ragnar Lothbrok, a Viking warrior and farmer who yearns to explore - and raid - the distant shores across the ocean.",
+      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/286/715906.jpg",
+      "officialUrl": "https://www.tvmaze.com/shows/29/vikings",
+      "sourceTag": "Top Netflix Radar",
+      "country": "Canada",
+      "detectedAt": "2027-01-02T00:56:23.477Z"
+    },
+    {
+      "id": "tvm-32",
+      "title": "Fargo",
+      "platform": "FX",
+      "genres": [
+        "Drama",
+        "Comedy",
+        "Crime"
+      ],
+      "rating": 8.6,
+      "language": "English",
+      "premiered": "2014-04-15",
+      "summary": "Fargo is a seasonal anthology crime drama with some dark comical elements, inspired by the film Fargo written by the Coen brothers. Each season follows a new case and new characters, all entrenched in the trademark humor, murder and \"Minnesota nice\" that has m",
+      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/487/1219631.jpg",
+      "officialUrl": "https://www.tvmaze.com/shows/32/fargo",
+      "sourceTag": "Top Netflix Radar",
+      "country": "United States",
+      "detectedAt": "2027-01-02T00:56:23.477Z"
+    },
+    {
+      "id": "tvm-10",
+      "title": "Grimm",
+      "platform": "NBC",
+      "genres": [
+        "Drama",
+        "Crime",
+        "Supernatural"
+      ],
+      "rating": 8.4,
+      "language": "English",
+      "premiered": "2011-10-28",
+      "summary": "Grimm is a drama series inspired by the classic Grimm Brothers' Fairy Tales. After Portland homicide detective Nick Burkhardt discovers he's descended from an elite line of criminal profilers known as \"Grimms\", he increasingly finds his responsibilities as a d",
+      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/69/174906.jpg",
+      "officialUrl": "https://www.tvmaze.com/shows/10/grimm",
+      "sourceTag": "Top Netflix Radar",
+      "country": "United States",
+      "detectedAt": "2027-01-02T00:56:23.477Z"
+    },
+    {
+      "id": "tvm-19",
+      "title": "Supernatural",
+      "platform": "The CW",
+      "genres": [
+        "Drama",
+        "Action",
+        "Supernatural"
+      ],
+      "rating": 8.4,
+      "language": "English",
+      "premiered": "2005-09-13",
+      "summary": "This haunting series follows the Winchester brothers as they crisscross the lonely and mysterious back roads of the country in their '67 Chevy Impala, hunting down every evil supernatural force they encounter along the way.",
+      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/445/1114097.jpg",
+      "officialUrl": "https://www.tvmaze.com/shows/19/supernatural",
+      "sourceTag": "Top Netflix Radar",
+      "country": "United States",
+      "detectedAt": "2027-01-02T00:56:23.477Z"
+    },
+    {
+      "id": "tvm-59405",
+      "title": "Spare Me, Great Lord!",
+      "platform": "Tencent QQ",
+      "genres": [
+        "Comedy",
+        "Action",
+        "Fantasy"
+      ],
+      "rating": 7.8,
+      "language": "Chinese",
+      "premiered": "2021-12-03",
+      "summary": "This is the story of an orphan, Lu Shu. He is not any regular orphan, but a metahuman experiencing the changes in himself, his country and the world during the dawn of the magical era. Watch as Lu Shu embarks on a journey to hone his peculiar abilities togethe",
+      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/497/1244126.jpg",
+      "officialUrl": "https://www.tvmaze.com/shows/59405/spare-me-great-lord",
+      "sourceTag": "Streaming Hoy",
+      "country": "China",
+      "detectedAt": "2027-01-02T00:56:23.477Z"
+    },
+    {
+      "id": "tvm-69679",
+      "title": "Soul Land 2: The Unrivaled Tang Sect",
+      "platform": "Tencent QQ",
+      "genres": [
+        "Anime"
+      ],
+      "rating": 7.2,
+      "language": "Chinese",
+      "premiered": "2023-06-24",
+      "summary": "The Tang Sect in a turbulent world. There is nothing but martial spirit here. Ten thousand years after the founding of the Tang Sect, it is in relative decline. An extremely talented man was born. Can the new Shrek Seven Monsters revive the Tang Sect and bring",
+      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/467/1168659.jpg",
+      "officialUrl": "https://www.tvmaze.com/shows/69679/soul-land-2-the-unrivaled-tang-sect",
+      "sourceTag": "Streaming Hoy",
+      "country": "China",
+      "detectedAt": "2027-01-02T00:56:23.477Z"
+    },
+    {
+      "id": "tvm-63633",
+      "title": "Arcane: Bridging the Rift",
+      "platform": "YouTube",
+      "genres": [
+        "Drama"
+      ],
+      "rating": null,
+      "language": "English",
+      "premiered": "2022-08-04",
+      "summary": "Arcane co-creator, Christian Linke discusses the series' inception and the partnership with the animation studio, Fortiche, that brought the show to life.",
+      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/419/1048505.jpg",
+      "officialUrl": "https://www.tvmaze.com/shows/63633/arcane-bridging-the-rift",
+      "sourceTag": "Top Netflix Radar",
+      "country": "Global",
+      "detectedAt": "2027-01-02T00:56:23.477Z"
+    },
+    {
+      "id": "tvm-90154",
+      "title": "Arcanes",
+      "platform": "La Une",
+      "genres": [
+        "Drama",
+        "Mystery"
+      ],
+      "rating": null,
+      "language": "French",
+      "premiered": "2025-09-11",
+      "summary": "Arcanes — serie de alto impacto en La Une.",
+      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/611/1529528.jpg",
+      "officialUrl": "https://www.tvmaze.com/shows/90154/arcanes",
+      "sourceTag": "Top Netflix Radar",
+      "country": "Belgium",
+      "detectedAt": "2027-01-02T00:56:23.477Z"
+    },
+    {
+      "id": "tvm-63335",
+      "title": "Earth Arcade",
+      "platform": "tvN",
+      "genres": [
+        "Comedy",
+        "Adventure"
+      ],
+      "rating": null,
+      "language": "Korean",
+      "premiered": "2022-06-24",
+      "summary": "Four warriors who gathered to catch the moon rabbit who fled to Earth! A new concept hybrid multiverse action adventure variety that unfolds across time and space begins!",
+      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/567/1417679.jpg",
+      "officialUrl": "https://www.tvmaze.com/shows/63335/earth-arcade",
+      "sourceTag": "Top Netflix Radar",
+      "country": "Korea, Republic of",
+      "detectedAt": "2027-01-02T00:56:23.477Z"
+    },
+    {
+      "id": "tvm-96071",
+      "title": "Holey Moley",
+      "platform": "ITV1",
+      "genres": [
+        "Sports"
+      ],
+      "rating": null,
+      "language": "English",
+      "premiered": "2027-01-02",
+      "summary": "Holey Moley transforms crazy golf into an adrenaline-fuelled primetime event. This is crazy golf - supersized. Contestants will tackle an epic, zany, visually jaw-dropping course packed with inventive obstacles, physical challenges and laugh-out-loud jeopardy.",
+      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/653/1634205.jpg",
+      "officialUrl": "https://www.tvmaze.com/shows/96071/holey-moley",
+      "sourceTag": "Streaming Hoy",
+      "country": "🇬🇧 Reino Unido",
+      "detectedAt": "2027-01-02T00:56:23.477Z"
+    },
+    {
+      "id": "tvm-8295",
+      "title": "Junior Bake Off",
+      "platform": "Channel 4",
+      "genres": [
+        "Food"
+      ],
+      "rating": null,
+      "language": "English",
+      "premiered": "2011-10-31",
+      "summary": "Harry Hill hosts, as judges Liam Charles and Ravneet Gill take on the tough task of finding Britain's best junior baker.",
+      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/607/1517955.jpg",
+      "officialUrl": "https://www.tvmaze.com/shows/8295/junior-bake-off",
+      "sourceTag": "Streaming Hoy",
+      "country": "🇬🇧 Reino Unido",
+      "detectedAt": "2027-01-02T00:56:23.477Z"
+    },
+    {
+      "id": "tvm-81700",
+      "title": "Канские каникулы",
+      "platform": "Okko",
+      "genres": [
+        "Comedy"
+      ],
+      "rating": null,
+      "language": "Russian",
+      "premiered": "2027-01-01",
+      "summary": "French teacher Inna lives a luxurious life in Cannes with a wealthy Frenchman and her son, Petya, whom she gave birth to before moving to Europe. Suddenly, her influential companion dies, and the woman, who never formalized their relationship, is left virtuall",
+      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/657/1643782.jpg",
+      "officialUrl": "https://www.tvmaze.com/shows/81700/kanskie-kanikuly",
+      "sourceTag": "Streaming Hoy",
+      "country": "Russian Federation",
+      "detectedAt": "2027-01-02T00:56:23.477Z"
+    },
+    {
+      "id": "tvm-88870",
+      "title": "Манюня. Детство Ба",
+      "platform": "Okko",
+      "genres": [
+        "Children",
+        "Family"
+      ],
+      "rating": null,
+      "language": "Global",
+      "premiered": "2025-12-27",
+      "summary": "Манюня. Детство Ба — serie de alto impacto en Okko.",
+      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/602/1506831.jpg",
+      "officialUrl": "https://www.tvmaze.com/shows/88870/manuna-detstvo-ba",
+      "sourceTag": "Streaming Hoy",
+      "country": "Russian Federation",
+      "detectedAt": "2027-01-02T00:56:23.477Z"
+    },
+    {
+      "id": "tvm-90376",
+      "title": "Каменская. Перезагрузка",
+      "platform": "Смотрим",
+      "genres": [
+        "Crime",
+        "Mystery"
+      ],
+      "rating": null,
+      "language": "Russian",
+      "premiered": "2026-12-03",
+      "summary": "Police Major Anastasia Kamenskaya is an analyst for the capital's Criminal Investigation Department and one of the finest detectives at Petrovka, 38. She takes on cases that appear unsolvable at first glance, possessing a unique ability to untangle even the mo",
+      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/654/1635706.jpg",
+      "officialUrl": "https://www.tvmaze.com/shows/90376/kamenskaa-perezagruzka",
+      "sourceTag": "Streaming Hoy",
+      "country": "Russian Federation",
+      "detectedAt": "2027-01-02T00:56:23.477Z"
+    },
     {
       "id": "tvm-305",
       "title": "Black Mirror",
@@ -51,25 +415,6 @@
       "detectedAt": "2027-01-01T02:59:05.469Z"
     },
     {
-      "id": "tvm-33",
-      "title": "Hemlock Grove",
-      "platform": "Netflix",
-      "genres": [
-        "Drama",
-        "Horror",
-        "Thriller"
-      ],
-      "rating": 6.9,
-      "language": "English",
-      "premiered": "2013-04-19",
-      "summary": "Secrets are just a part of daily life in the small Pennsylvania town of Hemlock Grove , where the darkest evils hide in plain sight.",
-      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/0/305.jpg",
-      "officialUrl": "https://www.tvmaze.com/shows/33/hemlock-grove",
-      "sourceTag": "Top Netflix Radar",
-      "country": "Global",
-      "detectedAt": "2027-01-01T02:59:05.469Z"
-    },
-    {
       "id": "tvm-75360",
       "title": "The Twin",
       "platform": "Netflix",
@@ -103,359 +448,109 @@
       "sourceTag": "Streaming Hoy",
       "country": "Global",
       "detectedAt": "2027-01-01T02:59:05.469Z"
-    },
-    {
-      "id": "tvm-2",
-      "title": "Person of Interest",
-      "platform": "CBS",
-      "genres": [
-        "Action",
-        "Crime",
-        "Science-Fiction"
-      ],
-      "rating": 8.8,
-      "language": "English",
-      "premiered": "2011-09-22",
-      "summary": "You are being watched. The government has a secret system, a machine that spies on you every hour of every day. I know because I built it. I designed the Machine to detect acts of terror but it sees everything. Violent crimes involving ordinary people. People ",
-      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/163/407679.jpg",
-      "officialUrl": "https://www.tvmaze.com/shows/2/person-of-interest",
-      "sourceTag": "Top Netflix Radar",
-      "country": "United States",
-      "detectedAt": "2027-01-01T02:59:05.469Z"
-    },
-    {
-      "id": "tvm-29",
-      "title": "Vikings",
-      "platform": "History",
-      "genres": [
-        "Drama",
-        "Action",
-        "History"
-      ],
-      "rating": 8.6,
-      "language": "English",
-      "premiered": "2013-03-03",
-      "summary": "Vikings transports us to the brutal and mysterious world of Ragnar Lothbrok, a Viking warrior and farmer who yearns to explore - and raid - the distant shores across the ocean.",
-      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/286/715906.jpg",
-      "officialUrl": "https://www.tvmaze.com/shows/29/vikings",
-      "sourceTag": "Top Netflix Radar",
-      "country": "Canada",
-      "detectedAt": "2027-01-01T02:59:05.469Z"
-    },
-    {
-      "id": "tvm-32",
-      "title": "Fargo",
-      "platform": "FX",
-      "genres": [
-        "Drama",
-        "Comedy",
-        "Crime"
-      ],
-      "rating": 8.6,
-      "language": "English",
-      "premiered": "2014-04-15",
-      "summary": "Fargo is a seasonal anthology crime drama with some dark comical elements, inspired by the film Fargo written by the Coen brothers. Each season follows a new case and new characters, all entrenched in the trademark humor, murder and \"Minnesota nice\" that has m",
-      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/487/1219631.jpg",
-      "officialUrl": "https://www.tvmaze.com/shows/32/fargo",
-      "sourceTag": "Top Netflix Radar",
-      "country": "United States",
-      "detectedAt": "2027-01-01T02:59:05.469Z"
-    },
-    {
-      "id": "tvm-10",
-      "title": "Grimm",
-      "platform": "NBC",
-      "genres": [
-        "Drama",
-        "Crime",
-        "Supernatural"
-      ],
-      "rating": 8.4,
-      "language": "English",
-      "premiered": "2011-10-28",
-      "summary": "Grimm is a drama series inspired by the classic Grimm Brothers' Fairy Tales. After Portland homicide detective Nick Burkhardt discovers he's descended from an elite line of criminal profilers known as \"Grimms\", he increasingly finds his responsibilities as a d",
-      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/69/174906.jpg",
-      "officialUrl": "https://www.tvmaze.com/shows/10/grimm",
-      "sourceTag": "Top Netflix Radar",
-      "country": "United States",
-      "detectedAt": "2027-01-01T02:59:05.469Z"
-    },
-    {
-      "id": "tvm-19",
-      "title": "Supernatural",
-      "platform": "The CW",
-      "genres": [
-        "Drama",
-        "Action",
-        "Supernatural"
-      ],
-      "rating": 8.4,
-      "language": "English",
-      "premiered": "2005-09-13",
-      "summary": "This haunting series follows the Winchester brothers as they crisscross the lonely and mysterious back roads of the country in their '67 Chevy Impala, hunting down every evil supernatural force they encounter along the way.",
-      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/445/1114097.jpg",
-      "officialUrl": "https://www.tvmaze.com/shows/19/supernatural",
-      "sourceTag": "Top Netflix Radar",
-      "country": "United States",
-      "detectedAt": "2027-01-01T02:59:05.469Z"
-    },
-    {
-      "id": "tvm-1819",
-      "title": "Dark Matter",
-      "platform": "CTV Sci-Fi Channel",
-      "genres": [
-        "Action",
-        "Adventure",
-        "Science-Fiction"
-      ],
-      "rating": 8.2,
-      "language": "English",
-      "premiered": "2015-06-12",
-      "summary": "In Dark Matter , the crew of a derelict spaceship is awakened from stasis with no memories of who they are or how they got on board. Facing threats at every turn, they have to work together to survive a voyage charged with vengeance, betrayal and hidden secret",
-      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/122/305066.jpg",
-      "officialUrl": "https://www.tvmaze.com/shows/1819/dark-matter",
-      "sourceTag": "Top Netflix Radar",
-      "country": "Canada",
-      "detectedAt": "2027-01-01T02:59:05.469Z"
-    },
-    {
-      "id": "tvm-61315",
-      "title": "Dark Matter",
-      "platform": "Apple TV",
-      "genres": [
-        "Science-Fiction",
-        "Thriller",
-        "Mystery"
-      ],
-      "rating": 7.5,
-      "language": "English",
-      "premiered": "2024-05-08",
-      "summary": "Hailed as one of the best sci-fi novels of the decade, Dark Matter is a story about the road not taken. The series follows Jason Dessen, a physicist, professor, and family man who – one night while walking home on the streets of Chicago – is abducted into an a",
-      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/633/1584721.jpg",
-      "officialUrl": "https://www.tvmaze.com/shows/61315/dark-matter",
-      "sourceTag": "Top Netflix Radar",
-      "country": "Global",
-      "detectedAt": "2027-01-01T02:59:05.469Z"
-    },
-    {
-      "id": "tvm-56325",
-      "title": "Dark Winds",
-      "platform": "AMC+",
-      "genres": [
-        "Crime",
-        "Thriller",
-        "Mystery"
-      ],
-      "rating": 7.5,
-      "language": "English",
-      "premiered": "2022-06-12",
-      "summary": "Based on the iconic Leaphorn & Chee book series by Tony Hillerman, Dark Winds is a psychological thriller that follows two Navajo police officers in the 1970s Southwest, as their search for clues in a grisly double murder case forces them to challenge their ow",
-      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/613/1534425.jpg",
-      "officialUrl": "https://www.tvmaze.com/shows/56325/dark-winds",
-      "sourceTag": "Top Netflix Radar",
-      "country": "United States",
-      "detectedAt": "2027-01-01T02:59:05.469Z"
-    },
-    {
-      "id": "tvm-39833",
-      "title": "Czarne lusterko",
-      "platform": "YouTube",
-      "genres": [
-        "Drama",
-        "Science-Fiction",
-        "Thriller"
-      ],
-      "rating": null,
-      "language": "Polish",
-      "premiered": "2018-01-19",
-      "summary": "An anthology of four short films, inspired by the Black Mirror series.",
-      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/175/438547.jpg",
-      "officialUrl": "https://www.tvmaze.com/shows/39833/czarne-lusterko",
-      "sourceTag": "Top Netflix Radar",
-      "country": "Global",
-      "detectedAt": "2027-01-01T02:59:05.469Z"
-    },
-    {
-      "id": "tvm-42825",
-      "title": "Stories From Our Future",
-      "platform": "YouTube",
-      "genres": [
-        "Drama",
-        "Science-Fiction"
-      ],
-      "rating": null,
-      "language": "English",
-      "premiered": "2019-06-10",
-      "summary": "Stories From Our Future is in partnership with Netflix inspired by fan homages to the Charlie Brooker and Annabel Jones' anthology series Black Mirror .",
-      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/203/509310.jpg",
-      "officialUrl": "https://www.tvmaze.com/shows/42825/stories-from-our-future",
-      "sourceTag": "Top Netflix Radar",
-      "country": "Global",
-      "detectedAt": "2027-01-01T02:59:05.469Z"
-    },
-    {
-      "id": "tvm-95044",
-      "title": "Infinito Amor",
-      "platform": "Las Estrellas",
-      "genres": [
-        "Drama"
-      ],
-      "rating": null,
-      "language": "Spanish",
-      "premiered": "2026-10-12",
-      "summary": "Ariel agrees to serve a prison sentence for a crime he did not commit in exchange for a promise that his seriously ill mother will be taken care of. His conviction costs him not only his freedom but also Cristina, the love of his life. Fifteen years later, upo",
-      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/646/1616244.jpg",
-      "officialUrl": "https://www.tvmaze.com/shows/95044/infinito-amor",
-      "sourceTag": "Streaming Hoy",
-      "country": "🇲🇽 México",
-      "detectedAt": "2027-01-01T02:59:05.469Z"
-    },
-    {
-      "id": "tvm-94694",
-      "title": "Sabor a ti",
-      "platform": "Las Estrellas",
-      "genres": [
-        "Drama",
-        "Romance",
-        "Mystery"
-      ],
-      "rating": null,
-      "language": "Spanish",
-      "premiered": "2026-09-21",
-      "summary": "Following her grandmother's death, agronomist and winemaker Ángela Herrera returns to Montealegre, where she discovers that her family was robbed of a valuable formula that turned El Embrujo de Rosa into the region's most prestigious wine. Determined to reclai",
-      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/643/1607562.jpg",
-      "officialUrl": "https://www.tvmaze.com/shows/94694/sabor-a-ti",
-      "sourceTag": "Streaming Hoy",
-      "country": "🇲🇽 México",
-      "detectedAt": "2027-01-01T02:59:05.469Z"
-    },
-    {
-      "id": "tvm-66251",
-      "title": "LOL: Qui rira le dernier?",
-      "platform": "Prime Video",
-      "genres": [
-        "Comedy"
-      ],
-      "rating": null,
-      "language": "French",
-      "premiered": "2023-01-06",
-      "summary": "Patrick Huard invites 10 comedians to this unique experience that borders on torture. They will spend six hours together in an enclosed space where it is forbidden to laugh. The last one to laugh will win the contest, as well as $100,000 for the foundation of ",
-      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/552/1382179.jpg",
-      "officialUrl": "https://www.tvmaze.com/shows/66251/lol-qui-rira-le-dernier",
-      "sourceTag": "Streaming Hoy",
-      "country": "Global",
-      "detectedAt": "2027-01-01T02:59:05.469Z"
-    },
-    {
-      "id": "tvm-55138",
-      "title": "Arcane: League of Legends",
-      "platform": "Netflix",
-      "genres": [
-        "Action",
-        "Adventure",
-        "Fantasy"
-      ],
-      "rating": 8.5,
-      "language": "English",
-      "premiered": "2021-11-06",
-      "summary": "Set in utopian Piltover and the oppressed underground of Zaun, the story follows the origins of two iconic League champions — and the power that will tear them apart.",
-      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/536/1340287.jpg",
-      "officialUrl": "https://www.tvmaze.com/shows/55138/arcane-league-of-legends",
-      "sourceTag": "Top Netflix Radar",
-      "country": "Global",
-      "detectedAt": "2027-01-01T02:46:47.753Z"
-    },
-    {
-      "id": "tvm-3142",
-      "title": "Doctor Foster",
-      "platform": "BBC iPlayer",
-      "genres": [
-        "Drama",
-        "Medical"
-      ],
-      "rating": 7.6,
-      "language": "English",
-      "premiered": "2015-09-09",
-      "summary": "Gemma appears to have it all - the job, the husband, the family. But can you ever really know someone, including yourself?",
-      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/615/1538646.jpg",
-      "officialUrl": "https://www.tvmaze.com/shows/3142/doctor-foster",
-      "sourceTag": "Streaming Hoy",
-      "country": "🇬🇧 Reino Unido",
-      "detectedAt": "2027-01-01T02:46:47.753Z"
-    },
-    {
-      "id": "tvm-10620",
-      "title": "Heute Show",
-      "platform": "ZDF",
-      "genres": [
-        "Drama"
-      ],
-      "rating": 7.4,
-      "language": "German",
-      "premiered": "2009-05-26",
-      "summary": "The Heute Show is a German Comedy-/Satire-Show in the stil of a newscast.",
-      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/35/89565.jpg",
-      "officialUrl": "https://www.tvmaze.com/shows/10620/heute-show",
-      "sourceTag": "Streaming Hoy",
-      "country": "🇩🇪 Alemania",
-      "detectedAt": "2027-01-01T02:46:47.753Z"
-    },
-    {
-      "id": "tvm-6446",
-      "title": "Tatort",
-      "platform": "Das Erste",
-      "genres": [
-        "Drama",
-        "Crime",
-        "Mystery"
-      ],
-      "rating": 7.3,
-      "language": "German",
-      "premiered": "1970-11-29",
-      "summary": "Tatort is a long-running German/Austrian/Swiss, crime television series set in various parts of these countries. The show is broadcast on the channels of ARD in Germany, ORF 2 in Austria and SF1 in Switzerland. The first episode was broadcast on November 29, 1",
-      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/24/61771.jpg",
-      "officialUrl": "https://www.tvmaze.com/shows/6446/tatort",
-      "sourceTag": "Streaming Hoy",
-      "country": "🇩🇪 Alemania",
-      "detectedAt": "2027-01-01T02:46:47.753Z"
-    },
-    {
-      "id": "tvm-63633",
-      "title": "Arcane: Bridging the Rift",
-      "platform": "YouTube",
-      "genres": [
-        "Drama"
-      ],
-      "rating": null,
-      "language": "English",
-      "premiered": "2022-08-04",
-      "summary": "Arcane co-creator, Christian Linke discusses the series' inception and the partnership with the animation studio, Fortiche, that brought the show to life.",
-      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/419/1048505.jpg",
-      "officialUrl": "https://www.tvmaze.com/shows/63633/arcane-bridging-the-rift",
-      "sourceTag": "Top Netflix Radar",
-      "country": "Global",
-      "detectedAt": "2027-01-01T02:46:47.753Z"
-    },
-    {
-      "id": "tvm-90154",
-      "title": "Arcanes",
-      "platform": "La Une",
-      "genres": [
-        "Drama",
-        "Mystery"
-      ],
-      "rating": null,
-      "language": "French",
-      "premiered": "2025-09-11",
-      "summary": "Arcanes — serie de alto impacto en La Une.",
-      "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/611/1529528.jpg",
-      "officialUrl": "https://www.tvmaze.com/shows/90154/arcanes",
-      "sourceTag": "Top Netflix Radar",
-      "country": "Belgium",
-      "detectedAt": "2027-01-01T02:46:47.753Z"
     }
   ],
   "aiFeatures": [
+    {
+      "id": "hfp-2612.49288",
+      "source": "HuggingFace Daily Papers",
+      "capability": "Video & Cine 8K",
+      "title": "MatDuet: Agentic Procedural Material Extraction from Generative Video Models",
+      "summary": "Procedural materials are editable programs that generate surface appearance at arbitrary resolution, but authoring them requires substantial expertise. Generating them automatically is a challenging problem that involves both disc",
+      "metricLabel": "1 disc. · Nuevo hoy",
+      "externalUrl": "https://huggingface.co/papers/2612.49288",
+      "detectedAt": "2027-01-02T00:56:23.479Z"
+    },
+    {
+      "id": "hfp-2612.41929",
+      "source": "HuggingFace Daily Papers",
+      "capability": "Video & Cine 8K",
+      "title": "ACGaussian: Atlas-Compressed Object Semantics for 3D Gaussian Splatting",
+      "summary": "Semantic 3D Gaussian Splatting (3DGS) attaches high-dimensional features to Gaussian primitives but also brings critical challenges such as excessive storage overhead and limited transmission bandwidth. Existing compact-field meth",
+      "metricLabel": "1 disc. · Nuevo hoy",
+      "externalUrl": "https://huggingface.co/papers/2612.41929",
+      "detectedAt": "2027-01-02T00:56:23.479Z"
+    },
+    {
+      "id": "hfp-2612.48018",
+      "source": "HuggingFace Daily Papers",
+      "capability": "LLM & Agentes",
+      "title": "Remembering Can Cause Forgetting, and Should: Retrieval-Induced Inhibition Against Proactive Interference in LLMs",
+      "summary": "When a fact changes within a text, a language model should give the latest value, but it often gives an old one. The more often the fact has changed, the worse this proactive interference becomes, and prompting barely helps. Human",
+      "metricLabel": "1 disc. · Nuevo hoy",
+      "externalUrl": "https://huggingface.co/papers/2612.48018",
+      "detectedAt": "2027-01-02T00:56:23.479Z"
+    },
+    {
+      "id": "hfp-2612.49973",
+      "source": "HuggingFace Daily Papers",
+      "capability": "Ciencia & Razonamiento",
+      "title": "ABForge: Advancing Experimental Reasoning in LLMs from Verification Targets to Controlled Ablation Design",
+      "summary": "Ablation studies test which components of a method are responsible for its results. Designing one requires two decisions: what to test, and how to test it with a controlled comparison that changes only the target factor. We formul",
+      "metricLabel": "1 disc. · Nuevo hoy",
+      "externalUrl": "https://huggingface.co/papers/2612.49973",
+      "detectedAt": "2027-01-02T00:56:23.479Z"
+    },
+    {
+      "id": "hfp-2612.39189",
+      "source": "HuggingFace Daily Papers",
+      "capability": "Video & Cine 8K",
+      "title": "MetaEnv: Learning to Build an Agent-Native World",
+      "summary": "While much of AI agent research asks how agents can adapt to the real world, the world is not necessarily well-suited to AI agents. We advance an alternative perspective that the world itself can be adapted to better support AI ag",
+      "metricLabel": "1 disc. · Nuevo hoy",
+      "externalUrl": "https://huggingface.co/papers/2612.39189",
+      "detectedAt": "2027-01-02T00:56:23.479Z"
+    },
+    {
+      "id": "hfm-TelegramMessenger/TinyASR",
+      "source": "HuggingFace Trending Models",
+      "capability": "Audio / Voz / Música IA",
+      "title": "TelegramMessenger/TinyASR (automatic-speech-recognition)",
+      "summary": "Modelo abierto en tendencia con score 3435 y 4217 likes; listo para integrar en el pipeline creativo.",
+      "metricLabel": "Trend 3435 · 4217 likes",
+      "externalUrl": "https://huggingface.co/TelegramMessenger/TinyASR",
+      "detectedAt": "2027-01-02T00:56:23.479Z"
+    },
+    {
+      "id": "hfm-openbmb/MiniCPM-o-5_5",
+      "source": "HuggingFace Trending Models",
+      "capability": "LLM & Agentes",
+      "title": "openbmb/MiniCPM-o-5_5 (any-to-any)",
+      "summary": "Modelo abierto en tendencia con score 897 y 1086 likes; listo para integrar en el pipeline creativo.",
+      "metricLabel": "Trend 897 · 1086 likes",
+      "externalUrl": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+      "detectedAt": "2027-01-02T00:56:23.479Z"
+    },
+    {
+      "id": "hfm-Qwen/Qwen4-35B-A3B",
+      "source": "HuggingFace Trending Models",
+      "capability": "Visión & VFX",
+      "title": "Qwen/Qwen4-35B-A3B (image-text-to-text)",
+      "summary": "Modelo abierto en tendencia con score 622 y 12856 likes; listo para integrar en el pipeline creativo.",
+      "metricLabel": "Trend 622 · 12856 likes",
+      "externalUrl": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "detectedAt": "2027-01-02T00:56:23.479Z"
+    },
+    {
+      "id": "hfm-sand-ai/MAGI-2",
+      "source": "HuggingFace Trending Models",
+      "capability": "Video & Cine 8K",
+      "title": "sand-ai/MAGI-2 (text-to-video)",
+      "summary": "Modelo abierto en tendencia con score 582 y 753 likes; listo para integrar en el pipeline creativo.",
+      "metricLabel": "Trend 582 · 753 likes",
+      "externalUrl": "https://huggingface.co/sand-ai/MAGI-2",
+      "detectedAt": "2027-01-02T00:56:23.479Z"
+    },
+    {
+      "id": "hfm-neuphonic/neutts-mini-1",
+      "source": "HuggingFace Trending Models",
+      "capability": "Audio / Voz / Música IA",
+      "title": "neuphonic/neutts-mini-1 (text-to-speech)",
+      "summary": "Modelo abierto en tendencia con score 502 y 1099 likes; listo para integrar en el pipeline creativo.",
+      "metricLabel": "Trend 502 · 1099 likes",
+      "externalUrl": "https://huggingface.co/neuphonic/neutts-mini-1",
+      "detectedAt": "2027-01-02T00:56:23.479Z"
+    },
     {
       "id": "hfp-2612.43762",
       "source": "HuggingFace Daily Papers",
@@ -507,36 +602,6 @@
       "detectedAt": "2027-01-01T02:59:05.472Z"
     },
     {
-      "id": "hfm-TelegramMessenger/TinyASR",
-      "source": "HuggingFace Trending Models",
-      "capability": "Audio / Voz / Música IA",
-      "title": "TelegramMessenger/TinyASR (automatic-speech-recognition)",
-      "summary": "Modelo abierto en tendencia con score 3079 y 3757 likes; listo para integrar en el pipeline creativo.",
-      "metricLabel": "Trend 3079 · 3757 likes",
-      "externalUrl": "https://huggingface.co/TelegramMessenger/TinyASR",
-      "detectedAt": "2027-01-01T02:59:05.472Z"
-    },
-    {
-      "id": "hfm-openbmb/MiniCPM-o-5_5",
-      "source": "HuggingFace Trending Models",
-      "capability": "LLM & Agentes",
-      "title": "openbmb/MiniCPM-o-5_5 (any-to-any)",
-      "summary": "Modelo abierto en tendencia con score 805 y 960 likes; listo para integrar en el pipeline creativo.",
-      "metricLabel": "Trend 805 · 960 likes",
-      "externalUrl": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
-      "detectedAt": "2027-01-01T02:59:05.472Z"
-    },
-    {
-      "id": "hfm-Qwen/Qwen4-35B-A3B",
-      "source": "HuggingFace Trending Models",
-      "capability": "Visión & VFX",
-      "title": "Qwen/Qwen4-35B-A3B (image-text-to-text)",
-      "summary": "Modelo abierto en tendencia con score 593 y 12687 likes; listo para integrar en el pipeline creativo.",
-      "metricLabel": "Trend 593 · 12687 likes",
-      "externalUrl": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
-      "detectedAt": "2027-01-01T02:59:05.472Z"
-    },
-    {
       "id": "hfm-FermionResearch/Neutrino-2",
       "source": "HuggingFace Trending Models",
       "capability": "LLM & Agentes",
@@ -544,16 +609,6 @@
       "summary": "Modelo abierto en tendencia con score 560 y 1243 likes; listo para integrar en el pipeline creativo.",
       "metricLabel": "Trend 560 · 1243 likes",
       "externalUrl": "https://huggingface.co/FermionResearch/Neutrino-2",
-      "detectedAt": "2027-01-01T02:59:05.472Z"
-    },
-    {
-      "id": "hfm-sand-ai/MAGI-2",
-      "source": "HuggingFace Trending Models",
-      "capability": "Video & Cine 8K",
-      "title": "sand-ai/MAGI-2 (text-to-video)",
-      "summary": "Modelo abierto en tendencia con score 545 y 688 likes; listo para integrar en el pipeline creativo.",
-      "metricLabel": "Trend 545 · 688 likes",
-      "externalUrl": "https://huggingface.co/sand-ai/MAGI-2",
       "detectedAt": "2027-01-01T02:59:05.472Z"
     },
     {
@@ -646,7 +701,7 @@
       "summary": "Publicación científica verificada (2027) en educación, IA y ciencia aplicada para rigor narrativo.",
       "dateHint": "2027-01-10",
       "externalUrl": "https://doi.org/10.63447/jimik.v8i1.2347",
-      "detectedAt": "2027-01-01T02:59:05.473Z"
+      "detectedAt": "2027-01-02T00:56:23.480Z"
     },
     {
       "id": "oa-W7224091523",
@@ -656,7 +711,7 @@
       "summary": "Publicación científica verificada (2027) en educación, IA y ciencia aplicada para rigor narrativo.",
       "dateHint": "2027-01-03",
       "externalUrl": "https://doi.org/10.3917/e.jie.pr2.0219",
-      "detectedAt": "2027-01-01T02:59:05.473Z"
+      "detectedAt": "2027-01-02T00:56:23.480Z"
     },
     {
       "id": "oa-W7239354730",
@@ -666,7 +721,7 @@
       "summary": "Publicación científica verificada (2027) en educación, IA y ciencia aplicada para rigor narrativo.",
       "dateHint": "2027-01-01",
       "externalUrl": "https://doi.org/10.58256/6x683v17",
-      "detectedAt": "2027-01-01T02:59:05.473Z"
+      "detectedAt": "2027-01-02T00:56:23.480Z"
     },
     {
       "id": "oa-W7252223089",
@@ -676,7 +731,62 @@
       "summary": "Publicación científica verificada (2027) en educación, IA y ciencia aplicada para rigor narrativo.",
       "dateHint": "2027-01-01",
       "externalUrl": "https://doi.org/10.5281/zenodo.25197452",
-      "detectedAt": "2027-01-01T02:59:05.473Z"
+      "detectedAt": "2027-01-02T00:56:23.480Z"
+    },
+    {
+      "id": "sfne-41642",
+      "source": "Spaceflight News",
+      "topic": "Astrofísica",
+      "title": "Italian Regulator Resumes Review of ICEYE’s €2 Billion Avio Takeover Bid",
+      "summary": "The Italian financial markets regulator CONSOB has resumed its review of Finnish satellite operator ICEYE’s €2.05 billion bid to acquire Italian rocket builder Avio following a 15-day suspension. In a 30 December announcement, ICE",
+      "dateHint": "2027-01-01",
+      "externalUrl": "https://europeanspaceflight.com/italian-regulator-resumes-review-of-iceyes-e2-billion-avio-takeover-bid/",
+      "imageUrl": "https://europeanspaceflight.com/wp-content/uploads/2026/12/Italian-Regulator-Resumes-Review-of-ICEYEs-2-Billion-Euro-Avio-Takeover-Bid.webp",
+      "detectedAt": "2027-01-02T00:56:23.480Z"
+    },
+    {
+      "id": "sfne-41640",
+      "source": "Spaceflight News",
+      "topic": "Astrofísica",
+      "title": "APOD – 2027 January 1: An Atlas of the Southern Summer Sky",
+      "summary": "APOD Science APOD APOD – 2027 January 1: An… Today’s APOD Archive Submissions Search APOD Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our ",
+      "dateHint": "2027-01-01",
+      "externalUrl": "https://science.nasa.gov/image-article/apod-2027-january-1-an-atlas-of-the-southern-summer-sky/",
+      "imageUrl": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2027/january/atlas1.jpg",
+      "detectedAt": "2027-01-02T00:56:23.480Z"
+    },
+    {
+      "id": "sfne-41641",
+      "source": "Spaceflight News",
+      "topic": "Astrofísica",
+      "title": "2027 and Still Counting",
+      "summary": "Cyclones, rock, sediment, and snow spell out the new year, which brings a few milestone numbers of its own.",
+      "dateHint": "2027-01-01",
+      "externalUrl": "https://science.nasa.gov/earth/earth-observatory/2027-and-still-counting/",
+      "imageUrl": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/2027-and-still-counting/newyears2027_amo_vir_iss_oli_20260306.jpg",
+      "detectedAt": "2027-01-02T00:56:23.480Z"
+    },
+    {
+      "id": "nasae-201407140010HQ",
+      "source": "NASA Images",
+      "topic": "Ciencia & Tecnología",
+      "title": "The Search for Life Beyond Earth",
+      "summary": "Matt Mountain, Director of the Space Telescope Science Institute and telescope scientist for the James Webb Space Telescope, speaks during a panel discussion on the search for life beyond Earth in the James E. Webb Audit",
+      "dateHint": "2014-07-14",
+      "externalUrl": "https://images.nasa.gov/details/201407140010HQ",
+      "imageUrl": "https://images-assets.nasa.gov/image/201407140010HQ/201407140010HQ~medium.jpg",
+      "detectedAt": "2027-01-02T00:56:23.480Z"
+    },
+    {
+      "id": "nasae-201407140009HQ",
+      "source": "NASA Images",
+      "topic": "Ciencia & Tecnología",
+      "title": "The Search for Life Beyond Earth",
+      "summary": "Matt Mountain, Director of the Space Telescope Science Institute and telescope scientist for the James Webb Space Telescope, speaks during a panel discussion on the search for life beyond Earth in the James E. Webb Audit",
+      "dateHint": "2014-07-14",
+      "externalUrl": "https://images.nasa.gov/details/201407140009HQ",
+      "imageUrl": "https://images-assets.nasa.gov/image/201407140009HQ/201407140009HQ~medium.jpg",
+      "detectedAt": "2027-01-02T00:56:23.480Z"
     },
     {
       "id": "sfne-41638",
@@ -709,28 +819,6 @@
       "dateHint": "2026-12-31",
       "externalUrl": "https://science.nasa.gov/solar-system/skywatching/skywatching-tips/whats-up-january-2027-skywatching-tips-from-nasa/",
       "imageUrl": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/solar-system/skywatching/2027/january/Quadrantid%20fireball_New%20Mexico_20200103_Mike%20Lewinski%20via%20Flickr_CC%20BY.jpg",
-      "detectedAt": "2027-01-01T02:59:05.473Z"
-    },
-    {
-      "id": "nasae-201407140010HQ",
-      "source": "NASA Images",
-      "topic": "Ciencia & Tecnología",
-      "title": "The Search for Life Beyond Earth",
-      "summary": "Matt Mountain, Director of the Space Telescope Science Institute and telescope scientist for the James Webb Space Telescope, speaks during a panel discussion on the search for life beyond Earth in the James E. Webb Audit",
-      "dateHint": "2014-07-14",
-      "externalUrl": "https://images.nasa.gov/details/201407140010HQ",
-      "imageUrl": "https://images-assets.nasa.gov/image/201407140010HQ/201407140010HQ~medium.jpg",
-      "detectedAt": "2027-01-01T02:59:05.473Z"
-    },
-    {
-      "id": "nasae-201407140009HQ",
-      "source": "NASA Images",
-      "topic": "Ciencia & Tecnología",
-      "title": "The Search for Life Beyond Earth",
-      "summary": "Matt Mountain, Director of the Space Telescope Science Institute and telescope scientist for the James Webb Space Telescope, speaks during a panel discussion on the search for life beyond Earth in the James E. Webb Audit",
-      "dateHint": "2014-07-14",
-      "externalUrl": "https://images.nasa.gov/details/201407140009HQ",
-      "imageUrl": "https://images-assets.nasa.gov/image/201407140009HQ/201407140009HQ~medium.jpg",
       "detectedAt": "2027-01-01T02:59:05.473Z"
     },
     {
@@ -768,6 +856,863 @@
     }
   ],
   "basaSeries": [
+    {
+      "id": "basa-nf10x-1798851413865-927",
+      "title": "ÓRBITA CARIBE",
+      "inspiredByTitle": "Fargo",
+      "inspiredByPlatform": "FX",
+      "genre": "Drama / Comedy / Crime",
+      "seal": "BASA STUDIO ORIGINAL 10X",
+      "logline": "Un inspector caribeño y una ingeniera orbital descubren que los algoritmos de la élite global están reescribiendo la justicia humana desde el espacio.",
+      "synopsis": "Inspirada en el rigor cinematográfico de Fargo pero llevada a una dimensión profundamente humana y tecnológica en BASA Studio. La trama sigue al fiscal dominicano Mateo Santana, quien investiga un inusual crimen costero vinculado a detritus espacial que cae sobre Santo Domingo. Con la ayuda de la astrofísica Valeri Cruz y sistemas de extracción de memoria artificial basados en la última investigación de inhibición de interferencias en LLMs, descubren que una corporación orbital usa inteligencia artificial predictiva para encubrir crímenes corporativos transnacionales. Un thriller realista, con diálogos naturales, donde la calidez del Caribe choca con la fría precisión de la ciencia orbital y la justicia real.",
+      "rating": "10/10 · BASA STUDIO 10X",
+      "editionVersion": 1,
+      "improvementMultiplier": 10,
+      "posterUrl": "/netflix_radar_media/basa-nf10x-1798851413865-927_poster.jpg",
+      "backdropUrl": "https://static.tvmaze.com/uploads/images/original_untouched/487/1219631.jpg",
+      "director": "Lic. Pedro Baldera · BASA Studio",
+      "engineUsed": "Gemini Interactions API (3.5 Flash Lite / Helium) + TVmaze + HF Daily AI + OpenAlex/NASA · Guión 12 Capítulos (2/12 IA)",
+      "upgradeMatrix": {
+        "originalRefTitle": "Fargo (FX)",
+        "realismUpgrade": "Conflictos humanos con consecuencias reales, psicología creíble y datos verificables (sin clichés).",
+        "naturalDialogueUpgrade": "Subtexto, pausas, tono conversacional natural en español e inglés y emoción contenida.",
+        "cinematographyUpgrade": "Óptica ARRI Alexa 35 / RED V-Raptor 8K / 35mm anamórfico virtual, 24fps Dolby Vision y flujo IMF.",
+        "aiTechUpgrade": "Integra capacidades IA detectadas hoy: Video & Cine 8K + Video & Cine 8K + LLM & Agentes.",
+        "scienceEduUpgrade": "Respaldado por fuentes reales: OpenAlex Ciencia & Edu + OpenAlex Ciencia & Edu + OpenAlex Ciencia & Edu.",
+        "soundUpgrade": "Diseño sonoro 48kHz/24-bit, tempo/compás bloqueado (2/4, 4/4, 3/4), consola SSL y master -14 / -27 LUFS QC."
+      },
+      "aiFeaturesApplied": [
+        {
+          "id": "hfp-2612.49288",
+          "source": "HuggingFace Daily Papers",
+          "capability": "Video & Cine 8K",
+          "title": "MatDuet: Agentic Procedural Material Extraction from Generative Video Models",
+          "summary": "Procedural materials are editable programs that generate surface appearance at arbitrary resolution, but authoring them requires substantial expertise. Generating them automatically is a challenging problem that involves both disc",
+          "metricLabel": "1 disc. · Nuevo hoy",
+          "externalUrl": "https://huggingface.co/papers/2612.49288",
+          "detectedAt": "2027-01-02T00:56:23.479Z"
+        },
+        {
+          "id": "hfp-2612.41929",
+          "source": "HuggingFace Daily Papers",
+          "capability": "Video & Cine 8K",
+          "title": "ACGaussian: Atlas-Compressed Object Semantics for 3D Gaussian Splatting",
+          "summary": "Semantic 3D Gaussian Splatting (3DGS) attaches high-dimensional features to Gaussian primitives but also brings critical challenges such as excessive storage overhead and limited transmission bandwidth. Existing compact-field meth",
+          "metricLabel": "1 disc. · Nuevo hoy",
+          "externalUrl": "https://huggingface.co/papers/2612.41929",
+          "detectedAt": "2027-01-02T00:56:23.479Z"
+        },
+        {
+          "id": "hfp-2612.48018",
+          "source": "HuggingFace Daily Papers",
+          "capability": "LLM & Agentes",
+          "title": "Remembering Can Cause Forgetting, and Should: Retrieval-Induced Inhibition Against Proactive Interference in LLMs",
+          "summary": "When a fact changes within a text, a language model should give the latest value, but it often gives an old one. The more often the fact has changed, the worse this proactive interference becomes, and prompting barely helps. Human",
+          "metricLabel": "1 disc. · Nuevo hoy",
+          "externalUrl": "https://huggingface.co/papers/2612.48018",
+          "detectedAt": "2027-01-02T00:56:23.479Z"
+        }
+      ],
+      "sciEduRefsApplied": [
+        {
+          "id": "oa-W7252987455",
+          "source": "OpenAlex Ciencia & Edu",
+          "topic": "Educación IA",
+          "title": "Sinematografi Partisipatif dalam Two Worlds, One Voice: Pengalaman Anak yang Bekerja di Jalanan dan Komunitas Anak Teran",
+          "summary": "Publicación científica verificada (2027) en educación, IA y ciencia aplicada para rigor narrativo.",
+          "dateHint": "2027-01-10",
+          "externalUrl": "https://doi.org/10.63447/jimik.v8i1.2347",
+          "detectedAt": "2027-01-02T00:56:23.480Z"
+        },
+        {
+          "id": "oa-W7224091523",
+          "source": "OpenAlex Ciencia & Edu",
+          "topic": "Educación IA",
+          "title": "A Brick in the Creative Wall: The Cultural and Creative Production System Facing the Challenge of Generative Artificial ",
+          "summary": "Publicación científica verificada (2027) en educación, IA y ciencia aplicada para rigor narrativo.",
+          "dateHint": "2027-01-03",
+          "externalUrl": "https://doi.org/10.3917/e.jie.pr2.0219",
+          "detectedAt": "2027-01-02T00:56:23.480Z"
+        },
+        {
+          "id": "oa-W7239354730",
+          "source": "OpenAlex Ciencia & Edu",
+          "topic": "Educación IA",
+          "title": "Speaking challenges and strategies of tertiary-level group discussions",
+          "summary": "Publicación científica verificada (2027) en educación, IA y ciencia aplicada para rigor narrativo.",
+          "dateHint": "2027-01-01",
+          "externalUrl": "https://doi.org/10.58256/6x683v17",
+          "detectedAt": "2027-01-02T00:56:23.480Z"
+        }
+      ],
+      "episodes": [
+        {
+          "episodeNumber": 1,
+          "title": "Escombros del Destino",
+          "duration": "50 min · Master 8K Ready",
+          "synopsis": "Un fragmento metálico cae del cielo en una playa de Samaná, revelando datos encriptados que conectan una muerte local con una estación espacial internacional.",
+          "realisticHook": "Basado en un dilema real documentado en OpenAlex Ciencia & Edu.",
+          "aiFeatureUsed": "ACGaussian: Atlas-Compressed Object Semantics for 3D Gaussian Splatting",
+          "act": "Acto I · Detonación",
+          "tensionLevel": 6,
+          "musicCue": "Tensión Orquestal 4/4 · 92 BPM · -27 LUFS QC",
+          "keyCharacters": [
+            "Mateo Santana",
+            "Valeri Cruz",
+            "Ezequiel 'Zico' Morel"
+          ],
+          "scenes": [
+            {
+              "sceneNumber": 1,
+              "title": "La Prueba en Silencio",
+              "location": "Sala de Crisis & Laboratorio BASA (Santo Domingo, Noche)",
+              "cameraAndLight": "RED V-Raptor 8K · 35mm Anamórfico · 24fps Dolby Vision",
+              "action": "Toma anamórfica sigue a Mateo Santana y Valeri Cruz mientras toman una decisión irreversible en Sala de Crisis & Laboratorio BASA (Santo Domingo, Noche).",
+              "dialogue": [
+                {
+                  "speaker": "Mateo Santana",
+                  "emotion": "intensa, natural",
+                  "line": "—Mateo, el informe dice que esto cayó del cielo a cinco mil kilómetros por hora, pero la herida en el cuerpo no es de impacto, es quirúrgica. Alguien lo plantó ahí."
+                },
+                {
+                  "speaker": "Valeri Cruz",
+                  "emotion": "preciso, alerta",
+                  "line": "Si cruzamos esa puerta en el capítulo 1, ya no habrá regreso."
+                }
+              ],
+              "scienceEduCallout": "OpenAlex Ciencia & Edu: A Brick in the Creative Wall: The Cultural and Creative Production System Facing the Challenge of Generative Artificial "
+            },
+            {
+              "sceneNumber": 2,
+              "title": "El Giro del Cierre",
+              "location": "Tribunal Federal & Sala de Evidencias Digitales",
+              "cameraAndLight": "Sony Venice 2 · Plano secuencia 24mm IMAX · HDR10",
+              "action": "Corte de música hacia el motivo Tensión Orquestal 4/4 · 92 BPM · -27 LUFS QC; Ezequiel 'Zico' Morel descubre el rastro que conecta con el siguiente capítulo.",
+              "dialogue": [
+                {
+                  "speaker": "Ezequiel 'Zico' Morel",
+                  "emotion": "tenso, contenido",
+                  "line": "Basado en un dilema real documentado en OpenAlex Ciencia & Edu."
+                }
+              ],
+              "scienceEduCallout": "IA diaria integrada: Video & Cine 8K — ACGaussian: Atlas-Compressed Object Semantics for 3D Gaussian Splatting"
+            }
+          ]
+        },
+        {
+          "episodeNumber": 2,
+          "title": "El Precio de Recordar",
+          "duration": "53 min · Master 8K Ready",
+          "synopsis": "Valeri utiliza técnicas avanzadas de recuperación de datos neuronales en testigos, descubriendo que los recuerdos implantados por IA están reemplazando hechos reales.",
+          "realisticHook": "Giro basado en hallazgos de OpenAlex Ciencia & Edu.",
+          "aiFeatureUsed": "Remembering Can Cause Forgetting, and Should: Retrieval-Induced Inhibition Against Proactive Interference in LLMs",
+          "act": "Acto I · Detonación",
+          "tensionLevel": 6,
+          "musicCue": "Suspenso Pulso Grave 4/4 · 110 BPM · Abbey Road Bus",
+          "keyCharacters": [
+            "Valeri Cruz",
+            "Ezequiel 'Zico' Morel",
+            "Dra. Sofía Almonte"
+          ],
+          "scenes": [
+            {
+              "sceneNumber": 1,
+              "title": "Secuencia Clave · 2",
+              "location": "Observatorio Astronómico de Alta Montaña (Amanecer)",
+              "cameraAndLight": "ARRI Alexa 35 · 50mm Prime · Luz práctica fría/dorada",
+              "action": "Toma anamórfica sigue a Valeri Cruz y Ezequiel 'Zico' Morel mientras toman una decisión irreversible en Observatorio Astronómico de Alta Montaña (Amanecer).",
+              "dialogue": [
+                {
+                  "speaker": "Valeri Cruz",
+                  "emotion": "intensa, natural",
+                  "line": "—Si sigues obligando al sistema a recordar lo que borraron, la IA va a bloquear tu propia mente para proteger el servidor. A veces olvidar es autodefensa, Valeri."
+                },
+                {
+                  "speaker": "Ezequiel 'Zico' Morel",
+                  "emotion": "preciso, alerta",
+                  "line": "Si cruzamos esa puerta en el capítulo 2, ya no habrá regreso."
+                }
+              ],
+              "scienceEduCallout": "OpenAlex Ciencia & Edu: Speaking challenges and strategies of tertiary-level group discussions"
+            },
+            {
+              "sceneNumber": 2,
+              "title": "El Giro del Cierre",
+              "location": "Centro de Transmisión Satelital (Estudio 8K)",
+              "cameraAndLight": "Blackmagic URSA Cine 12K · Contraluz natural editorial",
+              "action": "Corte de música hacia el motivo Suspenso Pulso Grave 4/4 · 110 BPM · Abbey Road Bus; Dra. Sofía Almonte descubre el rastro que conecta con el siguiente capítulo.",
+              "dialogue": [
+                {
+                  "speaker": "Dra. Sofía Almonte",
+                  "emotion": "tenso, contenido",
+                  "line": "Giro basado en hallazgos de OpenAlex Ciencia & Edu."
+                }
+              ],
+              "scienceEduCallout": "IA diaria integrada: LLM & Agentes — Remembering Can Cause Forgetting, and Should: Retrieval-Induced Inhibition Against Proactive Interference in LLMs"
+            }
+          ]
+        },
+        {
+          "episodeNumber": 3,
+          "title": "Justicia en Baja Órbita",
+          "duration": "56 min · Master 8K Ready",
+          "synopsis": "El equipo intercepta una transmisión orbital que incrimina a Sterling, obligándolos a elegir entre publicar la verdad o negociar con el poder global.",
+          "realisticHook": "Conclusión emocional honesta, memorable y con puerta abierta a Temporada 2.",
+          "aiFeatureUsed": "ABForge: Advancing Experimental Reasoning in LLMs from Verification Targets to Controlled Ablation Design",
+          "act": "Acto I · Detonación",
+          "tensionLevel": 7,
+          "musicCue": "Bachata Tradicional Nocturna 4/4 · 128 BPM · Bongó + Requinto",
+          "keyCharacters": [
+            "Ezequiel 'Zico' Morel",
+            "Dra. Sofía Almonte",
+            "Ramiro Sterling"
+          ],
+          "scenes": [
+            {
+              "sceneNumber": 1,
+              "title": "Secuencia Clave · 3",
+              "location": "Puerto Internacional de Contenedores (Lluvia Anamórfica)",
+              "cameraAndLight": "Sony Venice 2 · Plano secuencia 24mm IMAX · HDR10",
+              "action": "Toma anamórfica sigue a Ezequiel 'Zico' Morel y Dra. Sofía Almonte mientras toman una decisión irreversible en Puerto Internacional de Contenedores (Lluvia Anamórfica).",
+              "dialogue": [
+                {
+                  "speaker": "Ezequiel 'Zico' Morel",
+                  "emotion": "intensa, natural",
+                  "line": "—No necesitamos que los satélites juzguen por nosotros, Zico. La justicia real se hace aquí abajo, con los pies en la tierra y mirándonos a los ojos."
+                },
+                {
+                  "speaker": "Dra. Sofía Almonte",
+                  "emotion": "preciso, alerta",
+                  "line": "Si cruzamos esa puerta en el capítulo 3, ya no habrá regreso."
+                }
+              ],
+              "scienceEduCallout": "OpenAlex Ciencia & Edu: GT 4 – DIREITO, TECNOLOGIA E INOVAÇÃO – Anais do IV Congresso Repensar os Paradigmas do Direito a partir da Inovação, Te"
+            },
+            {
+              "sceneNumber": 2,
+              "title": "El Giro del Cierre",
+              "location": "Azotea Urbana del Caribe (Hora Azul)",
+              "cameraAndLight": "RED V-Raptor 8K · 35mm Anamórfico · 24fps Dolby Vision",
+              "action": "Corte de música hacia el motivo Bachata Tradicional Nocturna 4/4 · 128 BPM · Bongó + Requinto; Ramiro Sterling descubre el rastro que conecta con el siguiente capítulo.",
+              "dialogue": [
+                {
+                  "speaker": "Ramiro Sterling",
+                  "emotion": "tenso, contenido",
+                  "line": "Conclusión emocional honesta, memorable y con puerta abierta a Temporada 2."
+                }
+              ],
+              "scienceEduCallout": "IA diaria integrada: Ciencia & Razonamiento — ABForge: Advancing Experimental Reasoning in LLMs from Verification Targets to Controlled Ablation Design"
+            }
+          ]
+        },
+        {
+          "episodeNumber": 4,
+          "title": "Ep 4 · Escalada y Conspiración",
+          "duration": "49 min · Master 8K Ready",
+          "synopsis": "Dra. Sofía Almonte y Ramiro Sterling enfrentan una nueva consecuencia en Tribunal Federal & Sala de Evidencias Digitales, vinculada a Italian Regulator Resumes Review of ICEYE’s €2 Billion Avio Takeover Bid.",
+          "realisticHook": "En el cierre del capítulo 4, una señal verificada en Spaceflight News cambia las reglas del juego.",
+          "aiFeatureUsed": "MetaEnv: Learning to Build an Agent-Native World",
+          "act": "Acto II · Escalada y Conspiración",
+          "tensionLevel": 7,
+          "musicCue": "Merengue de Orquesta Clímax 2/4 · 140 BPM · Metales L-C-R",
+          "keyCharacters": [
+            "Dra. Sofía Almonte",
+            "Ramiro Sterling",
+            "Lic. Pedro Baldera"
+          ],
+          "scenes": [
+            {
+              "sceneNumber": 1,
+              "title": "Secuencia Clave · 4",
+              "location": "Tribunal Federal & Sala de Evidencias Digitales",
+              "cameraAndLight": "Blackmagic URSA Cine 12K · Contraluz natural editorial",
+              "action": "Toma anamórfica sigue a Dra. Sofía Almonte y Ramiro Sterling mientras toman una decisión irreversible en Tribunal Federal & Sala de Evidencias Digitales.",
+              "dialogue": [
+                {
+                  "speaker": "Dra. Sofía Almonte",
+                  "emotion": "intensa, natural",
+                  "line": "No estamos peleando contra una máquina, Ramiro; estamos peleando contra quien la usa para esconder la verdad."
+                },
+                {
+                  "speaker": "Ramiro Sterling",
+                  "emotion": "preciso, alerta",
+                  "line": "Si cruzamos esa puerta en el capítulo 4, ya no habrá regreso."
+                }
+              ],
+              "scienceEduCallout": "Spaceflight News: Italian Regulator Resumes Review of ICEYE’s €2 Billion Avio Takeover Bid"
+            },
+            {
+              "sceneNumber": 2,
+              "title": "El Giro del Cierre",
+              "location": "Archivo Subterráneo de Servidores y Cintas Forenses",
+              "cameraAndLight": "ARRI Alexa 35 · 50mm Prime · Luz práctica fría/dorada",
+              "action": "Corte de música hacia el motivo Merengue de Orquesta Clímax 2/4 · 140 BPM · Metales L-C-R; Lic. Pedro Baldera descubre el rastro que conecta con el siguiente capítulo.",
+              "dialogue": [
+                {
+                  "speaker": "Lic. Pedro Baldera",
+                  "emotion": "tenso, contenido",
+                  "line": "En el cierre del capítulo 4, una señal verificada en Spaceflight News cambia las reglas del juego."
+                }
+              ],
+              "scienceEduCallout": "IA diaria integrada: Video & Cine 8K — MetaEnv: Learning to Build an Agent-Native World"
+            }
+          ]
+        },
+        {
+          "episodeNumber": 5,
+          "title": "Ep 5 · Escalada y Conspiración",
+          "duration": "52 min · Master 8K Ready",
+          "synopsis": "Ramiro Sterling y Lic. Pedro Baldera enfrentan una nueva consecuencia en Centro de Transmisión Satelital (Estudio 8K), vinculada a APOD – 2027 January 1: An Atlas of the Southern Summer Sky.",
+          "realisticHook": "En el cierre del capítulo 5, una señal verificada en Spaceflight News cambia las reglas del juego.",
+          "aiFeatureUsed": "TelegramMessenger/TinyASR (automatic-speech-recognition)",
+          "act": "Acto II · Escalada y Conspiración",
+          "tensionLevel": 8,
+          "musicCue": "Drama Cuerdas Legato 3/4 · 76 BPM · Dolby Atmos 7.1.4",
+          "keyCharacters": [
+            "Ramiro Sterling",
+            "Lic. Pedro Baldera",
+            "Mateo Santana"
+          ],
+          "scenes": [
+            {
+              "sceneNumber": 1,
+              "title": "Secuencia Clave · 5",
+              "location": "Centro de Transmisión Satelital (Estudio 8K)",
+              "cameraAndLight": "RED V-Raptor 8K · 35mm Anamórfico · 24fps Dolby Vision",
+              "action": "Toma anamórfica sigue a Ramiro Sterling y Lic. Pedro Baldera mientras toman una decisión irreversible en Centro de Transmisión Satelital (Estudio 8K).",
+              "dialogue": [
+                {
+                  "speaker": "Ramiro Sterling",
+                  "emotion": "intensa, natural",
+                  "line": "No estamos peleando contra una máquina, Lic.; estamos peleando contra quien la usa para esconder la verdad."
+                },
+                {
+                  "speaker": "Lic. Pedro Baldera",
+                  "emotion": "preciso, alerta",
+                  "line": "Si cruzamos esa puerta en el capítulo 5, ya no habrá regreso."
+                }
+              ],
+              "scienceEduCallout": "Spaceflight News: APOD – 2027 January 1: An Atlas of the Southern Summer Sky"
+            },
+            {
+              "sceneNumber": 2,
+              "title": "El Giro del Cierre",
+              "location": "Auditorio Científico Global en Vivo",
+              "cameraAndLight": "Sony Venice 2 · Plano secuencia 24mm IMAX · HDR10",
+              "action": "Corte de música hacia el motivo Drama Cuerdas Legato 3/4 · 76 BPM · Dolby Atmos 7.1.4; Mateo Santana descubre el rastro que conecta con el siguiente capítulo.",
+              "dialogue": [
+                {
+                  "speaker": "Mateo Santana",
+                  "emotion": "tenso, contenido",
+                  "line": "En el cierre del capítulo 5, una señal verificada en Spaceflight News cambia las reglas del juego."
+                }
+              ],
+              "scienceEduCallout": "IA diaria integrada: Audio / Voz / Música IA — TelegramMessenger/TinyASR (automatic-speech-recognition)"
+            }
+          ]
+        },
+        {
+          "episodeNumber": 6,
+          "title": "Ep 6 · Escalada y Conspiración",
+          "duration": "55 min · Master 8K Ready",
+          "synopsis": "Lic. Pedro Baldera y Mateo Santana enfrentan una nueva consecuencia en Azotea Urbana del Caribe (Hora Azul), vinculada a 2027 and Still Counting.",
+          "realisticHook": "En el cierre del capítulo 6, una señal verificada en Spaceflight News cambia las reglas del juego.",
+          "aiFeatureUsed": "openbmb/MiniCPM-o-5_5 (any-to-any)",
+          "act": "Acto II · Escalada y Conspiración",
+          "tensionLevel": 7,
+          "musicCue": "Merengue Típico Raíz 2/4 · 148 BPM · Tambora + Güira",
+          "keyCharacters": [
+            "Lic. Pedro Baldera",
+            "Mateo Santana",
+            "Valeri Cruz"
+          ],
+          "scenes": [
+            {
+              "sceneNumber": 1,
+              "title": "Secuencia Clave · 6",
+              "location": "Azotea Urbana del Caribe (Hora Azul)",
+              "cameraAndLight": "ARRI Alexa 35 · 50mm Prime · Luz práctica fría/dorada",
+              "action": "Toma anamórfica sigue a Lic. Pedro Baldera y Mateo Santana mientras toman una decisión irreversible en Azotea Urbana del Caribe (Hora Azul).",
+              "dialogue": [
+                {
+                  "speaker": "Lic. Pedro Baldera",
+                  "emotion": "intensa, natural",
+                  "line": "No estamos peleando contra una máquina, Mateo; estamos peleando contra quien la usa para esconder la verdad."
+                },
+                {
+                  "speaker": "Mateo Santana",
+                  "emotion": "preciso, alerta",
+                  "line": "Si cruzamos esa puerta en el capítulo 6, ya no habrá regreso."
+                }
+              ],
+              "scienceEduCallout": "Spaceflight News: 2027 and Still Counting"
+            },
+            {
+              "sceneNumber": 2,
+              "title": "El Giro del Cierre",
+              "location": "Sala de Crisis & Laboratorio BASA (Santo Domingo, Noche)",
+              "cameraAndLight": "Blackmagic URSA Cine 12K · Contraluz natural editorial",
+              "action": "Corte de música hacia el motivo Merengue Típico Raíz 2/4 · 148 BPM · Tambora + Güira; Valeri Cruz descubre el rastro que conecta con el siguiente capítulo.",
+              "dialogue": [
+                {
+                  "speaker": "Valeri Cruz",
+                  "emotion": "tenso, contenido",
+                  "line": "En el cierre del capítulo 6, una señal verificada en Spaceflight News cambia las reglas del juego."
+                }
+              ],
+              "scienceEduCallout": "IA diaria integrada: LLM & Agentes — openbmb/MiniCPM-o-5_5 (any-to-any)"
+            }
+          ]
+        },
+        {
+          "episodeNumber": 7,
+          "title": "Ep 7 · Revelación y Crisis",
+          "duration": "48 min · Master 8K Ready",
+          "synopsis": "Mateo Santana y Valeri Cruz enfrentan una nueva consecuencia en Archivo Subterráneo de Servidores y Cintas Forenses, vinculada a The Search for Life Beyond Earth.",
+          "realisticHook": "En el cierre del capítulo 7, una señal verificada en NASA Images cambia las reglas del juego.",
+          "aiFeatureUsed": "Qwen/Qwen4-35B-A3B (image-text-to-text)",
+          "act": "Acto III · Revelación y Crisis",
+          "tensionLevel": 9,
+          "musicCue": "Bachata Moderna Urbana 4/4 · 132 BPM · -14 LUFS Master",
+          "keyCharacters": [
+            "Mateo Santana",
+            "Valeri Cruz",
+            "Ezequiel 'Zico' Morel"
+          ],
+          "scenes": [
+            {
+              "sceneNumber": 1,
+              "title": "Secuencia Clave · 7",
+              "location": "Archivo Subterráneo de Servidores y Cintas Forenses",
+              "cameraAndLight": "Sony Venice 2 · Plano secuencia 24mm IMAX · HDR10",
+              "action": "Toma anamórfica sigue a Mateo Santana y Valeri Cruz mientras toman una decisión irreversible en Archivo Subterráneo de Servidores y Cintas Forenses.",
+              "dialogue": [
+                {
+                  "speaker": "Mateo Santana",
+                  "emotion": "intensa, natural",
+                  "line": "No estamos peleando contra una máquina, Valeri; estamos peleando contra quien la usa para esconder la verdad."
+                },
+                {
+                  "speaker": "Valeri Cruz",
+                  "emotion": "preciso, alerta",
+                  "line": "Si cruzamos esa puerta en el capítulo 7, ya no habrá regreso."
+                }
+              ],
+              "scienceEduCallout": "NASA Images: The Search for Life Beyond Earth"
+            },
+            {
+              "sceneNumber": 2,
+              "title": "El Giro del Cierre",
+              "location": "Observatorio Astronómico de Alta Montaña (Amanecer)",
+              "cameraAndLight": "RED V-Raptor 8K · 35mm Anamórfico · 24fps Dolby Vision",
+              "action": "Corte de música hacia el motivo Bachata Moderna Urbana 4/4 · 132 BPM · -14 LUFS Master; Ezequiel 'Zico' Morel descubre el rastro que conecta con el siguiente capítulo.",
+              "dialogue": [
+                {
+                  "speaker": "Ezequiel 'Zico' Morel",
+                  "emotion": "tenso, contenido",
+                  "line": "En el cierre del capítulo 7, una señal verificada en NASA Images cambia las reglas del juego."
+                }
+              ],
+              "scienceEduCallout": "IA diaria integrada: Visión & VFX — Qwen/Qwen4-35B-A3B (image-text-to-text)"
+            }
+          ]
+        },
+        {
+          "episodeNumber": 8,
+          "title": "Ep 8 · Revelación y Crisis",
+          "duration": "51 min · Master 8K Ready",
+          "synopsis": "Valeri Cruz y Ezequiel 'Zico' Morel enfrentan una nueva consecuencia en Auditorio Científico Global en Vivo, vinculada a The Search for Life Beyond Earth.",
+          "realisticHook": "En el cierre del capítulo 8, una señal verificada en NASA Images cambia las reglas del juego.",
+          "aiFeatureUsed": "sand-ai/MAGI-2 (text-to-video)",
+          "act": "Acto III · Revelación y Crisis",
+          "tensionLevel": 8,
+          "musicCue": "Épico Híbrido Taiko + Coro 4/4 · 124 BPM · Sub HPF 32Hz",
+          "keyCharacters": [
+            "Valeri Cruz",
+            "Ezequiel 'Zico' Morel",
+            "Dra. Sofía Almonte"
+          ],
+          "scenes": [
+            {
+              "sceneNumber": 1,
+              "title": "Secuencia Clave · 8",
+              "location": "Auditorio Científico Global en Vivo",
+              "cameraAndLight": "Blackmagic URSA Cine 12K · Contraluz natural editorial",
+              "action": "Toma anamórfica sigue a Valeri Cruz y Ezequiel 'Zico' Morel mientras toman una decisión irreversible en Auditorio Científico Global en Vivo.",
+              "dialogue": [
+                {
+                  "speaker": "Valeri Cruz",
+                  "emotion": "intensa, natural",
+                  "line": "No estamos peleando contra una máquina, Ezequiel; estamos peleando contra quien la usa para esconder la verdad."
+                },
+                {
+                  "speaker": "Ezequiel 'Zico' Morel",
+                  "emotion": "preciso, alerta",
+                  "line": "Si cruzamos esa puerta en el capítulo 8, ya no habrá regreso."
+                }
+              ],
+              "scienceEduCallout": "NASA Images: The Search for Life Beyond Earth"
+            },
+            {
+              "sceneNumber": 2,
+              "title": "El Giro del Cierre",
+              "location": "Puerto Internacional de Contenedores (Lluvia Anamórfica)",
+              "cameraAndLight": "ARRI Alexa 35 · 50mm Prime · Luz práctica fría/dorada",
+              "action": "Corte de música hacia el motivo Épico Híbrido Taiko + Coro 4/4 · 124 BPM · Sub HPF 32Hz; Dra. Sofía Almonte descubre el rastro que conecta con el siguiente capítulo.",
+              "dialogue": [
+                {
+                  "speaker": "Dra. Sofía Almonte",
+                  "emotion": "tenso, contenido",
+                  "line": "En el cierre del capítulo 8, una señal verificada en NASA Images cambia las reglas del juego."
+                }
+              ],
+              "scienceEduCallout": "IA diaria integrada: Video & Cine 8K — sand-ai/MAGI-2 (text-to-video)"
+            }
+          ]
+        },
+        {
+          "episodeNumber": 9,
+          "title": "Ep 9 · Revelación y Crisis",
+          "duration": "54 min · Master 8K Ready",
+          "synopsis": "Ezequiel 'Zico' Morel y Dra. Sofía Almonte enfrentan una nueva consecuencia en Sala de Crisis & Laboratorio BASA (Santo Domingo, Noche), vinculada a Experiments, Dragon relocation, and repair EVAs keep Expedition 75 busy in December.",
+          "realisticHook": "En el cierre del capítulo 9, una señal verificada en Spaceflight News cambia las reglas del juego.",
+          "aiFeatureUsed": "neuphonic/neutts-mini-1 (text-to-speech)",
+          "act": "Acto III · Revelación y Crisis",
+          "tensionLevel": 9,
+          "musicCue": "Tensión Orquestal 4/4 · 92 BPM · -27 LUFS QC",
+          "keyCharacters": [
+            "Ezequiel 'Zico' Morel",
+            "Dra. Sofía Almonte",
+            "Ramiro Sterling"
+          ],
+          "scenes": [
+            {
+              "sceneNumber": 1,
+              "title": "Secuencia Clave · 9",
+              "location": "Sala de Crisis & Laboratorio BASA (Santo Domingo, Noche)",
+              "cameraAndLight": "RED V-Raptor 8K · 35mm Anamórfico · 24fps Dolby Vision",
+              "action": "Toma anamórfica sigue a Ezequiel 'Zico' Morel y Dra. Sofía Almonte mientras toman una decisión irreversible en Sala de Crisis & Laboratorio BASA (Santo Domingo, Noche).",
+              "dialogue": [
+                {
+                  "speaker": "Ezequiel 'Zico' Morel",
+                  "emotion": "intensa, natural",
+                  "line": "No estamos peleando contra una máquina, Dra.; estamos peleando contra quien la usa para esconder la verdad."
+                },
+                {
+                  "speaker": "Dra. Sofía Almonte",
+                  "emotion": "preciso, alerta",
+                  "line": "Si cruzamos esa puerta en el capítulo 9, ya no habrá regreso."
+                }
+              ],
+              "scienceEduCallout": "Spaceflight News: Experiments, Dragon relocation, and repair EVAs keep Expedition 75 busy in December"
+            },
+            {
+              "sceneNumber": 2,
+              "title": "El Giro del Cierre",
+              "location": "Tribunal Federal & Sala de Evidencias Digitales",
+              "cameraAndLight": "Sony Venice 2 · Plano secuencia 24mm IMAX · HDR10",
+              "action": "Corte de música hacia el motivo Tensión Orquestal 4/4 · 92 BPM · -27 LUFS QC; Ramiro Sterling descubre el rastro que conecta con el siguiente capítulo.",
+              "dialogue": [
+                {
+                  "speaker": "Ramiro Sterling",
+                  "emotion": "tenso, contenido",
+                  "line": "En el cierre del capítulo 9, una señal verificada en Spaceflight News cambia las reglas del juego."
+                }
+              ],
+              "scienceEduCallout": "IA diaria integrada: Audio / Voz / Música IA — neuphonic/neutts-mini-1 (text-to-speech)"
+            }
+          ]
+        },
+        {
+          "episodeNumber": 10,
+          "title": "Ep 10 · Clímax y Desenlace",
+          "duration": "47 min · Master 8K Ready",
+          "synopsis": "Dra. Sofía Almonte y Ramiro Sterling enfrentan una nueva consecuencia en Observatorio Astronómico de Alta Montaña (Amanecer), vinculada a Trump Signs 2026 NASA Authorization Into Law.",
+          "realisticHook": "En el cierre del capítulo 10, una señal verificada en Spaceflight News cambia las reglas del juego.",
+          "aiFeatureUsed": "In Search of Lost Consistency in Dataset Distillation",
+          "act": "Acto IV · Clímax y Desenlace",
+          "tensionLevel": 9,
+          "musicCue": "Suspenso Pulso Grave 4/4 · 110 BPM · Abbey Road Bus",
+          "keyCharacters": [
+            "Dra. Sofía Almonte",
+            "Ramiro Sterling",
+            "Lic. Pedro Baldera"
+          ],
+          "scenes": [
+            {
+              "sceneNumber": 1,
+              "title": "Secuencia Clave · 10",
+              "location": "Observatorio Astronómico de Alta Montaña (Amanecer)",
+              "cameraAndLight": "ARRI Alexa 35 · 50mm Prime · Luz práctica fría/dorada",
+              "action": "Toma anamórfica sigue a Dra. Sofía Almonte y Ramiro Sterling mientras toman una decisión irreversible en Observatorio Astronómico de Alta Montaña (Amanecer).",
+              "dialogue": [
+                {
+                  "speaker": "Dra. Sofía Almonte",
+                  "emotion": "intensa, natural",
+                  "line": "No estamos peleando contra una máquina, Ramiro; estamos peleando contra quien la usa para esconder la verdad."
+                },
+                {
+                  "speaker": "Ramiro Sterling",
+                  "emotion": "preciso, alerta",
+                  "line": "Si cruzamos esa puerta en el capítulo 10, ya no habrá regreso."
+                }
+              ],
+              "scienceEduCallout": "Spaceflight News: Trump Signs 2026 NASA Authorization Into Law"
+            },
+            {
+              "sceneNumber": 2,
+              "title": "El Giro del Cierre",
+              "location": "Centro de Transmisión Satelital (Estudio 8K)",
+              "cameraAndLight": "Blackmagic URSA Cine 12K · Contraluz natural editorial",
+              "action": "Corte de música hacia el motivo Suspenso Pulso Grave 4/4 · 110 BPM · Abbey Road Bus; Lic. Pedro Baldera descubre el rastro que conecta con el siguiente capítulo.",
+              "dialogue": [
+                {
+                  "speaker": "Lic. Pedro Baldera",
+                  "emotion": "tenso, contenido",
+                  "line": "En el cierre del capítulo 10, una señal verificada en Spaceflight News cambia las reglas del juego."
+                }
+              ],
+              "scienceEduCallout": "IA diaria integrada: Audio / Voz / Música IA — In Search of Lost Consistency in Dataset Distillation"
+            }
+          ]
+        },
+        {
+          "episodeNumber": 11,
+          "title": "Ep 11 · EL PUNTO CIEGO DE DIOS",
+          "duration": "50 min · Master 8K Ready",
+          "synopsis": "Valeri y Baldera logran infiltrarse en el centro de control orbital para interceptar el código de extracción generativa, pero descubren que el sistema ya ha clonado la memoria emocional de todo el Caribe.",
+          "realisticHook": "El algoritmo principal activa un protocolo de autodestrucción que amenaza con borrar la identidad de los habitantes locales en menos de veinticuatro horas.",
+          "aiFeatureUsed": "Compiling Omni-Modality via Unified Programmatic Representation",
+          "act": "Acto IV · Clímax y Desenlace",
+          "tensionLevel": 9,
+          "musicCue": "Bachata Tradicional Nocturna 4/4 · 128 BPM · Bongó + Requinto",
+          "keyCharacters": [
+            "Valeri Cruz",
+            "Lic. Pedro Baldera",
+            "Mateo Santana"
+          ],
+          "scenes": [
+            {
+              "sceneNumber": 1,
+              "title": "Secuencia Clave · 11",
+              "location": "Centro de Operaciones Espaciales de Punta Cana",
+              "cameraAndLight": "Sony Venice 2 · Plano secuencia 24mm IMAX · HDR10",
+              "action": "Toma anamórfica sigue a Valeri Cruz y Lic. Pedro Baldera mientras toman una decisión irreversible en Centro de Operaciones Espaciales de Punta Cana.",
+              "dialogue": [
+                {
+                  "speaker": "Valeri Cruz",
+                  "emotion": "desesperación",
+                  "line": "No están hackeando satélites, Baldera; están extrayendo el dolor de nuestra gente para venderlo como datos sintéticos."
+                },
+                {
+                  "speaker": "Lic. Pedro Baldera",
+                  "emotion": "preciso, alerta",
+                  "line": "Si cruzamos esa puerta en el capítulo 11, ya no habrá regreso."
+                }
+              ],
+              "scienceEduCallout": "Spaceflight News: What’s Up: January 2027 Skywatching Tips from NASA"
+            },
+            {
+              "sceneNumber": 2,
+              "title": "El Giro del Cierre",
+              "location": "Azotea Urbana del Caribe (Hora Azul)",
+              "cameraAndLight": "RED V-Raptor 8K · 35mm Anamórfico · 24fps Dolby Vision",
+              "action": "Corte de música hacia el motivo Bachata Tradicional Nocturna 4/4 · 128 BPM · Bongó + Requinto; Mateo Santana descubre el rastro que conecta con el siguiente capítulo.",
+              "dialogue": [
+                {
+                  "speaker": "Mateo Santana",
+                  "emotion": "tenso, contenido",
+                  "line": "El algoritmo principal activa un protocolo de autodestrucción que amenaza con borrar la identidad de los habitantes locales en menos de veinticuatro horas."
+                }
+              ],
+              "scienceEduCallout": "IA diaria integrada: Video & Cine 8K — Compiling Omni-Modality via Unified Programmatic Representation"
+            }
+          ]
+        },
+        {
+          "episodeNumber": 12,
+          "title": "Ep 12 · BAJO EL MISMO CIELO ROTO",
+          "duration": "53 min · Master 8K Ready",
+          "synopsis": "En un enfrentamiento definitivo frente a las costas de Santo Domingo, el equipo une fuerzas con Sterling y la Dra. Almonte para desatar un pulso electromagnético masivo que devuelve el control de la justicia a las calles.",
+          "realisticHook": "Con el sistema global colapsado y la élite expuesta, el inspector Baldera contempla el cielo estrellado sabiendo que la verdadera lucha por la libertad humana apenas comienza.",
+          "aiFeatureUsed": "Zero Wrong Actions Is Not Robustness: Multi-Objective Search for Stale-State Handoffs in LLM Agents",
+          "act": "Acto IV · Clímax y Desenlace",
+          "tensionLevel": 10,
+          "musicCue": "Merengue de Orquesta Clímax 2/4 · 140 BPM · Metales L-C-R",
+          "keyCharacters": [
+            "Lic. Pedro Baldera",
+            "Mateo Santana",
+            "Valeri Cruz"
+          ],
+          "scenes": [
+            {
+              "sceneNumber": 1,
+              "title": "Señal Definitiva al Mundo",
+              "location": "Malecón de Santo Domingo bajo tormenta eléctrica",
+              "cameraAndLight": "Blackmagic URSA Cine 12K · Contraluz natural editorial",
+              "action": "Toma anamórfica sigue a Lic. Pedro Baldera y Mateo Santana mientras toman una decisión irreversible en Malecón de Santo Domingo bajo tormenta eléctrica.",
+              "dialogue": [
+                {
+                  "speaker": "Lic. Pedro Baldera",
+                  "emotion": "catarsis",
+                  "line": "Que los algoritmos decidan lo que quieran; la justicia de este pueblo se escribe con sudor, no con código."
+                },
+                {
+                  "speaker": "Mateo Santana",
+                  "emotion": "preciso, alerta",
+                  "line": "Las líneas están abiertas. Que la historia juzgue cada prueba."
+                }
+              ],
+              "scienceEduCallout": "Spaceflight News: ISS Cooling Loop B Back in Operation"
+            },
+            {
+              "sceneNumber": 2,
+              "title": "El Giro del Cierre",
+              "location": "Archivo Subterráneo de Servidores y Cintas Forenses",
+              "cameraAndLight": "ARRI Alexa 35 · 50mm Prime · Luz práctica fría/dorada",
+              "action": "Corte de música hacia el motivo Merengue de Orquesta Clímax 2/4 · 140 BPM · Metales L-C-R; Valeri Cruz descubre el rastro que conecta con el siguiente capítulo.",
+              "dialogue": [
+                {
+                  "speaker": "Valeri Cruz",
+                  "emotion": "tenso, contenido",
+                  "line": "Con el sistema global colapsado y la élite expuesta, el inspector Baldera contempla el cielo estrellado sabiendo que la verdadera lucha por la libertad humana apenas comienza."
+                }
+              ],
+              "scienceEduCallout": "IA diaria integrada: Video & Cine 8K — Zero Wrong Actions Is Not Robustness: Multi-Objective Search for Stale-State Handoffs in LLM Agents"
+            }
+          ]
+        }
+      ],
+      "cast": [
+        {
+          "name": "Lic. Pedro Baldera",
+          "role": "Showrunner / Director Forense",
+          "profile": "Rigor investigativo, humanidad y visión tecnológica."
+        },
+        {
+          "name": "Mateo Santana",
+          "role": "Fiscal de Distrito y Detective",
+          "profile": "Veterano cansado de la burocracia judicial. Lucha contra su propia desmemoria y los casos archivados que la nueva tecnología amenaza con desenterrar de forma brutal."
+        },
+        {
+          "name": "Valeri Cruz",
+          "role": "Ingeniera Aeroespacial y Científica Orbital",
+          "profile": "Brillante, directa y escéptica. Maneja los datos de satélites en órbita baja y descubre anomalías en los modelos de IA que señalan directamente a los intocables."
+        },
+        {
+          "name": "Ezequiel 'Zico' Morel",
+          "role": "Técnico de Campo y Mediador Comunitario",
+          "profile": "Conoce cada callejón de la costa y cada rumor. Su conexión con comunidades vulnerables aporta la perspectiva humana y participativa que la alta tecnología ignora."
+        },
+        {
+          "name": "Dra. Sofía Almonte",
+          "role": "Especialista en Ética de Inteligencia Artificial",
+          "profile": "Atrapada entre su lealtad corporativa y su brújula moral. Desarrolla protocolos para evitar que los sistemas de IA simulen pruebas, convirtiéndose en objetivo."
+        },
+        {
+          "name": "Ramiro Sterling",
+          "role": "Ejecutivo Corporativo y Antagonista",
+          "profile": "Frío, pragmático y encantador. Ve el mundo como una ecuación de riesgo donde el factor humano es solo un error temporal que la IA debe corregir."
+        }
+      ],
+      "publishedToChannel": true,
+      "channelProdId": "basa-nf10x-1798851413865-927",
+      "studioLine": "B",
+      "formatKind": "serie",
+      "poster8kUrl": "/api/netflix-radar/export/basa-nf10x-1798851413865-927?format=image_8k",
+      "export8kVideoUrl": "/api/netflix-radar/export/basa-nf10x-1798851413865-927?format=mp4_8k",
+      "createdAt": "2027-01-02T00:56:53.865Z",
+      "updatedAt": "2027-01-02T00:58:49.014Z",
+      "masterAudioUrl": "/netflix_radar_media/basa-nf10x-1798851413865-927_audio.mp3",
+      "trailerVideoUrl": "/netflix_radar_media/basa-nf10x-1798851413865-927_trailer.mp4",
+      "hasNarrationVoice": true,
+      "audioDurationSec": 60,
+      "actualVideoDurationSec": 60,
+      "targetDurationSec": 60,
+      "scenesRenderedCount": 4,
+      "uniqueRealImagesCount": 4,
+      "dialogueLinesSpoken": 8,
+      "orchestraMoodsUsed": [
+        "Sinfónica Caribeña 4/4 (118 BPM · Clave + Tumbao + Metales)",
+        "Sci-Fi Atmosférico 4/4 (88 BPM · Drones Analógicos + Cuerdas)",
+        "Drama Sinfónico 3/4 (76 BPM · Vals de Cuerdas + Piano Expresivo)",
+        "Clímax Sinfónico Total 4/4 (124 BPM · Orquesta Completa)"
+      ],
+      "scenesTimeline": [
+        {
+          "index": 1,
+          "title": "Ep 1 · La Prueba en Silencio",
+          "location": "Sala de Crisis & Laboratorio BASA (Santo Domingo, Noche)",
+          "startSec": 0,
+          "endSec": 15,
+          "durationSec": 15,
+          "mood": "caribbean_warmth",
+          "moodLabel": "Sinfónica Caribeña 4/4 (118 BPM · Clave + Tumbao + Metales)",
+          "imageSource": "Wikipedia Escenario Real",
+          "dialogueLinesCount": 2,
+          "speakers": [
+            "Mateo Santana",
+            "Valeri Cruz"
+          ]
+        },
+        {
+          "index": 2,
+          "title": "Ep 1 · El Giro del Cierre",
+          "location": "Tribunal Federal & Sala de Evidencias Digitales",
+          "startSec": 15,
+          "endSec": 30,
+          "durationSec": 15,
+          "mood": "scifi_mystery",
+          "moodLabel": "Sci-Fi Atmosférico 4/4 (88 BPM · Drones Analógicos + Cuerdas)",
+          "imageSource": "Wikipedia Escenario Real",
+          "dialogueLinesCount": 2,
+          "speakers": [
+            "Narrador",
+            "Ezequiel 'Zico' Morel"
+          ]
+        },
+        {
+          "index": 3,
+          "title": "Ep 2 · Secuencia Clave · 2",
+          "location": "Observatorio Astronómico de Alta Montaña (Amanecer)",
+          "startSec": 30,
+          "endSec": 45,
+          "durationSec": 15,
+          "mood": "emotional_drama",
+          "moodLabel": "Drama Sinfónico 3/4 (76 BPM · Vals de Cuerdas + Piano Expresivo)",
+          "imageSource": "Wikipedia Escenario Real",
+          "dialogueLinesCount": 2,
+          "speakers": [
+            "Valeri Cruz",
+            "Ezequiel 'Zico' Morel"
+          ]
+        },
+        {
+          "index": 4,
+          "title": "Ep 2 · El Giro del Cierre",
+          "location": "Centro de Transmisión Satelital (Estudio 8K)",
+          "startSec": 45,
+          "endSec": 60,
+          "durationSec": 15,
+          "mood": "climax_finale",
+          "moodLabel": "Clímax Sinfónico Total 4/4 (124 BPM · Orquesta Completa)",
+          "imageSource": "Wikipedia Escenario Real",
+          "dialogueLinesCount": 2,
+          "speakers": [
+            "Narrador",
+            "Dra. Sofía Almonte"
+          ]
+        }
+      ],
+      "audioPreset": "orquesta_adaptativa_48k",
+      "agentsUsed": [
+        "Orquesta Épica 48kHz (4 atmósferas · 60s sincronizados)",
+        "Fotografía Real (4/4 escenas únicas HD)",
+        "Elenco Vocal IA (5 voces distintas · 8 diálogos)",
+        "Consola Master Streaming (-14 LUFS / -1 dBTP / 48kHz)",
+        "Editor Cine HD 1280×720 (4 escenas · 60s verificados)"
+      ]
+    },
     {
       "id": "basa-nf10x-1798772387618-755",
       "title": "CÓDIGO KOTKIN: EL DESPERTAR DE LA HISTORIA",
@@ -4477,6 +5422,20 @@
     }
   ],
   "updateLogs": [
+    {
+      "id": "log-1798851413866-247",
+      "time": "2027-01-02T00:56:53.866Z",
+      "event": "Serie Original 10X Creada (BASA Studio)",
+      "detail": "\"ÓRBITA CARIBE\" superando tendencia \"Fargo\" (FX).",
+      "counts": "v1 · x10 · 12 episodios"
+    },
+    {
+      "id": "log-1798851384446-468",
+      "time": "2027-01-02T00:56:24.446Z",
+      "event": "Escaneo Integral Diario IA + Netflix + Ciencia",
+      "detail": "Actualizados los 3 radares en vivo sin interrupción del canal.",
+      "counts": "20 series · 10 funciones IA · 9 ciencia/edu"
+    },
     {
       "id": "log-1798772387618-566",
       "time": "2027-01-01T02:59:47.618Z",

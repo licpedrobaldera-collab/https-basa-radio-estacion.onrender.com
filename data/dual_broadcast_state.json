@@ -11,15 +11,15 @@
     "isRecording": true,
     "isPlaying": true,
     "autonomousMode": true,
-    "currentTitle": "SINFÓNICA DE LA RAÍZ",
-    "currentFormat": "Disco · 48kHz Master",
-    "currentMediaUrl": "/media/sinf_nica_de_la_ra_z_48k_1798774904361_tb34.mp3",
+    "currentTitle": "LATINO SCRIBE",
+    "currentFormat": "Alternative · 48kHz Master",
+    "currentMediaUrl": "/media/latino_scribe_48k_1798851475373_zz41.mp3",
     "currentMediaType": "audio",
     "posterUrl": "/src/assets/images/cover_dembow_navidad_album_1796523356111.jpg",
     "queueCount": 110,
-    "cyclesCompleted": 70,
-    "uptimeSec": 2605,
-    "lastHeartbeatAt": "2027-01-01T03:41:58.757Z"
+    "cyclesCompleted": 75,
+    "uptimeSec": 2785,
+    "lastHeartbeatAt": "2027-01-02T00:58:44.147Z"
   },
   "lineB": {
     "lineId": "B",
@@ -30,17 +30,73 @@
     "isRecording": true,
     "isPlaying": true,
     "autonomousMode": true,
-    "currentTitle": "ATLANTIS 51-J: EL UMBRAL DEL ABISMO (Acción)",
-    "currentFormat": "Serie Autónoma NASA Omni x10",
-    "currentMediaUrl": "/media/el_lapiz_pesa_mas_que_el_pico_16x9.mp4",
+    "currentTitle": "ÓRBITA CARIBE (Serie BASA x10)",
+    "currentFormat": "Original BASA Studio 8K · vs Fargo",
+    "currentMediaUrl": "/netflix_radar_media/basa-nf10x-1798851413865-927_trailer.mp4",
     "currentMediaType": "video",
-    "posterUrl": "https://images-assets.nasa.gov/image/51j-s-002/51j-s-002~medium.jpg",
+    "posterUrl": "/netflix_radar_media/basa-nf10x-1798851413865-927_poster.jpg",
     "queueCount": 2,
-    "cyclesCompleted": 22,
-    "uptimeSec": 2605,
-    "lastHeartbeatAt": "2027-01-01T03:41:52.798Z"
+    "cyclesCompleted": 24,
+    "uptimeSec": 2785,
+    "lastHeartbeatAt": "2027-01-02T00:58:49.037Z"
   },
   "events": [
+    {
+      "id": "evt-1798851529037-j3cw",
+      "timestamp": "2027-01-02T00:58:49.037Z",
+      "type": "live_record_air",
+      "sourceLine": "B",
+      "targetLine": "B",
+      "message": "Estudio B transmitiendo al aire mientras graba: \"ÓRBITA CARIBE (Serie BASA x10)\"."
+    },
+    {
+      "id": "evt-1798851523179-d68q",
+      "timestamp": "2027-01-02T00:58:43.179Z",
+      "type": "live_record_air",
+      "sourceLine": "B",
+      "targetLine": "B",
+      "message": "Estudio B transmitiendo al aire mientras graba: \"IMPACTO SOBERANO EN LA ESTRATOSFERA · T9 (Acción)\"."
+    },
+    {
+      "id": "evt-1798851489128-ztg4",
+      "timestamp": "2027-01-02T00:58:09.128Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"LATINO SCRIBE\"."
+    },
+    {
+      "id": "evt-1798851471086-mecd",
+      "timestamp": "2027-01-02T00:57:51.086Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"SOLARIS\"."
+    },
+    {
+      "id": "evt-1798851441311-xqk7",
+      "timestamp": "2027-01-02T00:57:21.311Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"HERE ARE 10 UNIQUE LATIN GRAMMY-LEVEL TITLES SEPARATED BY `\"."
+    },
+    {
+      "id": "evt-1798851407346-r1ao",
+      "timestamp": "2027-01-02T00:56:47.346Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"SOBRIA RESONANCIA\"."
+    },
+    {
+      "id": "evt-1798851363940-gl4d",
+      "timestamp": "2027-01-02T00:56:03.940Z",
+      "type": "live_record_air",
+      "sourceLine": "A",
+      "targetLine": "A",
+      "message": "Estudio A transmitiendo al aire mientras graba: \"EL CIBAO EN LA LUNA: CUANDO EL ACORDEÓN CONQUISTA EL FIRMAMENTO · EDICIÓN 1343\"."
+    },
     {
       "id": "evt-1798774918757-186t",
       "timestamp": "2027-01-01T03:41:58.757Z",
@@ -304,62 +360,6 @@
       "sourceLine": "A",
       "targetLine": "A",
       "message": "Estudio A transmitiendo al aire mientras graba: \"JOYCE CAROL: A MILLÓN EN LA ESQUINA\"."
-    },
-    {
-      "id": "evt-1798637566687-6ivm",
-      "timestamp": "2026-12-30T13:32:46.687Z",
-      "type": "live_record_air",
-      "sourceLine": "B",
-      "targetLine": "B",
-      "message": "Estudio B transmitiendo al aire mientras graba: \"CÓDIGO AURORA EN SANTO DOMINGO · BASA 10X (Película BASA x10)\"."
-    },
-    {
-      "id": "evt-1798637532961-4ci7",
-      "timestamp": "2026-12-30T13:32:12.961Z",
-      "type": "live_record_air",
-      "sourceLine": "A",
-      "targetLine": "A",
-      "message": "Estudio A transmitiendo al aire mientras graba: \"NOMBRAR EL TÍTULO DEL ÁLBUM... · EDICIÓN 993\"."
-    },
-    {
-      "id": "evt-1798637453673-liso",
-      "timestamp": "2026-12-30T13:30:53.673Z",
-      "type": "live_record_air",
-      "sourceLine": "A",
-      "targetLine": "A",
-      "message": "Estudio A transmitiendo al aire mientras graba: \"ALLÁ MIAMI: TEMPORADA NOCTURNA\"."
-    },
-    {
-      "id": "evt-1798637403932-5vfn",
-      "timestamp": "2026-12-30T13:30:03.932Z",
-      "type": "live_record_air",
-      "sourceLine": "A",
-      "targetLine": "A",
-      "message": "Estudio A transmitiendo al aire mientras graba: \"NOCTURNO DE VOCES SUSURRADAS\"."
-    },
-    {
-      "id": "evt-1798636753990-y4b5",
-      "timestamp": "2026-12-30T13:19:13.990Z",
-      "type": "live_record_air",
-      "sourceLine": "B",
-      "targetLine": "B",
-      "message": "Estudio B transmitiendo al aire mientras graba: \"EL ÚLTIMO CÓDIGO DE LUZ EN SANTO DOMINGO · BASA 10X (Película BASA x10)\"."
-    },
-    {
-      "id": "evt-1798636753935-ffo0",
-      "timestamp": "2026-12-30T13:19:13.935Z",
-      "type": "live_record_air",
-      "sourceLine": "A",
-      "targetLine": "A",
-      "message": "Estudio A transmitiendo al aire mientras graba: \"\"COLINA DE ARENA\"\"."
-    },
-    {
-      "id": "evt-1798636669444-y1ue",
-      "timestamp": "2026-12-30T13:17:49.444Z",
-      "type": "live_record_air",
-      "sourceLine": "A",
-      "targetLine": "A",
-      "message": "Estudio A transmitiendo al aire mientras graba: \"NOMBRAR EL TÍTULO DEL ÁLBUM...\"."
     }
   ]
 }
