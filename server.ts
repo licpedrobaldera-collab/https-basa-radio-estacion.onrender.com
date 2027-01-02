@@ -15,6 +15,7 @@ import { mountNasaOmniSeries } from './utils/nasaOmniRoutes';
 import { mountNetflixRadar } from './utils/netflixRadarRoutes';
 import { mountFreeAiMagnet } from './utils/freeAiMagnetRoutes';
 import { mountEightCameraStudio } from './utils/eightCameraRoutes';
+import { mountAlwaysOnFactory247 } from './utils/alwaysOnFactoryRoutes';
 import type { DualBroadcastController } from './utils/dualBroadcastEngine';
 
 dotenv.config();
@@ -5752,7 +5753,7 @@ async function startServer() {
   });
 
   // Mount Netflix 10X Radar + Daily AI Feature Detector + Science & Education Auto-Updating Studio (Real 48kHz Audio + 8K UHD Trailer)
-  mountNetflixRadar(app, {
+  const netflixRadarManager = mountNetflixRadar(app, {
     rootDir: __dirname,
     dataDir: DATA_DIR,
     dualBroadcast: cinema8kHandles.dualBroadcast,
@@ -5849,60 +5850,134 @@ async function startServer() {
   });
 
   // Mount Free AI Magnet & Sponge Engine (Auto-discover free AI models/papers, probe online health, auto-failover & synthesize missing engines)
-  mountFreeAiMagnet(app, { dataDir: DATA_DIR });
+  const freeAiMagnetManager = mountFreeAiMagnet(app, { dataDir: DATA_DIR });
 
   // Mount 8-Camera Sony/Netflix Narrated Scene Studio (8 real camera angles + 4x2 broadcast grid + 48kHz mix)
-  mountEightCameraStudio(app, {
+  const publishEightCamToChannel = (rec: any) => {
+    const today = new Date().toISOString().split('T')[0];
+    const existingIdx = db.channel.findIndex((c: any) => c.id === rec.id);
+    const prodObj = {
+      id: rec.id,
+      type: 'movie',
+      title: rec.title,
+      subtitle: `BASA 8-CÁMARAS · ${rec.actualVideoDurationSec}s · ${rec.targetLufs} LUFS`,
+      synopsis: rec.premise,
+      genre: `${rec.genre} / Multi-Cámara 8`,
+      year: new Date().getFullYear(),
+      duration: `${rec.actualVideoDurationSec}s REAL · 8 Cámaras`,
+      rating: '10/10 · 8-CAM MASTER',
+      posterUrl: rec.posterUrl || rec.gridUrl,
+      backdropUrl: rec.gridUrl || rec.posterUrl,
+      videoUrl: rec.videoUrl || undefined,
+      videoDataUrl: rec.videoUrl || undefined,
+      audioUrl: rec.audioUrl || undefined,
+      audioDataUrl: rec.audioUrl || undefined,
+      protagonista: OFFICIAL_AUTHOR,
+      authorCredit: OFFICIAL_AUTHOR,
+      studioBrand: OFFICIAL_STUDIO,
+      lugar: OFFICIAL_STUDIO,
+      cast: [],
+      scenes: rec.shots.map((s: any) => ({
+        sceneNumber: s.camNumber,
+        title: `${s.code} · ${s.shotTitle}`,
+        location: `${s.body} · ${s.lens}`,
+        cameraAndLight: `${s.motionLabel} (${s.startSec}s–${s.endSec}s)`,
+        action: s.narrationLine,
+        dialogue: [{ speaker: s.speaker, emotion: 'cinematográfica', line: s.narrationLine }],
+        scienceEduCallout: `Fuente real: ${s.imageSource}`,
+      })),
+      views: 11200,
+      likes: 3400,
+      featured: false,
+      publishedAt: today,
+      autonomous: true,
+    };
+    if (existingIdx >= 0) db.channel[existingIdx] = prodObj;
+    else {
+      const featIdx = db.channel.findIndex((c: any) => c.featured);
+      db.channel.splice(featIdx >= 0 ? featIdx + 1 : 0, 0, prodObj);
+      db.channel = db.channel.slice(0, 75);
+    }
+    saveDb(db);
+  };
+
+  const eightCamManager = mountEightCameraStudio(app, {
     rootDir: __dirname,
     dataDir: DATA_DIR,
     generateJsonWithGemini: (prompt: string, timeoutMs = 11000) => generateJsonWithGemini(prompt, timeoutMs),
     synthesizeVocal: synthesizeMusicalVocalStem,
-    publishToChannel: (rec) => {
-      const today = new Date().toISOString().split('T')[0];
-      const existingIdx = db.channel.findIndex((c: any) => c.id === rec.id);
-      const prodObj = {
-        id: rec.id,
-        type: 'movie',
-        title: rec.title,
-        subtitle: `BASA 8-CÁMARAS · ${rec.actualVideoDurationSec}s · ${rec.targetLufs} LUFS`,
-        synopsis: rec.premise,
-        genre: `${rec.genre} / Multi-Cámara 8`,
-        year: new Date().getFullYear(),
-        duration: `${rec.actualVideoDurationSec}s REAL · 8 Cámaras`,
-        rating: '10/10 · 8-CAM MASTER',
-        posterUrl: rec.posterUrl || rec.gridUrl,
-        backdropUrl: rec.gridUrl || rec.posterUrl,
-        videoUrl: rec.videoUrl || undefined,
-        videoDataUrl: rec.videoUrl || undefined,
-        audioUrl: rec.audioUrl || undefined,
-        audioDataUrl: rec.audioUrl || undefined,
-        protagonista: OFFICIAL_AUTHOR,
-        authorCredit: OFFICIAL_AUTHOR,
-        studioBrand: OFFICIAL_STUDIO,
-        lugar: OFFICIAL_STUDIO,
-        cast: [],
-        scenes: rec.shots.map((s) => ({
-          sceneNumber: s.camNumber,
-          title: `${s.code} · ${s.shotTitle}`,
-          location: `${s.body} · ${s.lens}`,
-          cameraAndLight: `${s.motionLabel} (${s.startSec}s–${s.endSec}s)`,
-          action: s.narrationLine,
-          dialogue: [{ speaker: s.speaker, emotion: 'cinematográfica', line: s.narrationLine }],
-          scienceEduCallout: `Fuente real: ${s.imageSource}`,
-        })),
-        views: 11200,
-        likes: 3400,
-        featured: false,
-        publishedAt: today,
-        autonomous: false,
-      };
-      if (existingIdx >= 0) db.channel[existingIdx] = prodObj;
-      else {
-        const featIdx = db.channel.findIndex((c: any) => c.featured);
-        db.channel.splice(featIdx >= 0 ? featIdx + 1 : 0, 0, prodObj);
+    publishToChannel: publishEightCamToChannel,
+  });
+
+  // Mount Always-On 24/7 Autonomous Factory & Top 10 Channel Ranking
+  mountAlwaysOnFactory247(app, {
+    dataDir: DATA_DIR,
+    hooks: {
+      getChannelProductions: () => db.channel || [],
+      promoteTopRanked: (prodId: string) => {
+        db.channel = (db.channel || []).map((c: any) => ({ ...c, featured: c.id === prodId }));
+        saveDb(db);
+      },
+      getLatestTrendTitle: () => netflixRadarManager.getState().netflixTrends[0]?.title || 'Tendencia Global 2026',
+      runSeries10xCycle: async () => {
+        await netflixRadarManager.scanAllMonitors().catch(() => {});
+        const rec = await netflixRadarManager.reinventSeries10x({
+          formatKind: 'serie',
+          episodeCount: 12,
+          generateJsonWithGemini: (prompt: string, timeoutMs = 9000) => generateJsonWithGemini(prompt, timeoutMs),
+          generateTextWithPollinations: (prompt: string, timeoutMs = 6000) => generateTextWithPollinations(prompt, timeoutMs),
+        });
+        const today = new Date().toISOString().split('T')[0];
+        db.channel.unshift({
+          id: rec.channelProdId,
+          type: 'series',
+          title: rec.title,
+          subtitle: `${rec.seal} · ${rec.episodes.length} Capítulos · Auto 24/7`,
+          synopsis: rec.synopsis,
+          genre: `${rec.genre} / BASA Studio 24/7`,
+          year: new Date().getFullYear(),
+          duration: `${rec.episodes.length} Caps · X${rec.improvementMultiplier}`,
+          rating: rec.rating,
+          posterUrl: rec.posterUrl,
+          backdropUrl: rec.backdropUrl,
+          protagonista: OFFICIAL_AUTHOR,
+          authorCredit: OFFICIAL_AUTHOR,
+          studioBrand: OFFICIAL_STUDIO,
+          lugar: OFFICIAL_STUDIO,
+          cast: rec.cast.map((c, i) => ({ id: `${rec.id}-c${i}`, name: c.name, role: c.role, photoUrl: rec.posterUrl, traits: c.profile })),
+          episodes: rec.episodes,
+          scenes: rec.episodes[0]?.scenes || [],
+          views: 14500,
+          likes: 3900,
+          featured: false,
+          publishedAt: today,
+          autonomous: true,
+        });
         db.channel = db.channel.slice(0, 75);
-      }
-      saveDb(db);
+        saveDb(db);
+        return { id: rec.id, title: rec.title, published: true };
+      },
+      runEightCamCycle: async (trendTitle: string) => {
+        const rec = await eightCamManager.produceEightCameraScene({
+          premise: `Escena cinematográfica de alto suspenso y humanidad inspirada en la tendencia global "${trendTitle}" bajo el sello BASA Studio.`,
+          trendRef: trendTitle,
+          mood: 'epic_action',
+          durationSec: 24,
+          masterProfile: 'streaming',
+          generateJsonWithGemini: (prompt: string, timeoutMs = 9500) => generateJsonWithGemini(prompt, timeoutMs),
+          synthesizeVocal: synthesizeMusicalVocalStem,
+        });
+        if (rec.videoUrl) {
+          publishEightCamToChannel(rec);
+          eightCamManager.markPublished(rec.id);
+        }
+        return { id: rec.id, title: rec.title, published: Boolean(rec.videoUrl) };
+      },
+      runMagnetHealCycle: async () => {
+        const probe = await freeAiMagnetManager.runOnlineProbesAndAutoHeal();
+        const abs = await freeAiMagnetManager.absorbFreeAiOnline();
+        return { onlineCount: probe.onlineCount, heals: probe.healsTriggered, addedFree: abs.added };
+      },
     },
   });
 

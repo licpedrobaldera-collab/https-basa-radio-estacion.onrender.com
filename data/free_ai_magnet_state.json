@@ -5,10 +5,10 @@
     "autoCreateEngines": true,
     "intervalSec": 300
   },
-  "lastAbsorbAt": "2027-01-01T03:11:58.619Z",
-  "lastProbeAt": "2027-01-01T03:39:42.955Z",
-  "totalAbsorbs": 2,
-  "totalProbes": 4,
+  "lastAbsorbAt": "2027-01-01T03:50:36.968Z",
+  "lastProbeAt": "2027-01-01T03:50:36.345Z",
+  "totalAbsorbs": 3,
+  "totalProbes": 7,
   "totalAutoHeals": 1,
   "totalEnginesCreated": 16,
   "discoveries": [
@@ -22,7 +22,7 @@
       "score": 100,
       "summary": "Modelo libre en tendencia (automatic-speech-recognition) · 0 descargas.",
       "url": "https://huggingface.co/TelegramMessenger/TinyASR",
-      "detectedAt": "2027-01-01T03:11:58.619Z"
+      "detectedAt": "2027-01-01T03:50:36.968Z"
     },
     {
       "id": "hfm-openbmb_MiniCPM-o-5_5",
@@ -34,7 +34,7 @@
       "score": 100,
       "summary": "Modelo libre en tendencia (any-to-any) · 3182 descargas.",
       "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
-      "detectedAt": "2027-01-01T03:11:58.619Z"
+      "detectedAt": "2027-01-01T03:50:36.968Z"
     },
     {
       "id": "hfm-Qwen_Qwen4-35B-A3B",
@@ -46,7 +46,7 @@
       "score": 100,
       "summary": "Modelo libre en tendencia (image-text-to-text) · 639930 descargas.",
       "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
-      "detectedAt": "2027-01-01T03:11:58.619Z"
+      "detectedAt": "2027-01-01T03:50:36.968Z"
     },
     {
       "id": "hfm-FermionResearch_Neutrino-2",
@@ -58,7 +58,7 @@
       "score": 100,
       "summary": "Modelo libre en tendencia (text-generation) · 21384 descargas.",
       "url": "https://huggingface.co/FermionResearch/Neutrino-2",
-      "detectedAt": "2027-01-01T03:11:58.619Z"
+      "detectedAt": "2027-01-01T03:50:36.968Z"
     },
     {
       "id": "hfm-sand-ai_MAGI-2",
@@ -70,7 +70,7 @@
       "score": 100,
       "summary": "Modelo libre en tendencia (text-to-video) · 1919 descargas.",
       "url": "https://huggingface.co/sand-ai/MAGI-2",
-      "detectedAt": "2027-01-01T03:11:58.619Z"
+      "detectedAt": "2027-01-01T03:50:36.968Z"
     },
     {
       "id": "hfm-neuphonic_neutts-mini-1",
@@ -82,7 +82,7 @@
       "score": 100,
       "summary": "Modelo libre en tendencia (text-to-speech) · 22587 descargas.",
       "url": "https://huggingface.co/neuphonic/neutts-mini-1",
-      "detectedAt": "2027-01-01T03:11:58.619Z"
+      "detectedAt": "2027-01-01T03:50:36.968Z"
     },
     {
       "id": "hfm-meta-models_Muse-Glimmer-1_5-30B",
@@ -94,7 +94,7 @@
       "score": 100,
       "summary": "Modelo libre en tendencia (image-text-to-text) · 115570 descargas.",
       "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
-      "detectedAt": "2027-01-01T03:11:58.619Z"
+      "detectedAt": "2027-01-01T03:50:36.968Z"
     },
     {
       "id": "hfm-inclusionAI_Ling-3_3-flash",
@@ -106,7 +106,7 @@
       "score": 100,
       "summary": "Modelo libre en tendencia (image-text-to-text) · 7607 descargas.",
       "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
-      "detectedAt": "2027-01-01T03:11:58.619Z"
+      "detectedAt": "2027-01-01T03:50:36.968Z"
     },
     {
       "id": "hfm-unsloth_Qwen4-35B-A3B-GGUF",
@@ -118,7 +118,7 @@
       "score": 100,
       "summary": "Modelo libre en tendencia (image-text-to-text) · 52172787 descargas.",
       "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
-      "detectedAt": "2027-01-01T03:11:58.619Z"
+      "detectedAt": "2027-01-01T03:50:36.968Z"
     },
     {
       "id": "hfm-mistralai_NemoChonk-Nano-95B-A7B-Preview",
@@ -130,7 +130,7 @@
       "score": 100,
       "summary": "Modelo libre en tendencia (image-text-to-text) · 63506 descargas.",
       "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
-      "detectedAt": "2027-01-01T03:11:58.619Z"
+      "detectedAt": "2027-01-01T03:50:36.968Z"
     },
     {
       "id": "hfm-zai-org_GLM-5_4",
@@ -142,7 +142,7 @@
       "score": 100,
       "summary": "Modelo libre en tendencia (image-text-to-text) · 26325 descargas.",
       "url": "https://huggingface.co/zai-org/GLM-5.4",
-      "detectedAt": "2027-01-01T03:11:58.619Z"
+      "detectedAt": "2027-01-01T03:50:36.968Z"
     },
     {
       "id": "hfm-Lightricks_LTX-2_5",
@@ -154,7 +154,7 @@
       "score": 100,
       "summary": "Modelo libre en tendencia (image-to-video) · 3953660 descargas.",
       "url": "https://huggingface.co/Lightricks/LTX-2.5",
-      "detectedAt": "2027-01-01T03:11:58.619Z"
+      "detectedAt": "2027-01-01T03:50:36.968Z"
     },
     {
       "id": "gh-Significant-Gravitas_AutoGPT",
@@ -166,7 +166,7 @@
       "score": 100,
       "summary": "AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access. (★ 188859)",
       "url": "https://github.com/Significant-Gravitas/AutoGPT",
-      "detectedAt": "2027-01-01T03:11:58.619Z"
+      "detectedAt": "2027-01-01T03:50:36.968Z"
     },
     {
       "id": "gh-f_prompts_chat",
@@ -176,9 +176,9 @@
       "isFree": true,
       "licenseOrAccess": "Gratis · NOASSERTION",
       "score": 100,
-      "summary": "f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy. (★ 181898)",
+      "summary": "f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy. (★ 181899)",
       "url": "https://github.com/f/prompts.chat",
-      "detectedAt": "2027-01-01T03:11:58.619Z"
+      "detectedAt": "2027-01-01T03:50:36.968Z"
     },
     {
       "id": "gh-thedotmack_claude-mem",
@@ -188,9 +188,9 @@
       "isFree": true,
       "licenseOrAccess": "Gratis · Apache-2.0",
       "score": 95,
-      "summary": "Persistent Context Across Sessions for Every Agent –  Captures everything your agent does during sessions, compresses it with AI, and injects relevant context back into future sessions. Work (★ 124799)",
+      "summary": "Persistent Context Across Sessions for Every Agent –  Captures everything your agent does during sessions, compresses it with AI, and injects relevant context back into future sessions. Work (★ 124801)",
       "url": "https://github.com/thedotmack/claude-mem",
-      "detectedAt": "2027-01-01T03:11:58.619Z"
+      "detectedAt": "2027-01-01T03:50:36.968Z"
     },
     {
       "id": "gh-rasbt_LLMs-from-scratch",
@@ -200,9 +200,9 @@
       "isFree": true,
       "licenseOrAccess": "Gratis · NOASSERTION",
       "score": 89,
-      "summary": "Implement a ChatGPT-like LLM in PyTorch from scratch, step by step (★ 110854)",
+      "summary": "Implement a ChatGPT-like LLM in PyTorch from scratch, step by step (★ 110857)",
       "url": "https://github.com/rasbt/LLMs-from-scratch",
-      "detectedAt": "2027-01-01T03:11:58.619Z"
+      "detectedAt": "2027-01-01T03:50:36.968Z"
     },
     {
       "id": "gh-hacksider_Deep-Live-Cam",
@@ -212,9 +212,9 @@
       "isFree": true,
       "licenseOrAccess": "Gratis · AGPL-3.0",
       "score": 86,
-      "summary": "real time face swap and one-click video deepfake with only a single image (★ 103677)",
+      "summary": "real time face swap and one-click video deepfake with only a single image (★ 103678)",
       "url": "https://github.com/hacksider/Deep-Live-Cam",
-      "detectedAt": "2027-01-01T03:11:58.619Z"
+      "detectedAt": "2027-01-01T03:50:36.968Z"
     },
     {
       "id": "gh-OpenHands_OpenHands",
@@ -226,7 +226,7 @@
       "score": 84,
       "summary": "🙌 OpenHands: AI-Driven Development (★ 96797)",
       "url": "https://github.com/OpenHands/OpenHands",
-      "detectedAt": "2027-01-01T03:11:58.619Z"
+      "detectedAt": "2027-01-01T03:50:36.968Z"
     },
     {
       "id": "gh-mvanhorn_last30days-skill",
@@ -236,9 +236,9 @@
       "isFree": true,
       "licenseOrAccess": "Gratis · MIT",
       "score": 81,
-      "summary": "The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket & 15+ sources. (★ 89199)",
+      "summary": "The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket & 15+ sources. (★ 89202)",
       "url": "https://github.com/mvanhorn/last30days-skill",
-      "detectedAt": "2027-01-01T03:11:58.619Z"
+      "detectedAt": "2027-01-01T03:50:36.968Z"
     },
     {
       "id": "gh-usestrix_strix",
@@ -248,9 +248,9 @@
       "isFree": true,
       "licenseOrAccess": "Gratis · Apache-2.0",
       "score": 78,
-      "summary": "Open-source AI penetration testing tool to find and fix your app’s vulnerabilities. (★ 83691)",
+      "summary": "Open-source AI penetration testing tool to find and fix your app’s vulnerabilities. (★ 83693)",
       "url": "https://github.com/usestrix/strix",
-      "detectedAt": "2027-01-01T03:11:58.619Z"
+      "detectedAt": "2027-01-01T03:50:36.968Z"
     },
     {
       "id": "hfp-2612.45789",
@@ -262,7 +262,7 @@
       "score": 50,
       "summary": "Robustness evaluations of tool-using agents usually score one objective, unauthorized side effects or task completion; for agents acting on handed-off state that may be stale, either alone misleads. Paired hidden worlds ",
       "url": "https://huggingface.co/papers/2612.45789",
-      "detectedAt": "2027-01-01T03:11:58.619Z"
+      "detectedAt": "2027-01-01T03:50:36.968Z"
     },
     {
       "id": "hfp-2612.36047",
@@ -274,7 +274,7 @@
       "score": 50,
       "summary": "Atomistic simulations of thermally activated processes, such as the annealing of radiation damage, must reach time scales far beyond those accessible to molecular dynamics (MD). We present pyKMC, an open-source Python fr",
       "url": "https://huggingface.co/papers/2612.36047",
-      "detectedAt": "2027-01-01T03:11:58.619Z"
+      "detectedAt": "2027-01-01T03:50:36.968Z"
     },
     {
       "id": "hfp-2612.33914",
@@ -286,7 +286,7 @@
       "score": 50,
       "summary": "Relaxation, path optimization and saddle search on a potential energy surface take steps whose length a metric sets. Cartesian coordinates weight stiff stretches, soft torsions and rigid rotations alike, and bonded inter",
       "url": "https://huggingface.co/papers/2612.33914",
-      "detectedAt": "2027-01-01T03:11:58.619Z"
+      "detectedAt": "2027-01-01T03:50:36.968Z"
     },
     {
       "id": "hfp-2612.47693",
@@ -298,7 +298,7 @@
       "score": 50,
       "summary": "Hand pose estimation enables users to interact with wearable devices such as smart glasses through gestures. As more vision tasks run locally on these devices, the storage available to each task becomes limited. While co",
       "url": "https://huggingface.co/papers/2612.47693",
-      "detectedAt": "2027-01-01T03:11:58.619Z"
+      "detectedAt": "2027-01-01T03:50:36.968Z"
     },
     {
       "id": "hfp-2612.49042",
@@ -310,7 +310,7 @@
       "score": 50,
       "summary": "AI agents built on large language models (LLMs) stop to ask clarifying questions when a request is underspecified. Often the question is a multiple-choice menu. The agent writes the options itself, usually puts its favou",
       "url": "https://huggingface.co/papers/2612.49042",
-      "detectedAt": "2027-01-01T03:11:58.619Z"
+      "detectedAt": "2027-01-01T03:50:36.968Z"
     },
     {
       "id": "hfp-2612.29415",
@@ -322,7 +322,7 @@
       "score": 50,
       "summary": "Full-duplex spoken dialogue models listen and speak at once, and every audio frame of both speakers appends key-value states to the cache, so its memory grows with elapsed session time, even during silence, rather than o",
       "url": "https://huggingface.co/papers/2612.29415",
-      "detectedAt": "2027-01-01T03:11:58.619Z"
+      "detectedAt": "2027-01-01T03:50:36.968Z"
     },
     {
       "id": "hfp-2612.44631",
@@ -334,7 +334,19 @@
       "score": 50,
       "summary": "This paper shows how analysts can use MISP, an open-source threat intelligence platform, to investigate foreign information manipulation and interference (FIMI) and disinformation. Evidence that a message circulated may ",
       "url": "https://huggingface.co/papers/2612.44631",
-      "detectedAt": "2027-01-01T03:11:58.619Z"
+      "detectedAt": "2027-01-01T03:50:36.968Z"
+    },
+    {
+      "id": "hfp-2612.44359",
+      "title": "webProgramBench: Can Coding Agents Reconstruct Live Applications from Scratch via Black-Box Interaction?",
+      "source": "HF Daily Papers",
+      "capability": "Agente/Auto",
+      "isFree": true,
+      "licenseOrAccess": "Gratis · Paper Abierto",
+      "score": 44,
+      "summary": "Coding agents have recently achieved substantial progress in fixing bugs and implementing features within existing repositories, yet building complete real-world applications from scratch remains an open challenge. Exist",
+      "url": "https://huggingface.co/papers/2612.44359",
+      "detectedAt": "2027-01-01T03:50:36.968Z"
     },
     {
       "id": "hfp-2612.41457",
@@ -358,7 +370,7 @@
       "score": 42,
       "summary": "Generating freely explorable dynamic worlds from text requires long-term spatiotemporal consistency. Video world models directly synthesize visual observations, making such consistency difficult to maintain during prolon",
       "url": "https://huggingface.co/papers/2612.46643",
-      "detectedAt": "2027-01-01T03:11:58.619Z"
+      "detectedAt": "2027-01-01T03:50:36.968Z"
     },
     {
       "id": "hfp-2612.43762",
@@ -370,7 +382,7 @@
       "score": 41,
       "summary": "Dataset Distillation (DD) condenses large datasets into compact synthetic ones, promising comparable performance at a fraction of the training cost. This would make hyperparameter optimization and neural architecture sea",
       "url": "https://huggingface.co/papers/2612.43762",
-      "detectedAt": "2027-01-01T03:11:58.619Z"
+      "detectedAt": "2027-01-01T03:50:36.968Z"
     },
     {
       "id": "hfp-2612.48314",
@@ -382,7 +394,7 @@
       "score": 41,
       "summary": "Multimodal large language models are moving toward omni-modality, where a system comprehends and generates content across arbitrary combinations of modalities. This requires understanding and generation to work in synerg",
       "url": "https://huggingface.co/papers/2612.48314",
-      "detectedAt": "2027-01-01T03:11:58.619Z"
+      "detectedAt": "2027-01-01T03:50:36.968Z"
     },
     {
       "id": "hfp-2612.48191",
@@ -394,7 +406,7 @@
       "score": 41,
       "summary": "Heterogeneous catalyst discovery depends on activation barriers across thermodynamically exposed facets and competing active sites, yet computational kinetics remains split between slow trajectory searches and fast, stru",
       "url": "https://huggingface.co/papers/2612.48191",
-      "detectedAt": "2027-01-01T03:11:58.619Z"
+      "detectedAt": "2027-01-01T03:50:36.968Z"
     },
     {
       "id": "oa-W7167708889",
@@ -406,7 +418,7 @@
       "score": 30,
       "summary": "Publicación científica abierta (2027) · OpenAlex.",
       "url": "https://openalex.org/W7167708889",
-      "detectedAt": "2027-01-01T03:11:58.619Z"
+      "detectedAt": "2027-01-01T03:50:36.968Z"
     },
     {
       "id": "oa-W7254912429",
@@ -418,7 +430,7 @@
       "score": 30,
       "summary": "Publicación científica abierta (2027) · OpenAlex.",
       "url": "https://openalex.org/W7254912429",
-      "detectedAt": "2027-01-01T03:11:58.619Z"
+      "detectedAt": "2027-01-01T03:50:36.968Z"
     },
     {
       "id": "oa-W7238819960",
@@ -430,7 +442,7 @@
       "score": 30,
       "summary": "Publicación científica abierta (2027) · OpenAlex.",
       "url": "https://openalex.org/W7238819960",
-      "detectedAt": "2027-01-01T03:11:58.619Z"
+      "detectedAt": "2027-01-01T03:50:36.968Z"
     },
     {
       "id": "oa-W7254842791",
@@ -442,7 +454,7 @@
       "score": 30,
       "summary": "Publicación científica abierta (2027) · OpenAlex.",
       "url": "https://openalex.org/W7254842791",
-      "detectedAt": "2027-01-01T03:11:58.619Z"
+      "detectedAt": "2027-01-01T03:50:36.968Z"
     },
     {
       "id": "oa-W7254852988",
@@ -454,7 +466,7 @@
       "score": 30,
       "summary": "Publicación científica abierta (2027) · OpenAlex.",
       "url": "https://openalex.org/W7254852988",
-      "detectedAt": "2027-01-01T03:11:58.619Z"
+      "detectedAt": "2027-01-01T03:50:36.968Z"
     },
     {
       "id": "oa-W7242105824",
@@ -466,7 +478,7 @@
       "score": 30,
       "summary": "Publicación científica abierta (2027) · OpenAlex.",
       "url": "https://openalex.org/W7242105824",
-      "detectedAt": "2027-01-01T03:11:58.619Z"
+      "detectedAt": "2027-01-01T03:50:36.968Z"
     }
   ],
   "providers": [
@@ -480,10 +492,10 @@
       "status": "online",
       "lastStatusCode": 200,
       "lastLatencyMs": 1,
-      "successCount": 4,
+      "successCount": 7,
       "failCount": 0,
       "lastError": "",
-      "lastCheckedAt": "2027-01-01T03:39:42.955Z",
+      "lastCheckedAt": "2027-01-01T03:50:36.345Z",
       "cooldownUntil": null
     },
     {
@@ -495,11 +507,11 @@
       "priority": 2,
       "status": "online",
       "lastStatusCode": 200,
-      "lastLatencyMs": 126,
-      "successCount": 4,
+      "lastLatencyMs": 163,
+      "successCount": 7,
       "failCount": 0,
       "lastError": "",
-      "lastCheckedAt": "2027-01-01T03:39:42.955Z",
+      "lastCheckedAt": "2027-01-01T03:50:36.345Z",
       "cooldownUntil": null
     },
     {
@@ -511,12 +523,12 @@
       "priority": 1,
       "status": "degraded",
       "lastStatusCode": 429,
-      "lastLatencyMs": 453,
+      "lastLatencyMs": 246,
       "successCount": 0,
-      "failCount": 4,
+      "failCount": 7,
       "lastError": "Límite temporal (429)",
-      "lastCheckedAt": "2027-01-01T03:39:42.955Z",
-      "cooldownUntil": "2027-01-01T03:44:43.409Z"
+      "lastCheckedAt": "2027-01-01T03:50:36.345Z",
+      "cooldownUntil": "2027-01-01T03:55:36.593Z"
     },
     {
       "id": "wikipedia_media",
@@ -527,11 +539,11 @@
       "priority": 2,
       "status": "online",
       "lastStatusCode": 200,
-      "lastLatencyMs": 243,
-      "successCount": 4,
+      "lastLatencyMs": 245,
+      "successCount": 7,
       "failCount": 0,
       "lastError": "",
-      "lastCheckedAt": "2027-01-01T03:39:42.955Z",
+      "lastCheckedAt": "2027-01-01T03:50:36.345Z",
       "cooldownUntil": null
     },
     {
@@ -543,11 +555,11 @@
       "priority": 3,
       "status": "online",
       "lastStatusCode": 200,
-      "lastLatencyMs": 243,
-      "successCount": 4,
+      "lastLatencyMs": 254,
+      "successCount": 7,
       "failCount": 0,
       "lastError": "",
-      "lastCheckedAt": "2027-01-01T03:39:42.955Z",
+      "lastCheckedAt": "2027-01-01T03:50:36.345Z",
       "cooldownUntil": null
     },
     {
@@ -559,11 +571,11 @@
       "priority": 1,
       "status": "online",
       "lastStatusCode": 200,
-      "lastLatencyMs": 628,
-      "successCount": 4,
+      "lastLatencyMs": 618,
+      "successCount": 7,
       "failCount": 0,
       "lastError": "",
-      "lastCheckedAt": "2027-01-01T03:39:42.955Z",
+      "lastCheckedAt": "2027-01-01T03:50:36.345Z",
       "cooldownUntil": null
     },
     {
@@ -575,11 +587,11 @@
       "priority": 1,
       "status": "online",
       "lastStatusCode": 200,
-      "lastLatencyMs": 218,
-      "successCount": 4,
+      "lastLatencyMs": 257,
+      "successCount": 7,
       "failCount": 0,
       "lastError": "",
-      "lastCheckedAt": "2027-01-01T03:39:42.955Z",
+      "lastCheckedAt": "2027-01-01T03:50:36.345Z",
       "cooldownUntil": null
     },
     {
@@ -591,11 +603,11 @@
       "priority": 1,
       "status": "online",
       "lastStatusCode": 200,
-      "lastLatencyMs": 111,
-      "successCount": 4,
+      "lastLatencyMs": 130,
+      "successCount": 7,
       "failCount": 0,
       "lastError": "",
-      "lastCheckedAt": "2027-01-01T03:39:42.955Z",
+      "lastCheckedAt": "2027-01-01T03:50:36.345Z",
       "cooldownUntil": null
     }
   ],
@@ -903,6 +915,34 @@
     }
   ],
   "repairLogs": [
+    {
+      "id": "mag-1798775437446-306",
+      "time": "2027-01-01T03:50:37.446Z",
+      "action": "Esponja IA Gratis Actualizada",
+      "detail": "Escaneados 38 hallazgos gratis (1 nuevos absorbidos, 0 motores creados/adoptados).",
+      "severity": "absorb"
+    },
+    {
+      "id": "mag-1798775436966-178",
+      "time": "2027-01-01T03:50:36.966Z",
+      "action": "Prueba Online Completa",
+      "detail": "7 en línea · 1 limitados · 0 caídos · 0 auto-reparaciones.",
+      "severity": "info"
+    },
+    {
+      "id": "mag-1798775428544-493",
+      "time": "2027-01-01T03:50:28.544Z",
+      "action": "Prueba Online Completa",
+      "detail": "7 en línea · 1 limitados · 0 caídos · 0 auto-reparaciones.",
+      "severity": "info"
+    },
+    {
+      "id": "mag-1798775330012-663",
+      "time": "2027-01-01T03:48:50.012Z",
+      "action": "Prueba Online Completa",
+      "detail": "7 en línea · 1 limitados · 0 caídos · 0 auto-reparaciones.",
+      "severity": "info"
+    },
     {
       "id": "mag-1798774783586-26",
       "time": "2027-01-01T03:39:43.586Z",

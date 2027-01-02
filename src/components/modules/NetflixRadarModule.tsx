@@ -20,7 +20,8 @@ import {
 import { BasaStandardPanel } from './BasaStandardPanel';
 import { FreeAiMagnetPanel } from './FreeAiMagnetPanel';
 import { EightCameraStudioPanel } from './EightCameraStudioPanel';
-import { Camera } from 'lucide-react';
+import { Factory247Panel } from './Factory247Panel';
+import { Camera, Trophy } from 'lucide-react';
 
 interface NetflixTrendItem {
   id: string;
@@ -161,7 +162,7 @@ interface RadarConfig {
   studioLine: 'A' | 'B';
 }
 
-type InnerTab = 'radar' | 'ai' | 'sciedu' | 'series' | 'standard' | 'magnet' | 'eightcam';
+type InnerTab = 'radar' | 'ai' | 'sciedu' | 'series' | 'standard' | 'magnet' | 'eightcam' | 'factory247';
 
 export const NetflixRadarModule: React.FC<{
   onNotify?: (msg: string) => void;
@@ -475,6 +476,7 @@ export const NetflixRadarModule: React.FC<{
           { id: 'series' as InnerTab, label: `Series BASA 10X (${basaSeries.length})`, icon: Award },
           { id: 'standard' as InnerTab, label: 'Estándar Pro BASA (2/4 · 4/4 · QC)', icon: Sliders },
           { id: 'eightcam' as InnerTab, label: '8 Cámaras Cine IA', icon: Camera },
+          { id: 'factory247' as InnerTab, label: 'Fábrica 24/7 & Ranking', icon: Trophy },
           { id: 'magnet' as InnerTab, label: 'Imán IA Gratis & Auto-Motores', icon: Zap },
         ].map((tab) => {
           const Icon = tab.icon;
@@ -987,6 +989,14 @@ export const NetflixRadarModule: React.FC<{
           trendTitles={trends.map((t) => t.title)}
           onNotify={onNotify}
           onPublished={onSeriesPublished}
+        />
+      )}
+
+      {/* TAB 8: ALWAYS-ON 24/7 AUTONOMOUS FACTORY & TOP 10 RANKING */}
+      {innerTab === 'factory247' && (
+        <Factory247Panel
+          onNotify={onNotify}
+          onChannelUpdated={onSeriesPublished}
         />
       )}
     </div>
